@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11131a">
+<meta name="arcade-api" content="https://arcade.ghbqu.dpdns.org">
+<title>小宇游戏厅 · 下一场冒险，从这里开始</title>
+<meta name="description" content="小宇游戏厅：发现生存、冒险、竞速、剧情与生活游戏。分类浏览、即时搜索、收藏喜爱的作品，另有 UOS ARM64 兼容运行包下载。">
+<meta property="og:title" content="小宇游戏厅 · 下一场冒险，从这里开始">
+<meta property="og:description" content="12 款游戏，11 款网页作品与 UOS ARM64 下载。发现你的下一场冒险。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/arcade.css">
+</head>
+<body>
+<svg class="sprite-sheet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7H7m10 0v10"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3l12 10h3m-4-4 4 4-4 4M3 17h3l4-4m4-4 4-2h3m-4-4 4 4-4 4"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 5-5 6-5 11a5 5 0 0 0 10 0c0-3-1-5-2-6 0 4-3 4-3 4s2-5 0-9Z"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2Zm0 0v15"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C10 3 4 6 4 13a7 7 0 0 0 7 7c7 0 9-7 9-17ZM4 21 15 10"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m2-16a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 4v2"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol></defs></svg>
+<a class="skip-link" href="#library">跳到游戏列表</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="./" aria-label="小宇游戏厅首页"><span class="brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h13l3 8-2 4v12H7V16l3-4Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 7h10l2 6H9Zm-1 13h11M13 17v5m6-4v1M10 25h11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>小宇<span class="brand-soft">游戏厅</span><small>XIAOYU ARCADE</small></span></a>
+  <nav class="header-nav" aria-label="主导航"><a href="#library" class="active" data-nav="discover">发现游戏</a><button type="button" data-view="favorites">我的收藏</button><button type="button" data-platform="download">下载专区<span class="nav-new"></span></button></nav>
+  <div class="header-actions"><button class="header-search" type="button" id="focus-search" aria-label="搜索游戏"><svg class="icon " aria-hidden="true"><use href="#i-search"></use></svg><kbd>/</kbd></button><div class="accountbar" id="accountbar" data-state="login"><span class="ab-dot" aria-hidden="true"></span><span class="ab-name sr-only" id="ab-name">未登录</span><span class="ab-note sr-only" id="ab-note">登录后凭邀请码进入</span><button type="button" class="ab-btn" id="ab-main">登录 / 注册</button><button type="button" class="ab-btn ab-ghost" id="ab-logout" hidden>退出</button></div></div>
+</div></header>
+<div class="page-layout">
+<aside class="sidebar" aria-label="游戏导航"><div class="sidebar-sticky">
+ <p class="side-label">你的游戏空间</p>
+ <button type="button" class="side-link active" data-view="all" aria-pressed="true"><svg class="icon " aria-hidden="true"><use href="#i-grid"></use></svg><span>发现游戏</span><span class="side-number">12</span></button>
+ <button type="button" class="side-link" data-view="favorites" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg><span>我的收藏</span><span class="side-number" id="favorite-count">0</span></button>
+ <button type="button" class="side-link" data-view="recent" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-clock"></use></svg><span>最近浏览</span></button>
+ <div class="side-divider"></div><p class="side-label">按类型发现</p><button type="button" class="side-category" data-category="survival" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-flame"></use></svg><span>生存挑战</span><span class="category-count" data-count="survival"></span></button><button type="button" class="side-category" data-category="adventure" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-compass"></use></svg><span>冒险闯关</span><span class="category-count" data-count="adventure"></span></button><button type="button" class="side-category" data-category="racing" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-flag"></use></svg><span>竞速对战</span><span class="category-count" data-count="racing"></span></button><button type="button" class="side-category" data-category="story" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-book"></use></svg><span>剧情模拟</span><span class="category-count" data-count="story"></span></button><button type="button" class="side-category" data-category="life" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-leaf"></use></svg><span>休闲生活</span><span class="category-count" data-count="life"></span></button>
+ <div class="sidebar-bottom"><div class="random-art" aria-hidden="true">✦<span>?</span>✧</div><h3>今天，玩点什么？</h3><p>把选择交给一点运气。</p><button type="button" class="random-button" id="random-game"><svg class="icon " aria-hidden="true"><use href="#i-shuffle"></use></svg>随机来一款<svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></button><span class="sidebar-small">从当前列表的网页游戏中挑选</span></div>
+ <a class="repo-link" href="https://github.com/GHBQU/game" target="_blank" rel="noopener">GITHUB / 游戏仓库 <svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></a>
+</div></aside>
+<main id="main-content">
+ <section class="intro"><div><span class="eyebrow"><span></span> GOOD TIME, GREAT GAMES</span><h1>下一场冒险，<span>从这里开始。</span></h1><p>挑一款喜欢的游戏，把这一刻留给自己。</p></div><div class="collection-stat"><strong>12<span>款</span></strong><span>小而有趣，持续收录</span></div></section>
+ <section class="featured-row" aria-label="本期推荐">
+  <a class="feature-main entry" href="games/60-seconds-reatomized/" data-access="public" data-visit="60-seconds"><img src="assets/covers/60-seconds.svg" alt="避难所主题插画" width="640" height="360" fetchpriority="high"><div class="feature-shade"></div><div class="feature-content"><div class="feature-badges"><span class="new-badge">新游戏入库</span><span>UOS ARM64 · 下载</span></div><h2>末日来临，<br>你只有 <em>60 秒。</em></h2><p>搜集物资，带上家人。<br>避难所里的每一天，都由你决定。</p><span class="feature-button">查看下载与运行指南 <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></span></div><div class="feature-index" aria-hidden="true">01 <span>/ 02</span></div></a>
+  <a class="feature-side entry" href="games/void-survivors/" data-visit="void-survivors"><img src="assets/covers/void-survivors.svg" alt="深空飞船主题插画" width="640" height="360"><span class="pick-badge"><svg class="icon " aria-hidden="true"><use href="#i-flame"></use></svg> 今日精选</span><div class="feature-side-content"><span>ROGUELITE / 太空生存</span><h2>向星海，<br>再出发一次。</h2><div><span>深空幸存者</span><span class="round-arrow"><svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div></a>
+ </section>
+ <section id="library" class="library" aria-labelledby="library-title">
+  <div class="library-heading"><div><span class="section-kicker">THE COLLECTION</span><h2 id="library-title">发现好游戏 <span id="result-count">12</span></h2></div><div class="search-box"><svg class="icon " aria-hidden="true"><use href="#i-search"></use></svg><label class="sr-only" for="game-search">搜索名称、类型或关键词</label><input id="game-search" type="search" placeholder="搜索名称、类型、关键词…" autocomplete="off" maxlength="100"><button type="button" id="clear-search" aria-label="清除搜索" hidden><svg class="icon " aria-hidden="true"><use href="#i-close"></use></svg></button><kbd>/</kbd></div></div>
+  <div class="category-chips" role="group" aria-label="游戏类型"><button type="button" class="category-chip active" data-category="all" aria-pressed="true">全部游戏</button><button type="button" class="category-chip" data-category="survival" aria-pressed="false">生存挑战</button><button type="button" class="category-chip" data-category="adventure" aria-pressed="false">冒险闯关</button><button type="button" class="category-chip" data-category="racing" aria-pressed="false">竞速对战</button><button type="button" class="category-chip" data-category="story" aria-pressed="false">剧情模拟</button><button type="button" class="category-chip" data-category="life" aria-pressed="false">休闲生活</button></div>
+  <div class="library-toolbar"><div class="platform-filters" role="group" aria-label="游戏平台"><button type="button" data-platform="all" class="active" aria-pressed="true">全部平台</button><button type="button" data-platform="web" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</button><button type="button" data-platform="download" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg>UOS 下载</button></div><label class="sort-control">排序<select id="game-sort" aria-label="游戏排序"><option value="featured">推荐顺序</option><option value="name">游戏名称</option><option value="recent">最近浏览</option></select></label></div>
+  <div class="active-view" id="active-view" hidden><span id="view-label"></span><button type="button" id="reset-filters">重置筛选 <svg class="icon " aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+  <p class="sr-only" aria-live="polite" aria-atomic="true" id="search-status">显示全部 12 款游戏</p>
+  <div class="game-grid" id="game-grid"><article class="game-card" data-id="60-seconds" data-category="survival" data-platform="download" data-title="60 秒！重制版" data-search="60 秒！重制版 60 SECONDS! REATOMIZED 六十秒搜集物资，一家人躲进避难所。每一个决定，都关乎下一天。 六十秒 重制版 60 seconds reatomized linux uos arm64 安卓 android 核战争 避难所 UOS ARM64 末日生存" data-order="0" style="--card-accent:#eaa552">
+  <a class="entry card-main" href="games/60-seconds-reatomized/" data-access="public" data-visit="60-seconds">
+    <div class="cover"><img src="assets/covers/60-seconds.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-badge">新收录</span><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">生存 · 策略<span>单人</span></div><h3>60 秒！重制版</h3><p>六十秒搜集物资，一家人躲进避难所。每一个决定，都关乎下一天。</p><div class="card-tags"><span>UOS ARM64</span><span>末日生存</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg>UOS ARM64 下载</span><span class="card-action">查看运行指南<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="60-seconds" aria-pressed="false" aria-label="收藏60 秒！重制版"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article><article class="game-card" data-id="emberwatch" data-category="survival" data-platform="web" data-title="余烬守望" data-search="余烬守望 EMBERWATCH 提灯进入暮影森林，搭配技能抵御怪潮，守到黎明的第一束光。 森林 像素 生存 割草 冲刺 emberwatch 像素远征 技能构筑" data-order="1" style="--card-accent:#dd7f41">
+  <a class="entry card-main" href="games/emberwatch/" data-visit="emberwatch">
+    <div class="cover"><img src="assets/covers/emberwatch.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-badge">编辑精选</span><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">生存 · 远征<span>单人</span></div><h3>余烬守望</h3><p>提灯进入暮影森林，搭配技能抵御怪潮，守到黎明的第一束光。</p><div class="card-tags"><span>像素远征</span><span>技能构筑</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">开始游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="emberwatch" aria-pressed="false" aria-label="收藏余烬守望"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article><article class="game-card" data-id="super-kart-8" data-category="racing" data-platform="web" data-title="超级卡丁车 8" data-search="超级卡丁车 8 SUPER KART 8 在二十条赛道上漂移、滑翔，用最后一个弯道完成绝地反超。 赛车 卡丁车 联机 多人 竞速 super kart 8 3D 竞速 多人联机" data-order="2" style="--card-accent:#e0657e">
+  <a class="entry card-main" href="games/super-kart-8/" data-visit="super-kart-8">
+    <div class="cover"><img src="assets/covers/super-kart-8.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">竞速 · 对战<span>1–8 人</span></div><h3>超级卡丁车 8</h3><p>在二十条赛道上漂移、滑翔，用最后一个弯道完成绝地反超。</p><div class="card-tags"><span>3D 竞速</span><span>多人联机</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">开始游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="super-kart-8" aria-pressed="false" aria-label="收藏超级卡丁车 8"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article><article class="game-card" data-id="starfield-farm" data-category="life" data-platform="web" data-title="星野农庄" data-search="星野农庄 STARFIELD FARM 把星星种回土里。从一片旧农场出发，慢慢过上自己喜欢的生活。 生活 模拟 沙盒 种田 像素 星野 农庄 farm 自由种田 农场生活" data-order="3" style="--card-accent:#93b67b">
+  <a class="entry card-main" href="games/starfield-farm/" data-visit="starfield-farm">
+    <div class="cover"><img src="assets/covers/starfield-farm.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">生活 · 种田<span>单人</span></div><h3>星野农庄</h3><p>把星星种回土里。从一片旧农场出发，慢慢过上自己喜欢的生活。</p><div class="card-tags"><span>自由种田</span><span>农场生活</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">开始游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="starfield-farm" aria-pressed="false" aria-label="收藏星野农庄"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article><article class="game-card" data-id="void-survivors" data-category="survival" data-platform="web" data-title="深空幸存者" data-search="深空幸存者 VOID SURVIVORS 穿越星云与密集弹幕，解锁十一种武器，让每次陨落都成为新的起点。 太空 飞船 生存 射击 割草 roguelite void survivors 太空割草 永久强化" data-order="4" style="--card-accent:#8b95df">
+  <a class="entry card-main" href="games/void-survivors/" data-visit="void-survivors">
+    <div class="cover"><img src="assets/covers/void-survivors.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">生存 · Roguelite<span>单人</span></div><h3>深空幸存者</h3><p>穿越星云与密集弹幕，解锁十一种武器，让每次陨落都成为新的起点。</p><div class="card-tags"><span>太空割草</span><span>永久强化</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">开始游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="void-survivors" aria-pressed="false" aria-label="收藏深空幸存者"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article><article class="game-card" data-id="paper-hero" data-category="adventure" data-platform="web" data-title="纸片勇者" data-search="纸片勇者 PAPER HERO 手绘纸片角色跳进红肠王国。叫上朋友，一起跨过悬崖、打败首领。 手绘 横版 闯关 平台 多人 联机 纸片 paper hero 手绘闯关 多人联机" data-order="5" style="--card-accent:#e5b763">
+  <a class="entry card-main" href="games/paper-hero/" data-visit="paper-hero">
+    <div class="cover"><img src="assets/covers/paper-hero.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">冒险 · 闯关<span>1–4 人</span></div><h3>纸片勇者</h3><p>手绘纸片角色跳进红肠王国。叫上朋友，一起跨过悬崖、打败首领。</p><div class="card-tags"><span>手绘闯关</span><span>多人联机</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">开始游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="paper-hero" aria-pressed="false" aria-label="收藏纸片勇者"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article><article class="game-card" data-id="night-survivors" data-category="survival" data-platform="web" data-title="暗夜幸存者" data-search="暗夜幸存者 NIGHT SURVIVORS 敌人从四面涌来。移动、射击、三选一升级，在黑夜里多活一秒。 生存 射击 割草 暗夜 night survivors 生存射击 随机升级" data-order="6" style="--card-accent:#66b4a9">
+  <a class="entry card-main" href="games/night-survivors/" data-visit="night-survivors">
+    <div class="cover"><img src="assets/covers/night-survivors.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">生存 · 射击<span>单人</span></div><h3>暗夜幸存者</h3><p>敌人从四面涌来。移动、射击、三选一升级，在黑夜里多活一秒。</p><div class="card-tags"><span>生存射击</span><span>随机升级</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">开始游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="night-survivors" aria-pressed="false" aria-label="收藏暗夜幸存者"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article><article class="game-card" data-id="maze-echo" data-category="adventure" data-platform="web" data-title="迷渊回响" data-search="迷渊回响 MAZE ECHO 深入会移动的迷宫，寻找符文、破解机关，揭开封印之下的秘密。 冒险 解谜 迷宫 3d 机关 maze echo 3D 迷宫 机关探索" data-order="7" style="--card-accent:#9d95c7">
+  <a class="entry card-main" href="games/maze-echo/" data-visit="maze-echo">
+    <div class="cover"><img src="assets/covers/maze-echo.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">冒险 · 解谜<span>单人</span></div><h3>迷渊回响</h3><p>深入会移动的迷宫，寻找符文、破解机关，揭开封印之下的秘密。</p><div class="card-tags"><span>3D 迷宫</span><span>机关探索</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">开始游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="maze-echo" aria-pressed="false" aria-label="收藏迷渊回响"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article><article class="game-card" data-id="ip-please" data-category="story" data-platform="web" data-title="IP, PLEASE" data-search="IP, PLEASE 请出示你的 IP 坐上东八区检查站的审查席，辨别每一份证件，写下自己的结局。 ip please 请出示 ip 剧情 模拟 审查 证件 双语 像素剧情 中 / EN" data-order="8" style="--card-accent:#c1a67e">
+  <a class="entry card-main" href="games/ip-please/" data-visit="ip-please">
+    <div class="cover"><img src="assets/covers/ip-please.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">剧情 · 模拟<span>单人</span></div><h3>IP, PLEASE</h3><p>坐上东八区检查站的审查席，辨别每一份证件，写下自己的结局。</p><div class="card-tags"><span>像素剧情</span><span>中 / EN</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">开始游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="ip-please" aria-pressed="false" aria-label="收藏IP, PLEASE"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article><article class="game-card" data-id="ipo-please" data-category="story" data-platform="web" data-title="请出示资金证明" data-search="请出示资金证明 IPO, PLEASE 旧规一条不少，新规每天加一条。检查站的下一场荒诞故事开始了。 ipo please 资金 上市 审查 证件 剧情 模拟 剧情续作 中 / EN" data-order="9" style="--card-accent:#b5aa75">
+  <a class="entry card-main" href="games/ipo-please/" data-visit="ipo-please">
+    <div class="cover"><img src="assets/covers/ipo-please.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">剧情 · 模拟<span>单人</span></div><h3>请出示资金证明</h3><p>旧规一条不少，新规每天加一条。检查站的下一场荒诞故事开始了。</p><div class="card-tags"><span>剧情续作</span><span>中 / EN</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">开始游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="ipo-please" aria-pressed="false" aria-label="收藏请出示资金证明"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article><article class="game-card" data-id="starfield-story" data-category="life" data-platform="web" data-title="星野物语" data-search="星野物语 STARFIELD STORY 种田、探索、战斗、安家。在没有既定路线的像素世界里自由生活。 沙盒 rpg 生活 种田 模拟 像素 星野 story 像素沙盒 自由探索" data-order="10" style="--card-accent:#7ea9c4">
+  <a class="entry card-main" href="games/starfield-story/" data-visit="starfield-story">
+    <div class="cover"><img src="assets/covers/starfield-story.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">生活 · 沙盒<span>单人</span></div><h3>星野物语</h3><p>种田、探索、战斗、安家。在没有既定路线的像素世界里自由生活。</p><div class="card-tags"><span>像素沙盒</span><span>自由探索</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">开始游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="starfield-story" aria-pressed="false" aria-label="收藏星野物语"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article><article class="game-card" data-id="night-survivors-classic" data-category="survival" data-platform="web" data-title="暗夜幸存者 · 初代" data-search="暗夜幸存者 · 初代 NIGHT SURVIVORS CLASSIC 回到最初的夜晚。更轻量的版本，保留第一代的界面与生存手感。 暗夜 幸存者 初代 经典 射击 生存 classic 轻量经典 独立进度" data-order="11" style="--card-accent:#9d99b7">
+  <a class="entry card-main" href="games/night-survivors-classic/" data-visit="night-survivors-classic">
+    <div class="cover"><img src="assets/covers/night-survivors-classic.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-badge">经典存档</span><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
+    <div class="card-body"><div class="card-genre">生存 · 经典<span>单人</span></div><h3>暗夜幸存者 · 初代</h3><p>回到最初的夜晚。更轻量的版本，保留第一代的界面与生存手感。</p><div class="card-tags"><span>轻量经典</span><span>独立进度</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">开始游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
+  </a><button class="favorite-button" type="button" data-favorite="night-survivors-classic" aria-pressed="false" aria-label="收藏暗夜幸存者 · 初代"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
+</article></div>
+  <div class="empty-state" id="empty-state" hidden><div><svg class="icon " aria-hidden="true"><use href="#i-search"></use></svg></div><h3 id="empty-title">还没有找到这款游戏</h3><p id="empty-text">试试其他关键词，或换一个分类看看。</p><button type="button" id="empty-reset">浏览全部游戏 <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
+  <div class="collection-end"><span></span>好玩的世界，不止一种<span></span></div>
+ </section>
+ <section class="download-strip"><div class="download-strip-icon"><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg></div><div><span>给你的 Linux 桌面，一点新乐趣</span><p>《60 秒！重制版》UOS ARM64 兼容运行包，需要 Android 应用环境。</p></div><a href="games/60-seconds-reatomized/">查看运行指南 <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></a></section>
+ <div class="status-note"><span class="status-dot"></span><span id="bar-hint">网页游戏沿用账号、邀请码与开放时段规则</span><span class="status-separator">·</span><span>收藏保存在当前浏览器</span></div>
+ <footer class="site-footer"><div><a class="footer-brand" href="./">小宇游戏厅 <span>XIAOYU ARCADE</span></a><p>一些值得花时间的小世界。</p></div><div class="footer-right"><a href="https://github.com/GHBQU/game" target="_blank" rel="noopener">GitHub <svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></a><button type="button" id="show-credits">作品署名</button><span>© 2026 小宇.GAY</span></div></footer>
+ <details class="credits" id="credits"><summary>作品与素材说明</summary><p>IP, PLEASE 与 IPO, PLEASE 为原团队开发的静态镜像；IP, PLEASE 使用 MIT 许可。暗夜幸存者由 wyc &amp; DeepSeek 开发。纸片勇者角色为儿童手绘，代码与纸艺包装由 WorkBuddy 完成。其他作品说明见各游戏及仓库文档。首页封面为主题插画。《60 Seconds! Reatomized》提供原 Android APK 的兼容运行包，需要 Android 应用环境，尚未在 UOS 实机验证；游戏相关权利归原权利人。</p></details>
+</main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<!-- ============ 门禁弹窗 ============ -->
+<div class="gate" id="gate" hidden>
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <button type="button" class="gate-x" id="gate-x" aria-label="关闭">×</button>
+
+    <!-- 登录 / 注册 -->
+    <div class="gate-panel" data-panel="auth">
+      <h2 id="gate-title">进入游戏厅</h2>
+      <p class="gate-sub">登录后同步已接入游戏的进度。网页游戏沿用邀请码与开放时段规则。</p>
+
+      <div class="gate-tabs" role="tablist">
+        <button type="button" data-tab="login" class="on" role="tab" aria-selected="true">登录</button>
+        <button type="button" data-tab="reg" role="tab" aria-selected="false">注册</button>
+      </div>
+
+      <form class="gate-form" id="f-login" autocomplete="on">
+        <label>账号名<input name="name" autocomplete="username" maxlength="20" required></label>
+        <label>密码<input name="pw" type="password" autocomplete="current-password" maxlength="64" required></label>
+        <p class="gate-msg" data-msg></p>
+        <button type="submit" class="gate-submit">登录</button>
+      </form>
+
+      <form class="gate-form" id="f-reg" autocomplete="on" hidden>
+        <label>账号名<input name="name" autocomplete="username" maxlength="20" required></label>
+        <label>密码<input name="pw" type="password" autocomplete="new-password" maxlength="64" required></label>
+        <label><span class="lab">邀请码<span class="opt">可选</span></span><input name="invite" placeholder="请输入邀请码" spellcheck="false" autocapitalize="off"></label>
+        <p class="gate-tip">不填邀请码也能注册，但只有填了邀请码才能开始游戏。</p>
+        <p class="gate-msg" data-msg></p>
+        <button type="submit" class="gate-submit">注册</button>
+      </form>
+    </div>
+
+    <!-- 补邀请码 -->
+    <div class="gate-panel" data-panel="invite" hidden>
+      <h2>还差一个邀请码</h2>
+      <p class="gate-sub" id="invite-hello">账号已创建，但还没有激活游玩权限。</p>
+      <form class="gate-form" id="f-invite">
+        <label>邀请码<input name="invite" placeholder="请输入邀请码" spellcheck="false" autocapitalize="off" required></label>
+        <p class="gate-msg" data-msg></p>
+        <button type="submit" class="gate-submit">激活</button>
+      </form>
+      <p class="gate-foot">没有邀请码？找站长要。注册的账号不会丢，填上邀请码就能玩。</p>
+    </div>
+
+    <!-- 时间锁 -->
+    <div class="gate-panel" data-panel="time" hidden>
+      <h2>现在不能玩</h2>
+      <p class="gate-sub" id="time-reason">当前不在开放时段。</p>
+      <dl class="gate-info" id="time-info"></dl>
+      <p class="gate-foot">规则：法定节假日、寒暑假、周末全天开放；上学日 00:00–07:00 与 16:30–24:00 开放，周一/周二/周五提前到 15:15。</p>
+      <button type="button" class="gate-submit" id="time-close">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script src="holidays.js"></script>
+<script src="arcade.js"></script>
+<script src="assets/account-ui.js"></script>
+<script src="assets/library.js"></script>
+</body>
+</html>
