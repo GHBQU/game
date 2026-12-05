@@ -359,6 +359,18 @@
     return (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
   }
   function isFav(id) { return state.fav.indexOf(id) >= 0; }
+  function reasonOf(g, i) {
+    if (run && run.id === g.id) return '运行中';
+    if (installed(g.id)) return '库中 · ' + fmtPlay(playSec(g.id));
+    if (isFav(g.id)) return '已收藏，随时开玩';
+    var days = (Date.now() - Date.parse(g.released)) / 86400000;
+    if (days < 90) return '新上架，正在变热';
+    if (i < 4) return '很多人玩';
+    return '编辑推荐';
+  }
+  function heatOf(g) {
+    return playSec(g.id) * 2 + (installed(g.id) ? 900 : 0) + (isFav(g.id) ? 400 : 0) + (12 - g.order) * 12;
+  }
   function playSec(id) { return state.play[id] || 0; }
   function installed(id) { return !!state.installed[id]; }
   function queued(id) {
@@ -382,8 +394,23 @@
   };
   var ACH_ICON = { survival: 'i-flame', adventure: 'i-compass', racing: 'i-flag', story: 'i-book', life: 'i-leaf' };
 
+  var ACH_BY_ID = {
+    '60-seconds': ['六十秒的取舍', '避难所第一天', '一小时守望'],
+    'emberwatch': ['提灯入林', '守住黎明', '一小时远征'],
+    'super-kart-8': ['第一个弯道', '冲过终点线', '一小时车手'],
+    'starfield-farm': ['第一把种子', '丰收的黄昏', '一小时农庄'],
+    'void-survivors': ['第一次陨落', '十一把武器', '一小时深空'],
+    'paper-hero': ['跳出第一步', '纸做的首领', '一小时勇者'],
+    'night-survivors': ['第一个夜晚', '三选一的赌', '一小时幸存'],
+    'maze-echo': ['点亮第一枚符文', '封印之下', '一小时迷宫'],
+    'ip-please': ['第一份证件', '一个结局', '一小时值班'],
+    'ipo-please': ['资金证明', '规则又厚了一页', '一小时审查'],
+    'starfield-story': ['落脚的地方', '地图边缘', '一小时生活'],
+    'night-survivors-classic': ['回到最初的夜', '旧界面', '一小时怀旧']
+  };
+
   function achievementsOf(g) {
-    var t = ACH_TITLES[g.cat] || ACH_TITLES.survival;
+    var t = ACH_BY_ID[g.id] || ACH_TITLES[g.cat] || ACH_TITLES.survival;
     return [
       { id: g.id + '.launch', title: t[0], desc: '第一次启动《' + g.title + '》', icon: 'i-play' },
       { id: g.id + '.fav', title: t[1], desc: '把它收进收藏，留个位置', icon: 'i-heart' },
@@ -517,14 +544,9 @@
     if (run && run.id === id) { stopRun(); return; }
     if (!installed(id)) { startInstall(app); return; }
     if (!canEnter(app)) { needGate(); return; }
+    if (run) stopRun(true);
 
-    var win = null;
-    try { win = window.open(app.url, 'xy-run-' + id); } catch (e) {}
-    if (!win) {
-      toast('info', '新窗口被拦住了', '允许本站弹出窗口后再试一次。', '浏览器会拦下第一次自动打开的窗口。', 'i-external');
-      return;
-    }
-    run = { id: id, started: Date.now(), seconds: 0, win: win };
+    openPlayer(app);
     state.last[id] = Date.now();
     addRecent(id);
     pushFeed('play', id);
@@ -547,16 +569,17 @@
     if (run.seconds % 2 === 0) save();
     var t = document.getElementById('ss-timer');
     if (t) t.textContent = fmtClock(run.seconds);
+    var pt = document.getElementById('pl-time');
+    if (pt) pt.textContent = fmtClock(run.seconds);
     if (run.seconds % 5 === 0) paintHours(run.id);
     if (state.play[run.id] >= 3600) unlock(run.id + '.hour', true);
-    if (run.win && run.win.closed) stopRun(true);
   }
 
   function stopRun(auto) {
     if (!run) return;
     var app = BY_ID[run.id];
     var sec = run.seconds;
-    try { if (run.win && !run.win.closed) run.win.close(); } catch (e) {}
+    closePlayer();
     run = null;
     save();
     paintStatus(); paintButtons();
@@ -673,7 +696,7 @@
   }
   function paintNav() {
     var r = currentRoute;
-    var view = r.view === 'app' ? 'library' : r.view;
+    var view = r.view === 'app' ? 'library' : (['search', 'queue', 'rank', 'ach'].indexOf(r.view) >= 0 ? 'store' : r.view);
     var links = document.querySelectorAll('.cbar-nav a[data-route]');
     for (var i = 0; i < links.length; i++) {
       links[i].classList.toggle('active', links[i].getAttribute('data-route') === view);
@@ -706,7 +729,7 @@
   function tagList(tags) {
     return tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
   }
-  function capsule(app, kind) {
+  function capsule(app, kind, reason) {
     var badge = app.badge
       ? '<span class="badge ' + (app.badgeKind || '') + '">' + esc(app.badge) + '</span>'
       : (installed(app.id) ? '<span class="badge green">已安装</span>' : '<span class="badge">' + esc(CAT_NAME[app.cat]) + '</span>');
@@ -723,7 +746,8 @@
     if (kind !== 'wide') return inner;
     var note = installed(app.id) ? fmtPlay(playSec(app.id)) : (app.platform === 'download' ? '免费下载' : '免费开玩');
     return '<div class="cap-wrap">' + inner +
-      '<div class="cap-name"><strong>' + esc(app.title) + '</strong><em>' + esc(note) + '</em></div></div>';
+      '<div class="cap-name"><strong>' + esc(app.title) + '</strong><em>' + esc(note) + '</em></div>' +
+      (reason ? '<div class="cap-reason">' + esc(reason) + '</div>' : '') + '</div>';
   }
 
   /* ------------------------------------------------------------------
@@ -766,14 +790,14 @@
     }).join('');
 
     var catChips = CATS.map(function (c) {
-      return '<a class="chip" href="#/library?cat=' + c.id + '">' + ico(c.icon) + esc(c.name) + '</a>';
+      return '<a class="chip" href="#/search?cat=' + c.id + '">' + ico(c.icon) + esc(c.name) + '</a>';
     }).join('');
 
-    var pickShelf = picks.map(function (g) { return capsule(g, 'wide'); }).join('');
-    var hotShelf = hot.map(function (g) { return capsule(g, 'wide'); }).join('');
+    var pickShelf = picks.map(function (g, i) { return capsule(g, 'wide', reasonOf(g, i)); }).join('');
+    var hotShelf = hot.map(function (g, i) { return capsule(g, 'wide', reasonOf(g, i)); }).join('');
     var freshShelf = fresh.map(function (g) { return capsule(g, 'tall'); }).join('');
 
-    return '' +
+    return '<div class="store-page">' +
       '<section class="store-hero">' +
       '<div class="hero" id="hero">' + slides +
       '<button type="button" class="hero-arrow prev" data-hero="prev" aria-label="上一张">' + ico('i-chev') + '</button>' +
@@ -797,20 +821,21 @@
       '<section class="section">' +
       '<div class="section-head"><h2>为你推荐<em>RECOMMENDED</em></h2>' +
       '<a class="more" href="#/library">全部作品' + ico('i-arrow') + '</a></div>' +
-      '<div class="shelf">' + pickShelf + '</div>' +
+      '<div class="grid-store">' + pickShelf + '</div>' +
       '</section>' +
 
       '<section class="section">' +
       '<div class="section-head"><h2>正在被玩<em>POPULAR</em></h2>' +
       '<a class="more" href="#/library?filter=installed">我的库' + ico('i-arrow') + '</a></div>' +
-      '<div class="shelf">' + hotShelf + '</div>' +
+      '<div class="grid-store">' + hotShelf + '</div>' +
       '</section>' +
 
       '<section class="section">' +
       '<div class="section-head"><h2>新入库<em>NEW RELEASES</em></h2>' +
       '<a class="more" href="#/store">更多' + ico('i-arrow') + '</a></div>' +
       '<div class="shelf">' + freshShelf + '</div>' +
-      '</section>';
+      '</section>' +
+      '</div>';
   }
 
   function setSlide(i) {
@@ -1323,6 +1348,233 @@
       '</section>';
   }
 
+
+  /* ------------------------------------------------------------------
+     17.5 商店子导航
+     ------------------------------------------------------------------ */
+  var SUBNAV_ROUTES = ['store', 'search', 'queue', 'rank', 'ach'];
+
+  function subnavView(r) {
+    var v = r.view;
+    var sort = r.params.get('sort') || 'new';
+    var activeStore = (v === 'store');
+    var html = '<div class="sn-inner">' +
+      '<a class="sn-tab' + (activeStore ? ' active' : '') + '" href="#/store">您的商店</a>' +
+      '<div class="sn-tab sn-drop' + (v === 'search' && r.params.get('sort') ? ' active' : '') + '" tabindex="0">新鲜推荐<span class="caret"></span>' +
+      '<div class="sn-menu">' +
+      '<a href="#/search?sort=new">新品<small>按上架日期</small></a>' +
+      '<a href="#/search?sort=hot">热门<small>按库里的热度</small></a>' +
+      '<a href="#/search?sort=all">全部作品<small>目录顺序</small></a>' +
+      '</div></div>' +
+      '<div class="sn-tab sn-drop' + (v === 'search' && r.params.get('cat') ? ' active' : '') + '" tabindex="0">类别<span class="caret"></span>' +
+      '<div class="sn-menu sn-menu-wide">' + CATS.map(function (c) {
+        return '<a href="#/search?cat=' + c.id + '">' + esc(c.name) + '<small>' + GAMES.filter(function (g) { return g.cat === c.id; }).length + ' 款</small></a>';
+      }).join('') + '</div></div>' +
+      '<a class="sn-tab" href="#/library?filter=fav">收藏夹<span class="n">' + state.fav.length + '</span></a>' +
+      '<a class="sn-tab' + (v === 'queue' ? ' active' : '') + '" href="#/queue">探索队列</a>' +
+      '<a class="sn-tab' + (v === 'rank' ? ' active' : '') + '" href="#/rank">排行榜</a>' +
+      '<a class="sn-tab' + (v === 'ach' ? ' active' : '') + '" href="#/ach">成就</a>' +
+      '<div class="sn-right"><span class="sn-note">' + GAMES.length + ' 款作品 · ' + installedCount() + ' 款已安装</span></div>' +
+      '</div>';
+    return html;
+  }
+
+  function renderSubnav(r) {
+    var node = document.getElementById('subnav');
+    if (!node) return;
+    var show = SUBNAV_ROUTES.indexOf(r.view) >= 0;
+    node.hidden = !show;
+    if (show) node.innerHTML = subnavView(r);
+  }
+
+  /* ------------------------------------------------------------------
+     17.6 搜索结果 / 新鲜推荐
+     ------------------------------------------------------------------ */
+  function searchList(r) {
+    var cat = r.params.get('cat') || 'all';
+    var q = (r.params.get('q') || '').trim();
+    var sort = r.params.get('sort') || 'new';
+    var list = GAMES.filter(function (g) {
+      if (cat !== 'all' && g.cat !== cat) return false;
+      if (q) {
+        var hay = [g.title, g.en, g.line, g.short, g.tags.join(' '), CAT_NAME[g.cat]].join(' ').toLowerCase();
+        if (hay.indexOf(q.toLowerCase()) < 0) return false;
+      }
+      return true;
+    });
+    list.sort(function (a, b) {
+      if (sort === 'hot') return heatOf(b) - heatOf(a);
+      if (sort === 'all') return a.order - b.order;
+      return a.released < b.released ? 1 : -1;
+    });
+    return { list: list, cat: cat, q: q, sort: sort };
+  }
+
+  function searchView(r) {
+    var d = searchList(r);
+    var title = d.q ? '搜索“' + esc(d.q) + '”' : d.cat !== 'all' ? esc(CAT_NAME[d.cat]) : d.sort === 'hot' ? '热门作品' : d.sort === 'all' ? '全部作品' : '新品上架';
+    var sorts = [['new', '新品'], ['hot', '热门'], ['all', '全部']];
+    return '<div class="search-page">' +
+      '<div class="search-head"><h1>' + title + '<small>' + d.list.length + ' 款</small></h1>' +
+      '<div class="rank-tabs">' + sorts.map(function (x) {
+        return '<a class="chip' + (x[0] === d.sort ? ' active' : '') + '" href="#/search?sort=' + x[0] +
+          (d.cat !== 'all' ? '&cat=' + d.cat : '') + (d.q ? '&q=' + encodeURIComponent(d.q) : '') + '">' + x[1] + '</a>';
+      }).join('') + '</div></div>' +
+      (d.list.length
+        ? '<div class="grid-store">' + d.list.map(function (g, i) { return capsule(g, 'wide', reasonOf(g, i)); }).join('') + '</div>'
+        : '<div class="empty">' + ico('i-search') + '<h3>没有找到匹配的作品</h3><p>换个关键词，或者去您的商店看看。</p>' +
+          '<a class="btn btn-ghost" href="#/store">回到商店</a></div>') +
+      '</div>';
+  }
+
+  /* ------------------------------------------------------------------
+     17.7 探索队列
+     ------------------------------------------------------------------ */
+  var qOrder = null, qIndex = 0;
+
+  function queueGames() {
+    if (!qOrder) {
+      qOrder = GAMES.map(function (g) { return g.id; });
+      for (var i = qOrder.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = qOrder[i]; qOrder[i] = qOrder[j]; qOrder[j] = t;
+      }
+    }
+    return qOrder.map(function (id) { return BY_ID[id]; });
+  }
+
+  function queueView() {
+    var list = queueGames();
+    if (qIndex >= list.length) {
+      return '<div class="queue"><div class="queue-head"><div><h1>队列走完了</h1><p>十二款都看过了。想再看一遍，或者从商店里挑一款。</p></div></div>' +
+        '<div class="empty">' + ico('i-check') + '<h3>已看完 ' + list.length + ' 款作品</h3><p>队列会重新洗牌，也可以直接去商店。</p>' +
+        '<div style="display:flex;gap:8px;justify-content:center"><button type="button" class="btn btn-ghost" data-queue-restart>再来一轮</button>' +
+        '<a class="btn btn-play" href="#/store">去商店</a></div></div></div>';
+    }
+    var g = list[qIndex];
+    var next = list.slice(qIndex + 1, qIndex + 5);
+    var p = primaryLabel(g);
+    return '<div class="queue">' +
+      '<div class="queue-head"><div><h1>探索队列</h1><p>一次一款，看完了就下一个。装不装都随你。</p></div>' +
+      '<span class="queue-step">' + (qIndex + 1) + ' / ' + list.length + '</span></div>' +
+      '<div class="queue-bar"><i style="width:' + ((qIndex + 1) / list.length * 100) + '%"></i></div>' +
+      '<div class="queue-card">' +
+      '<div class="queue-art"><img src="' + g.cover + '" alt="' + esc(g.title) + ' 主题插画"></div>' +
+      '<div class="queue-copy">' +
+      '<span class="eyebrow">' + esc(CAT_NAME[g.cat]) + ' · ' + esc(g.players) + '</span>' +
+      '<h2>' + esc(g.title) + '</h2><div class="q-en">' + esc(g.en) + '</div>' +
+      '<p>' + esc(g.short) + '</p>' +
+      '<div class="q-meta">' + tagList(g.tags.slice(0, 4)) + '</div>' +
+      '<div class="queue-actions">' +
+      '<button type="button" class="btn ' + p[0] + '" data-play="' + g.id + '">' + ico(p[1]) + '<span>' + p[2] + '</span></button>' +
+      '<button type="button" class="btn btn-ghost" data-fav="' + g.id + '" aria-pressed="' + (isFav(g.id) ? 'true' : 'false') + '">' + ico('i-heart') + '<span>' + (isFav(g.id) ? '已收藏' : '加入收藏') + '</span></button>' +
+      '<a class="btn btn-quiet" href="#/app/' + g.id + '">游戏详情</a>' +
+      '</div>' +
+      '<div class="q-skip"><button type="button" class="q-skip-btn" data-queue-next>跳过这一个 →</button>' +
+      '<span>还剩 ' + (list.length - qIndex - 1) + ' 款</span></div>' +
+      '</div></div>' +
+      (next.length ? '<div class="queue-side">' + next.map(function (x, i) {
+        return '<button type="button" class="queue-mini" data-queue-jump="' + (qIndex + 1 + i) + '"><img src="' + x.cover + '" alt=""><span>' + esc(x.title) + '</span></button>';
+      }).join('') + '</div>' : '') +
+      '</div>';
+  }
+
+  /* ------------------------------------------------------------------
+     17.8 排行榜
+     ------------------------------------------------------------------ */
+  function rankView(r) {
+    var tab = r.params.get('tab') === 'new' ? 'new' : 'hours';
+    var list = GAMES.slice();
+    if (tab === 'new') list.sort(function (a, b) { return a.released < b.released ? 1 : -1; });
+    else list.sort(function (a, b) { return (playSec(b.id) - playSec(a.id)) || (a.order - b.order); });
+    var rows = list.map(function (g, i) {
+      var val = tab === 'new' ? fmtDate(g.released) : (playSec(g.id) ? fmtPlay(playSec(g.id)) : '—');
+      var sub = CAT_NAME[g.cat] + ' · ' + g.players + (installed(g.id) ? ' · 已安装' : '');
+      return '<a class="rank-row' + (i < 3 ? ' top' : '') + '" href="#/app/' + g.id + '">' +
+        '<span class="rank-no">' + pad2(i + 1) + '</span>' +
+        '<img src="' + g.cover + '" alt="">' +
+        '<span class="rank-copy"><strong>' + esc(g.title) + '</strong><span>' + esc(sub) + '</span></span>' +
+        '<span class="rank-val">' + esc(val) + '<em>' + (tab === 'new' ? '入库' : '总时长') + '</em></span></a>';
+    }).join('');
+    return '<div class="rank">' +
+      '<div class="queue-head"><div><h1>排行榜</h1><p>按你在这个浏览器里的游玩时长排；没有时长就按目录顺序。</p></div>' +
+      '<div class="rank-tabs">' +
+      '<a class="chip' + (tab === 'hours' ? ' active' : '') + '" href="#/rank">游玩时长</a>' +
+      '<a class="chip' + (tab === 'new' ? ' active' : '') + '" href="#/rank?tab=new">最近入库</a>' +
+      '</div></div>' + rows + '</div>';
+  }
+
+  /* ------------------------------------------------------------------
+     17.9 成就页
+     ------------------------------------------------------------------ */
+  function allAchievements() {
+    var out = [];
+    GLOBAL_ACH.forEach(function (a) {
+      out.push({ id: a.id, title: a.title, desc: a.desc, icon: a.icon, game: '全局成就' });
+    });
+    GAMES.forEach(function (g) {
+      achievementsOf(g).forEach(function (a) {
+        out.push({ id: a.id, title: a.title, desc: a.desc, icon: a.icon, game: g.title, appId: g.id });
+      });
+    });
+    return out;
+  }
+
+  function achView(r) {
+    var f = r.params.get('f') || 'all';
+    var all = allAchievements();
+    var got = all.filter(function (a) { return achEarned(a.id); });
+    var list = f === 'got' ? got : f === 'todo' ? all.filter(function (a) { return !achEarned(a.id); }) : all;
+    var pct = all.length ? got.length / all.length * 100 : 0;
+    return '<div class="ach-page">' +
+      '<div class="queue-head"><div><h1>成就</h1><p>每款作品三个，加上六个全局成就。这里只是本机记录。</p></div>' +
+      '<div class="rank-tabs">' +
+      '<a class="chip' + (f === 'all' ? ' active' : '') + '" href="#/ach">全部 ' + all.length + '</a>' +
+      '<a class="chip' + (f === 'got' ? ' active' : '') + '" href="#/ach?f=got">已解锁 ' + got.length + '</a>' +
+      '<a class="chip' + (f === 'todo' ? ' active' : '') + '" href="#/ach?f=todo">未解锁 ' + (all.length - got.length) + '</a>' +
+      '</div></div>' +
+      '<div class="ach-summary"><span class="as-num">' + got.length + '<small> / ' + all.length + '</small></span>' +
+      '<div class="as-copy"><strong>已解锁 ' + Math.round(pct) + '%</strong><span>安装、启动、收藏、玩满一小时，都会留下记录。</span>' +
+      '<div class="progress" style="margin-top:8px"><i style="width:' + pct.toFixed(1) + '%"></i></div></div></div>' +
+      '<div class="ach-grid">' + list.map(function (a) {
+        var at = state.ach[a.id];
+        return '<div class="ach-card' + (at ? '' : ' locked') + '">' +
+          '<span class="ach-icon">' + ico(a.icon) + '</span>' +
+          '<span class="ac-copy"><strong>' + esc(a.title) + '</strong><span>' + esc(a.desc) + '</span>' +
+          '<em>' + esc(a.game) + (at ? ' · ' + fmtAgo(at) + '解锁' : ' · 未解锁') + '</em></span></div>';
+      }).join('') + '</div></div>';
+  }
+
+  /* ------------------------------------------------------------------
+     17.10 窗口内游玩
+     ------------------------------------------------------------------ */
+  var playerEl = document.getElementById('player');
+  var playerFrame = document.getElementById('pl-frame');
+
+  function openPlayer(app) {
+    if (!playerEl || !playerFrame) {
+      try { window.open(app.url, 'xy-run-' + app.id); } catch (e) {}
+      return;
+    }
+    playerFrame.src = app.url;
+    playerEl.hidden = false;
+    playerEl.classList.remove('rotated');
+    var t = document.getElementById('pl-title');
+    if (t) t.textContent = app.title + ' · 运行中';
+    var tm = document.getElementById('pl-time');
+    if (tm) tm.textContent = '00:00:00';
+    document.documentElement.style.overflow = 'hidden';
+    run = { id: app.id, started: Date.now(), seconds: 0, mode: 'overlay' };
+  }
+
+  function closePlayer() {
+    if (!playerEl || playerEl.hidden) return;
+    playerEl.hidden = true;
+    playerEl.classList.remove('rotated');
+    if (playerFrame) playerFrame.src = 'about:blank';
+    document.documentElement.style.overflow = '';
+  }
+
   /* ------------------------------------------------------------------
      18. 通知
      ------------------------------------------------------------------ */
@@ -1353,6 +1605,10 @@
 
     var r = currentRoute, html;
     if (r.view === 'app') html = appView(r.id);
+    else if (r.view === 'search') html = searchView(r);
+    else if (r.view === 'queue') html = queueView(r);
+    else if (r.view === 'rank') html = rankView(r);
+    else if (r.view === 'ach') html = achView(r);
     else if (r.view === 'library') {
       var pf = r.params.get('filter'), pq = r.params.get('q');
       state.prefs.filter = (pf && ['all', 'installed', 'fav', 'web'].indexOf(pf) >= 0) ? pf : state.prefs.filter || 'all';
@@ -1369,6 +1625,11 @@
 
     viewRoot.innerHTML = html;
     viewRoot.classList.toggle('is-app', r.view === 'app');
+    renderSubnav(r);
+    if (r.view === 'search') {
+      var gs2 = document.getElementById('global-search');
+      if (gs2 && document.activeElement !== gs2) gs2.value = r.params.get('q') || '';
+    }
     paintChrome();
     paintButtons();
     paintQueueDom();
@@ -1384,6 +1645,10 @@
     if (r.view === 'community') return '社区 · 小宇游戏厅';
     if (r.view === 'profile') return '我 · 小宇游戏厅';
     if (r.view === 'downloads') return '下载 · 小宇游戏厅';
+    if (r.view === 'search') return '搜索 · 小宇游戏厅';
+    if (r.view === 'queue') return '探索队列 · 小宇游戏厅';
+    if (r.view === 'rank') return '排行榜 · 小宇游戏厅';
+    if (r.view === 'ach') return '成就 · 小宇游戏厅';
     return '小宇游戏厅 · 客户端';
   }
 
@@ -1478,6 +1743,14 @@
       return;
     }
 
+    if (closest(t, '[data-queue-next]')) { qIndex += 1; render(); window.scrollTo(0, 0); return; }
+    var jump = closest(t, '[data-queue-jump]');
+    if (jump) { qIndex = parseInt(jump.getAttribute('data-queue-jump'), 10); render(); window.scrollTo(0, 0); return; }
+    if (closest(t, '[data-queue-restart]')) { qOrder = null; qIndex = 0; render(); return; }
+
+    var sug = closest(t, '[data-suggest]');
+    if (sug) { hideSuggest(); location.hash = '#/app/' + sug.getAttribute('data-suggest'); return; }
+
     var cancelBtn = closest(t, '[data-cancel]');
     if (cancelBtn) { cancelInstall(cancelBtn.getAttribute('data-cancel')); return; }
 
@@ -1552,25 +1825,83 @@
     for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('on', k === i);
   }
 
-  /* ---------------- 页头搜索 ---------------- */
+  /* ---------------- 页头搜索 + 联想 ---------------- */
   var search = document.getElementById('global-search');
+  var suggestEl = document.getElementById('suggest');
+  var suggestIndex = -1;
+
+  function hideSuggest() {
+    if (suggestEl) suggestEl.hidden = true;
+    suggestIndex = -1;
+    if (search) search.setAttribute('aria-expanded', 'false');
+  }
+
+  function showSuggest(q) {
+    if (!suggestEl) return;
+    q = String(q || '').trim().toLowerCase();
+    if (!q) { hideSuggest(); return; }
+    var hits = GAMES.filter(function (g) {
+      var hay = [g.title, g.en, g.line, g.tags.join(' '), CAT_NAME[g.cat]].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    }).slice(0, 6);
+    suggestEl.innerHTML = hits.length
+      ? hits.map(function (g) {
+        return '<button type="button" class="suggest-item" role="option" data-suggest="' + g.id + '">' +
+          '<img src="' + g.cover + '" alt=""><span><strong>' + esc(g.title) + '</strong>' +
+          '<em>' + esc(CAT_NAME[g.cat]) + ' · ' + esc(g.players) + '</em></span></button>';
+      }).join('')
+      : '<div class="suggest-empty">没有匹配的作品</div>';
+    suggestEl.hidden = false;
+    suggestIndex = -1;
+    if (search) search.setAttribute('aria-expanded', 'true');
+  }
+
+  function moveSuggest(step) {
+    if (!suggestEl || suggestEl.hidden) return false;
+    var items = suggestEl.querySelectorAll('.suggest-item');
+    if (!items.length) return false;
+    suggestIndex = (suggestIndex + step + items.length) % items.length;
+    for (var i = 0; i < items.length; i++) items[i].classList.toggle('on', i === suggestIndex);
+    var cur = items[suggestIndex];
+    if (cur && cur.getAttribute('data-suggest')) {
+      // 只做高亮，回车再生效
+    }
+    return true;
+  }
+
   if (search) {
     var searchTimer;
     search.addEventListener('input', function () {
       var v = this.value;
+      showSuggest(v);
       clearTimeout(searchTimer);
       searchTimer = setTimeout(function () {
-        state.prefs.q = v.trim(); savePrefs();
-        if (currentRoute.view === 'library') { syncLibUrl(); render(); }
-        else { location.hash = libUrl(); }
-      }, 260);
+        var q = v.trim();
+        state.prefs.q = q; savePrefs();
+        if (q) location.hash = '#/search?q=' + encodeURIComponent(q);
+        else if (currentRoute.view === 'search') location.hash = '#/store';
+      }, 320);
     });
     search.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { if (moveSuggest(1)) { e.preventDefault(); } return; }
+      if (e.key === 'ArrowUp') { if (moveSuggest(-1)) { e.preventDefault(); } return; }
+      if (e.key === 'Enter') {
+        var items = suggestEl ? suggestEl.querySelectorAll('.suggest-item') : [];
+        var pick = suggestIndex >= 0 ? items[suggestIndex] : items[0];
+        if (pick) {
+          e.preventDefault();
+          hideSuggest();
+          location.hash = '#/app/' + pick.getAttribute('data-suggest');
+        }
+        return;
+      }
       if (e.key === 'Escape') {
+        hideSuggest();
         this.value = ''; state.prefs.q = ''; savePrefs();
         if (currentRoute.view === 'library') { syncLibUrl(); render(); }
       }
     });
+    search.addEventListener('blur', function () { setTimeout(hideSuggest, 160); });
   }
 
   document.addEventListener('keydown', function (e) {
@@ -1578,7 +1909,10 @@
     var tag = e.target && e.target.tagName;
     if (tag && (/INPUT|TEXTAREA|SELECT/.test(tag) || e.target.isContentEditable)) return;
     if (e.key === '/' && search) { e.preventDefault(); search.focus(); search.select(); }
-    if (e.key === 'Escape') { closeCredits(); }
+    if (e.key === 'Escape') {
+      closeCredits();
+      if (run) stopRun();
+    }
   });
 
   /* ---------------- 署名弹层 ---------------- */
@@ -1593,14 +1927,63 @@
   var creditsBtn = document.getElementById('show-credits');
   if (creditsBtn) creditsBtn.addEventListener('click', openCredits);
 
+  /* ---------------- 窗口内游玩 ---------------- */
+  var plClose = document.getElementById('pl-close');
+  if (plClose) plClose.addEventListener('click', function () { stopRun(); });
+  var plOpen = document.getElementById('pl-open');
+  if (plOpen) plOpen.addEventListener('click', function () {
+    if (run && BY_ID[run.id]) window.open(BY_ID[run.id].url, '_blank');
+  });
+  var plRotate = document.getElementById('pl-rotate');
+  if (plRotate) plRotate.addEventListener('click', function () {
+    if (!playerEl) return;
+    playerEl.classList.toggle('rotated');
+    plRotate.textContent = playerEl.classList.contains('rotated') ? '竖屏' : '横屏';
+  });
+
   /* ---------------- 下载入口 / 停止 ---------------- */
   var dlBtn = document.getElementById('downloads-btn');
   if (dlBtn) dlBtn.addEventListener('click', function () { location.hash = '#/downloads'; });
   var stopBtn = document.getElementById('ss-stop');
   if (stopBtn) stopBtn.addEventListener('click', function () { stopRun(); });
 
-  /* ---------------- 路由 ---------------- */
-  window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+  /* ---------------- 路由与历史 ---------------- */
+  var histBack = document.getElementById('nav-back');
+  var histFwd = document.getElementById('nav-fwd');
+  var navStack = [(location.hash || '#/store')];
+  var navIdx = 0;
+  var popping = false;
+
+  function paintHist() {
+    if (histBack) histBack.disabled = navIdx <= 0;
+    if (histFwd) histFwd.disabled = navIdx >= navStack.length - 1;
+  }
+  function recordNav() {
+    var h = location.hash || '#/store';
+    if (popping) {
+      var j = navStack.lastIndexOf(h);
+      if (j >= 0) navIdx = j;
+    } else {
+      navStack = navStack.slice(0, navIdx + 1);
+      navStack.push(h);
+      navIdx = navStack.length - 1;
+    }
+    paintHist();
+  }
+  window.addEventListener('popstate', function () {
+    popping = true;
+    setTimeout(function () { popping = false; }, 0);
+  });
+  if (histBack) histBack.addEventListener('click', function () { history.back(); });
+  if (histFwd) histFwd.addEventListener('click', function () { history.forward(); });
+  paintHist();
+
+  window.addEventListener('hashchange', function () {
+    recordNav();
+    hideSuggest();
+    render();
+    window.scrollTo(0, 0);
+  });
 
   /* ---------------- 账号状态变化 ---------------- */
   // account-ui.js 每 15 秒刷新一次门禁状态；这里同步头像与页脚文案。

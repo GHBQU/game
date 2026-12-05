@@ -48,6 +48,10 @@
 
   <!-- ===================== 客户端标题栏 ===================== -->
   <header class="clientbar">
+    <div class="cbar-hist">
+      <button type="button" class="hist-btn" id="nav-back" aria-label="后退" title="后退">‹</button>
+      <button type="button" class="hist-btn" id="nav-fwd" aria-label="前进" title="前进">›</button>
+    </div>
     <a class="cbar-brand" href="#/store" aria-label="小宇游戏厅 客户端首页">
       <span class="cbar-logo" aria-hidden="true">
         <svg viewBox="0 0 32 32"><path d="M10 4h13l3 8-2 4v12H7V16l3-4Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 7h10l2 6H9Zm-1 13h11M13 17v5m6-4v1M10 25h11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
@@ -66,8 +70,9 @@
       <div class="cbar-search">
         <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
         <label class="sr-only" for="global-search">搜索游戏</label>
-        <input id="global-search" type="search" placeholder="搜索你的游戏" autocomplete="off" maxlength="60">
+        <input id="global-search" type="search" placeholder="搜索你的游戏" autocomplete="off" maxlength="60" aria-autocomplete="list" aria-controls="suggest">
         <kbd>/</kbd>
+        <div class="suggest" id="suggest" hidden role="listbox"></div>
       </div>
 
       <button type="button" class="cbar-icon" id="downloads-btn" aria-label="下载管理" title="下载管理">
@@ -86,6 +91,9 @@
       </div>
     </div>
   </header>
+
+  <!-- ===================== 商店子导航 ===================== -->
+  <div class="subnav" id="subnav" hidden></div>
 
   <!-- ===================== 运行 / 下载 状态条 ===================== -->
   <div class="statusstrip" id="statusstrip" hidden>
@@ -112,6 +120,22 @@
       <span class="cf-copy">© 2026 小宇.GAY</span>
     </div>
   </footer>
+</div>
+
+<!-- ===================== 窗口内游玩 ===================== -->
+<div class="player" id="player" hidden>
+  <div class="player-bar">
+    <span class="pl-dot" aria-hidden="true"></span>
+    <span class="pl-title" id="pl-title">运行中</span>
+    <span class="pl-time" id="pl-time">00:00:00</span>
+    <span class="pl-sp"></span>
+    <button type="button" class="pl-btn" id="pl-rotate">横屏</button>
+    <button type="button" class="pl-btn" id="pl-open">在浏览器打开</button>
+    <button type="button" class="pl-btn pl-close" id="pl-close">✕ 退出</button>
+  </div>
+  <div class="player-stage" id="pl-stage">
+    <iframe id="pl-frame" title="游戏画面" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
+  </div>
 </div>
 
 <!-- ===================== 通知 ===================== -->
