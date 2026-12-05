@@ -36,6 +36,10 @@
 (function () {
   'use strict';
 
+  /* 站点来源锁：非官方域名下 site-lock.js 会置位，直接停止初始化。
+     即便有人删掉 site-lock.js，服务端 /api/gate 仍会校验 Origin。 */
+  if (window.__SITE_BLOCKED) return;
+
   /* 邀请码不在源码里存明文，只存摘要 —— 翻源码读不出原文。
      校验方式：sha256('arcade-invite-v1|' + 去掉空白后的输入) 与下面任一条相等即通过。
      第二条是无 crypto.subtle（非 https / 老浏览器）时的兜底摘要。

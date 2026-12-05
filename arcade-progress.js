@@ -37,6 +37,9 @@
 (function () {
   'use strict';
 
+  /* 站点来源锁：非官方域名下停止云存档同步（连带保护服务端接口不被盗站调用）。 */
+  if (window.__SITE_BLOCKED) return;
+
   var DEFAULT_API = 'https://arcade.ghbqu.dpdns.org';
   var K_SES = 'arcade.session.v1';
   var DEBOUNCE = 1500;

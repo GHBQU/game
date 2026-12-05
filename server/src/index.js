@@ -50,6 +50,37 @@ const INVITE_DIGESTS = [
 ];
 const GAME_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/i;
 
+/* 站点来源白名单：只有这些域名能调用账号/门禁接口。
+   别人把静态页面搬到自己域名后，前端代码可以随便改，但调不通这里的接口，
+   拿不到账号、云存档，也过不了门禁 —— 得到的是一个没有后端的空壳。
+   - xn--29s3l.xn--0iv.gay = 小宇.是.gay（punycode，浏览器发的就是这串）
+   - ghbqu.github.io        = GitHub Pages 默认域名
+   - localhost / 127.0.0.1  = 本地预览
+   没有 Origin 头的请求（同源/板子发站/服务端调试）放行。
+   要加域名就在这里追加，或设置 env.ALLOWED_ORIGINS（逗号分隔）。 */
+const ALLOWED_ORIGINS = [
+  'xn--29s3l.xn--0iv.gay',
+  '小宇.是.gay',
+  'ghbqu.github.io',
+  'localhost',
+  '127.0.0.1',
+];
+
+function originAllowed(request, env) {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true;
+  let host = '';
+  try { host = new URL(origin).hostname.toLowerCase(); } catch (e) { return false; }
+  const list = ALLOWED_ORIGINS.slice();
+  if (env && env.ALLOWED_ORIGINS) {
+    String(env.ALLOWED_ORIGINS).split(',').forEach(function (s) {
+      const v = s.trim().toLowerCase();
+      if (v) list.push(v);
+    });
+  }
+  return list.indexOf(host) >= 0;
+}
+
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'no-store',
@@ -130,6 +161,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/api/') || url.pathname === '/health') {
+      /* 来源白名单：非官方域名搬站后调不通这里。
+         /api/health 不设限，方便你随时检查服务是否活着。 */
+      if (url.pathname !== '/api/health' && url.pathname !== '/health' && !originAllowed(request, env)) {
+        return json({ ok: false, code: 'origin', msg: '来源不被允许' }, 403);
+      }
       const id = env.ARCADE.idFromName('arcade-global');
       return env.ARCADE.get(id).fetch(request);
     }

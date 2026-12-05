@@ -285,14 +285,20 @@ python3 -m http.server 8899
 
 **页面（GitHub Pages）**：分支 `main`，目录选 **根目录 `/`**（不要选 `/docs`）。
 
-**可选：发布混淆版前端**。源码保持可读便于维护，发布前把核心脚本压缩混淆到 `dist/`：
+**站点来源锁**：`site-lock.js` 在每个页面最先加载，只在官方域名下运行：
+`xn--29s3l.xn--0iv.gay`（小宇.是.gay）、`ghbqu.github.io`、`localhost` / `127.0.0.1`（本地预览）。
+非官方域名会显示提示并停止账号/门禁/客户端脚本；服务端 `/api/gate` 同时校验 `Origin` 头，
+搬站后连接口都调不通。要加域名就改 `site-lock.js` 的 `ALLOWED` 和
+`server/src/index.js` 的 `ALLOWED_ORIGINS`（或设 `env.ALLOWED_ORIGINS`）。
+
+**发布混淆版前端**：源码保持可读便于维护，发布时生成完整可部署的 `dist/`：
 ```bash
 npm i -D terser javascript-obfuscator   # 首次
-node tools/build-obfuscated.js          # 生成 dist/
+node tools/add-site-lock.js             # 确保所有页面已加 site-lock.js（幂等）
+node tools/build-obfuscated.js          # 复制整站 + 混淆核心脚本 -> dist/
 ```
-混淆只是提高搬站者改代码的成本，不是安全防护；真正生效的是服务端门禁。
-想用 `dist/` 部署时，把 Pages 目录指到 `dist`，并把 HTML 里对 `arcade.js` / `assets/steam.js`
-等的引用改成对应 `dist/` 路径（或把 `dist/` 内容覆盖到站点根目录）。
+然后把 GitHub Pages 目录指到 `/dist`，确认 `dist/CNAME` 与 `dist/.nojekyll` 存在。
+混淆只是提高搬站者改代码的成本，不是安全防护；真正生效的是服务端门禁和 Origin 白名单。
 
 **账号与进度（Cloudflare Worker）**：源码在 `server/`，见 [server/README.md](server/README.md)。
 

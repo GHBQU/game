@@ -14,6 +14,9 @@
 (function () {
   'use strict';
 
+  /* 站点来源锁：非官方域名下不初始化客户端（配合 arcade.js / 服务端 Origin 校验）。 */
+  if (window.__SITE_BLOCKED) return;
+
   var Arcade = window.Arcade || null;
 
   /* ------------------------------------------------------------------
