@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171a21">
+<meta name="arcade-api" content="https://arcade.ghbqu.dpdns.org">
+<title>小宇游戏厅 · 客户端</title>
+<meta name="description" content="小宇游戏厅客户端：商店、库、社区与个人页，十二款作品的安装、运行、游玩时长与成就，都在这一个窗口里。">
+<meta property="og:title" content="小宇游戏厅 · 客户端">
+<meta property="og:description" content="像客户端一样管理你的游戏：安装、运行、计时、成就，十二款作品随时开玩。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/steam.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9h18l-1.5 11h-15ZM6 9V6a6 6 0 0 1 12 0v3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 0 1 8-8h2a8 8 0 0 1 8 3Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 5 5L20 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 5-5 6-5 11a5 5 0 0 0 10 0c0-3-1-5-2-6 0 4-3 4-3 4s2-5 0-9Z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2Zm0 0v15"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C10 3 4 6 4 13a7 7 0 0 0 7 7c7 0 9-7 9-17ZM4 21 15 10"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 4a3 3 0 0 1 0 7"/><path d="M18 21v-2a5 5 0 0 0-2-4"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3l12 10h3m-4-4 4 4-4 4M3 17h3l4-4m4-4 4-2h3m-4-4 4 4-4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 14h8l1-14"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7H7m10 0v10"/></symbol>
+</svg>
+
+<div class="client">
+
+  <!-- ===================== 客户端标题栏 ===================== -->
+  <header class="clientbar">
+    <div class="cbar-hist">
+      <button type="button" class="hist-btn" id="nav-back" aria-label="后退" title="后退">‹</button>
+      <button type="button" class="hist-btn" id="nav-fwd" aria-label="前进" title="前进">›</button>
+    </div>
+    <a class="cbar-brand" href="#/store" aria-label="小宇游戏厅 客户端首页">
+      <span class="cbar-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M10 4h13l3 8-2 4v12H7V16l3-4Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 7h10l2 6H9Zm-1 13h11M13 17v5m6-4v1M10 25h11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </span>
+      <span class="cbar-word"><span class="cbar-title">小宇<span class="soft">游戏厅</span></span><small>XIAOYU CLIENT</small></span>
+    </a>
+
+    <nav class="cbar-nav" aria-label="客户端主导航">
+      <a href="#/store" data-route="store">商店</a>
+      <a href="#/library" data-route="library">库</a>
+      <a href="#/community" data-route="community">社区</a>
+      <a href="#/profile" data-route="profile">我</a>
+    </nav>
+
+    <div class="cbar-right">
+      <div class="cbar-search">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="global-search">搜索游戏</label>
+        <input id="global-search" type="search" placeholder="搜索你的游戏" autocomplete="off" maxlength="60" aria-autocomplete="list" aria-controls="suggest">
+        <kbd>/</kbd>
+        <div class="suggest" id="suggest" hidden role="listbox"></div>
+      </div>
+
+      <button type="button" class="cbar-icon" id="downloads-btn" aria-label="下载管理" title="下载管理">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+        <span class="cbar-badge" id="downloads-badge" hidden>0</span>
+      </button>
+
+      <div class="accountbar" id="accountbar" data-state="login">
+        <span class="ab-avatar" aria-hidden="true" id="ab-avatar">?</span>
+        <span class="ab-copy">
+          <span class="ab-name" id="ab-name">未登录</span>
+          <span class="ab-note" id="ab-note">登录后凭邀请码进入</span>
+        </span>
+        <button type="button" class="ab-btn" id="ab-main">登录 / 注册</button>
+        <button type="button" class="ab-btn ab-ghost" id="ab-logout" hidden>退出</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== 商店子导航 ===================== -->
+  <div class="subnav" id="subnav" hidden></div>
+
+  <!-- ===================== 运行 / 下载 状态条 ===================== -->
+  <div class="statusstrip" id="statusstrip" hidden>
+    <span class="ss-dot" aria-hidden="true"></span>
+    <span class="ss-text" id="ss-text">就绪</span>
+    <span class="ss-timer" id="ss-timer"></span>
+    <button type="button" class="ss-stop" id="ss-stop" hidden>停止</button>
+  </div>
+
+  <!-- ===================== 视图容器 ===================== -->
+  <main class="viewport" id="view-root" tabindex="-1"></main>
+
+  <footer class="clientfoot">
+    <div class="cf-left">
+      <span class="cf-brand">小宇游戏厅 <i>XIAOYU ARCADE</i></span>
+      <span class="cf-sep">·</span>
+      <span class="cf-note" id="bar-hint">登录并填写邀请码后即可游玩</span>
+    </div>
+    <div class="cf-right">
+      <button type="button" class="cf-link" id="show-credits">作品署名</button>
+      <a class="cf-link" href="classic.html">经典列表</a>
+      <a class="cf-link" href="https://github.com/GHBQU/game" target="_blank" rel="noopener">GitHub
+        <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+      <span class="cf-copy">© 2026 小宇.GAY · 保留所有权利 · <a class="cf-link" href="LICENSE" style="display:inline">授权声明</a></span>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== 窗口内游玩 ===================== -->
+<div class="player" id="player" hidden>
+  <div class="player-bar">
+    <span class="pl-dot" aria-hidden="true"></span>
+    <span class="pl-title" id="pl-title">运行中</span>
+    <span class="pl-time" id="pl-time">00:00:00</span>
+    <span class="pl-sp"></span>
+    <button type="button" class="pl-btn" id="pl-rotate">横屏</button>
+    <button type="button" class="pl-btn" id="pl-open">在浏览器打开</button>
+    <button type="button" class="pl-btn pl-close" id="pl-close">✕ 退出</button>
+  </div>
+  <div class="player-stage" id="pl-stage">
+    <iframe id="pl-frame" title="游戏画面" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
+  </div>
+</div>
+
+<!-- ===================== 通知 ===================== -->
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ===================== 作品署名 ===================== -->
+<div class="sheet" id="credits-sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+    <header class="sheet-head">
+      <h2 id="credits-title">作品与素材说明</h2>
+      <button type="button" class="sheet-x" data-close-sheet aria-label="关闭">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body">
+      <p>IP, PLEASE 与 IPO, PLEASE 为原团队开发的静态镜像；IP, PLEASE 使用 MIT 许可。暗夜幸存者由 wyc &amp; DeepSeek 开发。纸片勇者角色为儿童手绘，代码与纸艺包装由 WorkBuddy 完成。其他作品说明见各游戏及仓库文档。</p>
+      <p>库中的封面与横幅是原创主题插画，不是游戏截图。《60 Seconds! Reatomized》提供原 Android APK 的兼容运行包，需要 Android 应用环境，尚未在 UOS 实机验证；游戏相关权利归原权利人。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 门禁弹窗 ===================== -->
+<div class="gate" id="gate" hidden>
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <button type="button" class="gate-x" id="gate-x" aria-label="关闭">×</button>
+
+    <div class="gate-panel" data-panel="auth">
+      <h2 id="gate-title">进入游戏厅</h2>
+      <p class="gate-sub">登录后同步已接入游戏的进度。网页游戏沿用邀请码与开放时段规则。</p>
+
+      <div class="gate-tabs" role="tablist">
+        <button type="button" data-tab="login" class="on" role="tab" aria-selected="true">登录</button>
+        <button type="button" data-tab="reg" role="tab" aria-selected="false">注册</button>
+      </div>
+
+      <form class="gate-form" id="f-login" autocomplete="on">
+        <label>账号名<input name="name" autocomplete="username" maxlength="20" required></label>
+        <label>密码<input name="pw" type="password" autocomplete="current-password" maxlength="64" required></label>
+        <p class="gate-msg" data-msg></p>
+        <button type="submit" class="gate-submit">登录</button>
+      </form>
+
+      <form class="gate-form" id="f-reg" autocomplete="on" hidden>
+        <label>账号名<input name="name" autocomplete="username" maxlength="20" required></label>
+        <label>密码<input name="pw" type="password" autocomplete="new-password" maxlength="64" required></label>
+        <label><span class="lab">邀请码<span class="opt">可选</span></span><input name="invite" placeholder="请输入邀请码" spellcheck="false" autocapitalize="off"></label>
+        <p class="gate-tip">不填邀请码也能注册，但只有填了邀请码才能开始游戏。</p>
+        <p class="gate-msg" data-msg></p>
+        <button type="submit" class="gate-submit">注册</button>
+      </form>
+    </div>
+
+    <div class="gate-panel" data-panel="invite" hidden>
+      <h2>还差一个邀请码</h2>
+      <p class="gate-sub" id="invite-hello">账号已创建，但还没有激活游玩权限。</p>
+      <form class="gate-form" id="f-invite">
+        <label>邀请码<input name="invite" placeholder="请输入邀请码" spellcheck="false" autocapitalize="off" required></label>
+        <p class="gate-msg" data-msg></p>
+        <button type="submit" class="gate-submit">激活</button>
+      </form>
+      <p class="gate-foot">没有邀请码？找站长要。注册的账号不会丢，填上邀请码就能玩。</p>
+    </div>
+
+    <div class="gate-panel" data-panel="time" hidden>
+      <h2>现在不能玩</h2>
+      <p class="gate-sub" id="time-reason">当前不在开放时段。</p>
+      <div class="gate-info" id="time-info"></div>
+      <p class="gate-foot">规则：法定节假日、寒暑假、周末全天开放；上学日 00:00–07:00 与 16:30–24:00 开放，周一/周二/周五提前到 15:15。</p>
+      <button type="button" class="gate-submit" id="time-close">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script src="site-lock.js"></script>
+<script src="holidays.js"></script>
+<script src="arcade.js"></script>
+<script src="assets/account-ui.js"></script>
+<script src="assets/steam.js"></script>
+</body>
+</html>
