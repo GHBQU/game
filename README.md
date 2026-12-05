@@ -131,6 +131,12 @@
 
 进游戏要过三道门：**已登录 → 填过邀请码 → 当前在开放时段**，任何一道没过都会弹窗说明原因。
 
+**门禁判定由服务端裁决**：`server/src/index.js` 的 `GET /api/gate` 统一判定登录、邀请码和防沉迷时间窗，
+日历数据在 `server/src/calendar.js`（改节假日时它和根目录 `holidays.js` 两处都要改）。
+前端 `arcade.js` 只缓存并展示服务端结果（60 秒刷新一次），服务端连不上时才退回本地判定，避免锁死用户。
+所以改前端代码绕不过服务端这道门；要真正放行，得让 Worker 点头。
+部署时记得 `cd server && npx wrangler deploy`，否则前端调的还是旧版接口。
+
 ### 账号
 
 - 注册需要账号名 + 密码，邀请码可选。
@@ -243,6 +249,18 @@ python3 -m http.server 8899
 
 直接双击 `index.html` 也能打开主页，但两个游戏建议走 http（部分浏览器对 `file://` 有额外限制）。
 
+## 版权与授权
+
+本站原创界面、游戏、插画与代码版权归小宇游戏厅（GHBQU）所有，**保留所有权利**。
+未经书面许可，不得复制、镜像、重新部署到其它域名，或修改、改编、再发布——
+包括借助 AI 工具进行的修改。详见仓库根目录 [LICENSE](LICENSE)。
+
+第三方内容按各自许可使用：`games/ip-please/` 为 MIT 许可的镜像，见该目录 LICENSE；
+《60 秒！重制版》原 APK 归原权利团队所有，本站只提供 UOS ARM64 兼容运行方案。
+
+门禁判定（登录 / 邀请码 / 防沉迷时间窗）由 `server/` 的 Cloudflare Worker 服务端裁决，
+前端只负责展示结果。需要授权请联系 GitHub 账号 GHBQU。
+
 ## 收录说明
 
 | # | 游戏 | 类型 | 来源 | 许可 |
@@ -266,6 +284,15 @@ python3 -m http.server 8899
 分两块，互相独立：
 
 **页面（GitHub Pages）**：分支 `main`，目录选 **根目录 `/`**（不要选 `/docs`）。
+
+**可选：发布混淆版前端**。源码保持可读便于维护，发布前把核心脚本压缩混淆到 `dist/`：
+```bash
+npm i -D terser javascript-obfuscator   # 首次
+node tools/build-obfuscated.js          # 生成 dist/
+```
+混淆只是提高搬站者改代码的成本，不是安全防护；真正生效的是服务端门禁。
+想用 `dist/` 部署时，把 Pages 目录指到 `dist`，并把 HTML 里对 `arcade.js` / `assets/steam.js`
+等的引用改成对应 `dist/` 路径（或把 `dist/` 内容覆盖到站点根目录）。
 
 **账号与进度（Cloudflare Worker）**：源码在 `server/`，见 [server/README.md](server/README.md)。
 

@@ -14,5 +14,9 @@ server/relay/node_modules/
 # 板子的真实 WiFi 与中继口令，不进仓库
 config.json
 
+# 构建产物与依赖（发布版由 tools/build-obfuscated.js 本地生成，不进仓库）
+node_modules/
+dist/
+
 # 本机的项目记忆，不进仓库
 .workbuddy/

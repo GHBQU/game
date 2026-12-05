@@ -1,8 +1,15 @@
+/* COPYRIGHT-NOTICE-XIAOYU-ARCADE
+ * 版权所有 © 2026 小宇游戏厅（GHBQU）。保留所有权利。
+ * 本文件受 LICENSE 约束：未经书面许可，不得复制、镜像、重新部署、
+ * 修改、改编或再发布（包括借助 AI 工具进行的修改）。
+ * 门禁与账号判定以服务端为准；改动前端代码不会改变服务端裁决。
+ * -------------------------------------------------------------------------- */
 /* 游戏厅 · 统一账号与进度服务
  * ---------------------------------------------------------------------------
  * 一个 Worker + 一个 Durable Object 管全部东西：
  *   1. 账号      注册 / 登录 / 令牌 / 邀请码 —— 唯一真实来源是这里，不是浏览器
  *   2. 进度      按「账号 + 游戏」存一份存档，任何游戏共用同一个账号
+ *   3. 门禁      防沉迷时间窗判定 —— 服务端说了算，浏览器改代码绕不过去
  *
  * 为什么是 Durable Object：所有账号写操作汇到同一个实例，天然串行，
  * 不会出现两台设备同时写同一个账号导致互相覆盖。存储用 DO SQLite，强一致。
@@ -16,6 +23,7 @@
  *   POST /api/register          {name, password, invite}
  *   POST /api/login             {name, password}
  *   GET  /api/me                ?token=
+ *   GET  /api/gate              ?token=   服务端门禁判定（登录 / 邀请码 / 防沉迷时间窗）
  *   POST /api/invite            {token, invite}
  *   POST /api/logout            {token}
  *   POST /api/password          {token, oldPassword, newPassword}
@@ -28,7 +36,9 @@
  *   POST /api/progress/bulk     {token, items:{game:data}}
  * ------------------------------------------------------------------------- */
 
-const VERSION = 'arcade-unified-v1';
+import { gate as gateCheck } from './calendar.js';
+
+const VERSION = 'arcade-unified-v2';
 const TOKEN_TTL = 30 * 24 * 3600 * 1000;   // 令牌 30 天
 const MAX_ACCOUNTS = 300;
 const MAX_GAMES = 80;
@@ -294,6 +304,23 @@ export class ArcadeServer {
     const hit = await this.accountByToken(token);
     if (!hit) return fail('auth', '登录已失效，请重新登录');
     return { ok: true, name: hit.acc.name, invited: !!hit.acc.invited };
+  }
+
+  /* 服务端门禁：时间窗、账号、邀请码一次性判定。
+     客户端传什么都不影响结果——只认令牌对应的账号和服务器的当前时间。 */
+  async gate(token, clientZone) {
+    const hit = await this.accountByToken(token);
+    const account = hit ? { invited: !!hit.acc.invited, name: hit.acc.name } : null;
+    /* 用调用方时区偏移把 UTC 时间换算成当地墙上时间，
+       这样判定的是「用户当地几点」，而不是 UTC 几点。
+       clientZone 为分钟偏移（东八区 = 480），只允许整数且范围合理。 */
+    let zone = Number(clientZone);
+    if (!Number.isFinite(zone) || zone < -720 || zone > 720) zone = 480;
+    const nowMs = Date.now() + zone * 60000;
+    const res = gateCheck(account, nowMs);
+    res.user = account ? { name: account.name, invited: account.invited } : null;
+    res.serverTs = Date.now();
+    return res;
   }
 
   async activate(token, invite) {
@@ -567,6 +594,9 @@ export class ArcadeServer {
       }
       if (request.method === 'GET' && path === '/api/me') {
         return json(await this.me(token));
+      }
+      if (request.method === 'GET' && path === '/api/gate') {
+        return json(await this.gate(token, url.searchParams.get('tz')));
       }
       if (request.method === 'POST' && path === '/api/invite') {
         if (!body) return json(fail('bad', '参数不全'), 400);

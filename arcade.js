@@ -1,3 +1,9 @@
+/* COPYRIGHT-NOTICE-XIAOYU-ARCADE
+ * 版权所有 © 2026 小宇游戏厅（GHBQU）。保留所有权利。
+ * 本文件受 LICENSE 约束：未经书面许可，不得复制、镜像、重新部署、
+ * 修改、改编或再发布（包括借助 AI 工具进行的修改）。
+ * 门禁与账号判定以服务端为准；改动前端代码不会改变服务端裁决。
+ * -------------------------------------------------------------------------- */
 /* ==========================================================================
    游戏厅 · 账号与门禁
    --------------------------------------------------------------------------
@@ -405,6 +411,34 @@
     drop(K_SES);
   }
 
+  /* ---------------- 服务端门禁缓存 ----------------
+     防沉迷判定以服务端 /api/gate 为准。这里的缓存只用于让 status() 保持同步接口：
+     status() 优先返回最近一次服务端判定，超过 GATE_TTL 视为过期再退回本地判定。
+     任何人改前端代码都改不了服务端返回的结果。 */
+  var GATE_TTL = 60 * 1000;
+  var gateCache = null;
+
+  function gateRemote() {
+    if (!useApi()) return Promise.resolve(null);
+    var ses = read(K_SES, null);
+    var tz = -new Date().getTimezoneOffset();
+    return apiFetch('/gate?tz=' + tz + '&token=' + encodeURIComponent(ses && ses.token ? ses.token : ''), undefined, 8000)
+      .then(function (r) {
+        if (!r || typeof r.ok !== 'boolean') return null;
+        gateCache = { at: Date.now(), data: r, token: ses && ses.token ? ses.token : '' };
+        try { window.dispatchEvent(new CustomEvent('arcade:gate', { detail: r })); } catch (e) {}
+        return r;
+      });
+  }
+
+  function refreshGate() {
+    if (!useApi()) return;
+    gateRemote();
+    if (gateTimer) return;
+    gateTimer = setInterval(gateRemote, GATE_TTL);
+  }
+  var gateTimer = null;
+
   /* ---------------- 日历 ---------------- */
   var offCache = {};
 
@@ -534,6 +568,27 @@
   /* ---------------- 总状态 ---------------- */
   function status(now) {
     now = now || new Date();
+
+    /* 服务端判定优先：缓存未过期、且令牌与当前会话一致时直接采用。 */
+    if (gateCache && useApi() && (Date.now() - gateCache.at) < GATE_TTL) {
+      var ses = read(K_SES, null);
+      var curToken = ses && ses.token ? ses.token : '';
+      if (curToken === gateCache.token) {
+        var g = gateCache.data;
+        return {
+          ok: !!g.ok,
+          code: g.code || (g.ok ? 'ok' : 'login'),
+          user: g.user || current(),
+          open: !!g.open,
+          cls: g.cls || '',
+          windows: g.windows || windows(now),
+          next: g.next ? new Date(g.next) : null,
+          now: now,
+          remote: true
+        };
+      }
+    }
+
     var user = current();
     var cls = classify(now);
     var open = isOpen(now);
@@ -574,6 +629,7 @@
     changePassword: changePassword,
     logout: logout,
     status: status,
+    gateRemote: gateRemote,
     classify: classify,
     windows: windows,
     isOpen: isOpen,
@@ -586,17 +642,28 @@
     dayName: function (d) { return DAY[d.getDay()]; }
   };
 
-  /* ---------------- 旧账号搬家（异步，不挡页面） ---------------- */
+  /* ---------------- 旧账号搬家 / 服务端门禁刷新（异步，不挡页面） ---------------- */
   if (useApi()) {
     try { migrateLegacy(); } catch (e) {}
+    try { refreshGate(); } catch (e) {}
   }
 
-  /* ---------------- 游戏页守卫 ---------------- */
+  /* ---------------- 游戏页守卫 ----------------
+     第一道同步拦：立刻挡住明显未授权的访客，避免闪一下游戏画面。
+     第二道服务端复核：等 /api/gate 回来后按服务端判定决定去留。
+     前端代码被改也不会影响服务端这道判定——要放行就得让服务端点头。 */
   if (window.ARCADE_GUARD) {
-    var st = status();
-    if (!st.ok) {
+    function applyGate(st) {
+      if (!st || st.ok) return;
       document.documentElement.style.visibility = 'hidden';
       location.replace('../../?locked=' + encodeURIComponent(st.code));
+    }
+    applyGate(status());
+    if (useApi()) {
+      gateRemote().then(function (r) {
+        if (r) applyGate({ ok: !!r.ok, code: r.code });
+        else applyGate(status());
+      });
     }
   }
 })();
