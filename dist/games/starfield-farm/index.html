@@ -371,6 +371,10 @@ body { display: flex; align-items: center; justify-content: center; }
 #titleSub { margin: 0.6em 0 1.5em; font-size: 0.9em; letter-spacing: 0.2em; color: #d9cbb0; opacity: 0.85; }
 .titleBtns { display: flex; gap: 0.6em; justify-content: center; flex-wrap: wrap; }
 .btn.big { font-size: 1.1em; padding: 0.5em 1.6em; }
+.versionRow { display: flex; gap: 0.5em; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 1.1em; font-size: 0.72em; color: #c9bda6; }
+.versionRow .btn.small { padding: 0.25em 0.8em; }
+.versionRow .on { outline: 1px solid #f2c14e; }
+.versionRow .verTip { width: 100%; opacity: 0.55; margin-top: 0.3em; }
 .titleFoot { margin-top: 1.6em; font-size: 0.7em; letter-spacing: 0.35em; opacity: 0.5; }
 
 /* 移动端提示 */
@@ -476,6 +480,12 @@ body { display: flex; align-items: center; justify-content: center; }
           <button id="titleNew" class="btn big">新的开始</button>
           <button id="titleContinue" class="btn big disabled">继续游戏</button>
           <button id="titleHelp" class="btn">操作说明</button>
+        </div>
+        <div class="versionRow">
+          <span>版本</span>
+          <button class="btn small on" disabled>开放生活版 2.0</button>
+          <button class="btn small" data-ver="next">经典版 v1</button>
+          <span class="verTip">两版存档独立；农村/城市/海岛与犯罪玩法仅在 2.0，切换不会丢进度。</span>
         </div>
         <div class="titleFoot">种 什 么 · 由 你</div>
       </div>
@@ -7082,6 +7092,16 @@ G.main.frame = function (ts) {
 
 window.addEventListener('DOMContentLoaded', () => G.main.boot());
 
+</script>
+<script>
+(function () {
+  const row = document.querySelector('.versionRow');
+  if (!row) return;
+  row.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-ver]');
+    if (button && button.dataset.ver === 'next') location.href = 'classic.html';
+  });
+})();
 </script>
 </body>
 </html>
