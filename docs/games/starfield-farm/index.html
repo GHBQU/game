@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>星野农庄 · 像素农场生活</title>
 <style>
 /* =========================================================
@@ -393,12 +393,102 @@ body { display: flex; align-items: center; justify-content: center; }
 #modalBody::-webkit-scrollbar-track, .shopList::-webkit-scrollbar-track { background: #1a1422; }
 #modalBody::-webkit-scrollbar-thumb, .shopList::-webkit-scrollbar-thumb { background: #6b5a4a; border: 1px solid #3a2b45; }
 
+
+#stage { touch-action: none; overscroll-behavior: none; }
+#stage button, #stage a { touch-action: manipulation; -webkit-touch-callout: none; }
+#touchToggle { position: absolute; z-index: 35; left: 50%; top: max(4px, env(safe-area-inset-top)); transform: translateX(-50%); min-height: 36px; font-size: 12px; opacity: .85; }
+#touchControls { position: absolute; inset: 0; z-index: 6; pointer-events: none; padding-bottom: env(safe-area-inset-bottom); }
+#touchControls button, #touchStick { pointer-events: auto; touch-action: none; -webkit-touch-callout: none; }
+#touchControls button { min-width: 44px; min-height: 44px; font-size: 13px; border-radius: 10px; padding: 4px 7px; background: rgba(47,36,62,.82); color: #fff0cd; border: 2px solid #9f8c70; }
+#touchControls button.held, #touchStick.held { background: rgba(135,107,58,.9); border-color: #ffe09a; }
+#touchStick { position: absolute; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); width: 124px; height: 124px; border: 2px solid #aa9679; border-radius: 50%; background: rgba(30,25,43,.58); display: grid; place-items: center; color: #e4d9bc; font-size: 12px; }
+#touchStick span { position: absolute; top: 8px; pointer-events: none; }
+#touchKnob { width: 46px; height: 46px; border-radius: 50%; background: rgba(201,175,129,.75); border: 2px solid #f3ddae; pointer-events: none; }
+#touchActions { width: min(190px, calc(100% - 152px)); position: absolute; right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, minmax(44px, 1fr)); gap: 5px; }
+#touchActions .primaryTouch { border-color: #ebcf82; background: rgba(72,85,58,.85); }
+#touchMore { position: absolute; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: calc(156px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 8px; background: rgba(20,15,29,.95); border: 1px solid #9f8c70; border-radius: 8px; }
+#touchDrive { position: absolute; left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(2, 54px); gap: 6px; }
+#stage.touch-enabled { --touch-height: 210px; --touch-reserve: calc(var(--touch-height) + env(safe-area-inset-bottom)); }
+.touch-enabled #touchToggle { left: auto; right: max(6px, env(safe-area-inset-right)); top: calc(92px + env(safe-area-inset-top)); transform: none; }
+.touch-enabled #game { position: absolute; left: 50%; top: calc((100% - var(--touch-reserve)) / 2); transform: translate(-50%, -50%); }
+.touch-enabled #ui { font-size: 12px; }
+.touch-enabled #statusPanel { top: max(6px, env(safe-area-inset-top)); left: max(6px, env(safe-area-inset-left)); width: min(47%, 240px); }
+.touch-enabled #rightHud { top: max(6px, env(safe-area-inset-top)); right: max(6px, env(safe-area-inset-right)); }
+.touch-enabled #minimap { width: 64px; height: 64px; }
+.touch-enabled #menuBtns { display: none; }
+.touch-enabled #hotbarWrap { bottom: calc(148px + env(safe-area-inset-bottom)); max-width: 100%; }
+.touch-enabled #hotbar { max-width: calc(100vw - 12px); overflow-x: auto; touch-action: pan-x; }
+.touch-enabled #hotbar .slot { width: 36px; height: 40px; flex-shrink: 0; }
+.touch-enabled #prompt { bottom: calc(213px + env(safe-area-inset-bottom)); max-width: 90%; }
+.touch-enabled #bossBar { bottom: calc(241px + env(safe-area-inset-bottom)); max-width: 80%; }
+.touch-enabled #tutorial { top: 116px; max-width: 80%; }
+.touch-enabled #toasts { top: 86px; max-width: 90%; }
+.touch-enabled #modalWrap { padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
+.touch-enabled #modal { width: 100%; max-height: 100%; }
+.touch-enabled #modalBody, .touch-enabled .shopList, .touch-enabled #dialogue { touch-action: pan-y; overscroll-behavior: contain; overflow: auto; }
+.touch-enabled #modalBody { overflow-x: auto; font-size: 14px; }
+.touch-enabled .invGrid { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+.touch-enabled .itemDetail, .touch-enabled .idBtns, .touch-enabled .invFoot { flex-wrap: wrap; }
+.touch-enabled #dialogue { font-size: 15px; }
+.touch-enabled #ui button, .touch-enabled #ui .tab, .touch-enabled #ui a.btn { min-height: 44px; }
+.touch-enabled #modalClose { min-width: 44px; }
+.touch-enabled #dialogue { padding: 12px max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); max-height: 80%; z-index: 25; }
+.touch-enabled .dlgClose { display: block; }
+.touch-enabled .dlgBox { margin-bottom: 0; padding-top: 50px; }
+.dlgClose { display: none; position: absolute; right: 6px; top: 6px; }
+.touch-enabled #titleScreen, .touch-enabled #endingScreen, .touch-enabled #deathScreen { overflow: auto; touch-action: pan-y; padding: max(40px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); }
+.touch-enabled .titleContent { margin: auto; }
+@media (max-width: 600px) {
+  .touch-enabled .recipeList, .touch-enabled .shopList { grid-template-columns: 1fr; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #stage.touch-enabled { --touch-height: 174px; }
+  .touch-enabled #hotbarWrap { bottom: calc(142px + env(safe-area-inset-bottom)); }
+  .touch-enabled #hotbar .slot { width: 32px; height: 32px; }
+  .touch-enabled #selName, .touch-enabled #tutorial { display: none; }
+  .touch-enabled #prompt { bottom: calc(182px + env(safe-area-inset-bottom)); }
+  .touch-enabled #bossBar { bottom: calc(206px + env(safe-area-inset-bottom)); }
+  .touch-enabled #statusPanel { font-size: 10px; }
+}
+
 </style>
 </head>
 <body>
 <div id="stage">
   <canvas id="game" width="480" height="270"></canvas>
   <div id="ui">
+    <button class="btn" id="touchToggle" aria-label="切换虚拟触控" aria-pressed="false">触控：关</button>
+    <div id="touchControls" class="hidden" role="group" aria-label="虚拟游戏控制器">
+      <div id="touchStick" aria-label="拖动摇杆移动"><span>移动</span><i id="touchKnob"></i></div>
+      <div id="touchDrive" class="hidden" aria-label="载具驾驶">
+        <button data-touch-key="ArrowUp">油门 ↑</button>
+        <button data-touch-key="ArrowDown">刹车/倒车 ↓</button>
+        <button data-touch-key="ArrowLeft">左转 ←</button>
+        <button data-touch-key="ArrowRight">右转 →</button>
+      </div>
+      <div id="touchActions">
+        <button data-touch-key="KeyE" id="touchInteract" class="primaryTouch">交互 E</button>
+        <button data-touch-key="Space" class="primaryTouch">工具/攻击</button>
+        <button data-touch-key="KeyM">地图 M</button>
+        <button data-touch-key="ShiftLeft">奔跑</button>
+        <button data-touch-key="KeyR">进食</button>
+        <button data-touch-key="Escape">菜单</button>
+        <button id="touchExpand">更多/收起</button>
+      </div>
+      <div id="touchMore" class="hidden" aria-label="面板与更多动作">
+        <button data-touch-key="KeyI">背包</button>
+        <button data-touch-key="KeyC">制作</button>
+        <button data-touch-key="KeyJ">任务</button>
+        <button data-touch-key="KeyF">家庭</button>
+        <button data-touch-key="KeyP">天赋</button>
+        <button data-touch-key="KeyB">建造</button>
+        <button data-touch-key="KeyX">偷窃 X</button>
+        <button data-touch-key="KeyV">砸店 V</button>
+        <button data-touch-key="KeyT">工作 T</button>
+        <button data-touch-key="KeyH">自首 H</button>
+        <button data-touch-key="KeyU">维修 U</button>
+      </div>
+    </div>
     <div id="hud">
       <div id="statusPanel" class="panel">
         <div class="dateRow">
@@ -584,8 +674,9 @@ G.input = {
       this.keys[e.code] = true;
     });
     window.addEventListener('keyup', (e) => { this.keys[e.code] = false; });
-    window.addEventListener('blur', () => { this.keys = {}; this.pressed = {}; this.mouse.down = false; this.touch.using = false; });
+    window.addEventListener('blur', () => { this.keys = {}; this.resetTouch(); });
     canvas.addEventListener('mousemove', (e) => {
+      this.touch.active = false;
       const r = canvas.getBoundingClientRect();
       this.mouse.x = ((e.clientX - r.left) / r.width) * G.W;
       this.mouse.y = ((e.clientY - r.top) / r.height) * G.H;
@@ -598,7 +689,151 @@ G.input = {
     window.addEventListener('mouseup', () => { this.mouse.down = false; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     canvas.addEventListener('wheel', (e) => { this.mouse.wheel = Math.sign(e.deltaY); e.preventDefault(); }, { passive: false });
-    window.addEventListener('touchstart', () => { this.touch.active = true; }, { passive: true });
+    this.initTouch(canvas);
+  },
+  resetTouch() {
+    const touch = this.touch;
+    touch.dx = 0; touch.dy = 0; touch.using = false;
+    touch.keys = {};
+    if (touch.pointers) touch.pointers.clear();
+    if (touch.taps) touch.taps.clear();
+    touch.stickId = null;
+    if (touch.controls) touch.controls.querySelectorAll('.held').forEach((button) => button.classList.remove('held'));
+    if (touch.knob) touch.knob.style.transform = '';
+    this.pressed = {};
+    this.mouse.down = false; this.mouse.clicked = false; this.mouse.rclicked = false;
+  },
+  touchBlocked() {
+    const st = G.state;
+    return !st || !st.started || G.ui.isModalOpen() || st.paused || st.fade > 0 || st.passOuting;
+  },
+  syncTouch() {
+    const touch = this.touch;
+    if (!touch.controls) return;
+    const driving = !!(G.life && G.state && G.state.vehicle);
+    const blocked = this.touchBlocked();
+    const active = touch.pointers.size || touch.taps.size || touch.using || Object.keys(touch.keys).length;
+    if (active && (blocked || !touch.enabled || driving !== touch.driving)) this.resetTouch();
+    touch.driving = driving;
+    touch.controls.classList.toggle('hidden', !touch.enabled || blocked);
+    touch.toggle.classList.toggle('hidden', !!(G.ui.modal || G.ui.dialogue || G.ui.deathVisible || G.ui.endingVisible));
+    touch.stick.classList.toggle('hidden', driving);
+    touch.drive.classList.toggle('hidden', !driving);
+    touch.interact.textContent = driving ? '下车/下船 E' : '交互 E';
+  },
+  initTouch(canvas) {
+    const touch = this.touch;
+    const stage = document.getElementById('stage');
+    touch.controls = document.getElementById('touchControls');
+    touch.toggle = document.getElementById('touchToggle');
+    touch.stick = document.getElementById('touchStick');
+    touch.knob = document.getElementById('touchKnob');
+    touch.drive = document.getElementById('touchDrive');
+    touch.interact = document.getElementById('touchInteract');
+    touch.pointers = new Map(); touch.taps = new Map(); touch.keys = {};
+    touch.enabled = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+    const setEnabled = () => {
+      this.resetTouch();
+      stage.classList.toggle('touch-enabled', touch.enabled);
+      touch.toggle.textContent = '触控：' + (touch.enabled ? '开' : '关');
+      touch.toggle.setAttribute('aria-pressed', String(touch.enabled));
+      G.ui.layout();
+      this.syncTouch();
+    };
+    touch.toggle.addEventListener('click', () => { touch.enabled = !touch.enabled; setEnabled(); });
+    document.getElementById('touchExpand').addEventListener('click', () => {
+      document.getElementById('touchMore').classList.toggle('hidden');
+      this.resetTouch();
+    });
+    const moveStick = (event) => {
+      const rect = touch.stick.getBoundingClientRect();
+      const radius = rect.width * .34;
+      let axisX = (event.clientX - rect.left - rect.width / 2) / radius;
+      let axisY = (event.clientY - rect.top - rect.height / 2) / radius;
+      const length = Math.hypot(axisX, axisY);
+      if (length < .15) { axisX = 0; axisY = 0; }
+      else if (length > 1) { axisX /= length; axisY /= length; }
+      touch.dx = axisX; touch.dy = axisY; touch.using = true;
+      touch.knob.style.transform = 'translate(' + axisX * radius + 'px,' + axisY * radius + 'px)';
+    };
+    touch.controls.addEventListener('pointerdown', (event) => {
+      const button = event.target.closest('[data-touch-key], #touchStick');
+      if (!button || !touch.enabled || this.touchBlocked() || event.button > 0) return;
+      event.preventDefault();
+      G.audio.ensure(); touch.active = true;
+      button.setPointerCapture(event.pointerId);
+      if (button === touch.stick) {
+        if (touch.stickId != null) return;
+        touch.stickId = event.pointerId;
+        touch.pointers.set(event.pointerId, { button });
+        button.classList.add('held');
+        moveStick(event);
+      } else {
+        const code = button.dataset.touchKey;
+        touch.pointers.set(event.pointerId, { button, code });
+        button.classList.add('held');
+        if (!touch.keys[code]) {
+          touch.keys[code] = true;
+          this.pressed[code] = true;
+          G.ui.onKey({ code, repeat: false, preventDefault() {} });
+          this.syncTouch();
+        }
+      }
+    });
+    touch.controls.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== touch.stickId) return;
+      event.preventDefault();
+      if (this.touchBlocked()) this.resetTouch(); else moveStick(event);
+    });
+    const release = (event) => {
+      const held = touch.pointers.get(event.pointerId);
+      if (!held) return;
+      touch.pointers.delete(event.pointerId);
+      if (![...touch.pointers.values()].some((entry) => entry.button === held.button)) held.button.classList.remove('held');
+      if (held.code && ![...touch.pointers.values()].some((entry) => entry.code === held.code)) delete touch.keys[held.code];
+      if (event.pointerId === touch.stickId) {
+        touch.stickId = null; touch.dx = 0; touch.dy = 0; touch.using = false;
+        touch.knob.style.transform = '';
+      }
+    };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => touch.controls.addEventListener(type, release));
+    canvas.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse') { touch.active = false; return; }
+      event.preventDefault(); G.audio.ensure(); touch.active = true;
+      canvas.setPointerCapture(event.pointerId);
+      const tap = { x: event.clientX, y: event.clientY, moved: false };
+      if (touch.taps.size) { tap.moved = true; touch.taps.forEach((other) => { other.moved = true; }); }
+      touch.taps.set(event.pointerId, tap);
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      const tap = touch.taps.get(event.pointerId);
+      if (tap && Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 10) tap.moved = true;
+    });
+    canvas.addEventListener('pointerup', (event) => {
+      const tap = touch.taps.get(event.pointerId);
+      touch.taps.delete(event.pointerId);
+      if (!tap || tap.moved || this.touchBlocked()) return;
+      event.preventDefault();
+      G.ui.canvasClick();
+      this.syncTouch();
+    });
+    ['pointercancel', 'lostpointercapture'].forEach((type) => canvas.addEventListener(type, (event) => touch.taps.delete(event.pointerId)));
+    stage.addEventListener('contextmenu', (event) => { if (event.target.closest('#touchControls, #game')) event.preventDefault(); });
+    stage.addEventListener('touchmove', (event) => { if (event.touches.length > 1 || event.target.closest('#game, #touchControls')) event.preventDefault(); }, { passive: false });
+    stage.addEventListener('gesturestart', (event) => event.preventDefault());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { this.keys = {}; this.resetTouch(); } });
+    window.addEventListener('orientationchange', () => { this.resetTouch(); G.ui.layout(); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { this.resetTouch(); G.ui.layout(); });
+    ['openPanel', 'openTextPanel', 'openDialogue', 'confirmSleep', 'deathScreen', 'showEnding', 'showTitleIfNeeded'].forEach((name) => {
+      const original = G.ui[name];
+      G.ui[name] = function (...args) {
+        G.input.resetTouch();
+        const result = original.apply(this, args);
+        G.input.syncTouch();
+        return result;
+      };
+    });
+    setEnabled();
   },
   endFrame() {
     this.pressed = {};
@@ -606,7 +841,7 @@ G.input = {
     this.mouse.rclicked = false;
     this.mouse.wheel = 0;
   },
-  key(code) { return !!this.keys[code]; },
+  key(code) { return !!(this.keys[code] || this.touch.keys && this.touch.keys[code]); },
   hit(code) { return !!this.pressed[code]; },
   axis() {
     let x = 0, y = 0;
@@ -5553,10 +5788,27 @@ G.ui.init = function () {
     });
   });
   document.getElementById('modalClose').addEventListener('click', () => this.closePanel());
-  this.modalWrap.addEventListener('mousedown', (e) => {
-    if (e.target === this.modalWrap) this.closePanel();
+  let backdropPress = null;
+  const backdropPointers = new Set();
+  this.modalWrap.addEventListener('pointerdown', (event) => {
+    backdropPointers.add(event.pointerId);
+    backdropPress = backdropPointers.size === 1 && event.target === this.modalWrap ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+    if (event.target === this.modalWrap) event.preventDefault();
   });
-  this.dlgEl.addEventListener('mousedown', (e) => { e.stopPropagation(); this.advanceDialogue(); });
+  this.modalWrap.addEventListener('pointermove', (event) => {
+    if (backdropPress && backdropPress.id === event.pointerId && Math.hypot(event.clientX - backdropPress.x, event.clientY - backdropPress.y) >= 8) backdropPress = null;
+  });
+  this.modalWrap.addEventListener('pointerup', (event) => {
+    backdropPointers.delete(event.pointerId);
+    if (backdropPress && backdropPress.id === event.pointerId && event.target === this.modalWrap && Math.hypot(event.clientX - backdropPress.x, event.clientY - backdropPress.y) < 8) this.closePanel();
+    backdropPress = null;
+  });
+  this.modalWrap.addEventListener('pointercancel', (event) => { backdropPointers.delete(event.pointerId); backdropPress = null; });
+  this.dlgEl.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (event.target.closest('.dlgClose')) this.closeDialogue();
+    else if (!event.target.closest('button')) this.advanceDialogue();
+  });
   document.getElementById('titleNew').addEventListener('click', () => {
     G.audio.ensure();
     if (G.sys.hasSave()) { if (!confirm('已有存档，开始新游戏会覆盖它。继续？')) return; }
@@ -5585,15 +5837,19 @@ G.ui.init = function () {
 G.ui.layout = function () {
   const wrap = document.getElementById('stage');
   const canvas = document.getElementById('game');
-  const vw = window.innerWidth, vh = window.innerHeight;
-  const scale = Math.min(vw / G.W, vh / G.H);
+  const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const touchMode = G.input.touch.enabled;
+  const reserve = touchMode ? parseFloat(getComputedStyle(wrap).getPropertyValue('--touch-height')) + (parseFloat(getComputedStyle(G.input.touch.controls).paddingBottom) || 0) : 0;
+  const scale = Math.min(vw / G.W, Math.max(80, vh - reserve) / G.H);
   canvas.style.width = Math.floor(G.W * scale) + 'px';
   canvas.style.height = Math.floor(G.H * scale) + 'px';
-  wrap.style.width = canvas.style.width;
-  wrap.style.height = canvas.style.height;
+  wrap.style.width = touchMode ? vw + 'px' : canvas.style.width;
+  wrap.style.height = touchMode ? vh + 'px' : canvas.style.height;
   // UI 以 480×270 的逻辑尺寸缩放
-  this.el.style.width = canvas.style.width;
-  this.el.style.height = canvas.style.height;
+  const ui = this.el || document.getElementById('ui');
+  ui.style.width = wrap.style.width;
+  ui.style.height = wrap.style.height;
 };
 
 /* ---------------- 标题 ---------------- */
@@ -5623,6 +5879,7 @@ G.ui.hideTitle = function () {
 
 G.ui.showHelp = function () {
   this.openTextPanel('操作说明', `
+    <p>触屏：左下摇杆拖动移动，松手停止；右下交互、工具/攻击（含钓鱼）可与移动多指同时操作。奔跑需按住；点击快捷栏选工具。更多/收起中打开背包、制作、任务、家庭、天赋和建造；地图、菜单可直接点击。对话点击文字继续，点选项作答或点关闭；弹窗可滚动。顶部触控开关可手动切换，键鼠仍可使用。 驾驶时左下改为油门、刹车/倒车与左右转向，可同时按住；交互按钮变为下车/下船。更多中包含偷窃、砸店、工作、自首与维修。</p>
     <div class="helpGrid">
       <div><b>WASD / 方向键</b><span>移动</span></div>
       <div><b>Shift</b><span>奔跑（消耗体力）</span></div>
@@ -6127,7 +6384,7 @@ G.ui.renderSettings = function () {
 G.ui.openDialogue = function (lines, options, onClose) {
   this.dialogue = { lines, idx: 0, chars: 0, options: options || [], onClose: onClose || null, done: false };
   this.dlgEl.classList.remove('hidden');
-  this.dlgEl.innerHTML = '<div class="dlgBox"><div class="dlgName"></div><div class="dlgText"></div><div class="dlgOptions"></div><div class="dlgNext">▼</div></div>';
+  this.dlgEl.innerHTML = '<div class="dlgBox"><button class="btn dlgClose" aria-label="关闭对话">关闭 ✕</button><div class="dlgName"></div><div class="dlgText"></div><div class="dlgOptions"></div><div class="dlgNext">▼</div></div>';
   this.renderDialogueLine();
 };
 
@@ -6168,7 +6425,7 @@ G.ui.showDialogueOptions = function () {
       const b = document.createElement('button');
       b.className = 'btn dlgOpt';
       b.textContent = o.label;
-      b.addEventListener('mousedown', (e) => {
+      b.addEventListener('click', (e) => {
         e.stopPropagation();
         this.closeDialogue();
         if (o.action) o.action();
@@ -6235,7 +6492,7 @@ G.ui.confirmSleep = function () {
     ], onClose: null,
   };
   this.dlgEl.classList.remove('hidden');
-  this.dlgEl.innerHTML = '<div class="dlgBox"><div class="dlgName">床</div><div class="dlgText"></div><div class="dlgOptions"></div><div class="dlgNext">▼</div></div>';
+  this.dlgEl.innerHTML = '<div class="dlgBox"><button class="btn dlgClose" aria-label="关闭对话">关闭 ✕</button><div class="dlgName">床</div><div class="dlgText"></div><div class="dlgOptions"></div><div class="dlgNext">▼</div></div>';
   this.renderDialogueLine();
 };
 
@@ -7034,6 +7291,7 @@ G.main.frame = function (ts) {
   const dt = Math.min(0.05, this.last ? (ts - this.last) / 1000 : 0.016);
   this.last = ts;
   const st = G.state;
+  G.input.syncTouch();
 
   if (!st.started) {
     G.render.drawTitle(ts / 1000);
