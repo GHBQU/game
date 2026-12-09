@@ -397,7 +397,8 @@ body { display: flex; align-items: center; justify-content: center; }
 #stage { touch-action: none; overscroll-behavior: none; }
 #stage button, #stage a { touch-action: manipulation; -webkit-touch-callout: none; }
 #touchToggle { position: absolute; z-index: 35; left: 50%; top: max(4px, env(safe-area-inset-top)); transform: translateX(-50%); min-height: 36px; font-size: 12px; opacity: .85; }
-#touchControls { position: absolute; inset: 0; z-index: 6; pointer-events: none; padding-bottom: env(safe-area-inset-bottom); }
+#touchControls { position: absolute; inset: 0; z-index: 6; pointer-events: none; padding-bottom: env(safe-area-inset-bottom); contain: layout paint style; isolation: isolate; transform: translateZ(0); }
+#touchKnob { will-change: transform; }
 #touchControls button, #touchStick { pointer-events: auto; touch-action: none; -webkit-touch-callout: none; }
 #touchControls button { min-width: 44px; min-height: 44px; font-size: 13px; border-radius: 10px; padding: 4px 7px; background: rgba(47,36,62,.82); color: #fff0cd; border: 2px solid #9f8c70; }
 #touchControls button.held, #touchStick.held { background: rgba(135,107,58,.9); border-color: #ffe09a; }
@@ -487,6 +488,9 @@ body { display: flex; align-items: center; justify-content: center; }
         <button data-touch-key="KeyT">工作 T</button>
         <button data-touch-key="KeyH">自首 H</button>
         <button data-touch-key="KeyU">维修 U</button>
+        <button data-touch-key="KeyQ">换座 Q</button>
+        <button data-touch-key="KeyO">车内/车外 O</button>
+        <button data-touch-key="KeyN">目的地 N</button>
       </div>
     </div>
     <div id="hud">
@@ -666,7 +670,7 @@ G.input = {
   keys: {},
   pressed: {},
   mouse: { x: 0, y: 0, wx: 0, wy: 0, down: false, clicked: false, rclicked: false, wheel: 0 },
-  touch: { active: false, dx: 0, dy: 0, using: false },
+  touch: { active: false, dx: 0, dy: 0, using: false, driving: null, blocked: null, blockedCandidate: null, blockedFrames: 0, dom: null, knobTransform: '' },
   init(canvas) {
     window.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Tab'].includes(e.code)) e.preventDefault();
@@ -695,31 +699,53 @@ G.input = {
     const touch = this.touch;
     touch.dx = 0; touch.dy = 0; touch.using = false;
     touch.keys = {};
-    if (touch.pointers) touch.pointers.clear();
+    if (touch.pointers) {
+      const held = [...touch.pointers]; touch.pointers.clear();
+      held.forEach(([pointerId, entry]) => { if (entry.button.hasPointerCapture && entry.button.hasPointerCapture(pointerId)) entry.button.releasePointerCapture(pointerId); });
+    }
     if (touch.taps) touch.taps.clear();
     touch.stickId = null;
     if (touch.controls) touch.controls.querySelectorAll('.held').forEach((button) => button.classList.remove('held'));
-    if (touch.knob) touch.knob.style.transform = '';
+    if (touch.knob && touch.knobTransform) { touch.knob.style.transform = ''; touch.knobTransform = ''; }
     this.pressed = {};
     this.mouse.down = false; this.mouse.clicked = false; this.mouse.rclicked = false;
   },
   touchBlocked() {
     const st = G.state;
-    return !st || !st.started || G.ui.isModalOpen() || st.paused || st.fade > 0 || st.passOuting;
+    return !!(!st || !st.started || G.ui.isModalOpen() || st.paused || st.fade > 0 || st.passOuting);
   },
   syncTouch() {
     const touch = this.touch;
     if (!touch.controls) return;
     const driving = !!(G.life && G.state && G.state.vehicle);
-    const blocked = this.touchBlocked();
+    const stateRef = G.state;
+    const hardBlocked = !stateRef || !stateRef.started || G.ui.isModalOpen() || stateRef.paused;
+    const blockedCandidate = !!(hardBlocked || stateRef && stateRef.passOuting || Number(stateRef && stateRef.fade) > 0);
+    if (blockedCandidate === touch.blockedCandidate) touch.blockedFrames += 1;
+    else { touch.blockedCandidate = blockedCandidate; touch.blockedFrames = 1; }
+    if (touch.blocked === null || hardBlocked || touch.blockedFrames >= 2) touch.blocked = blockedCandidate;
+    const blocked = !!touch.blocked;
     const active = touch.pointers.size || touch.taps.size || touch.using || Object.keys(touch.keys).length;
     if (active && (blocked || !touch.enabled || driving !== touch.driving)) this.resetTouch();
     touch.driving = driving;
-    touch.controls.classList.toggle('hidden', !touch.enabled || blocked);
-    touch.toggle.classList.toggle('hidden', !!(G.ui.modal || G.ui.dialogue || G.ui.deathVisible || G.ui.endingVisible));
-    touch.stick.classList.toggle('hidden', driving);
-    touch.drive.classList.toggle('hidden', !driving);
-    touch.interact.textContent = driving ? '下车/下船 E' : '交互 E';
+    const state = {
+      controlsHidden: !touch.enabled || blocked,
+      toggleHidden: !!(G.ui.modal || G.ui.dialogue || G.ui.deathVisible || G.ui.endingVisible),
+      stickHidden: driving,
+      driveHidden: !driving,
+      interactText: driving ? '下车/下船 E' : '交互 E',
+    };
+    if (!touch.dom) touch.dom = {};
+    const applyHidden = (element, key, hidden) => {
+      if (touch.dom[key] === hidden) return;
+      element.classList.toggle('hidden', hidden);
+      touch.dom[key] = hidden;
+    };
+    applyHidden(touch.controls, 'controlsHidden', state.controlsHidden);
+    applyHidden(touch.toggle, 'toggleHidden', state.toggleHidden);
+    applyHidden(touch.stick, 'stickHidden', state.stickHidden);
+    applyHidden(touch.drive, 'driveHidden', state.driveHidden);
+    if (touch.dom.interactText !== state.interactText) { touch.interact.textContent = state.interactText; touch.dom.interactText = state.interactText; }
   },
   initTouch(canvas) {
     const touch = this.touch;
@@ -754,7 +780,8 @@ G.input = {
       if (length < .15) { axisX = 0; axisY = 0; }
       else if (length > 1) { axisX /= length; axisY /= length; }
       touch.dx = axisX; touch.dy = axisY; touch.using = true;
-      touch.knob.style.transform = 'translate(' + axisX * radius + 'px,' + axisY * radius + 'px)';
+      const transform = 'translate(' + axisX * radius + 'px,' + axisY * radius + 'px)';
+      if (transform !== touch.knobTransform) { touch.knob.style.transform = transform; touch.knobTransform = transform; }
     };
     touch.controls.addEventListener('pointerdown', (event) => {
       const button = event.target.closest('[data-touch-key], #touchStick');
@@ -766,12 +793,12 @@ G.input = {
         if (touch.stickId != null) return;
         touch.stickId = event.pointerId;
         touch.pointers.set(event.pointerId, { button });
-        button.classList.add('held');
+        if (!button.classList.contains('held')) button.classList.add('held');
         moveStick(event);
       } else {
         const code = button.dataset.touchKey;
         touch.pointers.set(event.pointerId, { button, code });
-        button.classList.add('held');
+        if (!button.classList.contains('held')) button.classList.add('held');
         if (!touch.keys[code]) {
           touch.keys[code] = true;
           this.pressed[code] = true;
@@ -793,7 +820,7 @@ G.input = {
       if (held.code && ![...touch.pointers.values()].some((entry) => entry.code === held.code)) delete touch.keys[held.code];
       if (event.pointerId === touch.stickId) {
         touch.stickId = null; touch.dx = 0; touch.dy = 0; touch.using = false;
-        touch.knob.style.transform = '';
+        if (touch.knobTransform) { touch.knob.style.transform = ''; touch.knobTransform = ''; }
       }
     };
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => touch.controls.addEventListener(type, release));
@@ -823,7 +850,7 @@ G.input = {
     stage.addEventListener('gesturestart', (event) => event.preventDefault());
     document.addEventListener('visibilitychange', () => { if (document.hidden) { this.keys = {}; this.resetTouch(); } });
     window.addEventListener('orientationchange', () => { this.resetTouch(); G.ui.layout(); });
-    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { this.resetTouch(); G.ui.layout(); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { if (G.ui.layout()) this.resetTouch(); });
     ['openPanel', 'openTextPanel', 'openDialogue', 'confirmSleep', 'deathScreen', 'showEnding', 'showTitleIfNeeded'].forEach((name) => {
       const original = G.ui[name];
       G.ui[name] = function (...args) {
@@ -3574,7 +3601,7 @@ G.sys.makeState = function () {
     map: null, maps: {}, dungeons: {}, homeMap: null,
     visited: { over: true }, positions: {}, bank: 0,
     law: { heat: 0, quiet: 0, reputation: 0, stolen: 0, arrest: 0, incident: '', reports: [] },
-    oxygen: 100, swimming: false, lastShore: null, vehicle: null, work: null,
+    oxygen: 100, swimming: false, lastShore: null, vehicle: null, vehicleSeat: null, work: null,
     player: null,
     inv: new Array(36).fill(null),
     selected: 0,
@@ -4761,10 +4788,15 @@ G.sys.save = function () {
       visited: st.visited, positions: st.positions, bank: st.bank, law: st.law,
       outsidePos: st.outsidePos ? { x: st.outsidePos.x, y: st.outsidePos.y, id: st.outsidePos.map.id } : null,
       outsideDungeon: st.outsideDungeon, work: st.work,
-      motion: { swimming: st.swimming, oxygen: st.oxygen, lastShore: st.lastShore, vehicle: st.vehicle ? st.vehicle.id : null },
+      motion: {
+        swimming: st.swimming, oxygen: st.oxygen, lastShore: st.lastShore,
+        vehicle: st.vehicle ? st.vehicle.id : null, vehicleSeat: st.vehicleSeat,
+        vehicleView: st.vehicle && st.vehicle.view || 'external',
+        vehicleDestination: st.vehicle && st.vehicle.destination || null,
+      },
     };
     Object.keys(st.maps).forEach((id) => {
-      data.maps[id] = { terrain: G.world.serialize(st.maps[id]), vehicles: st.maps[id].vehicles || [], people: st.maps[id].people || [] };
+      data.maps[id] = { terrain: G.world.serialize(st.maps[id]), vehicles: (st.maps[id].vehicles || []).map(G.life.serializeVehicle), people: st.maps[id].people || [] };
     });
     Object.keys(st.dungeons).forEach((floor) => {
       data.dungeons[floor] = { terrain: G.world.serialize(st.dungeons[floor]), bossDead: !!st.dungeons[floor].bossDead };
@@ -4913,8 +4945,10 @@ G.render.update = function (dt) {
   this.time += dt;
   if (!st.started || !st.map) return;
   const p = st.player;
-  const targetX = G.clamp(p.x - G.W / 2, 0, st.map.w * 16 - G.W);
-  const targetY = G.clamp(p.y - G.H / 2 - 6, 0, st.map.h * 16 - G.H);
+  const focus = st.vehicle && st.vehicle.view === 'interior' ? st.vehicle : p;
+  const zoom = st.vehicle && st.vehicle.view === 'interior' ? 1.45 : 1;
+  const targetX = G.clamp(focus.x - G.W / (2 * zoom), 0, st.map.w * 16 - G.W / zoom);
+  const targetY = G.clamp(focus.y - G.H / (2 * zoom) - 6, 0, st.map.h * 16 - G.H / zoom);
   this.cam.x = G.lerp(this.cam.x, targetX, Math.min(1, dt * 8));
   this.cam.y = G.lerp(this.cam.y, targetY, Math.min(1, dt * 8));
   if (st.map.w * 16 < G.W) this.cam.x = (st.map.w * 16 - G.W) / 2;
@@ -4964,7 +4998,10 @@ G.render.draw = function () {
   const camX = Math.round(this.cam.x + shakeX), camY = Math.round(this.cam.y + shakeY);
 
   ctx.save();
-  ctx.translate(-camX, -camY);
+  const interior = st.vehicle && st.vehicle.view === 'interior';
+  if (interior) {
+    ctx.translate(G.W / 2, G.H / 2); ctx.scale(1.45, 1.45); ctx.translate(-st.vehicle.x, -st.vehicle.y);
+  } else ctx.translate(-camX, -camY);
 
   this.drawTerrain(ctx, map, camX, camY);
   this.drawFarm(ctx, map, camX, camY);
@@ -5012,6 +5049,8 @@ G.render.draw = function () {
   this.drawTarget(ctx, st);
   ctx.restore();
 
+  if (interior) this.drawVehicleInterior(ctx, st.vehicle);
+
   this.drawTint(ctx, map);
   this.drawLighting(ctx, map, camX, camY);
   this.drawWeather(ctx);
@@ -5019,6 +5058,34 @@ G.render.draw = function () {
   this.drawFishing(ctx);
   this.drawVignette(ctx);
   if (st.fade > 0) { ctx.fillStyle = 'rgba(0,0,0,' + st.fade + ')'; ctx.fillRect(0, 0, G.W, G.H); }
+};
+
+G.render.drawVehicleInterior = function (ctx, car) {
+  const st = G.state;
+  G.life.syncSeats(car);
+  ctx.save();
+  ctx.fillStyle = 'rgba(18,20,30,0.50)';
+  ctx.fillRect(0, 0, G.W, 17); ctx.fillRect(0, 0, 25, G.H); ctx.fillRect(G.W - 25, 0, 25, G.H);
+  ctx.fillStyle = 'rgba(35,40,51,0.92)'; ctx.fillRect(0, G.H - 92, G.W, 92);
+  ctx.fillStyle = '#141820'; ctx.fillRect(36, G.H - 92, G.W - 72, 12);
+  ctx.fillStyle = '#83b8c3'; ctx.fillRect(54, G.H - 89, 62, 5); ctx.fillRect(126, G.H - 89, 62, 5); ctx.fillRect(198, G.H - 89, 62, 5); ctx.fillRect(270, G.H - 89, 62, 5); ctx.fillRect(342, G.H - 89, 62, 5);
+  const cabinSeats = { driver: [130, 197], passenger: [226, 197], rearLeft: [130, 235], rearRight: [226, 235] };
+  Object.keys(cabinSeats).forEach((seat) => {
+    const [x, y] = cabinSeats[seat], occupied = car.seats[seat], selected = seat === st.vehicleSeat;
+    ctx.fillStyle = selected ? '#a27b4e' : '#58465a'; ctx.fillRect(x, y, 58, 31);
+    ctx.fillStyle = '#322a3b'; ctx.fillRect(x + 3, y + 3, 52, 25);
+    if (occupied) {
+      const bob = Math.sin((this.time + (occupied.anim || 0)) * 5) * 1;
+      ctx.fillStyle = occupied.kind === 'player' ? '#3f6f9f' : seat === 'driver' ? '#d47b51' : '#6c8f72'; ctx.fillRect(x + 21, y + 13 + bob, 16, 12);
+      ctx.fillStyle = occupied.kind === 'player' ? '#f0bd8d' : '#e5b184'; ctx.fillRect(x + 24, y + 5 + bob, 10, 9);
+      ctx.fillStyle = seat === 'driver' ? '#31283a' : '#5b3b3d'; ctx.fillRect(x + 24, y + 3 + bob, 10, 3);
+    }
+  });
+  ctx.strokeStyle = '#c9b27f'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(103, G.H - 59, 13, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#e3bb64'; ctx.fillRect(99, G.H - 58, 8, 3);
+  ctx.font = '9px sans-serif'; ctx.fillStyle = '#ffe7a5'; ctx.fillText('车内视角 · Q 换座 · O 切换 · 空格 车内互动', 32, 13);
+  if (car.taxi && car.destination) { ctx.fillStyle = '#c7e6d7'; ctx.fillText(car.taxiArrived ? '已到达：' + car.destination.label : '出租车：前往 ' + car.destination.label, 32, 25); }
+  ctx.restore();
 };
 
 /* ---------------- 地形 ---------------- */
@@ -5569,6 +5636,19 @@ G.render.drawMinimap = function (big) {
     else if (o.type === 'bossChest') mark(o.tx, o.ty, '#ffe066', 4);
     else if (o.type === 'chest') mark(o.tx, o.ty, '#e8c07a', 2);
   });
+  (worldMap.vehicles || []).forEach((car) => {
+    if (!worldMap.dungeon && !worldMap.explored[Math.floor(car.y / 16) * worldMap.w + Math.floor(car.x / 16)]) return;
+    const mx = (car.x / 16 - spanX + 0.5) * sX, my = (car.y / 16 - spanY + 0.5) * sY;
+    const width = big ? car.type === 'truck' ? 12 : 10 : car.type === 'truck' ? 9 : 7;
+    const height = big ? 7 : 5;
+    ctx.save(); ctx.translate(mx, my); ctx.rotate(car.angle || 0);
+    ctx.fillStyle = '#282634'; ctx.fillRect(-width / 2, -height / 2, width, height);
+    ctx.fillStyle = car.taxi ? '#f6c85f' : car.type === 'boat' ? '#75c7d8' : car.type === 'truck' ? '#83a27f' : '#d56a62';
+    ctx.fillRect(-width / 2 + 1, -height / 2 + 1, width - 2, height - 2);
+    if (car.type === 'truck') { ctx.fillStyle = '#d39a55'; ctx.fillRect(-width / 2 + 1, -height / 2 + 1, width * 0.46, height - 2); }
+    else { ctx.fillStyle = '#b8d8d5'; ctx.fillRect(-width * 0.12, -height / 2 + 1, width * 0.34, height - 2); }
+    ctx.fillStyle = '#fff0a8'; ctx.fillRect(width / 2 - 1, -height / 2 + 1, 1, 1); ctx.restore();
+  });
   if (worldMap.dungeon && worldMap.bossTile) {
     const boss = (G.ent.enemies || []).find((e) => e.type === 'boss' && e.hp > 0);
     if (boss) mark(worldMap.bossTile.tx, worldMap.bossTile.ty, '#ff6b8a', 5);
@@ -5842,14 +5922,19 @@ G.ui.layout = function () {
   const touchMode = G.input.touch.enabled;
   const reserve = touchMode ? parseFloat(getComputedStyle(wrap).getPropertyValue('--touch-height')) + (parseFloat(getComputedStyle(G.input.touch.controls).paddingBottom) || 0) : 0;
   const scale = Math.min(vw / G.W, Math.max(80, vh - reserve) / G.H);
-  canvas.style.width = Math.floor(G.W * scale) + 'px';
-  canvas.style.height = Math.floor(G.H * scale) + 'px';
-  wrap.style.width = touchMode ? vw + 'px' : canvas.style.width;
-  wrap.style.height = touchMode ? vh + 'px' : canvas.style.height;
+  const canvasWidth = Math.floor(G.W * scale) + 'px', canvasHeight = Math.floor(G.H * scale) + 'px';
+  const wrapWidth = touchMode ? vw + 'px' : canvasWidth, wrapHeight = touchMode ? vh + 'px' : canvasHeight;
+  let changed = false;
+  const setSize = (element, width, height) => {
+    if (element.style.width !== width) { element.style.width = width; changed = true; }
+    if (element.style.height !== height) { element.style.height = height; changed = true; }
+  };
+  setSize(canvas, canvasWidth, canvasHeight);
+  setSize(wrap, wrapWidth, wrapHeight);
   // UI 以 480×270 的逻辑尺寸缩放
   const ui = this.el || document.getElementById('ui');
-  ui.style.width = wrap.style.width;
-  ui.style.height = wrap.style.height;
+  setSize(ui, wrapWidth, wrapHeight);
+  return changed;
 };
 
 /* ---------------- 标题 ---------------- */
@@ -6606,7 +6691,25 @@ G.life = {};
     island: { name: '海岛·星野岛', fare: 12, generate: (seed) => L.island(seed) },
   };
   L.register = (id, definition) => { L.registry[id] = definition; };
-  L.vehicle = (id, tx, ty, type = 'car', ai = false) => Object.assign(point(tx, ty), { id, type, ai, owned: false, fuel: 100, condition: 100, angle: 0, speed: 0, hitCd: 0 });
+  L.makeDriver = (id, role = '司机') => ({ id, role, kind: 'npc', anim: Math.random() * 10, hp: 24, alert: false });
+  L.makePassenger = (id, role = '乘客') => ({ id, role, kind: 'npc', anim: Math.random() * 10, hp: 18, alert: false });
+  L.syncSeats = function (car) {
+    if (!car.seats || typeof car.seats !== 'object' || Array.isArray(car.seats)) car.seats = { driver: car.ai ? L.makeDriver(car.id + '-driver', '司机') : null };
+    ['driver', 'passenger', 'rearLeft', 'rearRight'].forEach((seat) => { if (car.seats[seat] === undefined) car.seats[seat] = null; });
+    car.driver = car.seats.driver;
+    car.passengers = ['passenger', 'rearLeft', 'rearRight'].map((seat) => car.seats[seat]).filter(Boolean);
+    return car;
+  };
+  L.serializeVehicle = function (car) {
+    const saved = Object.assign({}, car);
+    delete saved.driver; delete saved.passengers; delete saved.occupants;
+    return saved;
+  };
+  L.vehicle = (id, tx, ty, type = 'car', ai = false, extra = {}) => L.syncSeats(Object.assign(point(tx, ty), {
+    id, type, ai, owned: false, taxi: false, fuel: 100, condition: 100, angle: 0, speed: 0, hitCd: 0,
+    seat: null, view: 'external', destination: null, taxiArrived: false, fare: 0,
+    seats: { driver: ai ? L.makeDriver(id + '-driver', '司机') : null, passenger: null, rearLeft: null, rearRight: null },
+  }, extra));
   L.populate = function (map) {
     map.people = [];
     const city = map.id === 'city';
@@ -6660,7 +6763,12 @@ G.life = {};
       const car = L.vehicle('traffic' + index, 18 + index % 4 * 16, 17 + Math.floor(index / 4) * 32, index % 3 ? 'car' : 'truck', true);
       map.vehicles.push(car);
     }
-    map.vehicles.push(L.vehicle('parkedCar', 10, 12), L.vehicle('cityBoat', 84, 18, 'boat'));
+    map.vehicles.push(
+      L.vehicle('parkedCar', 10, 12),
+      L.vehicle('cityBoat', 84, 18, 'boat'),
+      L.vehicle('taxi0', 9, 1, 'car', true, { taxi: true, seats: { driver: L.makeDriver('taxi0-driver', '出租车司机'), passenger: null, rearLeft: L.makePassenger('taxi0-rider', '乘客'), rearRight: null } }),
+      L.vehicle('taxi1', 41, 17, 'car', true, { taxi: true, seats: { driver: L.makeDriver('taxi1-driver', '出租车司机'), passenger: null, rearLeft: null, rearRight: L.makePassenger('taxi1-rider', '乘客') } }),
+    );
     L.populate(map);
     return map;
   };
@@ -6697,8 +6805,8 @@ G.life = {};
   };
   L.resetMotion = function () {
     const st = G.state;
-    if (st.vehicle) st.vehicle.speed = 0;
-    st.vehicle = null; st.swimming = false; st.oxygen = 100; st.lastShore = null;
+    if (st.vehicle) { st.vehicle.speed = 0; L.setSeat(st.vehicle, st.vehicleSeat || st.vehicle.seat || 'driver', null); st.vehicle.seat = null; }
+    st.vehicle = null; st.vehicleSeat = null; st.swimming = false; st.oxygen = 100; st.lastShore = null;
     st.fishing = null; st.build = null; st.player.swing = 0; st.player.actionLock = 0;
     G.ent.drops = []; G.ent.projectiles = [];
   };
@@ -6750,9 +6858,24 @@ G.life = {};
       saved.vehicles.forEach((car) => {
         if (!car || !['car', 'truck', 'boat'].includes(car.type) || ![car.x, car.y, car.angle, car.fuel, car.condition].every(Number.isFinite) || car.x < 0 || car.y < 0 || car.x >= map.w * 16 || car.y >= map.h * 16) throw new Error('载具损坏');
         car.speed = 0; car.hitCd = 0; car.fuel = G.clamp(car.fuel, 0, 100); car.condition = G.clamp(car.condition, 0, 100);
+        car.taxi = !!car.taxi; car.view = car.view === 'interior' ? 'interior' : 'external'; car.destination = car.destination && [car.destination.x, car.destination.y].every(Number.isFinite) ? car.destination : null;
+        L.syncSeats(car);
+        L.seatOrder(car).forEach((seat) => {
+          const occupant = car.seats[seat];
+          if (!occupant) return;
+          if (typeof occupant !== 'object' || !['npc', 'player'].includes(occupant.kind)) { car.seats[seat] = null; return; }
+          occupant.hp = Number.isFinite(occupant.hp) ? G.clamp(occupant.hp, 0, 100) : 24;
+          occupant.anim = Number.isFinite(occupant.anim) ? occupant.anim : 0;
+          occupant.alert = !!occupant.alert;
+        });
+        car.fare = Number.isFinite(car.fare) ? G.clamp(car.fare, 0, 10000) : 4;
+        car.taxiPathTarget = null; car.taxiPathTick = 0;
       });
       saved.people.forEach((person) => { if (!person || ![person.x, person.y, person.homeX, person.homeY].every(Number.isFinite)) throw new Error('市民损坏'); person.target = null; person.state = 'patrol'; });
       map.vehicles = saved.vehicles; map.people = saved.people;
+      if (id === 'city' && !map.vehicles.some((car) => car.taxi)) {
+        map.vehicles.push(L.vehicle('taxi0', 9, 1, 'car', true, { taxi: true }), L.vehicle('taxi1', 41, 17, 'car', true, { taxi: true }));
+      }
       if (id === 'over') L.addRural(map);
     });
     if (data.home) G.world.applySave(st.homeMap, data.home);
@@ -6801,7 +6924,17 @@ G.life = {};
       if (shore && shore.id === st.map.id && [shore.x, shore.y].every(Number.isFinite) && G.world.walkable(st.map, shore.x / 16, shore.y / 16)) st.lastShore = { x: shore.x, y: shore.y, id: shore.id };
       st.swimming = L.depth(st.map, st.player) > 0;
       const car = (st.map.vehicles || []).find((entry) => entry.id === data.motion.vehicle);
-      if (car) { st.vehicle = car; st.player.x = car.x; st.player.y = car.y; st.swimming = false; }
+      if (car) {
+        L.syncSeats(car);
+        const savedSeat = L.seatOrder(car).includes(data.motion.vehicleSeat) ? data.motion.vehicleSeat : null;
+        const requestedSeat = savedSeat || (car.taxi && car.seats.driver ? L.seatOrder(car).find((seat) => seat !== 'driver' && !car.seats[seat]) : 'driver');
+        if (requestedSeat && (!car.seats[requestedSeat] || !savedSeat)) car.seats[requestedSeat] = L.playerOccupant();
+        if (requestedSeat) { st.vehicleSeat = requestedSeat; car.seat = requestedSeat; }
+        L.syncSeats(car);
+        car.view = data.motion.vehicleView === 'interior' ? 'interior' : 'external';
+        if (data.motion.vehicleDestination && [data.motion.vehicleDestination.x, data.motion.vehicleDestination.y].every(Number.isFinite)) car.destination = data.motion.vehicleDestination;
+        st.vehicle = car; st.player.x = car.x; st.player.y = car.y; st.swimming = false;
+      }
     }
   };
   L.depth = function (map, pos) {
@@ -6940,6 +7073,77 @@ G.life = {};
     while (parents.get(found) !== start && parents.get(found) !== -1) found = parents.get(found);
     return point(found % map.w, Math.floor(found / map.w));
   };
+  L.seatLabel = (seat) => ({ driver: '司机位', passenger: '副驾', rearLeft: '后排左', rearRight: '后排右' }[seat] || seat);
+  L.seatOrder = (car) => car.type === 'boat' ? ['driver', 'passenger'] : ['driver', 'passenger', 'rearLeft', 'rearRight'];
+  L.setSeat = function (car, seat, occupant) {
+    L.syncSeats(car);
+    car.seats[seat] = occupant || null;
+    L.syncSeats(car);
+  };
+  L.playerOccupant = () => ({ id: 'player', kind: 'player', role: '玩家', hp: G.state.player.hp });
+  L.vehicleSpeedRisk = (car) => Math.abs(car.speed) > 60;
+  L.switchSeat = function () {
+    const st = G.state, car = st.vehicle;
+    if (!car) return false;
+    L.syncSeats(car);
+    const current = st.vehicleSeat || car.seat || 'driver';
+    const player = car.seats[current];
+    if (!player || player.kind !== 'player') return false;
+    const order = L.seatOrder(car);
+    if (Math.abs(car.speed) > 8) { G.ui.toast('先停车再换座', 'warn'); return true; }
+    const available = order.slice(order.indexOf(current) + 1).concat(order.slice(0, order.indexOf(current))).filter((seat) => !car.seats[seat]);
+    if (!available.length) { G.ui.toast('没有空余座位'); return true; }
+    const next = available[0];
+    if (next === 'driver' && !car.owned) { L.crime('擅自接管载客车辆', 1.2, 0, true); car.owned = true; car.ai = false; }
+    car.seats[current] = null; car.seats[next] = player; car.seat = next; st.vehicleSeat = next; L.syncSeats(car);
+    G.ui.toast('已换到' + L.seatLabel(next));
+    return true;
+  };
+  L.chooseTaxiDestination = function () {
+    const st = G.state, car = st.vehicle;
+    if (!car || !car.taxi || st.vehicleSeat === 'driver') { G.ui.toast('只有出租车乘客可以选择目的地'); return false; }
+    if (!car.driver || car.driver.alert) { G.ui.toast('司机已报警或离开，无法继续载客', 'warn'); return false; }
+    const choices = [
+      ['市政广场', point(1, 1)],
+      ['百货商店街口', point(1, 7)],
+      ['医院街口', point(49, 1)],
+      ['码头路口', point(81, 17)],
+      ['中央十字路口', point(33, 33)],
+    ];
+    L.menu('出租车目的地', '司机会遵守道路行驶并在红灯和障碍前停车。到达后按 E 下车。', choices.map(([label, target]) => [label, () => {
+      car.destination = { x: target.x, y: target.y, label };
+      car.taxiArrived = false; car.taxiPathTarget = null; car.fare = Math.max(4, Math.ceil(distance(car, target) / 80));
+      G.ui.toast('目的地：' + label + ' · 预计车费 ' + car.fare + ' 金');
+    }]).concat([['取消', () => {}]]));
+    return true;
+  };
+  L.vehicleAttack = function () {
+    const st = G.state, car = st.vehicle;
+    if (!car) return false;
+    if (car.attackCd > 0) return true;
+    L.syncSeats(car);
+    const targetSeat = st.vehicleSeat !== 'driver' && car.seats.driver ? 'driver' : L.seatOrder(car).find((seat) => seat !== st.vehicleSeat && car.seats[seat]);
+    if (!targetSeat) { G.ui.toast('车内没有可攻击的目标'); return true; }
+    const target = car.seats[targetSeat];
+    car.attackCd = 0.65;
+    if (L.vehicleSpeedRisk(car)) { car.condition = Math.max(0, car.condition - 8); car.speed *= 0.35; G.ui.toast('高速挥拳让车辆失控！车况下降', 'warn'); }
+    target.hp = Math.max(0, (target.hp || 18) - 8);
+    L.crime(targetSeat === 'driver' ? '袭击司机' : '袭击车内乘客', targetSeat === 'driver' ? 2 : 1.2, 0, true);
+    st.law.heat = Math.min(5, st.law.heat + 0.5);
+    if (targetSeat === 'driver') {
+      target.alert = true; car.speed = 0;
+      car.destination = null; car.taxiArrived = false;
+      if (target.hp <= 0) { car.seats.driver = null; car.driver = null; car.ai = false; G.ui.toast('司机停车逃跑了，你可以接管车辆', 'warn'); }
+      else G.ui.toast('司机惊慌停车并报警！', 'warn');
+    } else {
+      target.alert = true; car.speed = 0;
+      if (target.hp <= 0) { car.seats[targetSeat] = null; G.ui.toast('乘客惊慌离开了座位'); }
+      else G.ui.toast('乘客惊叫求助，司机停车报警', 'warn');
+      if (car.driver && car.driver.kind === 'npc') { car.driver.alert = true; car.destination = null; }
+    }
+    L.syncSeats(car);
+    return true;
+  };
   L.vehicleInteract = function () {
     const st = G.state, player = st.player;
     if (st.vehicle) {
@@ -6948,7 +7152,7 @@ G.life = {};
         const pos = { x: car.x + offset[0], y: car.y + offset[1] };
         if (L.depth(st.map, pos) === 0 && !G.world.walkable(st.map, pos.x / 16, pos.y / 16)) continue;
         if ([[-6, -6], [6, -6], [-6, 8], [6, 8]].every(([offsetX, offsetY]) => G.world.walkable(st.map, Math.floor((pos.x + offsetX) / 16), Math.floor((pos.y + offsetY) / 16), true))) {
-          player.x = pos.x; player.y = pos.y; car.speed = 0; st.vehicle = null; L.swim(0); G.ui.toast('已下车/下船'); return true;
+          player.x = pos.x; player.y = pos.y; car.speed = 0; L.setSeat(car, st.vehicleSeat || car.seat || 'driver', null); car.seat = null; st.vehicle = null; st.vehicleSeat = null; L.swim(0); G.ui.toast('已下车/下船'); return true;
         }
       }
       G.ui.toast('这里无法安全下车'); return true;
@@ -6956,14 +7160,76 @@ G.life = {};
     const car = (st.map.vehicles || []).find((entry) => distance(entry, player) < 34 && Math.abs(entry.speed) < 22);
     if (!car) return false;
     if (car.condition <= 0 || car.fuel <= 0) { G.ui.toast('载具需要维修补给：靠近后按 U（15 金）'); return true; }
-    if (!car.owned) { L.crime('借车忘记打招呼', 1.2, 0, true); car.owned = true; }
-    car.ai = false; st.vehicle = car; st.swimming = false; st.fishing = null; st.build = null;
+    L.syncSeats(car);
+    let seat = 'driver';
+    if (car.seats.driver && car.seats.driver.kind !== 'player') {
+      seat = L.seatOrder(car).find((candidate) => candidate !== 'driver' && !car.seats[candidate]);
+      if (!seat) { G.ui.toast('这辆出租车已经坐满了'); return true; }
+      G.ui.toast(car.taxi ? '已坐上出租车 · 按 N 选择目的地' : '已坐上乘客座位 · NPC 负责驾驶');
+    } else {
+      if (!car.owned) { L.crime('借车忘记打招呼', 1.2, 0, true); car.owned = true; }
+      car.ai = false; car.seats.driver = null;
+    }
+    L.setSeat(car, seat, L.playerOccupant()); car.seat = seat; st.vehicleSeat = seat; st.vehicle = car; st.swimming = false; st.fishing = null; st.build = null;
     player.x = car.x; player.y = car.y;
-    G.ui.toast('W/↑ 加速，S/↓ 倒车，A/D 转向，E 下车，U 维修补给'); return true;
+    if (seat === 'driver') G.ui.toast('W/↑ 加速，S/↓ 倒车，A/D 转向，Q 换座，O 车内视角，E 下车');
+    return true;
+  };
+  L.taxiDrive = function (dt, car) {
+    const st = G.state;
+    if (!car.destination || car.taxiArrived || !car.driver || car.driver.alert || car.fuel <= 0 || car.condition <= 0) { car.speed = 0; return; }
+    car.taxiPathTick = (car.taxiPathTick || 0) - dt;
+    if (car.taxiPathTick <= 0 || !car.taxiPathTarget || distance(car, car.taxiPathTarget) < 5) {
+      car.taxiPathTarget = L.roadStep(st.map, car, car.destination);
+      car.taxiPathTick = 0.65;
+    }
+    const dx = car.taxiPathTarget.x - car.x, dy = car.taxiPathTarget.y - car.y, len = Math.hypot(dx, dy);
+    const tx = Math.floor(car.x / 16), ty = Math.floor(car.y / 16);
+    const red = st.map.id === 'city' && tx % 16 < 3 && ty % 16 < 3 && Math.floor(G.render.time / 7) % 2 === 0;
+    const ahead = (st.map.vehicles || []).some((other) => other !== car && distance(other, car) < 32 && (other.x - car.x) * dx + (other.y - car.y) * dy > 0)
+      || (st.map.people || []).some((person) => distance(person, car) < 24 && (person.x - car.x) * dx + (person.y - car.y) * dy > 0);
+    if (len < 1) { car.speed = 0; }
+    else if (red || ahead) { car.speed *= Math.pow(0.7, dt * 60); }
+    else {
+      car.angle = Math.atan2(dy, dx); car.speed = G.lerp(car.speed, 48, Math.min(1, dt * 4));
+      const step = Math.min(len, car.speed * dt);
+      const moved = G.ent.collideMove(st.map, car.x, car.y, Math.cos(car.angle) * step, Math.sin(car.angle) * step, 8);
+      if (distance(moved, car) < step * 0.5) car.speed = 0; else { car.x = moved.x; car.y = moved.y; }
+      car.fuel = Math.max(0, car.fuel - step * 0.0018);
+    }
+    if (distance(car, car.destination) < 14) {
+      car.x = car.destination.x; car.y = car.destination.y; car.speed = 0; car.taxiArrived = true;
+      const fare = Math.min(st.gold, car.fare || 4); st.gold -= fare; car.farePaid = fare;
+      G.ui.toast('已到达' + car.destination.label + ' · 车费 ' + fare + ' 金 · 按 E 下车', 'gold');
+      G.ui.refresh();
+    }
+  };
+  L.roadStep = function (map, vehicle, destination) {
+    const tileRoad = (tx, ty) => tx > 0 && ty > 0 && tx < map.w - 1 && ty < map.h - 1 && G.world.tileGround(map, tx, ty) === GT.STONE && G.world.walkable(map, tx, ty);
+    const startX = Math.floor(vehicle.x / 16), startY = Math.floor(vehicle.y / 16);
+    const endX = Math.floor(destination.x / 16), endY = Math.floor(destination.y / 16);
+    if (map.id !== 'city' || !tileRoad(endX, endY)) return L.patrolStep(map, vehicle, destination);
+    const start = startY * map.w + startX, end = endY * map.w + endX;
+    const queue = [start], parents = new Map([[start, -1]]);
+    let found = -1;
+    for (let head = 0; head < queue.length && head < 4000; head++) {
+      const current = queue[head], tx = current % map.w, ty = Math.floor(current / map.w);
+      if (current === end) { found = current; break; }
+      for (const [offsetX, offsetY] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nextX = tx + offsetX, nextY = ty + offsetY, next = nextY * map.w + nextX;
+        if (!parents.has(next) && tileRoad(nextX, nextY)) { parents.set(next, current); queue.push(next); }
+      }
+    }
+    if (found < 0) return { x: vehicle.x, y: vehicle.y };
+    while (parents.get(found) !== start && parents.get(found) !== -1) found = parents.get(found);
+    return point(found % map.w, Math.floor(found / map.w));
   };
   L.drive = function (dt) {
     const st = G.state, car = st.vehicle;
     if (!car) return;
+    car.attackCd = Math.max(0, (car.attackCd || 0) - dt);
+    if (car.taxi && st.vehicleSeat !== 'driver') { L.taxiDrive(dt, car); st.player.x = car.x; st.player.y = car.y; G.world.reveal(st.map, car.x / 16, car.y / 16, 14); return; }
+    if (st.vehicleSeat && st.vehicleSeat !== 'driver') { car.speed = 0; st.player.x = car.x; st.player.y = car.y; return; }
     const axis = G.input.axis();
     const max = car.type === 'boat' ? 115 : car.type === 'truck' ? 130 : 170;
     const thrust = -axis.y;
@@ -7007,14 +7273,21 @@ G.life = {};
   L.traffic = function (dt) {
     const st = G.state;
     (st.map.vehicles || []).forEach((car) => {
-      if (!car.ai || car === st.vehicle) return;
+      if (car === st.vehicle && car.taxi) return;
+      L.syncSeats(car);
+      if (!car.ai || !car.driver || car.driver.kind === 'player' || car.driver.alert || car.fuel <= 0 || car.condition <= 0) { if (car !== st.vehicle) car.speed = 0; return; }
       const tx = Math.floor(car.x / 16), ty = Math.floor(car.y / 16);
-      const red = Math.floor(G.render.time / 7) % 2 === 0 && tx % 16 > 13;
+      const red = st.map.id === 'city' && Math.floor(G.render.time / 7) % 2 === 0 && tx % 16 > 13;
       const ahead = (st.map.vehicles || []).some((other) => other !== car && Math.abs(other.y - car.y) < 18 && other.x > car.x && other.x - car.x < 38);
-      car.speed = red || ahead || distance(car, st.player) < 28 ? 0 : 42;
-      car.x += car.speed * dt;
-      if (car.x > 80 * 16) car.x = 4 * 16;
-      if (!G.world.walkable(st.map, Math.floor(car.x / 16), ty)) car.speed = 0;
+      car.speed = red || ahead || car !== st.vehicle && distance(car, st.player) < 28 ? 0 : 42;
+      const nextX = car.x + car.speed * dt;
+      const blocked = car.speed > 0 && (!G.world.walkable(st.map, Math.floor(nextX / 16), ty) || (st.map.vehicles || []).some((other) => other !== car && Math.abs(other.y - car.y) < 18 && Math.abs(other.x - nextX) < 20));
+      if (blocked) car.speed = 0;
+      else {
+        car.x = nextX;
+        if (car.x > 80 * 16) car.x = 4 * 16;
+      }
+      if (car === st.vehicle) { st.player.x = car.x; st.player.y = car.y; }
     });
   };
   L.work = function () {
@@ -7125,6 +7398,7 @@ G.life = {};
   };
   const oldPrimary = G.sys.primaryAction;
   G.sys.primaryAction = function () {
+    if (G.state.vehicle && !G.ui.isModalOpen() && !G.state.fade && !G.state.passOuting) { L.vehicleAttack(); return; }
     if (G.state.swimming || G.state.vehicle || G.state.fade > 0 || G.state.passOuting) return;
     oldPrimary();
   };
@@ -7146,6 +7420,10 @@ G.life = {};
   G.ui.onKey = function (event) {
     const st = G.state;
     if (st.started && !G.ui.isModalOpen() && !st.fade && !st.passOuting && !event.repeat) {
+      if (event.code === 'KeyQ' && st.vehicle) { L.switchSeat(); return; }
+      if (event.code === 'KeyO' && st.vehicle) { st.vehicle.view = st.vehicle.view === 'interior' ? 'external' : 'interior'; G.render.snapCamera(); G.ui.toast(st.vehicle.view === 'interior' ? '已切换车内视角' : '已切回外部视角'); return; }
+      if (event.code === 'KeyN' && st.vehicle) { L.chooseTaxiDestination(); return; }
+      if (event.code === 'Space' && st.vehicle) { L.vehicleAttack(); return; }
       if (event.code === 'KeyX') { L.offense('theft'); return; }
       if (event.code === 'KeyV') { L.offense('damage'); return; }
       if (event.code === 'KeyT') { L.work(); return; }
@@ -7181,7 +7459,7 @@ G.life = {};
   const oldShop = G.ui.openShop;
   G.ui.openShop = function () { if (G.state.law.heat >= 2 || G.state.law.reputation < -45) { this.toast('店主请你先修复声望、消除通缉'); return; } oldShop.call(this); };
   const oldHelp = G.ui.showHelp;
-  G.ui.showHelp = function () { oldHelp.call(this); const text = document.createElement('p'); text.textContent = '开放生活：E上下车，W/S加速倒车，A/D转向；X偷窃、V砸店、T工作、H自首、U维修。岸边自动游泳，深水注意氧气；M快速旅行仅解锁到访地图。'; this.modalBody.appendChild(text); };
+  G.ui.showHelp = function () { oldHelp.call(this); const text = document.createElement('p'); text.textContent = '开放生活：E上下车；驾驶位 W/S 加速倒车、A/D 转向；Q 换座，O 切换车内/车外视角，车内空格攻击司机或乘客；出租车乘客按 N 选目的地。X 偷窃、V 砸店、T 工作、H 自首、U 维修。岸边自动游泳，深水注意氧气；M 快速旅行仅解锁到访地图。'; this.modalBody.appendChild(text); };
   const oldArt = G.art.build;
   G.art.build = function () {
     oldArt();
@@ -7195,9 +7473,38 @@ G.life = {};
     create('palm', 32, 48, (ctx) => { G.art.rect(ctx, 14, 15, 5, 33, '#b98b56'); for (let index = 0; index < 5; index++) G.art.rect(ctx, 1 + index * 3, 5 + index * 3, 30 - index * 4, 4, '#459a6c'); });
     create('reef', 16, 16, (ctx) => { G.art.rect(ctx, 1, 5, 14, 10, '#72899e'); G.art.rect(ctx, 4, 2, 6, 9, '#9bb4bd'); });
     create('wreck', 48, 32, (ctx) => { G.art.rect(ctx, 3, 14, 42, 13, '#856a52'); G.art.rect(ctx, 13, 7, 6, 23, '#a38b68'); G.art.rect(ctx, 9, 18, 29, 2, '#3c596c'); G.art.rect(ctx, 30, 10, 12, 7, '#b7a36c'); });
-    create('carLife', 32, 20, (ctx) => { G.art.rect(ctx, 3, 0, 7, 3, '#242735'); G.art.rect(ctx, 22, 0, 7, 3, '#242735'); G.art.rect(ctx, 3, 17, 7, 3, '#242735'); G.art.rect(ctx, 22, 17, 7, 3, '#242735'); G.art.rect(ctx, 1, 3, 30, 14, '#da7664'); G.art.rect(ctx, 10, 4, 12, 12, '#91c6d4'); G.art.rect(ctx, 14, 4, 4, 12, '#b84d55'); G.art.rect(ctx, 28, 4, 3, 3, '#ffeaaf'); });
-    create('truckLife', 40, 22, (ctx) => { G.art.rect(ctx, 0, 2, 25, 18, '#9aaf97'); G.art.rect(ctx, 26, 3, 13, 16, '#cba85c'); G.art.rect(ctx, 29, 5, 5, 12, '#8fc8d1'); G.art.rect(ctx, 4, 0, 6, 3, '#242735'); G.art.rect(ctx, 29, 19, 7, 3, '#242735'); });
-    create('boatLife', 36, 20, (ctx) => { G.art.rect(ctx, 2, 5, 28, 10, '#e8dcb1'); G.art.rect(ctx, 7, 2, 20, 16, '#dcb77b'); G.art.rect(ctx, 14, 5, 10, 10, '#537f9f'); G.art.rect(ctx, 30, 7, 5, 6, '#e8dcb1'); });
+    create('carLife', 38, 26, (ctx) => {
+      G.art.rect(ctx, 5, 0, 7, 4, '#282634'); G.art.rect(ctx, 26, 0, 7, 4, '#282634');
+      G.art.rect(ctx, 5, 22, 7, 4, '#282634'); G.art.rect(ctx, 26, 22, 7, 4, '#282634');
+      G.art.rect(ctx, 2, 4, 34, 18, '#bd4f55'); G.art.rect(ctx, 4, 3, 30, 3, '#e27b63');
+      G.art.rect(ctx, 9, 6, 20, 12, '#6f9eac'); G.art.rect(ctx, 10, 7, 8, 10, '#b8d8d5'); G.art.rect(ctx, 20, 7, 8, 10, '#86b5c1');
+      G.art.rect(ctx, 18, 6, 2, 12, '#4b5668'); G.art.rect(ctx, 4, 18, 30, 3, '#8d3948');
+      G.art.rect(ctx, 0, 6, 3, 4, '#ed665b'); G.art.rect(ctx, 0, 16, 3, 4, '#ed665b');
+      G.art.rect(ctx, 35, 6, 3, 4, '#fff1b9'); G.art.rect(ctx, 35, 16, 3, 4, '#fff1b9');
+      G.art.rect(ctx, 5, 7, 3, 11, '#70a6b6'); G.art.rect(ctx, 29, 6, 3, 13, '#bfe8eb');
+      G.art.rect(ctx, 17, 8, 4, 9, '#d97066'); G.art.rect(ctx, 22, 4, 3, 1, '#ffe3a0');
+      G.art.rect(ctx, 33, 11, 3, 3, '#f2b957');
+    });
+    create('truckLife', 46, 28, (ctx) => {
+      G.art.rect(ctx, 3, 2, 7, 4, '#282634'); G.art.rect(ctx, 31, 2, 7, 4, '#282634');
+      G.art.rect(ctx, 3, 22, 7, 4, '#282634'); G.art.rect(ctx, 31, 22, 7, 4, '#282634');
+      G.art.rect(ctx, 1, 5, 27, 18, '#769b76'); G.art.rect(ctx, 3, 7, 23, 5, '#b6cfbd'); G.art.rect(ctx, 3, 14, 23, 7, '#638765');
+      G.art.rect(ctx, 27, 4, 17, 19, '#d18e4d'); G.art.rect(ctx, 29, 6, 12, 8, '#79a8b5'); G.art.rect(ctx, 28, 15, 14, 5, '#b7783e');
+      G.art.rect(ctx, 0, 9, 3, 5, '#ffe3a0'); G.art.rect(ctx, 43, 9, 3, 5, '#ffe3a0');
+      G.art.rect(ctx, 7, 18, 17, 2, '#4c654d'); G.art.rect(ctx, 29, 20, 13, 2, '#9b5b36');
+      G.art.rect(ctx, 3, 7, 2, 14, '#3a5649'); G.art.rect(ctx, 7, 7, 2, 14, '#3a5649');
+      G.art.rect(ctx, 43, 5, 3, 4, '#fff1b9'); G.art.rect(ctx, 43, 19, 3, 4, '#fff1b9');
+      G.art.rect(ctx, 0, 6, 2, 4, '#ed665b'); G.art.rect(ctx, 0, 18, 2, 4, '#ed665b');
+    });
+    create('boatLife', 42, 26, (ctx) => {
+      G.art.rect(ctx, 3, 7, 30, 13, '#7f4a42'); G.art.rect(ctx, 6, 4, 24, 15, '#e4c98e');
+      G.art.rect(ctx, 10, 6, 16, 8, '#537f9f'); G.art.rect(ctx, 12, 7, 12, 5, '#aed4d3');
+      G.art.rect(ctx, 30, 8, 9, 9, '#c08a52'); G.art.rect(ctx, 32, 6, 6, 3, '#d6a267');
+      G.art.rect(ctx, 0, 10, 5, 5, '#ffe3a0'); G.art.rect(ctx, 37, 10, 5, 5, '#ffe3a0');
+      G.art.rect(ctx, 8, 18, 22, 3, '#5c3840'); G.art.rect(ctx, 14, 2, 2, 5, '#5c3840');
+      G.art.rect(ctx, 36, 8, 3, 10, '#f6e1af'); G.art.rect(ctx, 39, 10, 3, 6, '#f6e1af');
+      G.art.rect(ctx, 0, 10, 3, 6, '#363d50'); G.art.rect(ctx, 17, 5, 5, 3, '#efe4bf');
+    });
     create('swimLife', 20, 14, (ctx) => { G.art.rect(ctx, 6, 0, 8, 4, '#704e42'); G.art.rect(ctx, 6, 4, 8, 6, '#f0bd8d'); G.art.rect(ctx, 1, 10, 18, 3, '#8ccfe4'); G.art.rect(ctx, 7, 7, 2, 1, '#463d4c'); G.art.rect(ctx, 12, 7, 2, 1, '#463d4c'); });
   };
   const oldObjectSprite = G.render.objSprite;
@@ -7226,7 +7533,37 @@ G.life = {};
     }
     const key = entity.type === 'boat' ? 'boatLife' : entity.type === 'truck' ? 'truckLife' : 'carLife';
     const image = G.art.s[key];
-    ctx.save(); ctx.translate(entity.x, entity.y - 5); ctx.rotate(entity.angle); ctx.drawImage(image, -image.width / 2, -image.height / 2); ctx.restore();
+    ctx.save();
+    ctx.translate(Math.round(entity.x), Math.round(entity.y - 5)); ctx.rotate(entity.angle || 0);
+    ctx.globalAlpha = 0.28; ctx.fillStyle = '#11101a'; ctx.beginPath(); ctx.ellipse(0, image.height * 0.42, image.width * 0.48, 3, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.drawImage(image, -image.width / 2, -image.height / 2);
+    if (entity.taxi) { ctx.fillStyle = '#f2c14e'; ctx.fillRect(-4, -image.height / 2 + 1, 8, 3); ctx.fillStyle = '#272836'; ctx.fillRect(-2, -image.height / 2 + 2, 4, 1); }
+    L.syncSeats(entity);
+    L.drawOccupant(ctx, entity, 'driver');
+    L.drawOccupant(ctx, entity, 'passenger');
+    L.drawOccupant(ctx, entity, 'rearLeft');
+    L.drawOccupant(ctx, entity, 'rearRight');
+    ctx.restore();
+  };
+  L.drawOccupant = function (ctx, car, seat) {
+    const occupant = car.seats && car.seats[seat];
+    if (!occupant) return;
+    const positions = car.type === 'truck'
+      ? { driver: [11, -1], passenger: [4, -1], rearLeft: [-10, 0], rearRight: [-3, 0] }
+      : car.type === 'boat'
+        ? { driver: [-3, -1], passenger: [6, -1], rearLeft: [0, 0], rearRight: [0, 0] }
+        : { driver: [8, -2], passenger: [8, 3], rearLeft: [-7, -2], rearRight: [-7, 3] };
+    const pos = positions[seat]; if (!pos) return;
+    const bob = Math.sin((G.render.time + (occupant.anim || 0)) * 5) * 0.45;
+    const player = occupant.kind === 'player';
+    const skin = player ? '#f0bd8d' : '#e5b184';
+    const hair = player ? '#704e42' : seat === 'driver' ? '#31283a' : '#5b3b3d';
+    const shirt = player ? '#3f6f9f' : seat === 'driver' ? '#d47b51' : '#6c8f72';
+    ctx.fillStyle = '#1f1c28'; ctx.fillRect(pos[0] - 3, pos[1] + 1 + bob, 6, 5);
+    ctx.fillStyle = shirt; ctx.fillRect(pos[0] - 3, pos[1] - 1 + bob, 6, 4);
+    ctx.fillStyle = skin; ctx.fillRect(pos[0] - 2, pos[1] - 5 + bob, 4, 4);
+    ctx.fillStyle = hair; ctx.fillRect(pos[0] - 2, pos[1] - 6 + bob, 4, 2);
+    if (seat === 'driver') { ctx.strokeStyle = '#292c38'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(pos[0] + 4, pos[1] + 1, 2, 0, Math.PI * 2); ctx.stroke(); ctx.fillStyle = '#f6d28a'; ctx.fillRect(pos[0] + 2, pos[1] - 1 + bob, 2, 1); ctx.fillRect(pos[0] + 2, pos[1] + 2 + bob, 2, 1); }
   };
   const oldTerrain = G.render.drawTerrain;
   G.render.drawTerrain = function (ctx, map, camX, camY) {
@@ -7259,7 +7596,11 @@ G.life = {};
     ctx.fillText((L.registry[st.map.id] || { name: st.map.dungeon ? '裂谷' : '农舍' }).name + '  ' + '★'.repeat(stars) + '☆'.repeat(5 - stars), 8, 44);
     ctx.fillStyle = '#c3d5d9'; ctx.font = '8px sans-serif'; ctx.fillText('声望 ' + Math.round(st.law.reputation) + ' · 存款 ' + st.bank + ' · T工作 / M地图', 8, 55);
     if (st.swimming) ctx.fillText('游泳 · 氧气 ' + Math.ceil(st.oxygen) + '% · E搜索漂浮物', 8, 66);
-    else if (st.vehicle) ctx.fillText('油量 ' + Math.ceil(st.vehicle.fuel) + '% · 车况 ' + Math.ceil(st.vehicle.condition) + '% · E下车', 8, 66);
+    else if (st.vehicle) {
+      ctx.fillText('油量 ' + Math.ceil(st.vehicle.fuel) + '% · 车况 ' + Math.ceil(st.vehicle.condition) + '% · ' + (st.vehicle.view === 'interior' ? 'O车外' : 'O车内') + ' · E下车', 8, 66);
+      const icon = G.art.s[st.vehicle.type === 'boat' ? 'boatLife' : st.vehicle.type === 'truck' ? 'truckLife' : 'carLife'];
+      ctx.drawImage(icon, 168, 56, 20, 14);
+    }
     else if (st.work) ctx.fillText('工作点 (' + Math.floor(st.work.target.x / 16) + ',' + Math.floor(st.work.target.y / 16) + ') · 剩余 ' + Math.ceil(st.work.left) + '秒', 8, 66);
   };
 })(G.life);

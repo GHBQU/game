@@ -397,7 +397,8 @@ body { display: flex; align-items: center; justify-content: center; }
 #stage { touch-action: none; overscroll-behavior: none; }
 #stage button, #stage a { touch-action: manipulation; -webkit-touch-callout: none; }
 #touchToggle { position: absolute; z-index: 35; left: 50%; top: max(4px, env(safe-area-inset-top)); transform: translateX(-50%); min-height: 36px; font-size: 12px; opacity: .85; }
-#touchControls { position: absolute; inset: 0; z-index: 6; pointer-events: none; padding-bottom: env(safe-area-inset-bottom); }
+#touchControls { position: absolute; inset: 0; z-index: 6; pointer-events: none; padding-bottom: env(safe-area-inset-bottom); contain: layout paint style; isolation: isolate; transform: translateZ(0); }
+#touchKnob { will-change: transform; }
 #touchControls button, #touchStick { pointer-events: auto; touch-action: none; -webkit-touch-callout: none; }
 #touchControls button { min-width: 44px; min-height: 44px; font-size: 13px; border-radius: 10px; padding: 4px 7px; background: rgba(47,36,62,.82); color: #fff0cd; border: 2px solid #9f8c70; }
 #touchControls button.held, #touchStick.held { background: rgba(135,107,58,.9); border-color: #ffe09a; }
@@ -661,7 +662,7 @@ G.input = {
   keys: {},
   pressed: {},
   mouse: { x: 0, y: 0, wx: 0, wy: 0, down: false, clicked: false, rclicked: false, wheel: 0 },
-  touch: { active: false, dx: 0, dy: 0, using: false },
+  touch: { active: false, dx: 0, dy: 0, using: false, driving: null, blocked: null, blockedCandidate: null, blockedFrames: 0, dom: null, knobTransform: '' },
   init(canvas) {
     window.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Tab'].includes(e.code)) e.preventDefault();
@@ -690,31 +691,43 @@ G.input = {
     const touch = this.touch;
     touch.dx = 0; touch.dy = 0; touch.using = false;
     touch.keys = {};
-    if (touch.pointers) touch.pointers.clear();
+    if (touch.pointers) {
+      const held = [...touch.pointers]; touch.pointers.clear();
+      held.forEach(([pointerId, entry]) => { if (entry.button.hasPointerCapture && entry.button.hasPointerCapture(pointerId)) entry.button.releasePointerCapture(pointerId); });
+    }
     if (touch.taps) touch.taps.clear();
     touch.stickId = null;
     if (touch.controls) touch.controls.querySelectorAll('.held').forEach((button) => button.classList.remove('held'));
-    if (touch.knob) touch.knob.style.transform = '';
+    if (touch.knob && touch.knobTransform) { touch.knob.style.transform = ''; touch.knobTransform = ''; }
     this.pressed = {};
     this.mouse.down = false; this.mouse.clicked = false; this.mouse.rclicked = false;
   },
   touchBlocked() {
     const st = G.state;
-    return !st || !st.started || G.ui.isModalOpen() || st.paused || st.fade > 0 || st.passOuting;
+    return !!(!st || !st.started || G.ui.isModalOpen() || st.paused || st.fade > 0 || st.passOuting);
   },
   syncTouch() {
     const touch = this.touch;
     if (!touch.controls) return;
     const driving = !!(G.life && G.state && G.state.vehicle);
-    const blocked = this.touchBlocked();
+    const stateRef = G.state;
+    const hardBlocked = !stateRef || !stateRef.started || G.ui.isModalOpen() || stateRef.paused;
+    const blockedCandidate = !!(hardBlocked || stateRef && stateRef.passOuting || Number(stateRef && stateRef.fade) > 0);
+    if (blockedCandidate === touch.blockedCandidate) touch.blockedFrames += 1;
+    else { touch.blockedCandidate = blockedCandidate; touch.blockedFrames = 1; }
+    if (touch.blocked === null || hardBlocked || touch.blockedFrames >= 2) touch.blocked = blockedCandidate;
+    const blocked = !!touch.blocked;
     const active = touch.pointers.size || touch.taps.size || touch.using || Object.keys(touch.keys).length;
     if (active && (blocked || !touch.enabled || driving !== touch.driving)) this.resetTouch();
     touch.driving = driving;
-    touch.controls.classList.toggle('hidden', !touch.enabled || blocked);
-    touch.toggle.classList.toggle('hidden', !!(G.ui.modal || G.ui.dialogue || G.ui.deathVisible || G.ui.endingVisible));
-    touch.stick.classList.toggle('hidden', driving);
-    touch.drive.classList.toggle('hidden', !driving);
-    touch.interact.textContent = driving ? '下车/下船 E' : '交互 E';
+    const state = { controlsHidden: !touch.enabled || blocked, toggleHidden: !!(G.ui.modal || G.ui.dialogue || G.ui.deathVisible || G.ui.endingVisible), stickHidden: driving, driveHidden: !driving, interactText: driving ? '下车/下船 E' : '交互 E' };
+    if (!touch.dom) touch.dom = {};
+    const applyHidden = (element, key, hidden) => { if (touch.dom[key] === hidden) return; element.classList.toggle('hidden', hidden); touch.dom[key] = hidden; };
+    applyHidden(touch.controls, 'controlsHidden', state.controlsHidden);
+    applyHidden(touch.toggle, 'toggleHidden', state.toggleHidden);
+    applyHidden(touch.stick, 'stickHidden', state.stickHidden);
+    applyHidden(touch.drive, 'driveHidden', state.driveHidden);
+    if (touch.dom.interactText !== state.interactText) { touch.interact.textContent = state.interactText; touch.dom.interactText = state.interactText; }
   },
   initTouch(canvas) {
     const touch = this.touch;
@@ -749,7 +762,8 @@ G.input = {
       if (length < .15) { axisX = 0; axisY = 0; }
       else if (length > 1) { axisX /= length; axisY /= length; }
       touch.dx = axisX; touch.dy = axisY; touch.using = true;
-      touch.knob.style.transform = 'translate(' + axisX * radius + 'px,' + axisY * radius + 'px)';
+      const transform = 'translate(' + axisX * radius + 'px,' + axisY * radius + 'px)';
+      if (transform !== touch.knobTransform) { touch.knob.style.transform = transform; touch.knobTransform = transform; }
     };
     touch.controls.addEventListener('pointerdown', (event) => {
       const button = event.target.closest('[data-touch-key], #touchStick');
@@ -761,12 +775,12 @@ G.input = {
         if (touch.stickId != null) return;
         touch.stickId = event.pointerId;
         touch.pointers.set(event.pointerId, { button });
-        button.classList.add('held');
+        if (!button.classList.contains('held')) button.classList.add('held');
         moveStick(event);
       } else {
         const code = button.dataset.touchKey;
         touch.pointers.set(event.pointerId, { button, code });
-        button.classList.add('held');
+        if (!button.classList.contains('held')) button.classList.add('held');
         if (!touch.keys[code]) {
           touch.keys[code] = true;
           this.pressed[code] = true;
@@ -788,7 +802,7 @@ G.input = {
       if (held.code && ![...touch.pointers.values()].some((entry) => entry.code === held.code)) delete touch.keys[held.code];
       if (event.pointerId === touch.stickId) {
         touch.stickId = null; touch.dx = 0; touch.dy = 0; touch.using = false;
-        touch.knob.style.transform = '';
+        if (touch.knobTransform) { touch.knob.style.transform = ''; touch.knobTransform = ''; }
       }
     };
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => touch.controls.addEventListener(type, release));
@@ -818,7 +832,7 @@ G.input = {
     stage.addEventListener('gesturestart', (event) => event.preventDefault());
     document.addEventListener('visibilitychange', () => { if (document.hidden) { this.keys = {}; this.resetTouch(); } });
     window.addEventListener('orientationchange', () => { this.resetTouch(); G.ui.layout(); });
-    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { this.resetTouch(); G.ui.layout(); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { if (G.ui.layout()) this.resetTouch(); });
     ['openPanel', 'openTextPanel', 'openDialogue', 'confirmSleep', 'deathScreen', 'showEnding', 'showTitleIfNeeded'].forEach((name) => {
       const original = G.ui[name];
       G.ui[name] = function (...args) {
@@ -5727,14 +5741,19 @@ G.ui.layout = function () {
   const touchMode = G.input.touch.enabled;
   const reserve = touchMode ? parseFloat(getComputedStyle(wrap).getPropertyValue('--touch-height')) + (parseFloat(getComputedStyle(G.input.touch.controls).paddingBottom) || 0) : 0;
   const scale = Math.min(vw / G.W, Math.max(80, vh - reserve) / G.H);
-  canvas.style.width = Math.floor(G.W * scale) + 'px';
-  canvas.style.height = Math.floor(G.H * scale) + 'px';
-  wrap.style.width = touchMode ? vw + 'px' : canvas.style.width;
-  wrap.style.height = touchMode ? vh + 'px' : canvas.style.height;
+  const canvasWidth = Math.floor(G.W * scale) + 'px', canvasHeight = Math.floor(G.H * scale) + 'px';
+  const wrapWidth = touchMode ? vw + 'px' : canvasWidth, wrapHeight = touchMode ? vh + 'px' : canvasHeight;
+  let changed = false;
+  const setSize = (element, width, height) => {
+    if (element.style.width !== width) { element.style.width = width; changed = true; }
+    if (element.style.height !== height) { element.style.height = height; changed = true; }
+  };
+  setSize(canvas, canvasWidth, canvasHeight);
+  setSize(wrap, wrapWidth, wrapHeight);
   // UI 以 480×270 的逻辑尺寸缩放
   const ui = this.el || document.getElementById('ui');
-  ui.style.width = wrap.style.width;
-  ui.style.height = wrap.style.height;
+  setSize(ui, wrapWidth, wrapHeight);
+  return changed;
 };
 
 /* ---------------- 标题 ---------------- */
