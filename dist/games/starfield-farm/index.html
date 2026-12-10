@@ -471,7 +471,8 @@ body { display: flex; align-items: center; justify-content: center; }
       </div>
       <div id="touchActions">
         <button data-touch-key="KeyE" id="touchInteract" class="primaryTouch">交互 / 拾取</button>
-        <button data-touch-key="KeyY" class="primaryTouch">招手打车</button>
+        <button data-touch-key="KeyY" id="touchHail" class="primaryTouch">招手打车</button>
+        <button data-touch-key="KeyN" id="touchTaxiDestination" class="primaryTouch hidden">选目的地</button>
         <button data-touch-key="Space" class="primaryTouch">工具/攻击</button>
         <button data-touch-key="KeyM">地图 M</button>
         <button data-touch-key="ShiftLeft">奔跑</button>
@@ -494,7 +495,6 @@ body { display: flex; align-items: center; justify-content: center; }
         <button data-touch-key="KeyU">维修 U</button>
         <button data-touch-key="KeyQ">换座 Q</button>
         <button data-touch-key="KeyO">车内/车外 O</button>
-        <button data-touch-key="KeyN">目的地 N</button>
         <button data-touch-key="KeyG">威胁抢车</button>
         <button data-touch-key="KeyL">自动视角</button>
       </div>
@@ -734,6 +734,7 @@ G.input = {
     const active = touch.pointers.size || touch.taps.size || touch.using || Object.keys(touch.keys).length;
     if (active && (blocked || !touch.enabled || driving !== touch.driving)) this.resetTouch();
     touch.driving = driving;
+    const taxiPassenger = !!(driving && stateRef.vehicle.taxi && stateRef.vehicleSeat !== 'driver');
     const state = {
       controlsHidden: !touch.enabled || blocked,
       toggleHidden: !!(G.ui.modal || G.ui.dialogue || G.ui.deathVisible || G.ui.endingVisible),
@@ -742,6 +743,9 @@ G.input = {
       viewHidden: !driving,
       viewText: driving && stateRef.vehicle.view === 'interior' ? '车外视角' : '车内视角',
       interactText: driving ? '下车 / 下船' : stateRef && stateRef.resting ? '起身' : '交互 / 拾取',
+      taxiDestinationHidden: !taxiPassenger,
+      hailHidden: taxiPassenger,
+      taxiDestinationText: taxiPassenger && stateRef.vehicle.taxiArrived ? '已到达·再选' : taxiPassenger && stateRef.vehicle.destination ? '更改目的地' : '选目的地',
     };
     if (!touch.dom) touch.dom = {};
     const applyHidden = (element, key, hidden) => {
@@ -754,8 +758,11 @@ G.input = {
     applyHidden(touch.stick, 'stickHidden', state.stickHidden);
     applyHidden(touch.drive, 'driveHidden', state.driveHidden);
     applyHidden(touch.view, 'viewHidden', state.viewHidden);
+    applyHidden(touch.taxiDestination, 'taxiDestinationHidden', state.taxiDestinationHidden);
+    applyHidden(touch.hail, 'hailHidden', state.hailHidden);
     if (touch.dom.viewText !== state.viewText) { touch.view.textContent = state.viewText; touch.dom.viewText = state.viewText; }
     if (touch.dom.interactText !== state.interactText) { touch.interact.textContent = state.interactText; touch.dom.interactText = state.interactText; }
+    if (touch.dom.taxiDestinationText !== state.taxiDestinationText) { touch.taxiDestination.textContent = state.taxiDestinationText; touch.dom.taxiDestinationText = state.taxiDestinationText; }
   },
   initTouch(canvas) {
     const touch = this.touch;
@@ -767,6 +774,8 @@ G.input = {
     touch.drive = document.getElementById('touchDrive');
     touch.interact = document.getElementById('touchInteract');
     touch.view = document.getElementById('touchVehicleView');
+    touch.taxiDestination = document.getElementById('touchTaxiDestination');
+    touch.hail = document.getElementById('touchHail');
     touch.pointers = new Map(); touch.taps = new Map(); touch.keys = {};
     touch.controls.querySelectorAll('[data-touch-key]').forEach((button) => { button.textContent = button.textContent.replace(/\s+[A-Z↑↓←→]$/, ''); });
     touch.enabled = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
@@ -2938,7 +2947,8 @@ G.world.genDungeon = function (seed, floor) {
 };
 
 /* ---------------- 农舍内部 ---------------- */
-G.world.genInterior = function (level) {
+G.world.genInterior = function (level, building) {
+  if (building) return G.world.genBuildingInterior(building);
   const w = 30, h = 17;
   const map = G.world.newMap(w, h, 'home');
   map.interior = true;
@@ -2963,6 +2973,102 @@ G.world.genInterior = function (level) {
   G.world.addObj(map, 'door', 15, 15, { exit: true, to: 'over' });
   map.spawn = { x: 15 * 16 + 8, y: 14 * 16 + 8 };
   map.level = level;
+  return map;
+};
+
+G.world.DEFS.interiorFixture = { w: 16, h: 24, sw: 1, sh: 1, solid: true, interact: true, name: '室内陈设' };
+G.world.genBuildingInterior = function (building) {
+  const map = G.world.newMap(30, 20, building.id), GT = G.world.GT;
+  map.interior = true;
+  map.building = Object.assign({}, building);
+  map.noMonsters = true; map.noFarm = true;
+  map.spawn = { x: 15 * 16 + 8, y: 17 * 16 + 6 };
+  const service = building.service || 'residence', label = building.label || '住宅';
+  for (let ty = 0; ty < map.h; ty++) for (let tx = 0; tx < map.w; tx++) {
+    const border = tx < 2 || ty < 2 || tx >= 28 || ty >= 18;
+    map.ground[ty * map.w + tx] = border ? GT.WALL : ['hospital', 'bank', 'police'].includes(service) ? GT.STONE : GT.WOOD;
+    map.solid[ty * map.w + tx] = border ? 1 : 0;
+  }
+  const add = (type, tx, ty, extra = {}) => G.world.addObj(map, type, tx, ty, extra);
+  const fixture = (kind, tx, ty, name, extra = {}) => add('interiorFixture', tx, ty, Object.assign({ kind, label: name }, extra));
+  const wall = (tx, start, end, gap) => {
+    for (let ty = start; ty <= end; ty++) if (!gap.includes(ty)) {
+      map.ground[ty * map.w + tx] = GT.WALL; map.solid[ty * map.w + tx] = 1;
+    }
+  };
+  const chairs = (positions) => positions.forEach(([tx, ty]) => fixture('chair', tx, ty, '座椅 · 歇脚'));
+  const shelves = (positions, name, kind = 'shelf') => positions.forEach(([tx, ty]) => fixture(kind, tx, ty, name));
+  const staff = (tx, ty, role, text) => fixture('staff', tx, ty, role, { service, text });
+  add('door', 15, 18, { exit: true, label: '出口 · ' + label });
+  add('rug', 15, 16);
+  [4, 15, 25].forEach((tx) => add('torch', tx, 2));
+  [5, 24].forEach((tx) => fixture('window', tx, 3, '窗 · ' + label));
+  add('pot', 3, 16); add('pot', 26, 16);
+  fixture('sign', 18, 16, label + '导览', { text: '从南侧门离开；靠近人物、柜台或家具使用交互键。' });
+  switch (service) {
+    case 'shop':
+      wall(22, 4, 14, [10, 11]);
+      [[5, 5], [8, 5], [5, 8], [8, 8], [12, 5], [15, 5], [12, 8], [15, 8]].forEach(([tx, ty]) => fixture('shelf', tx, ty, '商品货架 · 浏览百货', { service }));
+      shelves([[24, 5], [26, 5]], '库存纸箱', 'crate');
+      fixture('wardrobe', 25, 9, '试衣柜', { text: '帘后挂着农装、雨披和海风衬衫。' });
+      fixture('counter', 10, 12, '收银台 · 购物', { service });
+      staff(10, 10, '百货店员', '欢迎光临，货架按种子、工具与生活用品分区，收银台可结账。');
+      break;
+    case 'bank':
+      wall(21, 3, 13, [10, 11]);
+      [6, 10, 14].forEach((tx) => fixture('counter', tx, 8, '银行柜台 · 存取款', { service }));
+      chairs([[5, 12], [8, 12], [11, 12], [5, 14], [8, 14], [11, 14]]);
+      shelves([[24, 5], [26, 5], [24, 8], [26, 8]], '金库保险柜 · 无权开启', 'safe');
+      staff(10, 6, '银行柜员', '存款独立保管，不计入死亡损失与罚款。请到柜台存取。');
+      break;
+    case 'hospital':
+      wall(12, 3, 14, [8, 9, 14]); wall(21, 3, 13, [10, 11]);
+      chairs([[4, 7], [7, 7], [4, 10], [7, 10]]);
+      [[15, 5], [18, 10], [24, 6]].forEach(([tx, ty]) => fixture('medicalBed', tx, ty, '诊疗床 · 治疗', { service }));
+      fixture('counter', 7, 13, '挂号台 · 治疗', { service });
+      fixture('medicine', 25, 11, '药柜 · 购买药膏', { action: 'medicine' });
+      staff(9, 5, '值班护士', '先挂号再诊疗；药房提供旅行用药膏，病床仅供诊疗使用。');
+      break;
+    case 'police':
+      wall(20, 3, 14, [11, 12]);
+      [[6, 6], [12, 6], [6, 10], [12, 10]].forEach(([tx, ty]) => fixture('desk', tx, ty, '警务办公桌 · 查询通缉', { service }));
+      shelves([[4, 3], [8, 3], [12, 3]], '案件档案 · 档案保密', 'wardrobe');
+      for (let tx = 22; tx <= 26; tx++) fixture('bars', tx, 8, '羁押栏 · 禁止开启');
+      fixture('chair', 24, 5, '留置室座椅');
+      staff(15, 12, '值班警员', '可查询通缉、主动自首，或参加社区服务；档案与羁押区禁止翻动。');
+      break;
+    case 'bar':
+      shelves([[5, 3], [8, 3], [11, 3], [14, 3]], '酒架 · 陈年果酿', 'bottles');
+      [5, 7, 9, 11, 13].forEach((tx) => fixture('counter', tx, 7, '吧台 · 买酒 / 休息', { service }));
+      chairs([[5, 9], [8, 9], [11, 9]]);
+      [[20, 6], [24, 11], [7, 13]].forEach(([tx, ty]) => { add('table', tx, ty); chairs([[tx - 2, ty], [tx + 2, ty]]); });
+      staff(9, 5, '调酒师', '来杯果酿吗？吧台可买酒休息，但这里不能免费消除通缉。');
+      break;
+    case 'blackmarket':
+      wall(10, 3, 12, [7, 8]); wall(21, 6, 14, [10, 11]);
+      shelves([[4, 5], [7, 5], [4, 10], [24, 7], [26, 11]], '封条货箱 · 禁止翻动', 'crate');
+      shelves([[14, 4], [17, 4], [24, 4]], '暗巷货架 · 来历不明', 'shelf');
+      fixture('counter', 16, 10, '隐蔽交易台', { service });
+      staff(16, 8, '蒙面商人', '货物不问来路。灰色快递一天一单；买违禁包裹也会增加通缉。');
+      break;
+    default: {
+      const warehouse = /仓储|仓库/.test(label), seaside = /海景/.test(label), oldTown = /街屋/.test(label);
+      wall(warehouse ? 11 : 18, 3, 14, [8, 9, 14]);
+      if (warehouse) {
+        shelves([[5, 5], [8, 5], [5, 9], [8, 9], [15, 4], [19, 4], [23, 4]], '仓储货架');
+        shelves([[15, 8], [19, 8], [23, 8], [24, 12]], '打包木箱', 'crate');
+        fixture('desk', 6, 13, '货运登记簿', { text: '这里记录着港湾日常进出货物。没有可拿走的贵重品。' });
+      } else {
+        add('bed', oldTown ? 5 : 23, 6); add('kitchen', oldTown ? 23 : 6, 5);
+        add('table', 10, oldTown ? 11 : 9); chairs([[8, oldTown ? 11 : 9], [13, oldTown ? 11 : 9]]);
+        add('rug', 23, 11); fixture('wardrobe', 25, 4, '衣柜 · 主人的旧衣物');
+        fixture('shelf', 21, 12, seaside ? '航海书与贝壳收藏' : oldTown ? '旧照片与手工针线' : '书架与家庭相册');
+        if (seaside) { fixture('window', 25, 9, '海景窗 · 远处的灯塔'); add('pot', 26, 13); }
+      }
+      add('chest', 4, 14, { label: '杂物柜 · 少量旧物', loot: [{ id: warehouse ? 'wood' : 'fiber', n: 1 }], opened: false });
+      staff(20, 15, warehouse ? '仓储管理员' : '住户', warehouse ? '货架之间请留出通道；角落的废木料可以拿走。' : '欢迎做客，请爱惜家具。杂物柜的旧物可带走，床与厨房也可借用。');
+    }
+  }
   return map;
 };
 
@@ -3007,7 +3113,7 @@ G.world.serialize = function (map) {
     if (o.items) out.items = o.items;
     if (o.growth !== undefined) out.growth = o.growth;
     if (o.regrow !== undefined) out.regrow = o.regrow;
-    ['npc', 'item', 'regrowDay', 'exit', 'bossChest', 'service', 'route', 'label', 'cooldown', 'stock', 'used', 'feedback'].forEach((key) => {
+    ['npc', 'item', 'regrowDay', 'exit', 'bossChest', 'service', 'route', 'label', 'cooldown', 'stock', 'used', 'feedback', 'door', 'buildingId', 'kind', 'action'].forEach((key) => {
       if (o[key] !== undefined) out[key] = o[key];
     });
     return out;
@@ -3061,7 +3167,7 @@ G.world.applySave = function (map, data) {
     if (s.text) extra.text = s.text;
     if (s.special) extra.special = true;
     if (s.items) extra.items = s.items;
-    ['growth', 'regrow', 'npc', 'item', 'regrowDay', 'exit', 'bossChest', 'service', 'route', 'label', 'cooldown', 'stock', 'used', 'feedback'].forEach((key) => {
+    ['growth', 'regrow', 'npc', 'item', 'regrowDay', 'exit', 'bossChest', 'service', 'route', 'label', 'cooldown', 'stock', 'used', 'feedback', 'door', 'buildingId', 'kind', 'action'].forEach((key) => {
       if (s[key] !== undefined) extra[key] = s[key];
     });
     G.world.addObj(map, s.t, s.tx, s.ty, extra);
@@ -3482,7 +3588,7 @@ G.ent.buildNpcs = function () {
         if (G.state.family.child) G.ent.npcs.push({ id: 'kid', x: home.x + 26, y: home.y + 30, homeX: home.x + 26, homeY: home.y + 30, dir: 'down', t: 0 });
       }
     }
-  } else {
+  } else if (!map.building) {
     if (G.state.family.married) G.ent.npcs.push({ id: 'leah', x: 8 * 16, y: 10 * 16, homeX: 8 * 16, homeY: 10 * 16, dir: 'down', t: 0 });
     if (G.state.family.child) G.ent.npcs.push({ id: 'kid', x: 14 * 16, y: 11 * 16, homeX: 14 * 16, homeY: 11 * 16, dir: 'down', t: 0 });
   }
@@ -3615,7 +3721,7 @@ G.sys.makeState = function () {
   return {
     started: false,
     seed: 0,
-    map: null, maps: {}, dungeons: {}, homeMap: null,
+    map: null, maps: {}, dungeons: {}, homeMap: null, interiors: {}, interiorReturn: null,
     visited: { over: true }, positions: {}, bank: 0,
     law: { heat: 0, quiet: 0, reputation: 0, stolen: 0, arrest: 0, incident: '', reports: [] },
     oxygen: 100, swimming: false, lastShore: null, vehicle: null, vehicleSeat: null, work: null,
@@ -4320,7 +4426,7 @@ G.sys.upgradeHouse = function () {
   G.sys.remove('wood', cost.wood); G.sys.remove('stone', cost.stone);
   st.family.houseLevel++;
   st.homeMap = G.world.genInterior(st.family.houseLevel);
-  if (st.map.interior) { st.map = st.homeMap; st.player.x = st.map.spawn.x; st.player.y = st.map.spawn.y; G.sys.refreshLights(); G.ent.buildNpcs(); G.render.snapCamera(); }
+  if (st.map.id === 'home') { st.map = st.homeMap; st.player.x = st.map.spawn.x; st.player.y = st.map.spawn.y; G.sys.refreshLights(); G.ent.buildNpcs(); G.render.snapCamera(); }
   const home = st.maps.over.objs.find((o) => o.type === 'house');
   if (home) home.level = st.family.houseLevel;
   G.audio.play('level');
@@ -4673,6 +4779,7 @@ G.sys.enterHome = function () {
 
 G.sys.exitHome = function () {
   const st = G.state;
+  if (st.map.building) { G.sys.exitBuilding(); return; }
   const over = st.outsidePos && st.outsidePos.map || st.maps.over;
   st.map = over;
   const home = over.objs.find((o) => o.type === 'house');
@@ -4684,6 +4791,52 @@ G.sys.exitHome = function () {
   G.render.snapCamera();
   G.render.drawMinimap(false);
   G.audio.play('door');
+};
+
+G.sys.enterBuilding = function (obj) {
+  const st = G.state;
+  if (obj.service === 'restricted' || obj.door === false || obj.type === 'hut') {
+    G.ui.toast(obj.service === 'restricted' ? '禁止进入：保税仓库仅限工作人员' : '门锁着，禁止进入', 'warn');
+    return false;
+  }
+  if (st.map.interior || st.map.dungeon || st.vehicle || st.swimming) return false;
+  if (Math.abs(st.player.x - obj.x) > 42 || st.player.y < obj.y - 4 || st.player.y > obj.y + 48) {
+    G.ui.toast('请走到建筑南侧门口再交互', 'warn'); return false;
+  }
+  const source = st.map;
+  obj.buildingId = obj.buildingId || obj.type + '_' + obj.tx + '_' + obj.ty;
+  const id = 'int_' + source.id + '_' + obj.buildingId;
+  st.interiors = st.interiors || {};
+  if (!st.interiors[id]) st.interiors[id] = G.world.genInterior(1, { id, source: source.id, buildingId: obj.buildingId, tx: obj.tx, ty: obj.ty, service: obj.service || 'residence', label: obj.label || obj.def.name });
+  st.interiorReturn = { id: source.id, x: st.player.x, y: st.player.y, buildingId: obj.buildingId, interiorId: id };
+  G.life.resetMotion();
+  st.map = st.interiors[id];
+  Object.assign(st.player, st.map.spawn, { dir: 'up' });
+  G.sys.finishInteriorTransition();
+  G.ui.toast('进入 ' + st.map.building.label);
+  return true;
+};
+
+G.sys.exitBuilding = function () {
+  const st = G.state, building = st.map.building;
+  if (!building) return false;
+  const back = st.interiorReturn;
+  const source = st.maps[building.source] || G.life.getMap(building.source);
+  const obj = source.objs.find((entry) => entry.buildingId === building.buildingId || entry.tx === building.tx && entry.ty === building.ty);
+  const valid = back && back.id === source.id && back.buildingId === building.buildingId && back.interiorId === st.map.id && [back.x, back.y].every(Number.isFinite);
+  G.life.resetMotion();
+  st.map = source;
+  const pos = valid ? back : obj ? { x: obj.x, y: obj.y + 18 } : source.spawn;
+  st.player.x = pos.x; st.player.y = pos.y;
+  st.interiorReturn = null;
+  G.sys.finishInteriorTransition();
+  return true;
+};
+
+G.sys.finishInteriorTransition = function () {
+  G.ent.clearEnemies(); G.ent.drops = [];
+  G.ent.buildNpcs(); G.sys.refreshLights();
+  G.render.snapCamera(); G.render.drawMinimap(false); G.audio.play('door');
 };
 
 G.sys.enterDungeon = function (floor) {
@@ -4804,6 +4957,8 @@ G.sys.save = function () {
       explored: G.world.rleEncode(st.maps.over.explored),
       homeLevel: st.family.houseLevel,
       activeMap: st.map.id, maps: {}, dungeons: {}, home: G.world.serialize(st.homeMap),
+      interiors: Object.fromEntries(Object.entries(st.interiors || {}).map(([id, map]) => [id, { building: map.building, terrain: G.world.serialize(map) }])),
+      interiorReturn: st.map.building ? st.interiorReturn : null,
       visited: st.visited, positions: st.positions, bank: st.bank, law: st.law,
       outsidePos: st.outsidePos ? { x: st.outsidePos.x, y: st.outsidePos.y, id: st.outsidePos.map.id } : null,
       outsideDungeon: st.outsideDungeon, work: st.work,
@@ -5683,7 +5838,7 @@ G.render.drawMinimap = function (big) {
   ctx.font = (size > 300 ? 18 : 8) + 'px sans-serif';
   ctx.fillText('N', size - (size > 300 ? 24 : 11), (size > 300 ? 24 : 11));
   const label = document.getElementById('minimapLabel');
-  if (label) label.textContent = worldMap.dungeon ? ('裂谷 ' + (worldMap.floor || 1) + 'F') : (G.life && G.life.registry[worldMap.id] || { name: '农舍' }).name;
+  if (label) label.textContent = worldMap.dungeon ? ('裂谷 ' + (worldMap.floor || 1) + 'F') : worldMap.building ? worldMap.building.label + ' · 室内' : (G.life && G.life.registry[worldMap.id] || { name: '农舍' }).name;
 };
 
 /* 打开大地图 */
@@ -6730,7 +6885,7 @@ G.life = {};
   };
   L.vehicle = (id, tx, ty, type = 'car', ai = false, extra = {}) => L.syncSeats(Object.assign(point(tx, ty), {
     id, type, ai, owned: false, taxi: false, fuel: 100, condition: 100, angle: 0, speed: 0, hitCd: 0,
-    seat: null, view: 'external', destination: null, taxiArrived: false, fare: 0,
+    seat: null, view: 'external', destination: null, taxiArrived: false, fare: 0, taxiRouteError: false,
     seats: { driver: ai ? L.makeDriver(id + '-driver', '司机') : null, passenger: null, rearLeft: null, rearRight: null },
   }, extra));
   L.populate = function (map) {
@@ -6959,7 +7114,8 @@ G.life = {};
           occupant.alert = !!occupant.alert;
         });
         car.fare = Number.isFinite(car.fare) ? G.clamp(car.fare, 0, 10000) : 4;
-        car.taxiPathTarget = null; car.taxiPathTick = 0;
+        car.farePaid = Number.isFinite(car.farePaid) ? G.clamp(car.farePaid, 0, 10000) : 0;
+        car.taxiPathTarget = null; car.taxiPathTick = 0; car.taxiRouteError = !!car.taxiRouteError;
         car.hailState = ['approach', 'waiting'].includes(car.hailState) ? car.hailState : null;
         car.hailLeft = car.hailState ? Number.isFinite(car.hailLeft) ? G.clamp(car.hailLeft, 0, 75) : 30 : 0;
         car.autoView = !!car.autoView; car.parked = !!car.parked;
@@ -6977,6 +7133,21 @@ G.life = {};
       if (id === 'over') L.addRural(map);
     });
     if (data.home) G.world.applySave(st.homeMap, data.home);
+    st.interiors = {};
+    const savedInteriors = data.interiors || {};
+    if (typeof savedInteriors !== 'object' || Array.isArray(savedInteriors) || Object.keys(savedInteriors).length > 500) throw new Error('室内地图损坏');
+    Object.entries(savedInteriors).forEach(([id, saved]) => {
+      const building = saved && saved.building;
+      if (!building || !L.registry[building.source] || !Number.isInteger(building.tx) || !Number.isInteger(building.ty) || typeof building.buildingId !== 'string' || id !== 'int_' + building.source + '_' + building.buildingId || building.id !== id) throw new Error('建筑来源损坏');
+      const source = L.getMap(building.source);
+      const obj = source.objs.find((entry) => entry.tx === building.tx && entry.ty === building.ty && ['building', 'house', 'shopStall'].includes(entry.type));
+      if (!obj || obj.service === 'restricted' || obj.door === false) throw new Error('建筑入口损坏');
+      obj.buildingId = building.buildingId;
+      const map = G.world.genInterior(1, Object.assign({}, building, { service: obj.service || 'residence', label: obj.label || obj.def.name }));
+      G.world.applySave(map, saved.terrain);
+      if (!map.objs.some((entry) => entry.type === 'door' && entry.exit)) G.world.addObj(map, 'door', 15, 18, { exit: true });
+      st.interiors[id] = map;
+    });
     Object.keys(data.dungeons || {}).forEach((key) => {
       const floor = Number(key);
       if (!Number.isInteger(floor) || floor < 1 || floor > 8) throw new Error('地牢层数损坏');
@@ -7010,7 +7181,14 @@ G.life = {};
     if (data.outsidePos) st.outsidePos = { x: data.outsidePos.x, y: data.outsidePos.y, map: st.maps[data.outsidePos.id] || st.maps.over };
     if (data.activeMap === 'home') st.map = st.homeMap;
     else if (/^dungeon[1-8]$/.test(data.activeMap)) st.map = st.dungeons[Number(data.activeMap.slice(7))] || st.maps.over;
-    else st.map = st.maps[data.activeMap] || st.maps.over;
+    else st.map = st.interiors[data.activeMap] || st.maps[data.activeMap] || st.maps.over;
+    st.interiorReturn = null;
+    if (st.map.building) {
+      const building = st.map.building, back = data.interiorReturn;
+      if (back && back.id === building.source && back.buildingId === building.buildingId && back.interiorId === st.map.id && [back.x, back.y].every(Number.isFinite) && back.x >= 0 && back.y >= 0 && back.x < st.maps[building.source].w * 16 && back.y < st.maps[building.source].h * 16) st.interiorReturn = Object.assign({}, back);
+    } else if (typeof data.activeMap === 'string' && data.activeMap.startsWith('int_')) {
+      Object.assign(st.player, st.map.spawn);
+    }
     st.flags.dungeonFloor = st.map.dungeon ? st.map.floor : 0;
     if (data.work && ['delivery', 'clean', 'cargo'].includes(data.work.type) && Number.isFinite(data.work.left) && data.work.left > 0 && data.work.left <= 120 && data.work.map === st.map.id && data.work.target && [data.work.target.x, data.work.target.y].every(Number.isFinite)) {
       st.work = Object.assign({}, data.work, { reward: { delivery: 55, clean: 35, cargo: 75 }[data.work.type] });
@@ -7198,10 +7376,13 @@ G.life = {};
     G.ui.toast('已换到' + L.seatLabel(next));
     return true;
   };
-  L.chooseTaxiDestination = function () {
+  L.chooseTaxiDestination = function (message = '') {
     const st = G.state, car = st.vehicle;
     if (!car || !car.taxi || st.vehicleSeat === 'driver') { G.ui.toast('只有出租车乘客可以选择目的地'); return false; }
+    L.syncSeats(car);
     if (!car.driver || car.driver.alert) { G.ui.toast('司机已报警或离开，无法继续载客', 'warn'); return false; }
+    if (car.fuel <= 0 || car.condition <= 0) { G.ui.toast('车辆需要维修补给，无法载客', 'warn'); return false; }
+    if (G.ui.isModalOpen()) return false;
     const choices = [
       ['市政广场', point(1, 1)],
       ['百货商店街口', point(1, 7)],
@@ -7209,13 +7390,23 @@ G.life = {};
       ['码头路口', point(81, 17)],
       ['中央十字路口', point(33, 33)],
     ];
-    L.menu('出租车目的地', '司机会按道路行驶，在红灯和障碍前停车。到达后使用交互下车。', choices.map(([label, target]) => [label, () => {
+    const retry = (text) => { G.ui.toast(text, 'warn'); L.chooseTaxiDestination(text); };
+    L.menu('出租车目的地', (message ? message + '。' : '') + '现金 ' + st.gold + ' 金 · 按 1—5 或点击选择目的地，到达结账。', choices.map(([label, target], index) => {
       const fare = Math.max(4, Math.ceil(distance(car, target) / 80));
-      if (st.gold < fare) { G.ui.toast('现金不足，无法支付预计车费', 'warn'); return; }
-      car.destination = { x: target.x, y: target.y, label };
-      car.hailState = null; car.taxiArrived = false; car.taxiPathTarget = null; car.fare = fare;
-      G.ui.toast('目的地：' + label + ' · 预计车费 ' + car.fare + ' 金');
-    }]).concat([['取消', () => {}]]));
+      return [(index + 1) + '. ' + label + ' · ' + fare + ' 金' + (st.gold < fare ? '（现金不足）' : ''), () => {
+        if (G.state !== st || st.vehicle !== car || st.vehicleSeat === 'driver') { G.ui.toast('乘车状态已改变，请重新上车选择目的地', 'warn'); return; }
+        L.syncSeats(car);
+        if (!car.driver || car.driver.alert) { G.ui.toast('司机已报警或离开，无法继续载客', 'warn'); return; }
+        if (car.fuel <= 0 || car.condition <= 0) { G.ui.toast('车辆需要维修补给，无法载客', 'warn'); return; }
+        if (st.gold < fare) { retry('现金不足：车费 ' + fare + ' 金，现有 ' + st.gold + ' 金'); return; }
+        if (!L.roadStep(st.map, car, target)) { retry('该目的地当前无法到达，请选择其他地点'); return; }
+        car.destination = { x: target.x, y: target.y, label };
+        car.hailState = null; car.hailLeft = 0; car.taxiArrived = false; car.taxiPathTarget = null; car.taxiPathTick = 0; car.taxiRouteError = false; car.fare = fare; car.farePaid = 0;
+        G.ui.toast('目的地：' + label + ' · 预计车费 ' + car.fare + ' 金');
+      }];
+    }).concat([['取消', () => {}]]));
+    G.ui.dialogue.taxiCar = car;
+    G.ui.advanceDialogue();
     return true;
   };
   L.vehicleAttack = function () {
@@ -7267,7 +7458,10 @@ G.life = {};
       seat = L.seatOrder(car).find((candidate) => candidate !== 'driver' && !car.seats[candidate]);
       if (!seat) { G.ui.toast('这辆出租车已经坐满了'); return true; }
       G.ui.toast(car.taxi ? '已坐上出租车 · 选择目的地，司机负责驾驶' : '已坐上乘客座位 · NPC 负责驾驶');
-      car.hailState = null; car.destination = null; car.taxiArrived = false;
+      if (car.taxi) {
+        car.hailState = null; car.hailLeft = 0; car.destination = null; car.taxiArrived = false;
+        car.speed = 0; car.taxiPathTarget = null; car.taxiPathTick = 0; car.taxiRouteError = false;
+      }
     } else {
       if (!car.owned) { L.crime('盗用停放车辆', 1.2, 0, true); car.owned = true; }
       car.ai = false; car.seats.driver = null;
@@ -7280,11 +7474,34 @@ G.life = {};
   };
   L.taxiDrive = function (dt, car) {
     const st = G.state;
-    if (!car.destination || car.taxiArrived || !car.driver || car.driver.alert || car.fuel <= 0 || car.condition <= 0) { car.speed = 0; return; }
+    L.syncSeats(car);
+    if (!car.destination || car.taxiArrived) { car.speed = 0; return; }
+    if (!car.driver || car.driver.alert || car.fuel <= 0 || car.condition <= 0) {
+      car.speed = 0;
+      if (!car.taxiRouteError && (car.taxi || car.hailState === 'approach')) {
+        car.taxiRouteError = true;
+        L.feedback(car, car.driver && car.driver.alert ? '司机已报警 · 行程终止' : '车辆故障 · 行程终止', '#ffb88f');
+      }
+      return;
+    }
     car.taxiPathTick = (car.taxiPathTick || 0) - dt;
     if (car.taxiPathTick <= 0 || !car.taxiPathTarget || distance(car, car.taxiPathTarget) < 5) {
       car.taxiPathTarget = L.roadStep(st.map, car, car.destination);
       car.taxiPathTick = 0.65;
+    }
+    if (!car.taxiPathTarget) {
+      car.speed = 0;
+      if (!car.taxiRouteError && (car.taxi || car.hailState === 'approach')) {
+        car.taxiRouteError = true;
+        if (car.hailState === 'approach') {
+          car.hailState = null; car.destination = null; car.taxiArrived = false;
+          L.feedback(car, '接客路线不可达 · 请重新招手', '#ffb88f');
+        } else {
+          L.feedback(car, '目的地无法到达 · 请重新选择', '#ffb88f');
+          G.ui.toast('目的地无法到达，请重新选择', 'warn');
+        }
+      }
+      return;
     }
     const dx = car.taxiPathTarget.x - car.x, dy = car.taxiPathTarget.y - car.y, len = Math.hypot(dx, dy);
     const tx = Math.floor(car.x / 16), ty = Math.floor(car.y / 16);
@@ -7309,20 +7526,26 @@ G.life = {};
       }
       if (car !== st.vehicle || !car.taxi) { car.destination = null; car.taxiArrived = false; return; }
       const fare = Math.min(st.gold, car.fare || 4); st.gold -= fare; car.farePaid = fare;
+      if (fare < (car.fare || 4)) G.ui.toast('现金不足 · 本次仅结算 ' + fare + ' 金，原车费 ' + (car.fare || 4) + ' 金', 'warn');
       L.feedback(car, '已到达 · 车费 ' + fare + ' 金', '#a8f0bf');
       G.ui.toast('已到达' + car.destination.label + ' · 使用交互下车', 'gold');
       G.ui.refresh();
     }
   };
+  L.taxiRoadTile = function (map, tx, ty) {
+    if (G.world.tileGround(map, tx, ty) !== GT.STONE) return false;
+    return [[-8, -8], [8, -8], [-8, 10], [8, 10]].every(([offsetX, offsetY]) => G.world.walkable(map, Math.floor((tx * 16 + 8 + offsetX) / 16), Math.floor((ty * 16 + 8 + offsetY) / 16)));
+  };
   L.roadStep = function (map, vehicle, destination) {
-    const tileRoad = (tx, ty) => tx > 0 && ty > 0 && tx < map.w - 1 && ty < map.h - 1 && G.world.tileGround(map, tx, ty) === GT.STONE && G.world.walkable(map, tx, ty);
+    const tileRoad = (tx, ty) => L.taxiRoadTile(map, tx, ty);
     const startX = Math.floor(vehicle.x / 16), startY = Math.floor(vehicle.y / 16);
     const endX = Math.floor(destination.x / 16), endY = Math.floor(destination.y / 16);
-    if (map.id !== 'city' || !tileRoad(endX, endY)) return L.patrolStep(map, vehicle, destination);
+    if (map.id !== 'city') return L.patrolStep(map, vehicle, destination);
+    if (!tileRoad(endX, endY)) return null;
     const start = startY * map.w + startX, end = endY * map.w + endX;
     const queue = [start], parents = new Map([[start, -1]]);
     let found = -1;
-    for (let head = 0; head < queue.length && head < 4000; head++) {
+    for (let head = 0; head < queue.length && head < map.w * map.h; head++) {
       const current = queue[head], tx = current % map.w, ty = Math.floor(current / map.w);
       if (current === end) { found = current; break; }
       for (const [offsetX, offsetY] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
@@ -7330,7 +7553,7 @@ G.life = {};
         if (!parents.has(next) && tileRoad(nextX, nextY)) { parents.set(next, current); queue.push(next); }
       }
     }
-    if (found < 0) return { x: vehicle.x, y: vehicle.y };
+    if (found < 0) return null;
     while (parents.get(found) !== start && parents.get(found) !== -1) found = parents.get(found);
     return point(found % map.w, Math.floor(found / map.w));
   };
@@ -7474,7 +7697,7 @@ G.life = {};
     const tx = Math.floor(st.player.x / 16), ty = Math.floor(st.player.y / 16);
     for (let offsetY = -3; offsetY <= 3; offsetY++) for (let offsetX = -3; offsetX <= 3; offsetX++) {
       const pos = point(tx + offsetX, ty + offsetY);
-      if (tile(st.map, pos) === GT.STONE && G.world.walkable(st.map, tx + offsetX, ty + offsetY)) roads.push(pos);
+      if (L.taxiRoadTile(st.map, tx + offsetX, ty + offsetY)) roads.push(pos);
     }
     roads.sort((first, second) => distance(first, st.player) - distance(second, st.player));
     if (!roads.length) { G.ui.toast('靠近道路再招手，司机不会开进公园'); return false; }
@@ -7484,7 +7707,7 @@ G.life = {};
     if (!car) { G.ui.toast('暂时没有空闲出租车，请稍后再试'); return false; }
     if (distance(car, roads[0]) > 900) { G.ui.toast('附近没有出租车，请到主干道再试'); return false; }
     car.destination = Object.assign({ label: '招手上车点' }, roads[0]); car.hailState = 'approach'; car.hailLeft = 75;
-    car.taxiArrived = false; car.taxiPathTarget = null; car.taxiPathTick = 0;
+    car.taxiArrived = false; car.taxiPathTarget = null; car.taxiPathTick = 0; car.taxiRouteError = false;
     st.hailingUntil = G.render.time + 5;
     L.feedback(st.player, '已招手 · 出租车正在靠近', '#ffe27b');
     return true;
@@ -7584,6 +7807,13 @@ G.life = {};
     if (car) return car.seats && car.seats.driver ? action + '上车当乘客 / ' + (touch ? '更多→威胁抢车' : 'G威胁抢车') + '（会通缉）' : action + (car.owned ? '上车驾驶' : '盗用空车（会通缉）');
     const taxi = (st.map.vehicles || []).find((entry) => entry.hailState);
     if (taxi) return taxi.hailState === 'waiting' ? '出租车正在等候 · 走近后' + action + '上车' : '出租车接客中 · 距离 ' + Math.round(distance(taxi, st.player) / 16) + '米';
+    const obj = G.sys.findInteractable();
+    if (obj && obj.type === 'door' && obj.exit) return (touch ? '点交互键离开' : 'E 离开') + ' · ' + (st.map.building ? st.map.building.label : '农舍');
+    if (obj && ['house', 'building', 'shopStall', 'hut'].includes(obj.type)) {
+      if (obj.service === 'restricted' || obj.door === false || obj.type === 'hut') return '禁止进入 · ' + (obj.label || '门锁着');
+      return (touch ? '点交互键进入' : 'E 进入') + ' · ' + (obj.label || obj.def.name);
+    }
+    if (obj && obj.type === 'interiorFixture') return (touch ? '点交互键' : 'E ') + obj.label;
     return '';
   };
   L.work = function () {
@@ -7598,10 +7828,36 @@ G.life = {};
     ]);
   };
   L.menu = (title, text, actions) => G.ui.openDialogue([{ speaker: title, text }], actions.map(([label, action]) => ({ label, action })));
+  L.interiorService = function (obj) {
+    const st = G.state, building = st.map.building || {};
+    if (obj.kind === 'staff') {
+      const actions = obj.service ? [{ label: '办理业务', action: () => L.interiorService(Object.assign({}, obj, { kind: 'counter' })) }] : [];
+      G.ui.openDialogue([{ speaker: obj.label, text: obj.text || '欢迎光临。' }], actions);
+      return;
+    }
+    if (obj.action === 'medicine') {
+      if (st.gold < 12) { G.ui.toast('金币不足', 'warn'); return; }
+      if (G.sys.give('salve', 1, true)) { st.gold -= 12; G.ui.refresh(); G.ui.toast('药膏已放入背包'); }
+      return;
+    }
+    if (obj.service) {
+      const source = st.maps[building.source] || L.getMap(building.source);
+      const real = source.objs.find((entry) => entry.buildingId === building.buildingId || entry.tx === building.tx && entry.ty === building.ty);
+      L.service(real && real.service ? real : { type: 'building', service: obj.service, label: building.label || obj.label, cooldown: obj.cooldown });
+      return;
+    }
+    if (obj.kind === 'chair') {
+      st.resting = { x: st.player.x, y: st.player.y, label: obj.label };
+      G.ui.toast('坐下休息 · 体力持续恢复 · 交互起身'); return;
+    }
+    if (obj.kind === 'safe' || obj.kind === 'bars') { G.ui.toast(obj.kind === 'safe' ? '金库保险柜需要工作人员权限' : '羁押区仅限警务人员'); return; }
+    if (obj.text) G.ui.openDialogue([{ speaker: obj.label, text: obj.text }]);
+    else G.ui.toast(obj.label || '室内陈设');
+  };
   L.service = function (obj) {
     const st = G.state, law = st.law;
     if (obj.type === 'streetLife') { L.streetService(obj); return; }
-    if (st.map.id === 'city' && obj.service === 'shop' && (st.minute < 480 || st.minute >= 1320)) { L.feedback(obj, '已打烊 · 08:00—22:00', '#ffb88f'); return; }
+    if ((st.map.id === 'city' || st.map.building && st.map.building.source === 'city') && obj.service === 'shop' && (st.minute < 480 || st.minute >= 1320)) { L.feedback(obj, '已打烊 · 08:00—22:00', '#ffb88f'); return; }
     const pay = (amount, action) => {
       if (st.gold < amount) { G.ui.toast('金币不足', 'warn'); return; }
       st.gold -= amount; action(); G.ui.refresh();
@@ -7616,17 +7872,17 @@ G.life = {};
         ['取出100金', () => { const amount = Math.min(100, st.bank); st.bank -= amount; st.gold += amount; G.ui.refresh(); }],
         ['离开', () => {}],
       ]); break;
-      case 'hospital': L.menu('星野医院', '医生：生命只有一条，保险笑话有很多条。', [['治疗与休息 · 20金', () => pay(20, () => { st.player.hp = st.player.maxHp; st.player.stamina = st.player.maxStamina; L.skipTime(30); })], ['离开', () => {}]]); break;
-      case 'police': L.menu('警察局', '主动说明情况可结束通缉；无通缉时可参加社区服务。', [['主动自首', () => L.arrest()], ['社区服务 · 60分钟', () => { L.skipTime(60); law.reputation = Math.min(100, law.reputation + 4); st.gold += 15; G.ui.refresh(); }], ['离开', () => {}]]); break;
-      case 'bar': L.menu('落星酒吧', '歇脚处可避开巡逻视线，但不提供免费洗白。', [['休息 · 8金 / 30分钟', () => pay(8, () => { L.skipTime(30); law.heat = Math.max(0, law.heat - 0.4); st.player.stamina = Math.min(st.player.maxStamina, st.player.stamina + 25); })], ['离开', () => {}]]); break;
+      case 'hospital': L.menu('星野医院', '医生：生命只有一条，保险笑话有很多条。', [['治疗与休息 · 20金', () => pay(20, () => { st.player.hp = st.player.maxHp; st.player.stamina = st.player.maxStamina; L.skipTime(30); })], ['买药膏 · 12金', () => { if (st.gold < 12) { G.ui.toast('金币不足', 'warn'); return; } if (G.sys.give('salve', 1, true)) { st.gold -= 12; G.ui.refresh(); } }], ['离开', () => {}]]); break;
+      case 'police': L.menu('警察局', '当前通缉 ' + Math.ceil(law.heat) + ' 星 · 声望 ' + Math.round(law.reputation) + '。主动说明情况可结束通缉；无通缉时可参加社区服务。', [['主动自首', () => L.arrest()], ['社区服务 · 60分钟', () => { L.skipTime(60); law.reputation = Math.min(100, law.reputation + 4); st.gold += 15; G.ui.refresh(); }], ['离开', () => {}]]); break;
+      case 'bar': L.menu('落星酒吧', '歇脚处可避开巡逻视线，但不提供免费洗白。', [['买酒饮用 · 10金', () => pay(10, () => { st.player.hunger = Math.min(100, st.player.hunger + 12); st.player.stamina = Math.min(st.player.maxStamina, st.player.stamina + 8); L.skipTime(10); G.ui.toast('喝下一杯果酿，暖意涌上来'); })], ['休息 · 8金 / 30分钟', () => pay(8, () => { L.skipTime(30); law.heat = Math.max(0, law.heat - 0.4); st.player.stamina = Math.min(st.player.maxStamina, st.player.stamina + 25); })], ['离开', () => {}]]); break;
       case 'blackmarket': L.menu('巷口黑市', '走灰色快递有风险；冷却一天。赃款被捕时优先没收。', [['灰色快递 · 80金 / 风险', () => {
         if (obj.cooldown === st.day) { G.ui.toast('今天没有新单子'); return; }
         obj.cooldown = st.day; L.skipTime(60); L.crime('非法跑腿', 1.5, 80, true);
+      }], ['购买违禁包裹 · 25金（内含矿料，会通缉）', () => {
+        if (st.gold < 25) { G.ui.toast('金币不足', 'warn'); return; }
+        if (G.sys.give('copper', 2, true)) { st.gold -= 25; L.crime('购买违禁包裹', 0.6, 0, true); G.ui.refresh(); }
       }], ['离开', () => {}]]); break;
-      case 'restricted': L.menu('保税仓库', '门禁提示：非工作人员请勿入内。', [['偷偷进入 · 40金', () => {
-        if (obj.cooldown === st.day) { G.ui.toast('仓库已经空了'); return; }
-        obj.cooldown = st.day; L.crime('闯入禁区', 1.4, 40, true);
-      }], ['离开', () => {}]]); break;
+      case 'restricted': G.ui.toast('禁止进入：保税仓库仅限工作人员', 'warn'); break;
       default: L.menu(obj.label || '公寓', '住户：请别顺走我的花盆。城市工作按 T 接取。', [['打招呼', () => { law.reputation = Math.min(100, law.reputation + (obj.cooldown === st.day ? 0 : 0.5)); obj.cooldown = st.day; }], ['离开', () => {}]]);
     }
   };
@@ -7679,6 +7935,9 @@ G.life = {};
     };
   });
   G.sys.useObject = function (obj) {
+    if (obj.type === 'hut' || ['house', 'building', 'shopStall'].includes(obj.type) && (obj.door === false || obj.service === 'restricted')) { G.sys.enterBuilding(obj); return; }
+    if (obj.type === 'building' || obj.type === 'shopStall' || obj.type === 'house' && !(G.state.map.id === 'over' && obj === G.state.maps.over.objs.find((entry) => entry.type === 'house'))) { G.sys.enterBuilding(obj); return; }
+    if (obj.type === 'interiorFixture') { L.interiorService(obj); return; }
     if (obj.route) { L.travel(obj.route); return; }
     if (obj.service) { L.service(obj); return; }
     if (obj.type === 'wreck') { G.sys.openChest(obj); return; }
@@ -7689,6 +7948,10 @@ G.life = {};
     const st = G.state;
     if (!st.started || st.player.dead || st.paused || G.ui.isModalOpen() || st.fade > 0 || st.passOuting) return;
     if (st.resting) { st.resting = null; L.feedback(st.player, '已起身'); return; }
+    const nearby = G.sys.findInteractable();
+    if (nearby && (st.map.interior && (nearby.type === 'door' && nearby.exit || nearby.type === 'interiorFixture') || ['building', 'house', 'shopStall', 'hut'].includes(nearby.type)) && Math.hypot(nearby.x - st.player.x, nearby.y - 10 - st.player.y) < 48) {
+      G.sys.useObject(nearby); return;
+    }
     const fixture = L.nearFixture();
     if (fixture) {
       if (st.vehicle) L.menu(fixture.label, '停车后使用服务，或选择下车。', [['使用设施', () => L.streetService(fixture)], ['下车', () => L.vehicleInteract()], ['离开', () => {}]]);
@@ -7735,6 +7998,17 @@ G.life = {};
   const oldKey = G.ui.onKey;
   G.ui.onKey = function (event) {
     const st = G.state;
+    if (this.dialogue && this.dialogue.taxiCar && !event.repeat) {
+      const choice = /^Digit([1-5])$/.exec(event.code) || /^Numpad([1-5])$/.exec(event.code);
+      if (choice) {
+        event.preventDefault();
+        const option = this.dialogue.options[Number(choice[1]) - 1];
+        this.closeDialogue();
+        if (option && option.action) option.action();
+        return;
+      }
+      if (event.code === 'KeyN') return;
+    }
     if (st.started && !st.paused && !st.player.dead && !G.ui.isModalOpen() && !st.fade && !st.passOuting && !event.repeat) {
       if (event.code === 'KeyY') { L.hail(); return; }
       if (event.code === 'KeyG') { L.carjack(); return; }
@@ -7772,7 +8046,7 @@ G.life = {};
     });
     this.modalBody.prepend(box);
     const guide = document.createElement('p'); guide.className = 'small';
-    guide.textContent = '公交站：谷(65,121) ⇄ 市(5,10)；码头：市(80,18) ⇄ 岛(40,49)。城市：金融大道(24,10)、湖心公园(43,42)、夜市(18,62)、星光广场(44,62)、滨水区(79,42)、港口(70,80)。' + (G.input.touch.enabled ? '点招手打车、交互；更多中有威胁抢车、工作、目的地、视角。' : 'Y招手打车 / E交互拾取 / G威胁抢车 / N出租目的地 / O手动视角 / L自动视角。') + '快速旅行保留上次位置，实体交通落在车站。';
+    guide.textContent = '公交站：谷(65,121) ⇄ 市(5,10)；码头：市(80,18) ⇄ 岛(40,49)。城市：金融大道(24,10)、湖心公园(43,42)、夜市(18,62)、星光广场(44,62)、滨水区(79,42)、港口(70,80)。' + (G.input.touch.enabled ? '点招手打车、交互；出租车乘客可在主动作区选目的地，更多中有威胁抢车、工作、视角。' : 'Y招手打车 / E交互拾取 / G威胁抢车 / N出租目的地（1—5选择） / O手动视角 / L自动视角。') + '快速旅行保留上次位置，实体交通落在车站。';
     this.modalBody.appendChild(guide);
   };
   const oldShop = G.ui.openShop;
@@ -7902,6 +8176,7 @@ G.life = {};
   G.render.drawObject = function (ctx, obj) {
     if (obj.type === 'building') L.drawBuilding(ctx, obj);
     else if (obj.type === 'streetLife') L.drawFixture(ctx, obj);
+    else if (obj.type === 'interiorFixture') { L.drawInteriorFixture(ctx, obj); return; }
     else oldObject.call(this, ctx, obj);
     if (!obj.label) return;
     if ((obj.service === 'residence' || obj.service === 'lamp') && distance(obj, G.state.player) > 90) return;
@@ -7913,6 +8188,46 @@ G.life = {};
     ctx.fillStyle = '#122639'; ctx.fillRect(obj.x - ctx.measureText(label).width / 2 - 3, labelY - 12, ctx.measureText(label).width + 6, 11);
     ctx.fillStyle = '#f6dfa5'; ctx.fillText(label, obj.x, labelY - 4); ctx.textAlign = 'left';
     if (obj.feedbackUntil > this.time) { ctx.fillStyle = '#a8f0bf'; ctx.fillRect(obj.x - 3, obj.y - 5, 6, 4); }
+  };
+  L.drawInteriorFixture = function (ctx, obj) {
+    const palettes = {
+      shelf: ['#70482f', '#c59b62'], crate: ['#805132', '#d1a05e'], counter: ['#6b3f2b', '#d1a05e'],
+      chair: ['#684631', '#b58856'], safe: ['#4b6571', '#a8c4c8'], desk: ['#664631', '#c99d63'],
+      wardrobe: ['#784b3b', '#d2a47b'], medicalBed: ['#688f94', '#f0e6ce'], medicine: ['#789b78', '#d8e8b8'],
+      window: ['#547d8c', '#b8e1df'], sign: ['#8b653d', '#f3dfac'], bottles: ['#765036', '#a8c879'], bars: ['#677579', '#bac7bd'], staff: ['#446d75', '#efe0bd'],
+    };
+    const [base, detail] = palettes[obj.kind] || ['#76533d', '#d0ad79'];
+    const pixelX = Math.round(obj.x - 7), pixelY = Math.round(obj.y - 22);
+    ctx.save();
+    ctx.fillStyle = 'rgba(20,14,20,0.22)'; ctx.fillRect(pixelX + 1, pixelY + 21, 13, 3);
+    if (obj.kind === 'medicalBed') {
+      ctx.fillStyle = base; ctx.fillRect(pixelX, pixelY + 8, 15, 13); ctx.fillStyle = detail; ctx.fillRect(pixelX + 2, pixelY + 9, 11, 5); ctx.fillStyle = '#829ca0'; ctx.fillRect(pixelX + 2, pixelY + 15, 11, 5);
+    } else if (obj.kind === 'window') {
+      ctx.fillStyle = '#584538'; ctx.fillRect(pixelX - 2, pixelY, 19, 16); ctx.fillStyle = base; ctx.fillRect(pixelX, pixelY + 2, 15, 12); ctx.fillStyle = detail; ctx.fillRect(pixelX + 7, pixelY + 2, 2, 12); ctx.fillRect(pixelX, pixelY + 7, 15, 2);
+    } else if (obj.kind === 'staff') {
+      const uniform = { hospital: '#e1e9e3', police: '#3c689f', bank: '#53677a', bar: '#973f53', blackmarket: '#383644' }[obj.service] || '#568565';
+      ctx.fillStyle = '#30303c'; ctx.fillRect(pixelX + 3, pixelY + 17, 3, 5); ctx.fillRect(pixelX + 9, pixelY + 17, 3, 5);
+      ctx.fillStyle = uniform; ctx.fillRect(pixelX + 2, pixelY + 9, 11, 9);
+      ctx.fillStyle = '#e8b48e'; ctx.fillRect(pixelX + 4, pixelY + 2, 7, 7);
+      ctx.fillStyle = '#463136'; ctx.fillRect(pixelX + 3, pixelY, 9, 3); ctx.fillRect(pixelX + 5, pixelY + 5, 1, 1); ctx.fillRect(pixelX + 9, pixelY + 5, 1, 1);
+      if (obj.service === 'hospital' || obj.service === 'police') { ctx.fillStyle = detail; ctx.fillRect(pixelX + 3, pixelY - 1, 9, 3); ctx.fillStyle = obj.service === 'hospital' ? '#c45f68' : '#e6c073'; ctx.fillRect(pixelX + 7, pixelY - 1, 2, 3); }
+      if (obj.service === 'blackmarket') { ctx.fillStyle = '#383644'; ctx.fillRect(pixelX + 4, pixelY + 6, 7, 3); }
+    } else if (obj.kind === 'bars') {
+      ctx.fillStyle = base; ctx.fillRect(pixelX, pixelY + 2, 15, 20); ctx.fillStyle = detail; [2, 6, 10, 14].forEach((offset) => ctx.fillRect(pixelX + offset, pixelY + 2, 1, 20));
+    } else if (obj.kind === 'bottles') {
+      ctx.fillStyle = base; ctx.fillRect(pixelX, pixelY + 7, 15, 13); [2, 7, 12].forEach((offset, index) => { ctx.fillStyle = index % 2 ? '#72a878' : '#bd8b52'; ctx.fillRect(pixelX + offset, pixelY + 2, 3, 8); ctx.fillRect(pixelX + offset + 1, pixelY, 1, 3); });
+    } else {
+      ctx.fillStyle = base; ctx.fillRect(pixelX, pixelY + 5, 15, 16); ctx.fillStyle = detail;
+      if (['shelf', 'wardrobe', 'safe', 'medicine'].includes(obj.kind)) {
+        ctx.fillRect(pixelX + 2, pixelY + 9, 11, 2); ctx.fillRect(pixelX + 2, pixelY + 15, 11, 2);
+        if (obj.kind === 'shelf' || obj.kind === 'medicine') [3, 7, 11].forEach((offset) => { ctx.fillStyle = ['#719e83', '#ca9d61', '#aa7174'][offset % 3]; ctx.fillRect(pixelX + offset, pixelY + 5, 2, 4); ctx.fillRect(pixelX + offset, pixelY + 12, 2, 3); });
+        if (obj.kind === 'safe') { ctx.strokeStyle = '#d2d4c6'; ctx.strokeRect(pixelX + 2, pixelY + 6, 11, 13); ctx.fillRect(pixelX + 7, pixelY + 11, 3, 3); }
+      } else { ctx.fillRect(pixelX - 1, pixelY + 8, 17, 4); ctx.fillStyle = '#563b2c'; ctx.fillRect(pixelX + 2, pixelY + 12, 2, 9); ctx.fillRect(pixelX + 11, pixelY + 12, 2, 9); }
+    }
+    ctx.restore();
+    if (obj.label && Math.hypot(obj.x - G.state.player.x, obj.y - G.state.player.y) < 60) {
+      ctx.save(); ctx.font = '7px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#f3e4c2'; ctx.fillText(obj.label, obj.x, pixelY - 3); ctx.restore();
+    }
   };
   const oldPlayerDraw = G.render.drawPlayer;
   G.render.drawPlayer = function (ctx, player) {
