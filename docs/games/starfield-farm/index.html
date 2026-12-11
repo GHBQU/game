@@ -4,6 +4,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>星野农庄 · 像素农场生活</title>
+<!--
+2.0 增量交付说明 · 2026-12-11 · 死亡 / 分级司法 / 三层监狱
+边界：以当前交通、多层、信誉、室内追捕、枪械、多城市系统为基础叠加；经典版不改。
+死亡：G.ent.hurtPlayer 支持死因，L.swim 深水缺氧可归零；G.sys.onPlayerDeath
+区分怪物、警方交火、溺水、监狱事故与一般重伤。分别扣现金10%/30%/15%/10%/10%，
+警方交火另没收赃款、清通缉但不撤销未结罪名；银行存款不动。医院/农舍/监狱医务救治，
+保留死亡画面与1600ms复活兜底，救治前不能按“醒来”跳过。次数、最近死因及明细永久保存。
+司法：L.crime 累积罪名及次数；L.penalty、L.arrest 统一处理自首和抓捕。
+低星轻罪沿用教育/罚款/短期留置；高星、杀人、持枪袭警、抢劫、抢车、反复再犯进入监狱。
+重罪判刑与轻罪处理次数永久累积；消星、死亡、自首不抹除前科或未结重罪。
+建筑：L.ensurePrison 在四座城市现有住宅位设监狱，保留商店/银行/医院/警局等已有服务；
+G.world.genBuildingInterior 复用原独立室内、L.floorId、L.ensureFloorAccess 和楼梯机制。
+一层登记安检/财物封存/玻璃探视/医务/禁闭；二层四间带铁栏、床、马桶、小桌的牢房；
+三层围栏放风院、长椅、食堂、电视桌球活动室、登记劳动区。实心铁栏参与碰撞。
+L.people、G.sys.interact、L.drawEntity 增加巡逻狱警身份对话、在押人员、冲突与违禁品搜查。
+服刑：L.prisonSchedule、L.prisonPhase 统一作息押送；G.ent.updatePlayer 限制监管区域；
+出入口、楼梯、交通、工作均防绕过。07/12/18时供餐，09—11及15—17放风，21—07熄灯。
+G.time.update、L.skipTime、L.elapseCustody 推进自然时间、跳时和跨日刑期；
+良好表现/登记劳动减刑总上限25%，冲突/违禁品/越狱失败禁闭加刑，医疗和玻璃探视有独立入口。
+L.attemptPrisonEscape 支持三次挖掘、夺钥匙后走楼梯开安全门、放风北墙翻越；
+成功五星逃犯且余刑保留，再收押合并逃脱罪；失败禁闭并追加刑期。L.releasePrison 刑满自动
+释放到监狱门口、清通缉、返还封存财物（装入枪内的弹药也登记），背包满可回登记台领取。
+前科保留并大幅降低信誉，继续通过原 observeReputation、居民态度及店铺/出租车信誉门槛生效。
+交互：K档案，]作息/放风，[劳动，反斜杠探视/就医，反引号越狱；触屏“更多”同名
+data-touch-key 按钮沿用合成按键。L.syncJusticeHUD 文本脏检查，显示星级/罪名/刑期/档案；
+地图红色标记及坐标导览，本市无通缉时可步行快往登记入口；G.ui.showHelp 更新两套操作说明。
+存档：law.justice 随原v2 law序列化；L.validateJustice 严格校验、L.restore 补齐旧档，
+监管设施 prisonAction 同时加入地图序列化/读回白名单校验；服刑读档强制恢复正确监管分区。
+验证：抽取全部4个script标签内容逐个 node --check；git diff --check；三份文件字节一致性。
+独立Node VM/DOM/Canvas桩22组通过：轻/重罪、低星重罪自首、再犯、待上报案件、四城入口、
+武器与已装弹药封存、三层设施/碰撞/绘制、自然/跳时/跨日/释放、减刑与禁闭、三路越狱及
+重捕合并余刑、五类死亡与兜底、深水与godMode、警方实弹/墙体遮挡、监管移动与交通封锁、
+探视医务/狱警身份/违禁品、服刑和逃犯及死亡存档往返、旧v1/v2兼容、损坏档拒绝、
+明细转义/80条详情上限（累计次数不限此上限）、触屏键入口、连续120帧HUD零重复DOM写入。
+桩测试不等于实机验收：本环境headless Chrome启动失败，未自动验证真实浏览器画面、
+手机触摸手感、长时间平衡性及所有原系统的端到端流程。不得将游戏复苏/简化判决/游戏刑期
+宣称为现实司法的一比一还原；这是具备可玩闭环、真实分区与持久后果的简化生活模拟。
+未提交、未推送；.gitignore与LEGAL/维权操作手册.md未操作。
+-->
 <style>
 /* =========================================================
    星野农庄 — 样式表（像素农场 UI）
@@ -477,7 +516,9 @@ body { display: flex; align-items: center; justify-content: center; }
         <button data-touch-key="KeyE" id="touchInteract" class="primaryTouch">交互 / 拾取</button>
         <button data-touch-key="KeyY" id="touchHail" class="primaryTouch">招手打车</button>
         <button data-touch-key="KeyN" id="touchTaxiDestination" class="primaryTouch hidden">选目的地</button>
-        <button data-touch-key="Space" class="primaryTouch">工具/攻击</button>
+        <button data-touch-key="Space" id="touchFire" class="primaryTouch">工具/攻击</button>
+        <button data-touch-key="KeyF" id="touchReload" class="primaryTouch hidden">装填</button>
+        <button data-touch-key="KeyZ" id="touchSwitchWeapon">切换武器</button>
         <button data-touch-key="KeyM">地图 M</button>
         <button data-touch-key="ShiftLeft">奔跑</button>
         <button data-touch-key="KeyR">进食</button>
@@ -496,6 +537,11 @@ body { display: flex; align-items: center; justify-content: center; }
         <button data-touch-key="KeyV">砸店 V</button>
         <button data-touch-key="KeyT">工作 T</button>
         <button data-touch-key="KeyH">自首 H</button>
+        <button data-touch-key="KeyK">档案 / 服刑 K</button>
+        <button data-touch-key="BracketRight">监狱作息 / 放风 ]</button>
+        <button data-touch-key="BracketLeft">监狱做工 [</button>
+        <button data-touch-key="Backslash">探视 / 医务室 \\</button>
+        <button data-touch-key="Backquote">越狱方案 `</button>
         <button data-touch-key="KeyU">维修 U</button>
         <button data-touch-key="KeyQ">换座 Q</button>
         <button data-touch-key="KeyO">车内/车外 O</button>
@@ -1926,6 +1972,17 @@ G.art.human = function (o) {
       A.rect(x, 5, 3, 2, 9, '#8a5f3c'); A.rect(x, 2, 2, 4, 2, '#b5bdc4'); A.rect(x, 8, 2, 4, 2, '#b5bdc4');
     } else if (kind === 'sword') {
       A.rect(x, 6, 1, 2, 8, '#d8d2c0'); A.rect(x, 6, 1, 1, 7, '#f4f0e6'); A.rect(x, 4, 8, 6, 2, '#c08a52'); A.rect(x, 6, 10, 2, 3, '#8a5f3c');
+    } else if (['pistol', 'smg', 'rifle', 'shotgun', 'sniper'].includes(kind)) {
+      const long = kind !== 'pistol';
+      A.rect(x, 2, 4, long ? 10 : 8, 3, '#5b6d78'); A.rect(x, long ? 1 : 3, 7, 3, 4, '#87654b');
+      A.rect(x, long ? 7 : 5, 7, 2, kind === 'smg' ? 5 : 3, '#394954');
+      A.rect(x, 3, 4, 7, 1, '#bed1d6');
+      if (kind === 'sniper') { A.rect(x, 5, 2, 5, 2, '#303c49'); A.rect(x, 11, 4, 2, 2, '#b1bec2'); }
+      if (kind === 'shotgun') A.rect(x, 7, 7, 4, 2, '#b78e56');
+    } else if (kind === 'baton') {
+      A.rect(x, 6, 1, 3, 11, '#384c5c'); A.rect(x, 3, 8, 6, 2, '#718894');
+    } else if (kind === 'knife') {
+      A.rect(x, 6, 1, 2, 7, '#ccdce0'); A.rect(x, 5, 8, 4, 1, '#b89b70'); A.rect(x, 6, 9, 2, 4, '#75543d');
     } else if (kind === 'rod') {
       A.line(x, 3, 12, 10, 2, '#c08a52'); A.line(x, 10, 2, 11, 7, '#9aa4ad'); A.rect(x, 10, 8, 2, 2, '#f2c14e');
     }
@@ -3122,7 +3179,7 @@ G.world.serialize = function (map) {
     if (o.items) out.items = o.items;
     if (o.growth !== undefined) out.growth = o.growth;
     if (o.regrow !== undefined) out.regrow = o.regrow;
-    ['npc', 'item', 'regrowDay', 'exit', 'bossChest', 'service', 'route', 'label', 'cooldown', 'stock', 'used', 'feedback', 'door', 'buildingId', 'kind', 'action'].forEach((key) => {
+    ['npc', 'item', 'regrowDay', 'exit', 'bossChest', 'service', 'route', 'label', 'cooldown', 'stock', 'used', 'feedback', 'door', 'buildingId', 'kind', 'action', 'prisonAction'].forEach((key) => {
       if (o[key] !== undefined) out[key] = o[key];
     });
     return out;
@@ -3176,7 +3233,8 @@ G.world.applySave = function (map, data) {
     if (s.text) extra.text = s.text;
     if (s.special) extra.special = true;
     if (s.items) extra.items = s.items;
-    ['growth', 'regrow', 'npc', 'item', 'regrowDay', 'exit', 'bossChest', 'service', 'route', 'label', 'cooldown', 'stock', 'used', 'feedback', 'door', 'buildingId', 'kind', 'action'].forEach((key) => {
+    if (s.prisonAction !== undefined && !['info', 'menu', 'search', 'property', 'visit', 'medical', 'rest', 'schedule', 'escape', 'meal', 'work'].includes(s.prisonAction)) throw new Error('监管设施交互损坏');
+    ['growth', 'regrow', 'npc', 'item', 'regrowDay', 'exit', 'bossChest', 'service', 'route', 'label', 'cooldown', 'stock', 'used', 'feedback', 'door', 'buildingId', 'kind', 'action', 'prisonAction'].forEach((key) => {
       if (s[key] !== undefined) extra[key] = s[key];
     });
     G.world.addObj(map, s.t, s.tx, s.ty, extra);
@@ -3343,7 +3401,7 @@ G.ent.updatePlayer = function (dt) {
 };
 
 /* ---------------- 伤害 ---------------- */
-G.ent.hurtPlayer = function (dmg, sx, sy) {
+G.ent.hurtPlayer = function (dmg, sx, sy, cause) {
   const st = G.state, p = st.player;
   if (p.dead || st.godMode) return;
   if (p.hurtT > 0) return;
@@ -3358,7 +3416,7 @@ G.ent.hurtPlayer = function (dmg, sx, sy) {
   const len = Math.hypot(dx, dy) || 1;
   const res = G.ent.collideMove(st.map, p.x, p.y, (dx / len) * 10, (dy / len) * 10, p.r);
   p.x = res.x; p.y = res.y;
-  if (p.hp <= 0) G.sys.onPlayerDeath();
+  if (p.hp <= 0) G.sys.onPlayerDeath(cause || (st.map.dungeon || !st.map.urban && !st.map.interior ? 'monster' : 'injury'));
 };
 
 G.ent.damageEnemy = function (e, dmg, kx = 0, ky = 0, crit = false) {
@@ -4028,7 +4086,7 @@ G.sys.primaryAction = function () {
   if (Math.abs(t.tx * 16 + 8 - p.x) > Math.abs(t.ty * 16 + 8 - p.y)) { p.dir = t.tx * 16 + 8 > p.x ? 'right' : 'left'; p.face = { x: p.dir === 'right' ? 1 : -1, y: 0 }; }
   else { p.dir = t.ty * 16 + 8 > p.y ? 'down' : 'up'; p.face = { x: 0, y: p.dir === 'down' ? 1 : -1 }; }
 
-  if (!item) { G.sys.swing([], 3); return; }
+  if (!item) { G.sys.swingAttack(8); return; }
 
   if (item.tool === 'sword') {
     G.sys.swingAttack();
@@ -4969,6 +5027,7 @@ G.sys.save = function () {
       interiors: Object.fromEntries(Object.entries(st.interiors || {}).map(([id, map]) => [id, { building: map.building, terrain: G.world.serialize(map) }])),
       interiorReturn: st.map.building ? st.interiorReturn : null,
       journey: st.journey || null,
+      combat: G.life.saveCombat(),
       visited: st.visited, positions: st.positions, bank: st.bank, law: st.law,
       outsidePos: st.outsidePos ? { x: st.outsidePos.x, y: st.outsidePos.y, id: st.outsidePos.map.id } : null,
       outsideDungeon: st.outsideDungeon, work: st.work,
@@ -5813,6 +5872,7 @@ G.render.drawMinimap = function (big) {
     if (o.type === 'house') mark(o.tx, o.ty, '#f2c14e', 5);
     else if (o.type === 'shopStall') mark(o.tx, o.ty, '#e8843c', 4);
     else if (o.type === 'building' && G.life && G.life.stationMode(o.service)) mark(o.tx, o.ty, o.service === 'airport' ? '#8fd3ef' : o.service === 'rail' ? '#edaa79' : '#73d6bc', 6);
+    else if (o.type === 'building' && o.service === 'prison') mark(o.tx, o.ty, '#ef7780', 7);
     else if (o.type === 'shrine') mark(o.tx, o.ty, '#8fe6ff', 4);
     else if (o.type === 'streetLife' && o.service !== 'lamp') mark(o.tx, o.ty, o.service === 'atm' ? '#83d9bd' : '#efbe88', big ? 4 : 2);
     else if (o.type === 'entrance') mark(o.tx, o.ty, '#b04a5a', 5);
@@ -7249,11 +7309,12 @@ G.life = {};
     player.stamina = Math.max(0, player.stamina - (depth === 2 ? 4 : 0.6) * dt);
     st.oxygen = G.clamp(st.oxygen + (depth === 2 ? -9 : 20) * dt, 0, 100);
     if (st.oxygen <= 0 || player.stamina <= 0 && depth === 2) {
-      player.hp = Math.max(1, player.hp - 18);
+      if (!st.godMode) player.hp = Math.max(0, player.hp - 35);
+      if (player.hp <= 0) { G.sys.onPlayerDeath('drowning'); return; }
       const shore = st.lastShore && st.lastShore.id === st.map.id ? st.lastShore : st.map.spawn;
       player.x = shore.x; player.y = shore.y;
       L.safePlayer(); st.oxygen = 100; player.stamina = Math.max(15, player.stamina); st.swimming = false;
-      G.ui.toast('救生海鸥把你拖回岸边：生命 -18，歇口气再下水', 'warn'); G.render.snapCamera();
+      G.ui.toast('溺水险情：生命 -35，岸边急救；再次缺氧可能死亡', 'warn'); G.render.snapCamera();
     }
   };
   L.skipTime = function (minutes) {
@@ -7271,7 +7332,7 @@ G.life = {};
     law.reputation = Math.max(-100, law.reputation - severity * 4);
     Object.keys(st.npcs).forEach((id) => { st.npcs[id].affection = Math.max(-100, st.npcs[id].affection - severity); });
     if (earnings) { st.gold += earnings; law.stolen += earnings; }
-    const witnesses = (st.map.people || []).concat(G.ent.npcs).filter((person) => !person.hidden && distance(person, st.player) < 180);
+    const witnesses = (st.map.people || []).concat(G.ent.npcs).filter((person) => !person.hidden && !person.dead && !(person.stunned > 0) && distance(person, st.player) < 180);
     if (witnesses.some((person) => person.police)) law.heat = Math.min(5, law.heat + severity);
     else if (witnesses.length || victim) law.reports.push({ left: 2.5, severity, map: st.map.id });
     else law.heat = Math.min(5, law.heat + severity * 0.35);
@@ -7289,12 +7350,15 @@ G.life = {};
     const fine = Math.min(st.gold, 25 + stars * 25);
     st.gold -= fine;
     st.law.heat = 0; st.law.stolen = 0; st.law.reports = []; st.law.arrest = 0;
-    st.work = null; st.map = L.getMap('city'); st.visited.city = true;
-    st.player.x = 56 * 16 + 8; st.player.y = 9 * 16 + 8;
+    const source = st.map.building ? st.map.building.source : st.map.id;
+    const custody = source === 'city' || L.cityProfiles && L.cityProfiles[source] ? source : 'city';
+    st.work = null; st.interiorReturn = null; st.outsidePos = null; st.map = L.getMap(custody); st.visited[custody] = true;
+    const station = st.map.objs.find((obj) => obj.type === 'building' && obj.service === 'police');
+    Object.assign(st.player, station ? { x: station.x, y: station.y + 32 } : st.map.spawn);
     st.player.hp = Math.max(st.player.hp, st.player.maxHp * 0.6);
     st.player.stamina = Math.max(35, st.player.stamina);
     L.arrive(); L.skipTime(180 + stars * 30);
-    G.ui.openDialogue([{ speaker: '星野警局 · 留置室', text: '你在留置室听了安全教育，度过 ' + (180 + stars * 30) + ' 分钟。没收赃款 ' + confiscated + ' 金，罚款 ' + fine + ' 金；已释放到警局门口。下次请当五星好市民，不是五星通缉犯。' }]);
+    G.ui.openDialogue([{ speaker: L.registry[custody].name + '警局 · 留置室', text: '你在留置室听了安全教育，度过 ' + (180 + stars * 30) + ' 分钟。没收赃款 ' + confiscated + ' 金，罚款 ' + fine + ' 金；已释放到警局门口。下次请当五星好市民，不是五星通缉犯。' }]);
   };
   L.hidden = function () {
     const st = G.state;
@@ -7316,7 +7380,8 @@ G.life = {};
   L.people = function (dt) {
     const st = G.state, map = st.map, player = st.player;
     (map.people || []).forEach((person) => {
-      if (person.stunned > 0) { person.stunned -= dt; return; }
+      if (person.dead) return;
+      if (person.stunned > 0) { person.stunned = Math.max(0, person.stunned - dt); return; }
       person.t -= dt;
       const chase = person.police && st.law.heat > 0 && !st.swimming && (distance(person, player) < 420 || person.state === 'chase') && (!L.hidden() || distance(person, player) < 40);
       person.state = chase ? 'chase' : 'patrol';
@@ -7396,7 +7461,7 @@ G.life = {};
     if (!car.driver || car.driver.alert) { G.ui.toast('司机已报警或离开，无法继续载客', 'warn'); return false; }
     if (car.fuel <= 0 || car.condition <= 0) { G.ui.toast('车辆需要维修补给，无法载客', 'warn'); return false; }
     if (G.ui.isModalOpen()) return false;
-    const choices = [
+    const choices = st.map.taxiStops || [
       ['市政广场', point(1, 1)],
       ['百货商店街口', point(1, 7)],
       ['医院街口', point(49, 1)],
@@ -7553,7 +7618,7 @@ G.life = {};
     const tileRoad = (tx, ty) => L.taxiRoadTile(map, tx, ty);
     const startX = Math.floor(vehicle.x / 16), startY = Math.floor(vehicle.y / 16);
     const endX = Math.floor(destination.x / 16), endY = Math.floor(destination.y / 16);
-    if (map.id !== 'city') return L.patrolStep(map, vehicle, destination);
+    if (map.id !== 'city' && !map.urban) return L.patrolStep(map, vehicle, destination);
     if (!tileRoad(endX, endY)) return null;
     const start = startY * map.w + startX, end = endY * map.w + endX;
     const queue = [start], parents = new Map([[start, -1]]);
@@ -7638,9 +7703,9 @@ G.life = {};
         else L.taxiDrive(dt, car);
         return;
       }
-      if (st.map.id === 'city') {
+      if (st.map.id === 'city' || st.map.urban) {
         if (!car.destination || distance(car, car.destination) < 18) {
-          const stops = [point(9, 1), point(81, 17), point(65, 73), point(17, 89), point(1, 33)];
+          const stops = st.map.taxiStops ? st.map.taxiStops.map((entry) => entry[1]) : [point(9, 1), point(81, 17), point(65, 73), point(17, 89), point(1, 33)];
           car.routeIndex = ((car.routeIndex === undefined ? Number(car.id.replace(/\D/g, '')) || 0 : car.routeIndex) + 1) % stops.length;
           car.destination = stops[car.routeIndex]; car.taxiArrived = false; car.taxiPathTarget = null;
         }
@@ -7664,7 +7729,7 @@ G.life = {};
     return [[-3, 0], [3, 0], [0, -3], [0, 3]].every(([offsetX, offsetY]) => G.world.tileGround(map, tx + offsetX, ty + offsetY) === GT.STONE);
   };
   L.signalRed = function (map, car, dx, dy) {
-    if (map.id !== 'city') return false;
+    if (map.id !== 'city' && !map.urban) return false;
     const tx = Math.floor(car.x / 16), ty = Math.floor(car.y / 16);
     let intersection = false;
     for (let offsetY = -1; offsetY <= 1; offsetY++) for (let offsetX = -1; offsetX <= 1; offsetX++) if (L.isJunction(map, tx + offsetX, ty + offsetY)) intersection = true;
@@ -7703,7 +7768,7 @@ G.life = {};
   };
   L.hail = function () {
     const st = G.state;
-    if (st.vehicle || st.swimming || st.resting || st.map.id !== 'city') { G.ui.toast('请在城市路边步行招手'); return false; }
+    if (st.vehicle || st.swimming || st.resting || st.map.id !== 'city' && !st.map.urban) { G.ui.toast('请在城市路边步行招手'); return false; }
     if (st.law.heat >= 2 || st.law.reputation < -45) { G.ui.toast('司机拒载：两星通缉或声望低于 -45；可去警局做社区服务', 'warn'); return false; }
     if ((st.map.vehicles || []).some((car) => car.hailState)) { G.ui.toast('已有出租车正在接客，请等待或走近上车'); return false; }
     const roads = [];
@@ -7975,7 +8040,7 @@ G.life = {};
     if (L.vehicleInteract()) return;
     const service = G.sys.findInteractable();
     if (service && (service.route || service.service || service.type === 'wreck')) { G.sys.useObject(service); return; }
-    const person = (st.map.people || []).find((entry) => distance(entry, st.player) < 38);
+    const person = (st.map.people || []).find((entry) => !entry.dead && !(entry.stunned > 0) && distance(entry, st.player) < 38);
     if (person) {
       person.met = true;
       person.target = null; person.t = 4;
@@ -7998,8 +8063,12 @@ G.life = {};
   G.sys.swingAttack = function (damage) {
     const st = G.state;
     if (st.swimming || st.vehicle || st.player.atkCd > 0) return;
-    const victim = (st.map.people || []).concat(G.ent.npcs).find((person) => !person.hidden && distance(person, st.player) < 38);
-    if (victim) { L.dropBag(victim); L.crime(victim.police ? '反抗巡警' : '攻击路人', victim.police ? 1.5 : 1, 0, true); victim.t = 0; victim.stunned = 1; st.law.arrest = 0; }
+    const victim = (st.map.people || []).concat(G.ent.npcs).find((person) => !person.hidden && !person.dead && distance(person, st.player) < 38 && (person.x - st.player.x) * st.player.face.x + (person.y - st.player.y) * st.player.face.y >= -4);
+    if (victim && L.hitPerson) {
+      const weapon = G.sys.selItem();
+      const dx = victim.x - st.player.x, dy = victim.y - st.player.y;
+      if (dx * st.player.face.x + dy * st.player.face.y >= -4) L.hitPerson(victim, damage || weapon && weapon.atk || 8, !weapon || weapon.nonlethal || weapon.tool !== 'sword');
+    }
     return oldSwing(damage);
   };
   const oldSpawn = G.ent.updateSpawn;
@@ -8307,7 +8376,7 @@ G.life = {};
       if (ground === GT.WATER) {
         ctx.fillStyle = L.depth(map, point(tx, ty)) === 2 ? 'rgba(12,39,89,0.30)' : 'rgba(125,225,221,0.18)'; ctx.fillRect(tx * 16, ty * 16, 16, 16);
       }
-      if (map.id === 'city' && ground === GT.STONE) {
+      if ((map.id === 'city' || map.urban) && ground === GT.STONE) {
         ctx.fillStyle = '#374653'; ctx.fillRect(tx * 16, ty * 16, 16, 16);
         const roadAt = (offsetX, offsetY) => G.world.tileGround(map, tx + offsetX, ty + offsetY) === GT.STONE;
         ctx.fillStyle = '#d3ba79';
@@ -8378,11 +8447,12 @@ G.life = {};
           if (Math.max(Math.abs(offsetX), Math.abs(offsetY)) !== radius) continue;
           const tx = preferredX + offsetX, ty = preferredY + offsetY;
           if (tx < 5 || ty < 6 || tx > map.w - 8 || ty > map.h - 5) continue;
+          if (map.urban && map.objs.some((obj) => obj.type === 'building' && Math.abs(obj.tx - tx) < 7 && Math.abs(obj.ty - ty) < 9)) continue;
           let free = true;
           for (let tileY = ty - 4; tileY <= ty + 3 && free; tileY++) for (let tileX = tx - 3; tileX <= tx + 3; tileX++) {
             const key = tileY * map.w + tileX;
             if ([GT.WATER, GT.WALL, GT.ROCK].includes(map.ground[key]) || map.solid[key] || map.objAt.has(key) || map.farm.has(key)) { free = false; break; }
-            if (map.id === 'city' && map.ground[key] === GT.STONE && (tileX >= tx - 1 && tileX <= tx + 2 && tileY >= ty - 3 && tileY <= ty || tileX === tx - 2 && tileY === ty + 2)) { free = false; break; }
+            if ((map.id === 'city' || map.urban) && map.ground[key] === GT.STONE && (tileX >= tx - 1 && tileX <= tx + 2 && tileY >= ty - 3 && tileY <= ty || tileX === tx - 2 && tileY === ty + 2)) { free = false; break; }
           }
           if (free && !(map.vehicles || []).some((car) => Math.abs(car.x / 16 - tx) < 8 && Math.abs(car.y / 16 - ty) < 6)) site = { tx, ty };
         }
@@ -8618,7 +8688,7 @@ G.life = {};
     if (data.journey) {
       const saved = data.journey, config = L.transport[saved.mode];
       const map = config && L.registry[saved.target] && L.getMap(saved.target);
-      const validTarget = map && (saved.mode !== 'subway' ? saved.target !== saved.source : saved.source === 'city' && saved.target === 'city' && map.objs.some((obj) => obj.service === 'metro' && obj.buildingId === saved.targetStation));
+      const validTarget = map && (saved.mode !== 'subway' ? saved.target !== saved.source : saved.source === saved.target && map.objs.some((obj) => obj.service === 'metro' && obj.buildingId === saved.targetStation));
       if (!config || !L.registry[saved.source] || !validTarget || !saved.origin || ![saved.origin.x, saved.origin.y, saved.elapsed, saved.wait, saved.total].every(Number.isFinite) || saved.origin.x < 0 || saved.origin.y < 0 || saved.origin.x >= L.getMap(saved.source).w * 16 || saved.origin.y >= L.getMap(saved.source).h * 16 || saved.wait < 0 || saved.wait > 3 || saved.total !== saved.wait + config.seconds || saved.elapsed < 0 || saved.elapsed > saved.total) throw new Error('行程数据损坏');
       L.beginJourney({ mode: saved.mode, source: saved.source, target: saved.target, targetStation: saved.targetStation || null, origin: { x: saved.origin.x, y: saved.origin.y }, elapsed: saved.elapsed, wait: saved.wait, total: saved.total, fare: config.fare });
     }
@@ -8784,6 +8854,1061 @@ G.life = {};
     const guide = document.createElement('p'); guide.className = 'small';
     guide.textContent = '交通枢纽（地图格坐标）：' + Object.keys(L.stationPlan).map((id) => L.getMap(id).objs.filter((obj) => obj.type === 'building' && L.stationMode(obj.service)).map((obj) => obj.label + '(' + obj.tx + ',' + obj.ty + ')').join('；')).join('；') + '。南门进站，二层站台；候车厅与站台均可选线。地铁1号线连接城市三站，机场与跨海铁路连接三地。';
     this.modalBody.appendChild(guide);
+  };
+})(G.life);
+
+(function (L) {
+  const GT = G.world.GT;
+  const point = (tx, ty) => ({ x: tx * 16 + 8, y: ty * 16 + 8 });
+  const distance = (first, second) => Math.hypot(first.x - second.x, first.y - second.y);
+  const active = (person) => !person.dead && !(person.stunned > 0) && !person.hidden;
+  L.guns = {
+    pistol: { name: '手枪', damage: 24, range: 290, interval: .32, magazine: 12, ammo: 'ammo9', reload: 1.3, recoil: .035, noise: 220, pellets: 1, price: 160 },
+    smg: { name: '冲锋枪', damage: 16, range: 250, interval: .09, magazine: 30, ammo: 'ammo9', reload: 1.8, recoil: .10, noise: 290, pellets: 1, price: 360 },
+    rifle: { name: '步枪', damage: 36, range: 430, interval: .19, magazine: 24, ammo: 'ammo556', reload: 2, recoil: .055, noise: 420, pellets: 1, price: 440 },
+    shotgun: { name: '霰弹枪', damage: 12, range: 175, interval: .9, magazine: 6, ammo: 'shell', reload: 2.5, recoil: .18, noise: 480, pellets: 7, price: 320 },
+    sniper: { name: '狙击枪', damage: 95, range: 720, interval: 1.6, magazine: 5, ammo: 'ammo308', reload: 2.8, recoil: .012, noise: 600, pellets: 1, price: 720 },
+  };
+  Object.entries(L.guns).forEach(([id, gun]) => item(id, gun.name, { cat: 'tool', tool: 'gun', atk: gun.damage, stack: 1, buy: gun.price, sell: Math.floor(gun.price / 3), desc: '合法持有 · 射程' + gun.range + ' · 弹匣' + gun.magazine + ' · F装填 / Z切换；开枪伤人会被通缉', ic: { shape: 'tool', kind: 'sword' } }));
+  [['ammo9', '9毫米弹药', 3], ['ammo556', '步枪弹药', 5], ['shell', '霰弹', 6], ['ammo308', '狙击弹药', 9]].forEach(([id, name, price]) => item(id, name, { cat: 'material', buy: price, sell: 1, desc: '枪店补给，装填后消耗', ic: { shape: 'bar', color: '#d9b36d' } }));
+  item('baton', '橡胶警棍', { cat: 'tool', tool: 'sword', nonlethal: true, atk: 28, stack: 1, buy: 65, sell: 15, desc: '非致命：累积击晕，约20秒后醒来', ic: { shape: 'tool', kind: 'sword' } });
+  item('knife', '猎刀', { cat: 'tool', tool: 'sword', atk: 16, stack: 1, buy: 85, sell: 20, desc: '致命近战；攻击路人会报警', ic: { shape: 'tool', kind: 'sword' } });
+  Object.keys(L.guns).concat(['baton', 'knife']).forEach((id) => { G.data.items[id].ic.kind = id; });
+  L.combat = function () {
+    const st = G.state;
+    return st.combat || (st.combat = { weapons: {}, reload: null, recoil: 0, traces: [], npcStates: {}, loot: {} });
+  };
+  L.magazine = function (id) {
+    const combat = L.combat();
+    return combat.weapons[id] || (combat.weapons[id] = { loaded: 0 });
+  };
+  L.canFight = () => G.state.started && !G.state.player.dead && !G.state.fade && !G.state.passOuting && !G.state.vehicle && !G.state.swimming && !G.state.journey && !G.state.fishing && !G.ui.isModalOpen();
+  L.reload = function () {
+    const gun = G.sys.selItem(), combat = L.combat();
+    if (!L.canFight() || !gun || !L.guns[gun.id] || combat.reload) return false;
+    const config = L.guns[gun.id];
+    if (L.magazine(gun.id).loaded >= config.magazine || !G.sys.count(config.ammo)) { G.ui.toast('弹匣已满或没有备弹：枪店可补给'); return false; }
+    combat.reload = { id: gun.id, left: config.reload };
+    G.audio.play('pick'); G.ui.toast('装填 ' + config.name + ' · ' + config.reload + '秒');
+    return true;
+  };
+  L.switchWeapon = function () {
+    if (!L.canFight()) return;
+    const st = G.state, order = ['sword', 'sword2', 'sword3', 'baton', 'knife'].concat(Object.keys(L.guns));
+    const choices = st.inv.map((slot, index) => slot && order.includes(slot.id) ? index : -1).filter((index) => index >= 0).sort((first, second) => order.indexOf(st.inv[first].id) - order.indexOf(st.inv[second].id));
+    if (!choices.length) return;
+    const next = choices[(choices.indexOf(st.selected) + 1) % choices.length];
+    if (next < 9) st.selected = next;
+    else { const previous = st.inv[st.selected]; st.inv[st.selected] = st.inv[next]; st.inv[next] = previous; }
+    L.combat().reload = null; G.ui.refresh(); G.ui.toast('装备 ' + G.sys.selItem().name);
+  };
+  L.hitPerson = function (person, damage, nonlethal = false) {
+    if (person.dead || !Number.isFinite(damage) || damage <= 0) return;
+    const st = G.state;
+    person.hp = Number.isFinite(person.hp) ? person.hp : person.police ? 80 : 40;
+    if (nonlethal) {
+      person.stunDamage = (person.stunDamage || 0) + damage;
+      if (person.stunDamage >= 28) { person.stunned = 20; person.stunDamage = 0; person.target = null; L.dropBag(person); }
+    } else {
+      person.hp = Math.max(0, person.hp - damage);
+      if (!person.hp) {
+        person.dead = true; person.stunned = 0; person.corpseAge = 0; person.target = null; L.dropBag(person);
+        const loot = L.combat().loot[st.map.id] || (L.combat().loot[st.map.id] = []);
+        if (loot.length < 100) loot.push({ x: person.x, y: person.y, gold: person.police ? 5 : 8, ammo: person.police ? 'ammo9' : null, count: person.police ? 6 : 0 });
+      }
+    }
+    L.crime(person.dead ? person.police ? '杀害警员' : '杀害市民' : person.police ? '袭击警员' : nonlethal ? '殴打市民' : '持械伤人', person.dead ? 4 : person.police ? 2.5 : 1.2, 0, true);
+    if (person.dead || person.police) st.law.heat = Math.min(5, Math.max(st.law.heat, person.dead && person.police ? 5 : person.dead ? 4 : 3));
+    st.law.arrest = 0;
+    if (G.ent.npcs.includes(person)) L.combat().npcStates[person.id] = { hp: person.hp, dead: !!person.dead, stunned: person.stunned || 0, stunDamage: person.stunDamage || 0, corpseAge: person.corpseAge || 0 };
+    G.fx.float(person.x, person.y - 18, person.dead ? '死亡' : person.stunned > 0 ? '昏迷 20s' : '-' + damage, nonlethal ? '#a8dff4' : '#ff9b8d');
+    G.audio.play('hit');
+  };
+  L.shotSound = function (config) {
+    G.audio.ensure();
+    const context = G.audio.ctx;
+    if (!context || context.state === 'closed') { G.audio.play('hit'); return; }
+    const oscillator = context.createOscillator(), gain = context.createGain();
+    oscillator.type = 'sawtooth'; oscillator.frequency.setValueAtTime(100 + config.damage * 2, context.currentTime); oscillator.frequency.exponentialRampToValueAtTime(38, context.currentTime + .10);
+    gain.gain.setValueAtTime(.12, context.currentTime); gain.gain.exponentialRampToValueAtTime(.001, context.currentTime + .12);
+    oscillator.connect(gain); gain.connect(context.destination); oscillator.start(); oscillator.stop(context.currentTime + .13);
+  };
+  L.fire = function () {
+    const st = G.state, weapon = G.sys.selItem(), config = weapon && L.guns[weapon.id], combat = L.combat();
+    if (!L.canFight() || !config || st.player.atkCd > 0 || combat.reload) return false;
+    const magazine = L.magazine(weapon.id);
+    if (!magazine.loaded) { st.player.atkCd = .25; G.ui.toast('空弹匣：F / 装填按钮补弹', 'warn'); G.audio.play('error'); return false; }
+    magazine.loaded--; st.player.atkCd = config.interval;
+    combat.hiding = null; combat.recoil = Math.min(.3, combat.recoil + config.recoil);
+    const player = st.player, aim = !G.input.touch.active && st.mouseWorld;
+    const angle = aim && distance(aim, player) > 12 ? Math.atan2(aim.y - player.y, aim.x - player.x) : Math.atan2(player.face.y, player.face.x);
+    player.face = { x: Math.cos(angle), y: Math.sin(angle) }; player.swingAng = angle; player.swing = .08;
+    const people = (st.map.people || []).concat(G.ent.npcs).filter((person) => !person.hidden && !person.dead);
+    const hits = new Map();
+    for (let pellet = 0; pellet < config.pellets; pellet++) {
+      const spread = (Math.random() - .5) * (config.recoil + combat.recoil) * (config.pellets > 1 ? 2.2 : 1);
+      const direction = angle + spread, dx = Math.cos(direction), dy = Math.sin(direction);
+      let end = { x: player.x, y: player.y };
+      for (let travel = 8; travel <= config.range; travel += 4) {
+        end = { x: player.x + dx * travel, y: player.y + dy * travel };
+        if (!G.world.walkable(st.map, Math.floor(end.x / 16), Math.floor(end.y / 16))) break;
+        const victim = people.find((person) => Math.hypot(person.x - end.x, person.y - 5 - end.y) < 10);
+        if (victim) { hits.set(victim, (hits.get(victim) || 0) + config.damage); break; }
+        const enemy = G.ent.enemies.find((entry) => !entry.dead && entry.hp > 0 && distance(entry, end) < 12);
+        if (enemy) { G.ent.damageEnemy(enemy, config.damage); break; }
+      }
+      combat.traces.push({ x: player.x, y: player.y - 3, endX: end.x, endY: end.y - 3, left: .14, map: st.map.id });
+    }
+    hits.forEach((damage, person) => L.hitPerson(person, damage, false));
+    L.crime('公共区域开枪', config.noise / 300, 0, (st.map.people || []).some((person) => active(person) && distance(person, player) < config.noise));
+    (st.map.people || []).forEach((person) => { if (active(person) && !person.police && distance(person, player) < config.noise) person.panic = 8; });
+    G.fx.shake = Math.max(G.fx.shake, config.recoil * 35 + 1); L.shotSound(config); G.ui.refresh();
+    return true;
+  };
+  const combatPrimary = G.sys.primaryAction;
+  G.sys.primaryAction = function () {
+    const weapon = G.sys.selItem();
+    if (weapon && L.guns[weapon.id]) return L.fire();
+    return combatPrimary();
+  };
+  L.weaponShop = function () {
+    const st = G.state;
+    L.menu('合法枪械与防身用品', '美国背景的虚构商店：单纯持有不构成犯罪。公开持枪让居民警惕，开火、袭击与杀人将报警。新枪空匣，请购买弹药并F装填。', [
+      ...Object.keys(L.guns).concat(['baton', 'knife', 'ammo9', 'ammo556', 'shell', 'ammo308']).map((id) => {
+        const definition = G.data.items[id], count = definition.stack === 1 ? 1 : 12, price = definition.buy * count;
+        return [definition.name + ' ×' + count + ' · ' + price + '金', () => {
+          if (st.law.heat > 0 || st.law.reputation < -45) { G.ui.toast('店员拒售：请先处理通缉与信誉', 'warn'); return; }
+          if (st.gold < price) { G.ui.toast('金币不足', 'warn'); return; }
+          if (L.guns[id] && G.sys.count(id)) { G.ui.toast('已有同型号，购买备弹即可'); return; }
+          if (G.sys.give(id, count)) { st.gold -= price; G.ui.refresh(); }
+        }];
+      }), ['离开', () => {}],
+    ]);
+  };
+  const combatService = L.service;
+  L.service = function (obj) {
+    if (obj.service === 'armory') return L.weaponShop();
+    if (obj.service === 'blackmarket') { L.menu(obj.label || '黑市', '可进入持牌枪店采购合法枪械；黑市不替你消除通缉。', [['合法枪械柜台', L.weaponShop], ['其它交易', () => combatService(obj)], ['离开', () => {}]]); return; }
+    return combatService(obj);
+  };
+  L.shelter = function (map) {
+    if (!map || !map.interior || map.id === 'journey' || map.dungeon) return map;
+    map.people = map.people || [];
+    if (map.building && map.building.service === 'armory' && !map.objs.some((obj) => obj.service === 'armory')) G.world.addObj(map, 'interiorFixture', 10, 15, { kind: 'counter', service: 'armory', label: '持牌枪店柜台 · 武器与弹药' });
+    if (!map.objs.some((obj) => obj.action === 'escape')) {
+      G.world.addObj(map, 'interiorFixture', 26, 15, { kind: 'window', label: '消防窗 / 后门 · 紧急离开', action: 'escape' });
+      G.world.addObj(map, 'interiorFixture', 4, 15, { kind: 'wardrobe', label: '躲藏角落 · 交互藏身 / 离开', action: 'hide' });
+    }
+    return map;
+  };
+  const shelterInterior = G.world.genInterior;
+  G.world.genInterior = function (...args) { return L.shelter(shelterInterior(...args)); };
+  const shelterFloor = G.world.genBuildingInterior;
+  G.world.genBuildingInterior = function (...args) { return L.shelter(shelterFloor(...args)); };
+  const combatUse = G.sys.useObject;
+  G.sys.useObject = function (obj) {
+    const st = G.state, combat = L.combat();
+    if (obj.action === 'hide') {
+      combat.hiding = combat.hiding ? null : { map: st.map.id, x: st.player.x, y: st.player.y };
+      G.ui.toast(combat.hiding ? '已藏身：保持静止；警察靠近会发现你，移动或开火取消' : '离开藏身处'); return;
+    }
+    if (obj.action === 'escape') {
+      const source = st.map.building && st.map.building.source;
+      if (st.map.building) G.sys.exitBuilding(); else G.sys.exitHome();
+      if (source && st.map.id !== source) return;
+      const origin = { x: st.player.x, y: st.player.y };
+      for (let radius = 4; radius <= 10; radius++) {
+        const candidate = { x: origin.x + radius * 16, y: origin.y + 32 };
+        if (G.world.walkable(st.map, Math.floor(candidate.x / 16), Math.floor(candidate.y / 16))) { Object.assign(st.player, candidate); break; }
+      }
+      L.safePlayer(); combat.hiding = null; st.law.arrest = 0; G.render.snapCamera(); G.ui.toast('从消防通道逃离，通缉仍在！', 'warn'); return;
+    }
+    return combatUse(obj);
+  };
+  L.hidden = function () {
+    const st = G.state, hiding = L.combat().hiding;
+    return !!(hiding && hiding.map === st.map.id && distance(hiding, st.player) < 8) || st.swimming;
+  };
+  L.updateLaw = function (dt) {
+    const st = G.state, law = st.law, map = st.map, combat = L.combat();
+    law.reports.forEach((report) => { report.left -= dt; if (report.left <= 0) law.heat = Math.min(5, law.heat + report.severity); });
+    law.reports = law.reports.filter((report) => report.left > 0);
+    map.people = map.people || [];
+    if (combat.pursuitMap !== map.id) { combat.pursuitMap = map.id; combat.breach = law.heat >= 3 ? 1.5 : 4; combat.reinforce = 0; }
+    const officers = map.people.filter((person) => person.police && active(person));
+    const visible = officers.some((person) => distance(person, st.player) < (L.hidden() ? 32 : 240));
+    if (law.heat > 0 && !map.dungeon && !st.journey) {
+      combat.breach -= dt; combat.reinforce -= dt;
+      if (combat.breach <= 0 && combat.reinforce <= 0 && officers.length < Math.min(7, 1 + Math.ceil(law.heat))) {
+        const entryY = Math.min(16, map.h - 4);
+        let origin = map.interior ? point(15, entryY) : { x: st.player.x - 240, y: st.player.y + 96 };
+        const candidates = map.interior ? [origin, point(22, entryY), point(5, entryY)] : [origin, { x: st.player.x + 240, y: st.player.y }, map.spawn];
+        origin = candidates.find((pos) => G.world.walkable(map, Math.floor(pos.x / 16), Math.floor(pos.y / 16))) || map.spawn;
+        const officer = Object.assign({}, origin, { id: 'response_' + (law.dispatchSerial = (law.dispatchSerial || 0) + 1), police: true, hp: 80, homeX: origin.x, homeY: origin.y, dir: 'up', animT: 0, t: 0, state: 'chase' });
+        if (map.people.length >= 95) {
+          const cleared = map.people.findIndex((person) => person.dead && person.corpseAge > 180);
+          if (cleared >= 0) map.people.splice(cleared, 1);
+        }
+        if (map.people.length < 100) map.people.push(officer);
+        combat.reinforce = law.heat >= 3 ? 3 : 7;
+        if (map.interior) G.ui.toast((law.heat >= 3 ? '破门警报！' : '警察进入搜查！') + (map.building ? '警员追至' + (map.building.floor || 1) + '层' : '警员进入农舍') + '；南门 / 消防窗可逃，角落可躲藏', 'warn');
+      }
+    }
+    law.quiet += dt;
+    if (visible) law.quiet = 0;
+    if (law.quiet > 18 && !visible && (!map.interior || L.hidden())) law.heat = Math.max(0, law.heat - dt * (L.hidden() ? .045 : .018));
+    if (law.heat > 0 && !st.vehicle && !st.swimming && officers.some((person) => distance(person, st.player) < 19)) {
+      law.arrest += dt;
+      if (law.arrest >= 2) { L.arrest(); combat.hiding = null; return; }
+      if (law.heat >= 3) st.player.stamina = Math.max(0, st.player.stamina - 15 * dt);
+    } else law.arrest = Math.max(0, law.arrest - dt * .5);
+  };
+  const combatPeople = L.people;
+  L.people = function (dt) {
+    combatPeople(dt);
+    const st = G.state, weapon = G.sys.selItem();
+    (st.map.people || []).forEach((person) => {
+      if (!active(person) || person.police) return;
+      if (person.panic > 0 || weapon && L.guns[weapon.id] && distance(person, st.player) < 100) {
+        person.panic = Math.max(0, (person.panic || 0) - dt); person.attitude = person.panic > 0 ? '快跑！正在报警！' : '请把枪收好';
+        const dx = person.x - st.player.x, dy = person.y - st.player.y, length = Math.hypot(dx, dy) || 1;
+        const next = G.ent.collideMove(st.map, person.x, person.y, dx / length * dt * 50, dy / length * dt * 50, 4);
+        Object.assign(person, next); person.target = null;
+      }
+    });
+  };
+  const combatBuildNpcs = G.ent.buildNpcs;
+  G.ent.buildNpcs = function () {
+    combatBuildNpcs();
+    G.ent.npcs.forEach((person) => Object.assign(person, L.combat().npcStates[person.id] || {}));
+  };
+  const combatNpcs = G.ent.updateNpcs;
+  G.ent.updateNpcs = function (dt) {
+    const all = G.ent.npcs;
+    G.ent.npcs = all.filter(active);
+    try { combatNpcs(dt); } finally { G.ent.npcs = all; }
+    all.forEach((person) => { if (person.stunned > 0) person.stunned = Math.max(0, person.stunned - dt); });
+  };
+  const combatTalk = G.sys.talkTo;
+  G.sys.talkTo = function (id) {
+    const person = L.combat().npcStates[id];
+    if (person && (person.dead || person.stunned > 0)) { G.ui.toast(person.dead ? '对方已经死亡，无法交谈' : '对方昏迷中，暂时无法交谈'); return; }
+    return combatTalk(id);
+  };
+  L.cityProfiles = {
+    harbor: { name: '港湾市', style: 'harbor', districts: ['集装箱港', '船坞工业园', '运河集市', '海事金融区', '灯塔码头', '滨河工人社区'], landmark: '海事灯塔', job: '港务卸货' },
+    alpine: { name: '松岭市', style: 'alpine', districts: ['缆车山麓', '温泉旅馆街', '松林艺术区', '高山湖景台', '滑雪装备街', '山间住宅区'], landmark: '高山观景台', job: '山地物资配送' },
+    mesa: { name: '赤沙市', style: 'mesa', districts: ['太阳能园区', '绿洲环城路', '天文科技园', '红岩旧镇', '会展商业区', '沙漠公路驿站'], landmark: '绿洲天文台', job: '太阳能板巡检' },
+  };
+  L.newCity = function (seed, id) {
+    const profile = L.cityProfiles[id], map = G.world.newMap(96, 96, id);
+    map.seed = seed; map.noFarm = true; map.noMonsters = true; map.urban = true; map.spawn = point(8, 12); map.people = []; map.vehicles = []; map.bags = [];
+    const road = (tx, ty) => profile.style === 'harbor' ? [12, 34, 56, 78, 90].some((center) => Math.abs(ty - center) <= 1) || [4, 26, 48, 70, 86].some((center) => Math.abs(tx - center) <= 1) : profile.style === 'alpine' ? [12, 36, 60, 84].some((center) => Math.abs(ty - center - Math.round(Math.sin(tx / 14) * 3)) <= 1) || [8, 34, 60, 86].some((center) => Math.abs(tx - center) <= 1) : Math.abs(Math.hypot(tx - 48, ty - 48) - 33) < 2 || Math.abs(tx - 48) <= 1 || Math.abs(ty - 48) <= 1 || [12, 84].some((center) => Math.abs(ty - center) <= 1) || [8, 88].some((center) => Math.abs(tx - center) <= 1);
+    for (let ty = 0; ty < 96; ty++) for (let tx = 0; tx < 96; tx++) {
+      const key = ty * 96 + tx, border = tx === 0 || ty === 0 || tx === 95 || ty === 95;
+      const water = profile.style === 'harbor' ? tx > 89 || tx >= 72 && tx <= 76 && ![12, 34, 56, 78, 90].some((center) => Math.abs(ty - center) <= 2) : profile.style === 'alpine' ? Math.hypot((tx - 69) * .8, ty - 36) < 8 && !road(tx, ty) : Math.hypot(tx - 48, ty - 48) < 6;
+      const rock = profile.style === 'alpine' && (tx < 4 || ty < 4 || tx > 90) && !road(tx, ty);
+      map.ground[key] = border ? GT.WALL : water ? GT.WATER : rock ? GT.ROCK : road(tx, ty) ? GT.STONE : profile.style === 'mesa' ? GT.SAND : GT.GRASS;
+      map.solid[key] = border || water || rock ? 1 : 0; map.biome[key] = water ? 5 : profile.style === 'mesa' ? 2 : 0;
+    }
+    map.districts = profile.districts.map((name, index) => ({ name, x: 14 + index % 3 * 28, y: 20 + Math.floor(index / 3) * 44 }));
+    L.stations(map);
+    const sites = [];
+    for (let ty = 8; ty <= 86; ty++) for (let tx = 10; tx <= 85; tx++) {
+      if (sites.some((site) => Math.abs(site.tx - tx) < 8 && Math.abs(site.ty - ty) < 8)) continue;
+      if (map.objs.some((obj) => obj.type === 'building' && Math.abs(obj.tx - tx) < 7 && Math.abs(obj.ty - ty) < 9)) continue;
+      let free = true;
+      for (let offsetY = -4; offsetY <= 2; offsetY++) for (let offsetX = -3; offsetX <= 3; offsetX++) {
+        const key = (ty + offsetY) * 96 + tx + offsetX;
+        if (map.solid[key] || map.ground[key] === GT.STONE) free = false;
+      }
+      if (free) sites.push({ tx, ty });
+    }
+    const services = [['shop', '百货商场'], ['bank', '联合银行'], ['hospital', '综合医院'], ['police', '警察分局'], ['bar', '旅人酒吧'], ['blackmarket', '夜市黑市'], ['armory', '持牌枪械店'], ['residence', '市民公寓']];
+    sites.forEach(({ tx, ty }, index) => {
+      const [service, label] = services[index] || ['residence', profile.style === 'harbor' ? '船厂职工公寓' : profile.style === 'alpine' ? '温泉山庄' : '红岩庭院'];
+      G.world.addObj(map, 'building', tx, ty, { service, label: profile.name + '·' + label, buildingId: id + '_block_' + index, variant: (index + (id === 'harbor' ? 0 : id === 'alpine' ? 2 : 4)) % 5 });
+      for (let lane = 1; lane <= 3; lane++) map.ground[(ty + lane) * 96 + tx] = GT.PATH;
+    });
+    const freeTile = (preferredX, preferredY, margin = 2) => {
+      for (let radius = 0; radius < 96; radius++) for (let deltaY = -radius; deltaY <= radius; deltaY++) for (let deltaX = -radius; deltaX <= radius; deltaX++) {
+        if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) !== radius) continue;
+        const tx = preferredX + deltaX, ty = preferredY + deltaY;
+        if (tx < 4 || ty < 5 || tx > 90 || ty > 90) continue;
+        if (G.world.walkable(map, tx, ty) && !map.objAt.has(ty * 96 + tx) && !map.objs.some((obj) => distance(obj, point(tx, ty)) < margin * 16)) return { tx, ty };
+      }
+      return { tx: 8, ty: 12 };
+    };
+    const fixtures = [['food', '早餐摊'], ['vending', '自动售货机'], ['atm', 'ATM'], ['fuel', '加油站'], ['wash', '洗车站'], ['restaurant', '地方餐厅'], ['bench', '休憩长椅'], ['bin', '分类回收'], ['fountain', profile.landmark], ['parking', '公共停车场']];
+    fixtures.concat([['localActivity', profile.landmark + ' · 城市体验']]).forEach(([service, label], index) => {
+      const pos = freeTile(12 + index % 4 * 23, 18 + Math.floor(index / 4) * 26);
+      G.world.addObj(map, 'streetLife', pos.tx, pos.ty, { service, label: profile.name + '·' + label });
+    });
+    map.districts.forEach((district, index) => {
+      const pos = freeTile(district.x, district.y);
+      G.world.addObj(map, 'sign', pos.tx, pos.ty, { label: district.name, text: profile.name + ' · ' + district.name + '。附近可工作、乘出租车、购物和探索多层建筑。地标：' + profile.landmark + '。' });
+      const lamp = freeTile(pos.tx + 3, pos.ty + 2);
+      G.world.addObj(map, 'streetLife', lamp.tx, lamp.ty, { service: 'lamp', label: district.name + '街灯' });
+      const bench = freeTile(pos.tx - 3, pos.ty + 3);
+      G.world.addObj(map, 'streetLife', bench.tx, bench.ty, { service: 'bench', label: district.name + '观景座椅' });
+      if (index < 3) { const tree = freeTile(pos.tx + 4, pos.ty - 3); G.world.addObj(map, profile.style === 'mesa' ? 'palm' : 'tree', tree.tx, tree.ty); }
+    });
+    for (let index = 0; index < 24; index++) {
+      const pos = freeTile(10 + index % 6 * 14, 15 + Math.floor(index / 6) * 21, 1);
+      const pixel = point(pos.tx, pos.ty);
+      map.people.push(Object.assign({}, pixel, { id: id + '_resident_' + index, police: index < 5, bag: index >= 5 && index % 2 === 0, homeX: pixel.x, homeY: pixel.y, hp: index < 5 ? 80 : 40, dir: 'down', animT: 0, t: index / 3, state: 'patrol' }));
+    }
+    const roads = [];
+    for (let ty = 8; ty < 90; ty += 4) for (let tx = 8; tx < 88; tx += 4) if (map.ground[ty * 96 + tx] === GT.STONE && [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([dx, dy]) => G.world.walkable(map, tx + dx, ty + dy))) roads.push({ tx, ty });
+    map.taxiStops = map.districts.slice(0, 5).map((district) => {
+      const nearest = roads.reduce((best, pos) => !best || distance(point(pos.tx, pos.ty), point(district.x, district.y)) < distance(point(best.tx, best.ty), point(district.x, district.y)) ? pos : best, null) || { tx: 8, ty: 12 };
+      return [district.name, point(nearest.tx, nearest.ty)];
+    });
+    for (let index = 0; index < 14; index++) {
+      const pos = roads[Math.floor(index * roads.length / 14)] || freeTile(8, 12);
+      map.vehicles.push(L.vehicle(id + '_traffic_' + index, pos.tx, pos.ty, index % 4 === 0 ? 'truck' : 'car', index < 12, index < 2 ? { taxi: true } : {}));
+    }
+    const spawn = freeTile(8, 12, 1); map.spawn = point(spawn.tx, spawn.ty);
+    G.world.addObj(map, 'transit', spawn.tx - 1, spawn.ty, { route: 'city', label: profile.name + '客运站 → 星野市' });
+    G.world.addObj(map, 'sign', spawn.tx + 1, spawn.ty, { label: profile.name + '导览', text: profile.name + '：' + profile.districts.join(' / ') + '。银行、医院、警局、枪店、黑市、餐饮齐备。T工作，Y打车，机场/铁路跨城，地铁市内接驳。' });
+    return map;
+  };
+  Object.entries(L.cityProfiles).forEach(([id, profile]) => {
+    L.register(id, { name: '城市·' + profile.name, fare: 14, generate: (seed) => L.newCity(seed, id) });
+    L.stationPlan[id] = [['airport', 81, 84, profile.name + '机场'], ['rail', 18, 80, profile.name + '中央车站'], ['metro', 12, 25, profile.name + '中心站'], ['metro', 45, 68, profile.name + '南站'], ['metro', 80, 46, profile.name + '东站']];
+  });
+  const armedCity = L.city;
+  L.city = function (seed) {
+    const map = armedCity(seed), residence = map.objs.find((obj) => obj.type === 'building' && obj.service === 'residence');
+    if (residence) { residence.service = 'armory'; residence.label = '星野持牌枪械店'; }
+    return map;
+  };
+  const cityStreetService = L.streetService;
+  L.streetService = function (obj) {
+    const st = G.state, profile = L.cityProfiles[st.map.id];
+    if (!profile || obj.service !== 'localActivity') return cityStreetService(obj);
+    const activity = st.map.id === 'harbor' ? '港口回收 · 获得铁矿 / 信誉+1' : st.map.id === 'alpine' ? '温泉疗养 · 12金 / 恢复生命体力' : '夜间观星 · 获得经验 / 信誉+1';
+    L.menu(obj.label, '本市特色活动，每天一次。' + (st.map.id === 'mesa' ? '天文台18点后开放。' : ''), [[activity, () => {
+      if (st.law.heat > 0 || obj.cooldown === st.day) { G.ui.toast('通缉期间不可参加，或今日已经体验'); return; }
+      if (st.map.id === 'harbor' && !G.sys.give('iron', 2)) return;
+      if (st.map.id === 'alpine') {
+        if (st.gold < 12) { G.ui.toast('需要12金'); return; }
+        st.gold -= 12; st.player.hp = st.player.maxHp; st.player.stamina = st.player.maxStamina;
+      }
+      if (st.map.id === 'mesa') {
+        if (st.minute < 1080) { G.ui.toast('观星请在18点后再来'); return; }
+        G.sys.gainXp(30, true);
+      }
+      obj.cooldown = st.day; L.changeReputation(1, profile.landmark + '城市体验'); L.skipTime(30); G.ui.refresh();
+    }], ['离开', () => {}]]);
+  };
+  const cityWork = L.work;
+  L.work = function () {
+    const st = G.state, profile = L.cityProfiles[st.map.id];
+    if (!profile) return cityWork();
+    if (st.work || st.law.heat > 0 || st.vehicle || st.swimming) { G.ui.toast('先结束工作、处理通缉并下车上岸'); return; }
+    const targetBuilding = st.map.objs.find((obj) => obj.service === 'hospital'), target = { x: targetBuilding.x, y: targetBuilding.y + 32 };
+    L.menu(profile.name + '招聘板', '本地工作有实际地点、计时与信誉奖励；通缉期间不能上工。', [[profile.job + ' · 45秒 / 55金', () => {
+      if (st.law.heat > 0) { G.ui.toast('先处理通缉'); return; }
+      st.work = { type: 'delivery', left: 45, map: st.map.id, target, reward: 55 }; G.ui.toast('前往地图标出的医院南门交接');
+    }], ['离开', () => {}]]);
+  };
+  const localRoutes = L.routeMenu;
+  L.routeMenu = function (station) {
+    const st = G.state, building = st.map.building, source = building ? building.source : st.map.id;
+    station = station || building;
+    if (!station || station.service !== 'metro' || source === 'city') return localRoutes(station);
+    const targets = L.getMap(source).objs.filter((obj) => obj.type === 'building' && obj.service === 'metro' && obj.buildingId !== station.buildingId);
+    L.menu(station.label, '本市地铁三站互通；机场 / 火车站换乘跨城线路。', targets.map((target) => [target.label + ' · 4金', () => L.board('subway', source, target.buildingId, station)]).concat([['离开', () => {}]]));
+    G.ui.dialogue.transitRoutes = true;
+  };
+  const combatKey = G.ui.onKey;
+  G.ui.onKey = function (event) {
+    if (!event.repeat && L.canFight() && ['KeyF', 'KeyZ'].includes(event.code) && (event.code !== 'KeyF' || G.sys.selItem() && L.guns[G.sys.selItem().id])) {
+      event.preventDefault(); if (event.code === 'KeyF') L.reload(); else L.switchWeapon(); return;
+    }
+    return combatKey.call(this, event);
+  };
+  const combatPrompt = L.contextPrompt;
+  L.contextPrompt = function () {
+    const st = G.state, near = (L.combat().loot[st.map.id] || []).find((loot) => distance(loot, st.player) < 28);
+    return near ? '交互 / E 拾取掉落物 · ' + near.gold + '金' : combatPrompt();
+  };
+  const combatInteract = G.sys.interact;
+  G.sys.interact = function () {
+    const st = G.state, loot = L.combat().loot[st.map.id] || [], index = loot.findIndex((entry) => distance(entry, st.player) < 28);
+    if (index >= 0 && !st.vehicle && !st.swimming && !G.ui.isModalOpen()) {
+      const entry = loot[index];
+      st.gold += entry.gold; entry.gold = 0;
+      if (entry.ammo && !G.sys.give(entry.ammo, entry.count)) { G.ui.refresh(); return; }
+      loot.splice(index, 1); G.ui.toast('拾取掉落物'); G.ui.refresh(); return;
+    }
+    return combatInteract();
+  };
+  L.syncCombatTouch = function () {
+    const weapon = G.state && G.state.started && Array.isArray(G.state.inv) && G.sys.selItem(), gun = weapon && L.guns[weapon.id];
+    const attack = document.getElementById('touchFire'), reload = document.getElementById('touchReload');
+    if (attack) { const label = gun ? '开火' : '工具/攻击'; if (attack.textContent !== label) attack.textContent = label; }
+    if (reload && reload.classList.contains('hidden') === !!gun) reload.classList.toggle('hidden', !gun);
+  };
+  const combatSyncTouch = G.input.syncTouch;
+  G.input.syncTouch = function () { combatSyncTouch.call(this); L.syncCombatTouch(); };
+  const combatHelp = G.ui.showHelp;
+  G.ui.showHelp = function () {
+    combatHelp.call(this);
+    const help = document.createElement('p');
+    help.textContent = '武器：持牌枪店 / 黑市柜台买枪和弹药；新枪为空匣。空格 / 点击 / 触屏开火，F装填（持枪时替代家庭快捷键），Z切换武器；橡胶棍/空手非致命，刀剑/枪械致命。弹道会被墙和家具阻挡；连续射击后坐扩大散布。单纯持有不通缉，开枪、伤人、袭警和杀人会升级通缉。昏迷20秒后醒来；尸体持续保留，交互拾取掉落。警员会进屋并追上楼；室内南门/消防窗逃生，角落交互躲藏，保持静止且避开近距离搜索才可降星。飞机/火车连接六地；三座新城有本市三站地铁、出租车、工作与特色体验。';
+    this.modalBody.appendChild(help);
+  };
+  const combatUpdate = L.update;
+  L.update = function (dt) {
+    const st = G.state, combat = L.combat(), weapon = G.sys.selItem();
+    combat.recoil = Math.max(0, combat.recoil - dt * .18);
+    combat.traces = combat.traces.filter((trace) => (trace.left -= dt) > 0);
+    if (combat.hiding && (combat.hiding.map !== st.map.id || distance(combat.hiding, st.player) >= 8)) combat.hiding = null;
+    if (combat.reload) {
+      if (!weapon || weapon.id !== combat.reload.id || !G.sys.count(combat.reload.id) || st.vehicle || st.swimming) combat.reload = null;
+      else if ((combat.reload.left -= dt) <= 0) {
+        const config = L.guns[weapon.id], magazine = L.magazine(weapon.id), count = Math.min(config.magazine - magazine.loaded, G.sys.count(config.ammo));
+        if (count > 0 && G.sys.remove(config.ammo, count)) magazine.loaded += count;
+        combat.reload = null; G.audio.play('pick'); G.ui.refresh();
+      }
+    }
+    if (weapon && L.guns[weapon.id] && (G.input.keys.Space || G.input.touch.keys.Space || G.input.mouse.down)) L.fire();
+    (st.map.people || []).concat(G.ent.npcs).forEach((person) => {
+      if (person.dead) person.corpseAge = (person.corpseAge || 0) + dt;
+      if (G.ent.npcs.includes(person) && combat.npcStates[person.id]) Object.assign(combat.npcStates[person.id], { stunned: person.stunned || 0, corpseAge: person.corpseAge || 0 });
+    });
+    combatUpdate(dt);
+  };
+  const combatDrawEntity = L.drawEntity;
+  L.drawEntity = function (ctx, entity, kind) {
+    if (kind === 'person' && (entity.dead || entity.stunned > 0)) {
+      ctx.save(); ctx.translate(entity.x, entity.y - 4); ctx.rotate(Math.PI / 2); combatDrawNpc.call(G.render, ctx, Object.assign({}, entity, { x: 0, y: 0 })); ctx.restore();
+      ctx.font = '9px sans-serif'; ctx.fillStyle = entity.dead ? '#d99186' : '#a5e2f3'; ctx.fillText(entity.dead ? '倒地 · 死亡' : '昏迷 ' + Math.ceil(entity.stunned) + 's', entity.x - 20, entity.y - 12); return;
+    }
+    return combatDrawEntity(ctx, entity, kind);
+  };
+  const combatDrawNpc = G.render.drawNpc;
+  G.render.drawNpc = function (ctx, entity) {
+    if (entity.dead || entity.stunned > 0) {
+      ctx.save(); ctx.translate(entity.x, entity.y - 4); ctx.rotate(Math.PI / 2); combatDrawNpc.call(this, ctx, Object.assign({}, entity, { x: 0, y: 0, dead: false, stunned: 0 })); ctx.restore(); return;
+    }
+    return combatDrawNpc.call(this, ctx, entity);
+  };
+  const combatDrawPlayer = G.render.drawPlayer;
+  G.render.drawPlayer = function (ctx, player) {
+    const weapon = G.sys.selItem(), config = weapon && L.guns[weapon.id];
+    if (!config || G.state.vehicle || G.state.swimming) return combatDrawPlayer.call(this, ctx, player);
+    const swing = player.swing; player.swing = 0;
+    try { combatDrawPlayer.call(this, ctx, player); } finally { player.swing = swing; }
+    const combat = L.combat(), angle = Math.atan2(player.face.y, player.face.x), long = weapon.id !== 'pistol';
+    ctx.save(); ctx.translate(player.x, player.y - 10); ctx.rotate(angle); ctx.translate(-combat.recoil * 12, 0);
+    ctx.fillStyle = '#435463'; ctx.fillRect(5, -2, long ? 19 : 10, 4); ctx.fillStyle = '#b8c9cb'; ctx.fillRect(7, -2, long ? 14 : 6, 1);
+    ctx.fillStyle = '#846345'; ctx.fillRect(7, 2, 4, 4);
+    if (weapon.id === 'sniper') { ctx.fillStyle = '#202d40'; ctx.fillRect(10, -5, 9, 3); }
+    if (swing > 0) { ctx.fillStyle = '#ffe2a0'; ctx.fillRect(long ? 25 : 16, -3, 6, 6); ctx.fillStyle = '#fffbe0'; ctx.fillRect(long ? 25 : 16, -1, 4, 2); }
+    ctx.restore();
+  };
+  const combatWorld = G.render.drawFx;
+  G.render.drawFx = function (ctx) {
+    combatWorld.call(this, ctx);
+    const st = G.state, combat = L.combat();
+    ctx.save(); ctx.strokeStyle = '#ffe59b'; ctx.lineWidth = 2;
+    combat.traces.filter((trace) => trace.map === st.map.id).forEach((trace) => { ctx.beginPath(); ctx.moveTo(trace.x, trace.y); ctx.lineTo(trace.endX, trace.endY); ctx.stroke(); });
+    (combat.loot[st.map.id] || []).forEach((loot) => { ctx.fillStyle = '#efc96d'; ctx.fillRect(loot.x - 4, loot.y - 5, 8, 6); });
+    if (L.cityProfiles[st.map.id]) { ctx.font = 'bold 12px sans-serif'; ctx.fillStyle = '#2c4559'; st.map.districts.forEach((district) => ctx.fillText(district.name, district.x * 16, district.y * 16)); }
+    ctx.restore();
+  };
+  const combatHud = G.render.draw;
+  G.render.draw = function () {
+    combatHud.call(this);
+    const st = G.state;
+    if (!st.started || st.journey) return;
+    const ctx = this.ctx, weapon = G.sys.selItem(), config = weapon && L.guns[weapon.id], combat = L.combat();
+    if (config || st.law.arrest > 0 || st.law.heat > 0 && st.map.interior) {
+      ctx.save(); ctx.fillStyle = 'rgba(15,24,38,.85)'; ctx.fillRect(7, G.H - 46, 390, 38); ctx.fillStyle = '#ffe1a0'; ctx.font = '11px sans-serif';
+      if (config) ctx.fillText(weapon.name + ' · ' + L.magazine(weapon.id).loaded + '/' + config.magazine + ' · 备弹 ' + G.sys.count(config.ammo) + (combat.reload ? ' · 装填 ' + combat.reload.left.toFixed(1) + 's' : ' · F装填 Z切换'), 12, G.H - 31);
+      if (st.law.heat > 0 && st.map.interior) ctx.fillText('室内搜捕中 · 南门/消防窗逃生 · 角落藏身' + (L.hidden() ? ' [藏身中]' : ''), 12, G.H - 16);
+      if (st.law.arrest > 0) { ctx.fillStyle = '#ff8878'; ctx.fillRect(12, G.H - 10, Math.min(2, st.law.arrest) * 150, 3); }
+      ctx.restore();
+    }
+  };
+  L.saveCombat = function () {
+    const combat = L.combat();
+    return { weapons: combat.weapons, reload: combat.reload, npcStates: combat.npcStates, loot: combat.loot, interiorPeople: Object.fromEntries(Object.entries(G.state.interiors || {}).map(([id, map]) => [id, map.people || []])), homePeople: G.state.homeMap.people || [] };
+  };
+  const combatRestore = L.restore;
+  L.restore = function (data) {
+    combatRestore(data);
+    const st = G.state, saved = data.combat;
+    st.combat = null;
+    const combat = L.combat();
+    Object.values(st.interiors).forEach(L.shelter); L.shelter(st.homeMap);
+    const city = st.maps.city;
+    if (city && !city.objs.some((obj) => obj.service === 'armory')) {
+      const shop = city.objs.find((obj) => obj.type === 'building' && obj.service === 'residence');
+      if (shop) { shop.service = 'armory'; shop.label = '星野持牌枪械店'; }
+    }
+    if (!saved) return;
+    if (typeof saved !== 'object' || Array.isArray(saved)) throw new Error('武器存档损坏');
+    Object.entries(saved.weapons || {}).forEach(([id, magazine]) => {
+      if (!L.guns[id] || !magazine || !Number.isInteger(magazine.loaded) || magazine.loaded < 0 || magazine.loaded > L.guns[id].magazine) throw new Error('弹匣损坏');
+      combat.weapons[id] = { loaded: magazine.loaded };
+    });
+    if (saved.reload && L.guns[saved.reload.id] && Number.isFinite(saved.reload.left) && saved.reload.left > 0 && saved.reload.left <= L.guns[saved.reload.id].reload) combat.reload = { id: saved.reload.id, left: saved.reload.left };
+    const validatePerson = (person, map) => {
+      if (!person || ![person.x, person.y, person.homeX, person.homeY].every(Number.isFinite) || person.x < 0 || person.y < 0 || person.x >= map.w * 16 || person.y >= map.h * 16) throw new Error('伤亡实体损坏');
+      person.hp = Number.isFinite(person.hp) ? G.clamp(person.hp, 0, 100) : person.police ? 80 : 40;
+      person.dead = !!person.dead; person.stunned = Number.isFinite(person.stunned) ? G.clamp(person.stunned, 0, 60) : 0;
+      person.stunDamage = Number.isFinite(person.stunDamage) ? G.clamp(person.stunDamage, 0, 100) : 0;
+      person.corpseAge = Number.isFinite(person.corpseAge) ? G.clamp(person.corpseAge, 0, 1e9) : 0; person.target = null;
+      return person;
+    };
+    Object.values(st.maps).forEach((map) => (map.people || []).forEach((person) => validatePerson(person, map)));
+    Object.entries(saved.interiorPeople || {}).forEach(([id, people]) => {
+      if (!st.interiors[id] || !Array.isArray(people) || people.length > 100) throw new Error('室内警员损坏');
+      st.interiors[id].people = people.map((person) => validatePerson(person, st.interiors[id]));
+    });
+    if (!Array.isArray(saved.homePeople || []) || (saved.homePeople || []).length > 100) throw new Error('农舍警员损坏');
+    st.homeMap.people = (saved.homePeople || []).map((person) => validatePerson(person, st.homeMap));
+    Object.entries(saved.npcStates || {}).forEach(([id, person]) => {
+      if ((!G.data.npcs[id] && id !== 'kid') || !person || !Number.isFinite(person.hp) || !Number.isFinite(person.stunned)) throw new Error('居民伤亡损坏');
+      combat.npcStates[id] = { hp: G.clamp(person.hp, 0, 100), dead: !!person.dead, stunned: G.clamp(person.stunned, 0, 60), stunDamage: G.clamp(Number(person.stunDamage) || 0, 0, 100), corpseAge: G.clamp(Number(person.corpseAge) || 0, 0, 1e9) };
+    });
+    Object.entries(saved.loot || {}).forEach(([id, loot]) => {
+      const map = st.maps[id] || st.interiors[id] || (id === st.homeMap.id ? st.homeMap : null);
+      if (!map || !Array.isArray(loot) || loot.length > 100) throw new Error('掉落存档损坏');
+      combat.loot[id] = loot.map((entry) => {
+        if (!entry || ![entry.x, entry.y, entry.gold, entry.count].every(Number.isFinite) || entry.x < 0 || entry.y < 0 || entry.x >= map.w * 16 || entry.y >= map.h * 16 || entry.gold < 0 || entry.gold > 100 || !Number.isInteger(entry.count) || entry.count < 0 || entry.count > 100 || entry.ammo && !['ammo9', 'ammo556', 'shell', 'ammo308'].includes(entry.ammo)) throw new Error('掉落损坏');
+        return { x: entry.x, y: entry.y, gold: entry.gold, ammo: entry.ammo, count: entry.count };
+      });
+    });
+  };
+})(G.life);
+
+/* ===== js/76_justice.js ===== */
+(function (L) {
+  const point = (tx, ty) => ({ x: tx * 16 + 8, y: ty * 16 + 8 });
+  const near = (first, second, range) => Math.hypot(first.x - second.x, first.y - second.y) < range;
+  const escapeText = (text) => String(text).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+  const majorCrime = (kind) => /杀害|杀人|持枪袭警|持械伤人|抢劫|抢车|抢走车辆|劫车|逃犯|越狱/.test(kind);
+  const defaults = () => ({ version: 1, minor: 0, major: 0, deaths: 0, lastDeath: '', lastDeathDay: 0, current: [], history: [], prison: null });
+  L.justice = () => G.state.law.justice || (G.state.law.justice = defaults());
+  const stateFactory = G.sys.makeState;
+  G.sys.makeState = function () { const state = stateFactory(); state.law.justice = defaults(); return state; };
+  L.inCustody = () => !!(G.state.law && L.justice().prison && L.justice().prison.active);
+  L.justiceRecord = function (text) {
+    const record = L.justice();
+    record.history.push({ day: G.state.day, text: String(text).slice(0, 180) });
+    record.history = record.history.slice(-80);
+  };
+  const recordCrime = L.crime;
+  L.crime = function (kind, severity = 1, earnings = 0, victim = null) {
+    if (G.state.player.dead) return;
+    const record = L.justice(), armed = G.sys.selItem();
+    const major = majorCrime(kind) || severity >= 3 || /袭击警员/.test(kind) && !!(armed && L.guns[armed.id]);
+    const existing = record.current.find((entry) => entry.kind === kind);
+    if (existing) { existing.count = Math.min(100000, existing.count + 1); existing.major = existing.major || major; }
+    else if (record.current.length < 24) record.current.push({ kind: String(kind).slice(0, 60), major, count: 1 });
+    else if (major) record.current[23] = { kind: String(kind).slice(0, 60), major: true, count: 1 };
+    recordCrime(kind, severity, earnings, victim);
+    if (L.inCustody()) L.prisonDiscipline('在押违法：' + kind, major ? 720 : 180);
+  };
+  const getCityMap = L.getMap;
+  L.ensurePrison = function (map) {
+    if (!(map.id === 'city' || map.urban) || map.interior) return map;
+    if (!map.objs.some((obj) => obj.service === 'prison')) {
+      const building = map.objs.find((obj) => obj.type === 'building' && (!obj.service || obj.service === 'residence'));
+      if (building) Object.assign(building, { service: 'prison', label: '市立监狱 · 登记与探视', buildingId: building.buildingId || 'prison_' + building.tx + '_' + building.ty });
+    }
+    return map;
+  };
+  L.getMap = (id) => L.ensurePrison(getCityMap(id));
+  const countFloors = L.floorCount;
+  L.floorCount = (building) => building.service === 'prison' ? 3 : countFloors(building);
+  const generateInterior = G.world.genBuildingInterior;
+  G.world.genBuildingInterior = function (building) {
+    if (building.service !== 'prison') return generateInterior(building);
+    const map = G.world.newMap(30, 20, building.id), floor = building.floor || 1, GT = G.world.GT;
+    Object.assign(map, { interior: true, noMonsters: true, noFarm: true, prison: true, people: [], vehicles: [], spawn: point(15, 16), building: Object.assign({}, building, { floor, floors: 3 }) });
+    for (let tileY = 0; tileY < map.h; tileY++) for (let tileX = 0; tileX < map.w; tileX++) {
+      const border = tileX < 2 || tileX > 27 || tileY < 2 || tileY > 17, key = tileY * map.w + tileX;
+      map.ground[key] = border ? GT.WALL : GT.STONE; map.solid[key] = border ? 1 : 0;
+    }
+    const fixture = (kind, tx, ty, label, action, extra = {}) => G.world.addObj(map, 'interiorFixture', tx, ty, Object.assign({ kind, label, prisonAction: action || 'info', text: label }, extra));
+    const partition = (startX, endX, tileY, gap) => {
+      for (let tileX = startX; tileX <= endX; tileX++) if (tileX !== gap) fixture('bars', tileX, tileY, '钢制隔离栏 · 上锁');
+    };
+    const officer = (tx, ty, id, role) => map.people.push(Object.assign(point(tx, ty), { id: building.id + '_' + id, role, name: role, police: true, prisonGuard: true, hp: 100, homeX: tx * 16 + 8, homeY: ty * 16 + 8, dir: 'down', animT: 0, t: 0, state: 'patrol' }));
+    const inmate = (tx, ty, id) => map.people.push(Object.assign(point(tx, ty), { id: building.id + '_inmate_' + id, role: '服刑人员 ' + id, prisonInmate: true, hp: 70, homeX: tx * 16 + 8, homeY: ty * 16 + 8, dir: 'down', animT: 0, t: 0, state: 'patrol' }));
+    G.world.addObj(map, 'door', 15, 18, { exit: true, label: floor === 1 ? '监狱登记出口 · 须获释放许可' : '安全门 · 在押人员禁止离开' });
+    [4, 14, 25].forEach((tx) => G.world.addObj(map, 'torch', tx, 2));
+    fixture('sign', 18, 16, floor + '层导览 · ' + ['登记 / 探视 / 医务 / 禁闭', '牢房 / 淋浴 / 监管值班', '放风院 / 食堂 / 活动 / 劳作'][floor - 1], 'menu');
+    if (floor === 1) {
+      partition(3, 12, 10, 8); partition(17, 26, 10, 21);
+      fixture('metalDetector', 15, 12, '金属安检门 · 收缴武器和工具', 'search');
+      fixture('counter', 7, 14, '登记台 · 判决 / 保管物品 / 释放', 'menu');
+      fixture('safe', 4, 14, '封存财物柜 · 刑满返还', 'property');
+      fixture('staff', 7, 12, '登记狱警 · 核对身份与判决', 'menu', { service: 'police' });
+      [5, 8, 11].forEach((tx) => { fixture('glass', tx, 6, '探视玻璃 · 不可传递物品', 'visit'); fixture('chair', tx, 8, '探视座椅', 'visit'); fixture('staff', tx, 4, '来访亲友', 'visit'); });
+      fixture('sign', 7, 3, '探视区 · 每天14—17时', 'visit');
+      [19, 24].forEach((tx) => fixture('medicalBed', tx, 5, '监狱医务床 · 登记诊疗', 'medical'));
+      fixture('medicine', 25, 8, '医务药柜 · 狱医管理', 'medical');
+      fixture('staff', 21, 3, '值班狱医', 'medical', { service: 'hospital' });
+      partition(18, 26, 13, 23);
+      fixture('medicalBed', 20, 15, '禁闭室单床', 'rest'); fixture('toilet', 26, 15, '禁闭室卫生设施');
+      fixture('sign', 19, 12, '禁闭区 · 违纪追加刑期', 'menu');
+      officer(14, 8, 'intake', '登记与安检狱警'); officer(22, 11, 'medical', '医务押送狱警');
+    } else if (floor === 2) {
+      for (const startX of [3, 9, 18, 24]) {
+        const endX = Math.min(27, startX + 4);
+        for (let tileY = 3; tileY < 9; tileY++) if (startX > 3) fixture('bars', startX, tileY, '牢房侧栏');
+        for (let tileX = startX; tileX <= endX; tileX++) fixture('bars', tileX, 9, tileX === startX + 2 ? '牢门 · 按作息由狱警开启' : '牢房铁栏');
+        fixture('medicalBed', startX + 1, 4, '牢房床铺 · 休息 / 等待', 'rest');
+        fixture('toilet', endX, 4, '牢房马桶 · 独立卫生位');
+        fixture('desk', startX + 1, 7, '牢房小桌 · 阅读守则', 'menu');
+        fixture('window', endX, 3, '高窗 · 防逃钢网');
+      }
+      fixture('sign', 15, 5, '中央监管走廊 · 牢房201—204', 'menu');
+      fixture('counter', 15, 12, '值班台 · 日程与押送', 'schedule');
+      fixture('shelf', 5, 13, '监狱图书角 · 阅读', 'rest');
+      fixture('window', 9, 14, '洗漱与淋浴区 · 统一供水');
+      fixture('bench', 19, 13, '候检长椅', 'rest');
+      officer(15, 8, 'cells', '牢房巡逻狱警'); officer(10, 11, 'corridor', '走廊执勤狱警');
+      inmate(11, 6, '202'); inmate(20, 6, '203'); inmate(26, 7, '204');
+    } else {
+      partition(3, 12, 11, 8); partition(18, 27, 11, 23);
+      for (let tileY = 3; tileY <= 10; tileY++) fixture('bars', 13, tileY, '放风院围栏 · 高压警戒');
+      for (let tileX = 3; tileX <= 12; tileX++) { map.ground[4 * 30 + tileX] = GT.GRASS; fixture('bars', tileX, 3, '院墙 · 铁丝网与岗哨', 'escape'); }
+      fixture('bench', 5, 7, '放风长椅', 'rest'); fixture('bench', 10, 9, '院内长椅', 'rest');
+      fixture('sign', 7, 10, '放风院 · 09—11 / 15—17时', 'schedule');
+      [18, 23].forEach((tx) => [5, 8].forEach((ty) => { fixture('desk', tx, ty, '食堂餐桌 · 定时供餐', 'meal'); fixture('chair', tx + 2, ty, '用餐座位', 'meal'); }));
+      fixture('counter', 25, 3, '配餐窗口 · 07 / 12 / 18时', 'meal');
+      fixture('poolTable', 6, 14, '活动室桌球 · 文体活动', 'rest'); fixture('television', 4, 12, '公共电视 · 新闻与教育', 'rest');
+      fixture('desk', 18, 14, '劳动工位 · 装配与清洁', 'work'); fixture('crate', 20, 12, '工具登记柜 · 数量核验', 'search');
+      fixture('sign', 24, 12, '劳作区 · 08—18时 / 自愿申请', 'work');
+      officer(8, 5, 'yard', '放风区岗哨狱警'); officer(15, 12, 'work', '劳动监管狱警');
+      inmate(5, 9, '202'); inmate(18, 9, '203'); inmate(11, 13, '204');
+    }
+    L.ensureFloorAccess(map);
+    return map;
+  };
+  L.prisonBuilding = function (source = 'city') {
+    const map = L.getMap(source);
+    return { map, obj: map.objs.find((obj) => obj.service === 'prison') };
+  };
+  L.prisonFloor = function (floor, position) {
+    const st = G.state, prison = L.justice().prison, site = L.prisonBuilding(prison.source);
+    if (!site.obj) throw new Error('监狱入口不存在');
+    const building = { source: site.map.id, buildingId: site.obj.buildingId, tx: site.obj.tx, ty: site.obj.ty, service: 'prison', label: site.obj.label, floor };
+    building.id = L.floorId(building, floor);
+    if (!st.interiors[building.id]) st.interiors[building.id] = G.world.genBuildingInterior(building);
+    st.map = st.interiors[building.id]; st.interiorReturn = { id: site.map.id, x: site.obj.x, y: site.obj.y + 32, buildingId: building.buildingId, interiorId: building.id };
+    Object.assign(st.player, position || st.map.spawn);
+    L.resetMotion(); G.sys.finishInteriorTransition();
+  };
+  L.confiscate = function () {
+    const st = G.state, prison = L.justice().prison;
+    st.inv.forEach((slot, index) => {
+      const item = slot && G.data.items[slot.id];
+      if (item && (item.cat === 'tool' || /ammo|shell/.test(slot.id))) { prison.property.push({ id: slot.id, n: slot.n }); st.inv[index] = null; }
+    });
+    const combat = L.combat();
+    combat.reload = null; combat.hiding = null;
+    Object.entries(combat.weapons).forEach(([id, magazine]) => { if (magazine.loaded && L.guns[id]) prison.property.push({ id: L.guns[id].ammo, n: magazine.loaded }); magazine.loaded = 0; });
+    const property = new Map();
+    prison.property.forEach((slot) => property.set(slot.id, (property.get(slot.id) || 0) + slot.n));
+    prison.property = Array.from(property, ([id, n]) => ({ id, n }));
+  };
+  L.penalty = function () {
+    const st = G.state, record = L.justice(), stars = Math.max(Math.ceil(st.law.heat), Math.min(5, Math.ceil(st.law.reports.reduce((sum, report) => sum + report.severity, 0))));
+    const major = stars >= 3 || record.current.some((entry) => entry.major) || record.minor >= 3 && record.current.length > 0 || !!(record.prison && record.prison.escaped);
+    return { stars, major, minutes: Math.min(525600, 360 + stars * 180 + record.current.reduce((sum, entry) => sum + (entry.major ? /杀害|杀人/.test(entry.kind) ? 2880 : 720 : 60) * Math.min(entry.count, 5), 0) + (record.prison && record.prison.escaped ? record.prison.remaining + 1440 : 0)) };
+  };
+  const pettyArrest = L.arrest;
+  L.arrest = function () {
+    const st = G.state, record = L.justice();
+    if (st.player.dead || L.inCustody()) return;
+    const penalty = L.penalty();
+    if (!penalty.stars && !record.current.length && !(record.prison && record.prison.escaped)) { G.ui.toast('没有待处理的案件'); return; }
+    const charges = record.current.map((entry) => entry.kind + '×' + entry.count).join('、') || st.law.incident || '高星通缉';
+    if (!penalty.major) {
+      record.minor++; L.justiceRecord('轻罪处理：' + charges + '；教育、罚款及短暂留置');
+      st.law.heat = Math.max(1, st.law.heat); record.current = [];
+      pettyArrest(); return;
+    }
+    const source = st.map.building ? st.map.building.source : st.map.id;
+    const custody = source === 'city' || L.cityProfiles[source] ? source : 'city';
+    const confiscated = Math.min(st.gold, st.law.stolen); st.gold -= confiscated;
+    const oldProperty = record.prison && record.prison.property || [];
+    record.major++; L.justiceRecord('重罪判决：' + charges + '；监禁' + penalty.minutes + '分钟');
+    record.prison = { active: true, escaped: false, source: custody, remaining: penalty.minutes, total: penalty.minutes, served: 0, credit: 0, good: 0, solitary: 0, tunnel: 0, key: false, failures: 0, property: oldProperty, workDay: 0, visitDay: 0, meal: '', medicalDay: 0, phase: '', charges };
+    record.current = []; st.law.heat = 0; st.law.stolen = 0; st.law.reports = []; st.law.arrest = 0;
+    st.work = null; st.journey = null; st.build = null; st.fishing = null; st.resting = null; st.visited[custody] = true;
+    L.confiscate(); L.changeReputation(-20, '重罪入狱');
+    G.ui.closePanel(); G.ui.closeDialogue(); L.prisonFloor(1, point(15, 14));
+    L.prisonSchedule(true);
+    G.ui.openDialogue([{ speaker: '监狱登记官 · 判决已执行', text: '罪名：' + charges + '。刑期 ' + penalty.minutes + ' 游戏分钟；没收赃款 ' + confiscated + ' 金，银行存款不受影响。武器、弹药及工具登记封存。按作息押送，刑满自动出狱；K / 触屏“档案 / 服刑”查看权利、日程与行动。此为游戏内简化司法程序，并非现实司法流程。' }]);
+    G.sys.save();
+  };
+  L.prisonPhase = function () {
+    const prison = L.justice().prison, minute = G.state.minute % 1440;
+    if (prison.solitary > 0) return 'solitary';
+    if (minute < 420 || minute >= 1260) return 'sleep';
+    if (minute < 480 || minute >= 720 && minute < 780 || minute >= 1080 && minute < 1140) return 'meal';
+    if (minute >= 540 && minute < 660 || minute >= 900 && minute < 1020) return 'yard';
+    return minute >= 480 && minute < 1080 ? 'work' : 'cell';
+  };
+  const phaseName = { solitary: '禁闭', sleep: '熄灯休息', meal: '食堂供餐', yard: '定时放风', work: '劳动 / 活动', cell: '牢房点名' };
+  L.prisonSchedule = function (force = false) {
+    if (!L.inCustody()) return;
+    const prison = L.justice().prison, phase = L.prisonPhase();
+    if (!force && prison.phase === phase) return;
+    prison.phase = phase;
+    const locations = { solitary: [1, point(23, 15)], sleep: [2, point(6, 6)], cell: [2, point(6, 6)], meal: [3, point(21, 6)], yard: [3, point(8, 8)], work: [3, point(17, 15)] };
+    L.prisonFloor(...locations[phase]);
+    if (phase === 'meal') L.prisonMeal();
+    G.ui.toast('狱警押送：' + phaseName[phase] + ' · 剩余 ' + Math.ceil(prison.remaining) + ' 分钟');
+  };
+  L.releasePrison = function () {
+    if (!L.inCustody()) return;
+    const st = G.state, record = L.justice(), prison = record.prison, site = L.prisonBuilding(prison.source);
+    prison.active = false; prison.escaped = false; prison.remaining = 0; prison.solitary = 0; prison.phase = '';
+    st.law.heat = 0; st.law.reports = []; st.law.arrest = 0; record.current = [];
+    G.ui.closeDialogue(); G.ui.closePanel(); st.map = site.map; st.interiorReturn = null;
+    Object.assign(st.player, site.obj ? { x: site.obj.x, y: site.obj.y + 32 } : st.map.spawn);
+    prison.property = prison.property.filter((slot) => !G.sys.give(slot.id, slot.n, true));
+    L.justiceRecord('刑满释放；犯罪记录永久保留，未领财物可到监狱登记台领取');
+    L.changeReputation(-12, '服刑记录公开'); L.arrive(); G.ui.refresh();
+    G.ui.toast('刑满释放：回到监狱门口。前科保留；银行存款完整，信誉影响居民与商店态度', 'warn');
+  };
+  L.elapseCustody = function (minutes) {
+    if (!L.inCustody() || !Number.isFinite(minutes) || minutes <= 0) return;
+    const prison = L.justice().prison, elapsed = Math.min(minutes, prison.remaining);
+    prison.remaining = Math.max(0, prison.remaining - elapsed); prison.served += elapsed;
+    const goodMinutes = Math.max(0, elapsed - prison.solitary);
+    prison.solitary = Math.max(0, prison.solitary - elapsed);
+    if (goodMinutes > 0) {
+      prison.good += goodMinutes;
+      const credit = Math.min(Math.floor(prison.good / 360) * 15, prison.remaining, Math.max(0, prison.total * .25 - prison.credit));
+      prison.good %= 360; prison.credit += credit; prison.remaining = Math.max(0, prison.remaining - credit);
+    }
+    if (prison.remaining <= 0) L.releasePrison();
+  };
+  const skipWorldTime = L.skipTime;
+  L.skipTime = function (minutes) {
+    if (!Number.isFinite(minutes) || minutes < 0 || minutes > 525600) return;
+    if (!L.inCustody()) return skipWorldTime(minutes);
+    let remaining = minutes;
+    while (remaining > .000001 && L.inCustody()) {
+      const st = G.state, step = Math.min(remaining, 1440 - st.minute % 1440 || 1440, 60, L.justice().prison.remaining);
+      if (st.minute >= 1440) st.minute %= 1440;
+      st.minute += step; remaining -= step; L.elapseCustody(step);
+      if (st.minute >= 1440) { G.sys.advanceDay(false); st.minute = 0; }
+    }
+    L.prisonSchedule();
+    if (remaining > .000001) skipWorldTime(remaining);
+  };
+  const timeUpdate = G.time.update;
+  G.time.update = function (dt) { if (L.inCustody()) L.skipTime(dt * this.MIN_PER_SEC); else timeUpdate.call(this, dt); };
+  L.prisonMeal = function () {
+    if (!L.inCustody()) return;
+    const st = G.state, prison = L.justice().prison, minute = st.minute % 1440, meal = st.day + ':' + (minute < 480 ? '早' : minute < 780 ? '午' : '晚');
+    if (prison.phase !== 'meal') { G.ui.toast('配餐窗口未开放，供餐07—08 / 12—13 / 18—19时'); return; }
+    if (prison.meal === meal) return;
+    prison.meal = meal; st.player.hunger = Math.min(100, st.player.hunger + 45); st.player.stamina = Math.min(st.player.maxStamina, st.player.stamina + 20); G.ui.refresh();
+  };
+  L.prisonDiscipline = function (reason, extra = 360) {
+    if (!L.inCustody()) return;
+    const prison = L.justice().prison;
+    prison.remaining = Math.min(525600, prison.remaining + extra); prison.total = Math.min(525600, prison.total + extra);
+    prison.solitary = Math.max(prison.solitary, 180); prison.key = false; prison.good = 0; prison.failures++;
+    L.justiceRecord(reason + '；禁闭180分钟，追加' + extra + '分钟');
+    G.state.law.heat = 0; G.state.law.reports = []; G.state.law.arrest = 0;
+    L.prisonSchedule(true); G.ui.toast(reason + '：禁闭并追加刑期', 'warn');
+  };
+  L.prisonWork = function () {
+    if (!L.inCustody()) { G.ui.toast('做工仅供在押人员申请'); return; }
+    const st = G.state, prison = L.justice().prison;
+    if (prison.phase !== 'work' || prison.workDay === st.day) { G.ui.toast('劳动仅在日间活动时段开放，每天可申请一次减刑劳动'); return; }
+    prison.workDay = st.day;
+    L.skipTime(120);
+    if (L.inCustody()) { const credit = Math.min(60, prison.remaining, Math.max(0, prison.total * .25 - prison.credit)); prison.remaining -= credit; prison.credit += credit; if (!prison.remaining) L.releasePrison(); }
+    L.justiceRecord('完成两小时登记劳动；依法定游戏规则减刑（总减刑不超原刑期25%）');
+    st.player.stamina = Math.max(15, st.player.stamina - 20); G.ui.refresh();
+  };
+  L.prisonVisit = function () {
+    const st = G.state, prison = L.justice().prison;
+    if (!L.inCustody() || prison.solitary || st.minute % 1440 < 840 || st.minute % 1440 >= 1020 || prison.visitDay === st.day) { G.ui.toast('探视14—17时，每天一次；禁闭期间暂停'); return; }
+    prison.visitDay = st.day; L.prisonFloor(1, point(8, 7));
+    G.ui.openDialogue([{ speaker: st.family.married ? '玻璃另一侧 · 莉娅' : '玻璃另一侧 · 社区志愿者', text: '隔着玻璃和电话，我们不能递交物品。好好吃饭，按时点名，认真劳动；刑满后还要重新赢回大家的信任。' }], [{ label: '结束探视 · 30分钟', action: () => { L.skipTime(30); L.prisonSchedule(true); } }]);
+  };
+  L.prisonMedical = function () {
+    if (!L.inCustody()) { G.ui.toast('请在登记台申请探视或到市医院就诊'); return; }
+    const st = G.state, prison = L.justice().prison;
+    if (prison.medicalDay === st.day || st.player.hp >= st.player.maxHp) { G.ui.toast('狱医：今日已登记诊疗，或无需治疗'); return; }
+    prison.medicalDay = st.day; L.prisonFloor(1, point(21, 6)); L.skipTime(60);
+    st.player.hp = Math.min(st.player.maxHp, st.player.hp + 45); L.prisonSchedule(true); G.ui.refresh();
+  };
+  L.attemptPrisonEscape = function (method, random = Math.random) {
+    if (!L.inCustody()) return false;
+    const st = G.state, prison = L.justice().prison;
+    if (prison.solitary) { G.ui.toast('禁闭中无法准备越狱'); return false; }
+    if (method === 'tunnel') {
+      if (!['cell', 'sleep'].includes(prison.phase)) { G.ui.toast('只能在牢房内偷偷挖掘'); return false; }
+      prison.tunnel = Math.min(3, prison.tunnel + 1); L.skipTime(90);
+      if (!L.inCustody()) return false;
+      if (random() < .35) { prison.tunnel = 0; L.prisonDiscipline('巡查发现挖掘痕迹', 360); return false; }
+      if (prison.tunnel < 3) { G.ui.toast('暗道准备 ' + prison.tunnel + '/3，继续需要返回牢房时段'); return false; }
+    } else if (method === 'key') {
+      if (!(st.map.people || []).some((person) => person.prisonGuard && !person.dead && near(person, st.player, 42))) { G.ui.toast('需要接近巡逻狱警；夺钥匙属于重度违纪'); return false; }
+      if (random() < .65) { L.prisonDiscipline('夺取钥匙失败', 720); return false; }
+      prison.key = true; L.justiceRecord('窃取监管钥匙，尚未逃离'); G.ui.toast('取得钥匙；到一层安全出口交互尝试逃离', 'warn'); return false;
+    } else if (method === 'gate') {
+      if (!prison.key || (st.map.building.floor || 1) !== 1 || !near(st.player, point(15, 17), 50)) { G.ui.toast('必须持有钥匙并到一层安全出口'); return false; }
+      if (random() < .6) { L.prisonDiscipline('安全门警报拦截', 720); return false; }
+    } else if (method === 'fence') {
+      if (prison.phase !== 'yard' || st.map.building.floor !== 3 || st.player.x > 13 * 16 || st.player.y > 6 * 16) { G.ui.toast('仅能在放风时靠近院内北侧围墙尝试'); return false; }
+      if (random() < .75) { G.ent.hurtPlayer(25, st.player.x, st.player.y - 16, 'prison'); if (!st.player.dead) L.prisonDiscipline('翻越围墙被岗哨发现', 720); return false; }
+    } else return false;
+    const site = L.prisonBuilding(prison.source);
+    prison.active = false; prison.escaped = true; prison.phase = ''; prison.key = false;
+    st.map = site.map; st.interiorReturn = null; Object.assign(st.player, { x: site.obj.x + 64, y: site.obj.y + 40 }); L.arrive();
+    L.crime('越狱逃犯', 5, 0, true); st.law.heat = 5;
+    L.justiceRecord('越狱成功：尚欠' + Math.ceil(prison.remaining) + '分钟；再次收押合并余刑与逃脱罪');
+    G.ui.toast('逃出监管区：五星逃犯！财物仍封存，余刑与越狱罪不会消失', 'warn'); return true;
+  };
+  L.prisonEscapeMenu = function () {
+    if (!L.inCustody()) { G.ui.toast('只有服刑中可查看越狱方案'); return; }
+    L.menu('高风险越狱 · 不保证成功', '挖掘每次90分钟，需3次且可能被巡查发现；夺钥匙须靠近狱警，再从一层安全门逃离；放风翻墙须走到北墙。失败禁闭并加刑，成功成为五星逃犯。', [['牢房挖掘暗道', () => L.attemptPrisonEscape('tunnel')], ['近身夺取钥匙', () => L.attemptPrisonEscape('key')], ['持钥匙开安全门', () => L.attemptPrisonEscape('gate')], ['放风时翻越北墙', () => L.attemptPrisonEscape('fence')], ['放弃', () => {}]]);
+  };
+  L.prisonMenu = function () {
+    const st = G.state, record = L.justice(), prison = record.prison;
+    if (!L.inCustody()) {
+      L.menu('司法与生命档案', '轻罪处理 ' + record.minor + ' 次；重罪判刑 ' + record.major + ' 次；死亡 ' + record.deaths + ' 次；最近死因：' + (record.lastDeath || '无') + '。待处理：' + (record.current.map((entry) => entry.kind).join('、') || '无') + '。前科不会随消星、死亡或自首删除。', [['详细记录', () => L.showJusticeRecords()], ['关闭', () => {}]]); return;
+    }
+    L.menu('服刑档案 · ' + phaseName[prison.phase], '罪名：' + prison.charges + '；剩余' + Math.ceil(prison.remaining) + '分钟 / 已服' + Math.floor(prison.served) + '分钟 / 减刑' + Math.floor(prison.credit) + '分钟。禁闭' + Math.ceil(prison.solitary) + '分钟。每天07/12/18时供餐，09—11及15—17放风，21—07熄灯。不能自由出入和旅行。', [['按作息押送 / 放风', () => L.prisonSchedule(true)], ['等待一小时 / 熄灯休息', () => L.skipTime(60)], ['申请减刑劳动', () => L.prisonWork()], ['探视 / 就医', () => L.prisonCareMenu()], ['越狱方案', () => L.prisonEscapeMenu()], ['详细档案', () => L.showJusticeRecords()], ['关闭', () => {}]]);
+  };
+  L.prisonCareMenu = () => L.menu('监管押送申请', '探视时隔着玻璃交谈，不允许传递违禁品；医务室每天可申请一次必要治疗。', [['申请探视', () => L.prisonVisit()], ['申请就医', () => L.prisonMedical()], ['关闭', () => {}]]);
+  L.showJusticeRecords = function () {
+    const record = L.justice();
+    G.ui.openTextPanel('永久档案 · 最近80条详情', '<p>轻罪处理 ' + record.minor + ' 次 · 重罪判刑 ' + record.major + ' 次 · 死亡 ' + record.deaths + ' 次</p><p>最近死因：' + escapeText(record.lastDeath || '无') + '</p>' + record.history.map((entry) => '<p>第' + entry.day + '天 · ' + escapeText(entry.text) + '</p>').join(''));
+  };
+  const prisonService = L.service;
+  L.service = function (obj) {
+    if (obj.service !== 'prison' && obj.service !== 'police') return prisonService(obj);
+    if (obj.service === 'police') {
+      L.menu('警察局 · 分级处理', '自首和抓捕使用相同罪名判定：小罪教育罚款，杀人、持枪袭警、抢劫、3—5星及多次再犯进入监狱。消星不等于撤销案件。', [['主动自首 / 接受处理', () => L.arrest()], ['查询犯罪 / 死亡记录', () => L.prisonMenu()], ['社区服务 · 60分钟', () => { if (L.penalty().major || L.justice().current.length || G.state.law.heat > 0) { G.ui.toast('请先处理未结案件'); return; } L.skipTime(60); L.changeReputation(4, '警局社区服务'); }], ['离开', () => {}]]); return;
+    }
+    L.menu('监狱登记台', '一层登记、安检、探视、医务、禁闭；二层牢房；三层放风、食堂、活动与劳动。访客可参观公共登记区，不可进入监管楼层。', [['司法与生命档案', () => L.prisonMenu()], ['领取释放后未领财物', () => { const prison = L.justice().prison; if (prison && !prison.active && !prison.escaped) { prison.property = prison.property.filter((slot) => !G.sys.give(slot.id, slot.n, true)); G.ui.refresh(); } }], ['离开', () => {}]]);
+  };
+  const interiorService = L.interiorService;
+  L.interiorService = function (obj) {
+    if (!G.state.map.prison) return interiorService(obj);
+    const action = obj.prisonAction;
+    if (action === 'visit') return L.prisonVisit();
+    if (action === 'medical') return L.prisonMedical();
+    if (action === 'escape') return L.prisonEscapeMenu();
+    if (action === 'work') return L.prisonWork();
+    if (action === 'meal') return L.prisonMeal();
+    if (action === 'schedule') return L.inCustody() ? L.prisonSchedule(true) : L.service({ service: 'prison' });
+    if (action === 'search') { if (L.inCustody()) L.confiscate(); G.ui.toast('安检：所有工具、枪械及弹药封存，刑满登记返还'); return; }
+    if (action === 'rest' && L.inCustody()) { L.skipTime(30); G.state.player.stamina = Math.min(G.state.player.maxStamina, G.state.player.stamina + 10); return; }
+    if (action === 'info') { G.ui.toast(obj.label); return; }
+    L.inCustody() ? L.prisonMenu() : L.service({ service: 'prison' });
+  };
+  const exitBuilding = G.sys.exitBuilding;
+  G.sys.exitBuilding = function () { if (L.inCustody()) { if (L.justice().prison.key) return L.attemptPrisonEscape('gate'); G.ui.toast('安全门上锁：须刑满释放或获准押送'); return false; } return exitBuilding(); };
+  const changeFloor = G.sys.changeBuildingFloor;
+  G.sys.changeBuildingFloor = function (...args) { if (G.state.map.prison && !(L.inCustody() && L.justice().prison.key)) { G.ui.toast(L.inCustody() ? '监管楼梯：使用作息 / 探视 / 医务申请押送' : '访客只能进入一层公共登记区'); return false; } return changeFloor(...args); };
+  const shelter = L.shelter;
+  L.shelter = (map) => map.prison ? map : shelter(map);
+  ['travel', 'beginJourney', 'hail', 'work', 'carjack'].forEach((name) => {
+    const action = L[name];
+    L[name] = function (...args) { if (L.inCustody()) { G.ui.toast('服刑期间不能离开监管区'); return false; } return action.apply(this, args); };
+  });
+  const playerUpdate = G.ent.updatePlayer;
+  G.ent.updatePlayer = function (dt) {
+    playerUpdate(dt);
+    if (G.state.player.dead) return;
+    if (!L.inCustody()) {
+      if (G.state.map.prison) { G.state.player.x = G.clamp(G.state.player.x, 3 * 16 + 6, 17 * 16 + 10); G.state.player.y = G.clamp(G.state.player.y, 11 * 16 + 6, 17 * 16 + 10); }
+      return;
+    }
+    const st = G.state, prison = L.justice().prison, phase = prison.phase;
+    if (prison.key) return;
+    const bounds = phase === 'solitary' ? [21, 24, 14, 16] : ['cell', 'sleep'].includes(phase) ? [4, 6, 5, 8] : phase === 'yard' ? [3, 11, 4, 10] : phase === 'meal' ? [16, 26, 4, 9] : [3, 26, 12, 16];
+    if (!st.map.prison) { L.prisonSchedule(true); return; }
+    st.player.x = G.clamp(st.player.x, bounds[0] * 16 + 6, bounds[1] * 16 + 10); st.player.y = G.clamp(st.player.y, bounds[2] * 16 + 6, bounds[3] * 16 + 10);
+  };
+  const useObject = G.sys.useObject;
+  G.sys.useObject = function (obj) { if (G.state.map.prison && obj.type === 'door') return G.sys.exitBuilding(); return useObject(obj); };
+  const justiceInteract = G.sys.interact;
+  G.sys.interact = function () {
+    const st = G.state;
+    if (!st.started || st.player.dead || st.paused || st.fade || st.passOuting || G.ui.isModalOpen()) return justiceInteract();
+    if (st.map.prison) {
+      const person = (st.map.people || []).filter((entry) => !entry.dead && !(entry.stunned > 0) && near(entry, st.player, 38)).sort((first, second) => Math.hypot(first.x - st.player.x, first.y - st.player.y) - Math.hypot(second.x - st.player.x, second.y - st.player.y))[0];
+      if (person && person.prisonGuard) {
+        person.t = 4; person.target = null;
+        L.menu(person.role, '我是本区执勤狱警。依作息点名和押送，工具逐件登记，禁止私带物品；冲突会报告并追加处罚。探视隔着玻璃，医疗不得以惩戒为由拒绝。', [['查看作息 / 判决', () => L.prisonMenu()], ['申请探视 / 医疗', () => L.prisonCareMenu()], ['登记劳动', () => L.prisonWork()], ['结束交谈', () => {}]]); return;
+      }
+      if (person && person.prisonInmate) {
+        L.menu(person.role, '这里的生活按钟走。我不想再惹麻烦。阅读、劳动可以慢慢熬过刑期；挖掘和翻墙可能换来禁闭。', [['平静交谈 · 化解矛盾', () => { if (L.inCustody()) { L.skipTime(15); G.ui.toast('选择克制，没有引发冲突'); } }], ['挑起冲突（有受伤与加刑风险）', () => { if (!L.inCustody()) return; G.ent.hurtPlayer(18, person.x, person.y, 'prison'); if (!st.player.dead) L.prisonDiscipline('公共区域挑起冲突', 360); }], ['离开', () => {}]]); return;
+      }
+    }
+    return justiceInteract();
+  };
+  const justicePeople = L.people;
+  L.people = function (dt) {
+    justicePeople(dt);
+    const st = G.state;
+    if (!st.map.prison || !L.inCustody() || st.player.dead) return;
+    (st.map.people || []).filter((person) => person.prisonGuard && !person.dead && !(person.stunned > 0)).forEach((person) => {
+      person.searchTimer = Math.max(0, (person.searchTimer || 0) - dt);
+      if (person.searchTimer > 0 || !near(person, st.player, 36)) return;
+      person.searchTimer = 15;
+      const contraband = st.inv.some((slot) => { const item = slot && G.data.items[slot.id]; return item && (item.cat === 'tool' || /ammo|shell/.test(slot.id)); });
+      if (contraband) { L.confiscate(); L.prisonDiscipline('巡查发现未登记工具或武器', 180); }
+    });
+  };
+  const drawJusticeEntity = L.drawEntity;
+  L.drawEntity = function (ctx, entity, kind) {
+    drawJusticeEntity(ctx, entity, kind);
+    if (kind !== 'person' || !entity.prisonGuard && !entity.prisonInmate) return;
+    ctx.save();
+    if (entity.prisonInmate) { ctx.fillStyle = '#d88e4e'; ctx.fillRect(entity.x - 5, entity.y - 15, 10, 7); ctx.fillStyle = '#f4d4a2'; ctx.fillRect(entity.x - 4, entity.y - 12, 8, 1); }
+    if (near(entity, G.state.player, 65)) { ctx.font = '7px sans-serif'; ctx.fillStyle = entity.prisonGuard ? '#a7d8ff' : '#f6c39e'; ctx.textAlign = 'center'; ctx.fillText(entity.role, entity.x, entity.y - 30); }
+    ctx.restore();
+  };
+  const lawUpdate = L.updateLaw;
+  L.updateLaw = function (dt) {
+    if (L.inCustody()) return;
+    lawUpdate(dt);
+    const st = G.state;
+    if (st.player.dead || L.inCustody() || st.law.heat < 3 || st.godMode) return;
+    const officer = (st.map.people || []).find((person) => person.police && !person.dead && !(person.stunned > 0) && near(person, st.player, 180) && L.clearShot(st.map, person, st.player));
+    if (!officer) return;
+    officer.shotTimer = (officer.shotTimer || 0) - dt;
+    if (officer.shotTimer <= 0) {
+      officer.shotTimer = 1.4;
+      L.combat().traces.push({ x: officer.x, y: officer.y - 10, endX: st.player.x, endY: st.player.y - 8, left: .18, map: st.map.id });
+      G.ent.hurtPlayer(st.law.heat >= 4 ? 32 : 22, officer.x, officer.y, 'police');
+    }
+  };
+  L.clearShot = function (map, source, target) {
+    const steps = Math.ceil(Math.hypot(source.x - target.x, source.y - target.y) / 6);
+    for (let index = 1; index < steps; index++) { const fraction = index / steps; if (!G.world.walkable(map, Math.floor((source.x + (target.x - source.x) * fraction) / 16), Math.floor((source.y + (target.y - source.y) * fraction) / 16))) return false; }
+    return true;
+  };
+  const deathNames = { monster: '野外怪物致死', police: '警察交火中被击毙', drowning: '游泳缺氧溺亡', prison: '监狱冲突或逃脱事故', injury: '重伤死亡' };
+  G.sys.onPlayerDeath = function (cause = 'injury') {
+    const st = G.state, player = st.player;
+    if (player.dead || st.godMode) return;
+    cause = deathNames[cause] ? cause : 'injury';
+    const record = L.justice(), inPrison = L.inCustody(), source = st.map.building ? st.map.building.source : st.map.id;
+    player.dead = true; player.hp = 0; record.deaths++; record.lastDeath = deathNames[cause]; record.lastDeathDay = st.day;
+    const confiscated = cause === 'police' ? Math.min(st.gold, st.law.stolen) : 0;
+    st.gold -= confiscated;
+    const lost = Math.floor(st.gold * (cause === 'police' ? .3 : cause === 'drowning' ? .15 : .1)); st.gold -= lost;
+    if (cause === 'police') { st.law.stolen = 0; st.law.heat = 0; st.law.reports = []; st.law.arrest = 0; L.changeReputation(-10, '警察交火死亡记录'); }
+    L.justiceRecord(record.lastDeath + '；现金损失' + lost + '，没收赃款' + confiscated + '；银行存款不变');
+    st.work = null; st.fishing = null; st.build = null; st.resting = null; st.journey = null; L.resetMotion();
+    G.ui.closePanel(); G.ui.closeDialogue(); G.audio.play('roar'); G.ui.deathScreen();
+    const text = document.querySelector('#deathScreen p');
+    if (text) text.textContent = record.lastDeath + '。现金损失 ' + lost + ' 金' + (confiscated ? '，没收赃款 ' + confiscated + ' 金' : '') + '；存款不变。死亡记录永久保留，未结重罪不会撤销。正在转送' + (inPrison ? '监狱医务室' : cause === 'police' ? '警方监管医院' : cause === 'monster' ? '农舍急救' : '市立医院') + '……';
+    setTimeout(() => {
+      if (G.state !== st) return;
+      try {
+        if (inPrison) L.prisonFloor(1, point(21, 6));
+        else {
+          st.interiorReturn = null; st.outsidePos = null;
+          st.map = cause === 'monster' ? st.maps.over : L.getMap(source === 'city' || L.cityProfiles[source] ? source : 'city');
+          const destination = st.map.objs.find((obj) => obj.service === 'hospital' || cause === 'monster' && obj.type === 'house');
+          Object.assign(player, destination ? { x: destination.x, y: destination.y + 32 } : st.map.spawn);
+        }
+        player.hp = Math.max(1, Math.round(player.maxHp * .6)); player.stamina = 30; player.hunger = Math.max(10, player.hunger - 20); player.hurtT = 2;
+        st.flags.dungeonFloor = 0; G.ent.clearEnemies(); G.ent.drops = []; G.ent.buildNpcs(); G.sys.refreshLights();
+        L.skipTime(120); if (inPrison && L.inCustody()) L.prisonSchedule(true);
+        L.safePlayer(); G.render.snapCamera();
+      } finally {
+        player.hp = Math.max(1, player.hp); player.dead = false; G.ui.closeDeath(); G.sys.save(); G.ui.refresh();
+        G.ui.toast('急救后恢复行动；死亡次数 ' + record.deaths + '。K / 触屏档案查看永久记录', 'warn');
+      }
+    }, 1600);
+  };
+  const closeDeath = G.ui.closeDeath;
+  G.ui.closeDeath = function () { if (G.state.player && G.state.player.dead) return; return closeDeath.call(this); };
+  const justiceKey = G.ui.onKey;
+  G.ui.onKey = function (event) {
+    const st = G.state;
+    if (st.started && !st.paused && !st.player.dead && !st.fade && !st.passOuting && !event.repeat && !this.isModalOpen()) {
+      const actions = { KeyK: L.prisonMenu, BracketRight: () => L.inCustody() ? L.prisonSchedule(true) : L.prisonMenu(), BracketLeft: L.prisonWork, Backslash: L.prisonCareMenu, Backquote: L.prisonEscapeMenu };
+      if (actions[event.code]) { event.preventDefault(); actions[event.code](); return; }
+    }
+    return justiceKey.call(this, event);
+  };
+  const justiceTick = G.ui.tick;
+  L.syncJusticeHUD = function () {
+    const st = G.state;
+    if (!st.started || !st.law) return;
+    let hud = document.getElementById('justiceHud');
+    if (!hud) { const parent = document.getElementById('statusPanel'); if (!parent) return; hud = document.createElement('div'); hud.id = 'justiceHud'; hud.style.cssText = 'font-size:max(11px,.8em);line-height:1.4;color:#ffd8b0;border-top:1px solid #776b65;margin-top:5px;padding-top:4px;overflow-wrap:anywhere'; parent.appendChild(hud); }
+    const record = L.justice(), prison = record.prison, stars = Math.ceil(st.law.heat), text = '通缉 ' + '★'.repeat(stars) + '☆'.repeat(5 - stars) + ' · ' + (L.inCustody() ? '服刑 ' + Math.ceil(prison.remaining) + '分 · ' + phaseName[prison.phase] + (prison.solitary ? ' / 禁闭' + Math.ceil(prison.solitary) + '分' : '') : prison && prison.escaped ? '越狱逃犯 · 余刑' + Math.ceil(prison.remaining) + '分' : '自由活动') + '\n罪名：' + (L.inCustody() ? prison.charges : record.current.map((entry) => entry.kind).join('、') || '无待办案件') + '\n档案：轻罪' + record.minor + ' / 重罪' + record.major + ' / 死亡' + record.deaths + ' · K / 触屏档案';
+    if (hud.textContent !== text) { hud.textContent = text; if (hud.style.whiteSpace !== 'pre-line') hud.style.whiteSpace = 'pre-line'; }
+  };
+  G.ui.tick = function (dt) { justiceTick.call(this, dt); L.syncJusticeHUD(); };
+  const justicePanel = G.ui.renderPanel;
+  G.ui.renderPanel = function () {
+    justicePanel.call(this);
+    if (this.modal !== 'map') return;
+    const guide = document.createElement('p');
+    guide.textContent = '监狱（坐标 / 进入三层精细室内）：' + Object.keys(L.registry).filter((id) => id === 'city' || L.cityProfiles[id]).map((id) => { const site = L.prisonBuilding(id); return site.obj ? L.registry[id].name + ' (' + site.obj.tx + ',' + site.obj.ty + ')' : ''; }).join('；');
+    this.modalBody.appendChild(guide);
+    const st = G.state, source = st.map.building ? st.map.building.source : st.map.id;
+    if (source === 'city' || L.cityProfiles[source]) { const button = document.createElement('button'); button.className = 'btn'; button.textContent = '前往本市监狱登记入口 · 步行30分钟'; button.disabled = L.inCustody() || st.law.heat > 0 || !!st.journey || !!st.vehicle; button.addEventListener('click', () => { if (L.inCustody() || G.state.law.heat > 0 || G.state.journey || G.state.vehicle) return; const site = L.prisonBuilding(source); if (!site.obj) return; G.ui.closePanel(); G.state.map = site.map; G.state.interiorReturn = null; Object.assign(G.state.player, { x: site.obj.x, y: site.obj.y + 32 }); L.arrive(); L.skipTime(30); }); this.modalBody.appendChild(button); }
+  };
+  const justiceHelp = G.ui.showHelp;
+  G.ui.showHelp = function () {
+    justiceHelp.call(this); const paragraph = document.createElement('p');
+    paragraph.textContent = '死亡：怪物、警察实弹和深水缺氧均可致死，现金损失10% / 警方交火30%另没收赃款 / 溺水15%，银行不受影响。重罪不因死亡或自首撤销。低星轻罪教育罚款，3—5星、杀人、持枪袭警、抢劫与多次再犯判监禁。监狱有登记安检、牢房、定时放风、食堂、活动室、劳动、玻璃探视、医务和禁闭。时间跳跃照常扣刑，每六小时良好表现及每天登记劳动可减刑，总减刑不超25%；违纪和越狱失败加刑，成功成为五星逃犯。刑满自动释放，永久前科与信誉影响居民、商店和出租车。键盘K档案，]作息/放风，[做工，\\探视/就医，`越狱；触屏“更多”有全部同名按钮，菜单内可等待一小时。死亡/犯罪档案保存最近80条明细及永久累计次数。游戏司法与复苏均为简化模拟，不等同现实。';
+    this.modalBody.appendChild(paragraph);
+  };
+  const restoreJustice = L.restore;
+  L.validateJustice = function (saved) {
+    if (saved === undefined) return defaults();
+    const integer = (value, maximum) => Number.isInteger(value) && value >= 0 && value <= maximum;
+    const number = (value, maximum) => Number.isFinite(value) && value >= 0 && value <= maximum;
+    const text = (value, maximum) => typeof value === 'string' && value.length <= maximum;
+    if (!saved || saved.version !== 1 || !['minor', 'major', 'deaths', 'lastDeathDay'].every((key) => integer(saved[key], 1e9)) || !text(saved.lastDeath, 60) || !Array.isArray(saved.current) || saved.current.length > 24 || saved.current.some((entry) => !entry || !text(entry.kind, 60) || typeof entry.major !== 'boolean' || !integer(entry.count, 100000) || !entry.count) || !Array.isArray(saved.history) || saved.history.length > 80 || saved.history.some((entry) => !entry || !integer(entry.day, 1e9) || !text(entry.text, 180))) throw new Error('司法 / 死亡档案损坏');
+    const prison = saved.prison;
+    if (prison !== null) {
+      if (!prison || typeof prison.active !== 'boolean' || typeof prison.escaped !== 'boolean' || prison.active && prison.escaped || !L.registry[prison.source] || !(prison.source === 'city' || L.cityProfiles[prison.source]) || !['remaining', 'total', 'served', 'credit', 'good', 'solitary'].every((key) => number(prison[key], 525600)) || prison.active && prison.remaining <= 0 || prison.remaining > prison.total || !['tunnel', 'failures', 'workDay', 'visitDay', 'medicalDay'].every((key) => integer(prison[key], key === 'tunnel' ? 3 : 1e9)) || typeof prison.key !== 'boolean' || !text(prison.meal, 40) || !text(prison.charges, 2000) || !['', ...Object.keys(phaseName)].includes(prison.phase) || !Array.isArray(prison.property) || prison.property.length > 200 || prison.property.some((slot) => !slot || !G.data.items[slot.id] || !integer(slot.n, 1e8) || !slot.n)) throw new Error('服刑 / 监狱状态损坏');
+    }
+    return JSON.parse(JSON.stringify(saved));
+  };
+  L.restore = function (data) {
+    const record = L.validateJustice(data.law && data.law.justice);
+    restoreJustice(data);
+    G.state.law.justice = record;
+    Object.values(G.state.maps).forEach(L.ensurePrison);
+    if (!record.current.length && (G.state.law.heat > 0 || G.state.law.reports.length) && G.state.law.incident) record.current.push({ kind: G.state.law.incident.slice(0, 60), major: majorCrime(G.state.law.incident), count: 1 });
+    if (record.prison && record.prison.active) { G.state.journey = null; G.state.work = null; L.prisonSchedule(true); }
+  };
+  const fixtureDraw = L.drawInteriorFixture;
+  L.drawInteriorFixture = function (ctx, obj) {
+    if (!['toilet', 'metalDetector', 'glass', 'bench', 'poolTable', 'television'].includes(obj.kind)) return fixtureDraw(ctx, obj);
+    const left = obj.x - 7, top = obj.y - 22;
+    ctx.save(); ctx.fillStyle = '#3b4b55';
+    if (obj.kind === 'toilet') { ctx.fillStyle = '#d5e5de'; ctx.fillRect(left + 3, top + 4, 10, 7); ctx.fillRect(left + 2, top + 12, 12, 6); ctx.fillRect(left + 5, top + 18, 7, 5); ctx.fillStyle = '#526e7c'; ctx.fillRect(left + 5, top + 13, 6, 3); }
+    if (obj.kind === 'metalDetector') { ctx.fillRect(left - 2, top - 5, 3, 28); ctx.fillRect(left + 15, top - 5, 3, 28); ctx.fillRect(left - 2, top - 5, 20, 4); ctx.fillStyle = '#9af0ad'; ctx.fillRect(left + 12, top + 2, 2, 3); }
+    if (obj.kind === 'glass') { ctx.fillStyle = '#81bbcd'; ctx.fillRect(left, top, 16, 22); ctx.fillStyle = '#d5eeeb'; ctx.fillRect(left + 2, top + 2, 2, 18); ctx.fillStyle = '#344751'; ctx.fillRect(left, top + 18, 16, 4); ctx.fillRect(left + 12, top + 8, 3, 8); }
+    if (obj.kind === 'bench') { ctx.fillStyle = '#a18460'; ctx.fillRect(left - 3, top + 10, 24, 4); ctx.fillRect(left - 3, top + 16, 24, 3); ctx.fillStyle = '#344751'; ctx.fillRect(left, top + 19, 2, 5); ctx.fillRect(left + 17, top + 19, 2, 5); }
+    if (obj.kind === 'poolTable') { ctx.fillStyle = '#775238'; ctx.fillRect(left - 4, top + 4, 26, 17); ctx.fillStyle = '#387f69'; ctx.fillRect(left - 1, top + 7, 20, 10); ctx.fillStyle = '#f8e8b8'; ctx.fillRect(left + 3, top + 10, 2, 2); ctx.fillStyle = '#d56861'; ctx.fillRect(left + 12, top + 13, 2, 2); }
+    if (obj.kind === 'television') { ctx.fillRect(left - 2, top, 20, 16); ctx.fillStyle = '#86abc3'; ctx.fillRect(left, top + 2, 14, 10); ctx.fillStyle = '#c8d6bf'; ctx.fillRect(left + 1, top + 9, 12, 2); ctx.fillRect(left + 5, top + 16, 6, 3); }
+    if (near(obj, G.state.player, 60)) { ctx.fillStyle = '#f5e7c9'; ctx.textAlign = 'center'; ctx.font = '7px sans-serif'; ctx.fillText(obj.label, obj.x, top - 5); }
+    ctx.restore();
   };
 })(G.life);
 
