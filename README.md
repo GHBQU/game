@@ -223,7 +223,9 @@ Cloudflare Worker + Durable Object 保存进度，继续使用游戏厅的统一
 
 读取使用 `GET /api/progress?game=starfield-farm`，令牌通过 `Authorization: Bearer …` 传递；
 保存使用 `POST /api/progress`，请求体为 `{game, data:{v:1,keys:{…}}, base}`。
-单游戏存档上限 120 KiB，按 UTF-8 字节计算；一个账号最多 80 个游戏。
+单游戏存档上限 8 MiB，按 UTF-8 字节计算；一个账号最多 80 个游戏。
+服务端将大型地图存档分成 64 KiB 的数据块，并在同一事务内写入版本与全部数据块；
+兼容原有直接保存的旧档。离线状态与版本另存小记录，避免大型缓存写满时丢失待上传标记。
 
 ### 防沉迷时间窗
 

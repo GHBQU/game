@@ -38,12 +38,15 @@
 
 import { gate as gateCheck } from './calendar.js';
 
-const VERSION = 'arcade-unified-v3';
+const VERSION = 'arcade-unified-v4';
 const TOKEN_TTL = 30 * 24 * 3600 * 1000;   // 令牌 30 天
 const MAX_ACCOUNTS = 300;
 const MAX_GAMES = 80;
-const MAX_BODY = 512 * 1024;
-const MAX_SAVE = 120 * 1024;               // 给 DO 单值 128 KiB 限额留下序列化余量
+const MAX_BODY = 12 * 1024 * 1024;
+const MAX_SAVE = 8 * 1024 * 1024;
+const SAVE_CHUNK = 64 * 1024;              // 每块远低于 DO 单值 128 KiB 限额
+const SAVE_FORMAT = 'json-chunks-v1';
+const MAX_ALL_PAGE = 8 * 1024 * 1024;       // 防止一次导出所有大存档超出 Worker 内存
 const MAX_SESSIONS = 10;                   // 换设备登录不踢掉其他设备，限制令牌数量
 const PBKDF2_ITER = 12000;
 const INVITE_DIGESTS = [
@@ -170,21 +173,10 @@ function saveSize(data) {
   try { serialized = JSON.stringify(data); } catch (e) {
     return { error: fail('data', '存档无法序列化') };
   }
-  const size = enc.encode(serialized).byteLength;
-  if (size > MAX_SAVE) return { error: fail('big', '存档超过 120 KiB 上限') };
-  // KV 值还会带结构化序列化开销；大量小属性/小数组不能只按 JSON 文本计费。
-  // 对每个容器和属性预留余量，并为 updated/clientAt 等外层字段保留 4 KiB。
-  const pending = [data];
-  let overhead = 0;
-  while (pending.length) {
-    const value = pending.pop();
-    if (!value || typeof value !== 'object') continue;
-    const values = Object.values(value);
-    overhead += 32 + values.length * 16;
-    if (size + overhead > MAX_SAVE) return { error: fail('big', '存档结构超过存储上限') };
-    pending.push(...values.filter(value => value && typeof value === 'object'));
-  }
-  return { size };
+  const bytes = enc.encode(serialized);
+  const size = bytes.byteLength;
+  if (size > MAX_SAVE) return { error: fail('big', '存档超过 8 MiB 上限') };
+  return { size, bytes };
 }
 
 function progressVersion(row) {
@@ -255,6 +247,52 @@ export class ArcadeServer {
     const all = await storage.list({ prefix });
     // 旧账号名允许冒号，前缀查询可能包含其他账号。游戏名不允许冒号，可据此隔离。
     return new Map([...all].filter(([key]) => GAME_RE.test(key.slice(prefix.length))));
+  }
+
+  chunkCount(row) {
+    if (!row || row.format !== SAVE_FORMAT) return 0;
+    if (!Number.isSafeInteger(row.size) || row.size <= 0 || row.size > MAX_SAVE ||
+        !Number.isSafeInteger(row.chunks) || row.chunks !== Math.ceil(row.size / SAVE_CHUNK)) {
+      throw new Error('存档分块元数据损坏');
+    }
+    return row.chunks;
+  }
+
+  partKey(saveKey, index) {
+    return 'savepart:' + saveKey.slice('save:'.length) + ':' + index;
+  }
+
+  async saveData(key, row, storage) {
+    if (!row || row.deleted) return null;
+    const count = this.chunkCount(row);
+    if (!count) return row.data; // 旧版内嵌存档保持兼容，无需迁移
+    const bytes = new Uint8Array(row.size);
+    for (let index = 0; index < count; index++) {
+      const part = await storage.get(this.partKey(key, index));
+      const expected = Math.min(SAVE_CHUNK, row.size - index * SAVE_CHUNK);
+      if (!(part instanceof Uint8Array) || part.byteLength !== expected) throw new Error('存档分块缺失或损坏');
+      bytes.set(part, index * SAVE_CHUNK);
+    }
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  }
+
+  async clearSaveParts(key, row, storage, keep = 0) {
+    for (let index = keep; index < this.chunkCount(row); index++) {
+      await storage.delete(this.partKey(key, index));
+    }
+  }
+
+  async writeSave(key, existing, checked, updated, clientAt, storage) {
+    const chunks = Math.ceil(checked.size / SAVE_CHUNK);
+    for (let index = 0; index < chunks; index++) {
+      await storage.put(this.partKey(key, index), checked.bytes.slice(index * SAVE_CHUNK, (index + 1) * SAVE_CHUNK));
+    }
+    await this.clearSaveParts(key, existing, storage, chunks);
+    await storage.put(key, { format: SAVE_FORMAT, chunks, size: checked.size, updated, clientAt });
+  }
+
+  async saveConflict(game, key, row, storage) {
+    return progressConflict(game, row ? { ...row, data: await this.saveData(key, row, storage) } : row);
   }
 
   async readJson(request) {
@@ -506,10 +544,13 @@ export class ArcadeServer {
     if (!hit) return fail('auth', '登录已失效，请重新登录');
     const game = cleanGame(gameRaw);
     if (!game) return fail('game', '缺少游戏名');
-    const row = await this.get('save:' + hit.key + ':' + game);
-    if (!row) return { ok: true, game, data: null, updated: 0 };
-    return { ok: true, game, data: row.deleted ? null : row.data, updated: progressVersion(row),
-      clientAt: row.clientAt || 0, deleted: !!row.deleted };
+    const key = 'save:' + hit.key + ':' + game;
+    return this.state.storage.transaction(async txn => {
+      const row = await txn.get(key);
+      if (!row) return { ok: true, game, data: null, updated: 0 };
+      return { ok: true, game, data: await this.saveData(key, row, txn), updated: progressVersion(row),
+        clientAt: row.clientAt || 0, deleted: !!row.deleted };
+    });
   }
 
   async progressSave(body, token) {
@@ -526,7 +567,7 @@ export class ArcadeServer {
       const existing = await txn.get(key);
       /* 读取版本、比较和写入放进同一个事务，两个设备不能同时通过旧版本检查。 */
       if (Object.hasOwn(body, 'base') && progressVersion(existing) !== body.base) {
-        return progressConflict(game, existing);
+        return this.saveConflict(game, key, existing, txn);
       }
       if (!existing) {
         const all = await this.savesFor(hit.key, txn);
@@ -534,7 +575,7 @@ export class ArcadeServer {
       }
       const updated = nextProgressVersion(existing);
       const clientAt = Number.isFinite(body.clientAt) ? body.clientAt : 0;
-      await txn.put(key, { data, updated, clientAt });
+      await this.writeSave(key, existing, checked, updated, clientAt, txn);
       return { ok: true, game, updated, size: checked.size };
     });
   }
@@ -552,18 +593,31 @@ export class ArcadeServer {
     return { ok: true, games };
   }
 
-  async progressAll(token) {
+  async progressAll(token, cursorRaw = '') {
     const hit = await this.accountByToken(token);
     if (!hit) return fail('auth', '登录已失效，请重新登录');
-    const all = await this.savesFor(hit.key);
-    const items = {};
-    for (const [k, v] of all) {
-      if (!v) continue;
-      items[k.slice(('save:' + hit.key + ':').length)] = {
-        data: v.deleted ? null : v.data, updated: progressVersion(v), deleted: !!v.deleted,
-      };
-    }
-    return { ok: true, items };
+    const cursor = cursorRaw ? cleanGame(cursorRaw) : '';
+    if (cursorRaw && !cursor) return fail('cursor', '分页游标格式不对');
+    return this.state.storage.transaction(async txn => {
+      const all = await this.savesFor(hit.key, txn);
+      const prefix = 'save:' + hit.key + ':';
+      const rows = [...all].filter(([key, row]) => row && key.slice(prefix.length) > cursor)
+        .sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+      const items = {};
+      let budget = 128;
+      let last = '';
+      let hasMore = false;
+      for (const [key, row] of rows) {
+        const game = key.slice(prefix.length);
+        const item = { data: await this.saveData(key, row, txn), updated: progressVersion(row), deleted: !!row.deleted };
+        const size = enc.encode(JSON.stringify(item)).byteLength + enc.encode(JSON.stringify(game)).byteLength + 2;
+        if (last && budget + size > MAX_ALL_PAGE) { hasMore = true; break; }
+        items[game] = item;
+        budget += size;
+        last = game;
+      }
+      return { ok: true, items, hasMore, nextCursor: hasMore ? last : null };
+    });
   }
 
   async progressDelete(body, token) {
@@ -576,7 +630,7 @@ export class ArcadeServer {
     return this.state.storage.transaction(async txn => {
       const existing = await txn.get(key);
       if (Object.hasOwn(body, 'base') && progressVersion(existing) !== body.base) {
-        return progressConflict(game, existing);
+        return this.saveConflict(game, key, existing, txn);
       }
       if (!existing) {
         const all = await this.savesFor(hit.key, txn);
@@ -584,6 +638,7 @@ export class ArcadeServer {
       }
       // 删除也保留版本，防止另一台设备凭旧版本把刚删除的存档重新上传。
       const updated = nextProgressVersion(existing);
+      await this.clearSaveParts(key, existing, txn);
       await txn.put(key, { data: null, updated, deleted: true, clientAt: 0 });
       return { ok: true, game, updated, data: null, deleted: true };
     });
@@ -611,7 +666,7 @@ export class ArcadeServer {
         if (all.size >= MAX_GAMES) return 'full';
         const updated = nextProgressVersion(null);
         const clientAt = Number.isFinite(body.clientAt) ? body.clientAt : 0;
-        await txn.put(key, { data, updated, clientAt });
+        await this.writeSave(key, null, checked, updated, clientAt, txn);
         return 'imported';
       });
       if (result !== 'imported') {
@@ -651,14 +706,19 @@ export class ArcadeServer {
     const name = cleanName(body.name);
     if (!name) return fail('name', '缺少 name');
     const key = name.toLowerCase();
-    const acc = await this.get('acc:' + key);
-    if (!acc) return fail('nouser', '没有这个账号');
-    await this.del('acc:' + key);
-    const tokens = await this.state.storage.list({ prefix: 'tok:' });
-    for (const [k, v] of tokens) if (v && v.key === key) await this.del(k);
-    const saves = await this.savesFor(key);
-    for (const [k] of saves) await this.del(k);
-    return { ok: true, name: acc.name || name };
+    return this.state.storage.transaction(async txn => {
+      const acc = await txn.get('acc:' + key);
+      if (!acc) return fail('nouser', '没有这个账号');
+      await txn.delete('acc:' + key);
+      const tokens = await txn.list({ prefix: 'tok:' });
+      for (const [k, v] of tokens) if (v && v.key === key) await txn.delete(k);
+      const saves = await this.savesFor(key, txn);
+      for (const [saveKey, row] of saves) {
+        await this.clearSaveParts(saveKey, row, txn);
+        await txn.delete(saveKey);
+      }
+      return { ok: true, name: acc.name || name };
+    });
   }
 
   /* ---------------- 路由 ---------------- */
@@ -722,7 +782,7 @@ export class ArcadeServer {
         return json(await this.progressList(token));
       }
       if (request.method === 'GET' && path === '/api/progress/all') {
-        return json(await this.progressAll(token));
+        return json(await this.progressAll(token, url.searchParams.get('cursor')));
       }
       if ((request.method === 'POST' || request.method === 'DELETE') && path === '/api/progress/delete') {
         if (!body) return json(fail('bad', '参数不全'), 400);

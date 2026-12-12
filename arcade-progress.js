@@ -60,8 +60,9 @@
     Object.keys(want).forEach(function (k) { rawSet.call(storage, k, want[k]); });
   }
   var owner = identity(session()), cacheKey = ROOT + '.cache.' + encodeURIComponent(owner);
+  var stateKey = ROOT + '.state.' + encodeURIComponent(owner);
   var previousOwner = read(K_OWNER, null), cached = read(cacheKey, null);
-  var meta = cached && cached.meta || { updated: 0, dirty: false };
+  var meta = read(stateKey, null) || cached && cached.meta || { updated: 0, dirty: false };
   // 第一次升级沿用旧缓存；此后换账号仅装载该账号自己的缓存。
   if (previousOwner && previousOwner !== owner) {
     replace(cached && cached.keys || {});
@@ -70,10 +71,16 @@
     meta.updated = Number(legacy.updated) || 0;
     meta.dirty = Object.keys(snapshot()).length > 0;
   }
+  if (previousOwner === owner && (!cached || !same(snapshot(), cached.keys))) meta.dirty = true;
   write(K_OWNER, owner);
   var status = 'idle', listeners = [], timer = null, retryTimer = null, retries = 0;
   var flight = null, dirty = !!meta.dirty, generation = 0, initialized = false, switched = false;
-  function persist() { meta.dirty = dirty; write(cacheKey, { meta: meta, keys: snapshot() }); }
+  function persist() {
+    meta.dirty = dirty;
+    // 大型地图可能占满缓存额度；小版本记录必须独立保留，避免离线新档被旧云档覆盖。
+    write(stateKey, meta);
+    write(cacheKey, { meta: meta, keys: snapshot() });
+  }
   persist();
   function emit(next) {
     status = next; client.status = next;

@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
 const source = fs.readFileSync(new URL('../arcade-progress.js', import.meta.url), 'utf8');
-function harness({ initial = {}, fetcher, game = 'test-game', attrs = {} } = {}) {
+function harness({ initial = {}, fetcher, game = 'test-game', attrs = {}, rejectWrites = () => false } = {}) {
   class Storage {
     constructor(values = {}) { this.values = new Map(Object.entries(values)); }
     get length() { return this.values.size; }
     key(i) { return [...this.values.keys()][i] ?? null; }
     getItem(k) { return this.values.get(String(k)) ?? null; }
-    setItem(k, v) { this.values.set(String(k), String(v)); }
+    setItem(k, v) { if (rejectWrites(k, v)) throw new Error('QuotaExceededError'); this.values.set(String(k), String(v)); }
     removeItem(k) { this.values.delete(String(k)); }
     clear() { this.values.clear(); }
   }
@@ -91,4 +91,18 @@ test('remote deletion tombstones clear cached keys and preserve the deletion ver
   const h = harness({ initial: { save: 'old' }, fetcher: (url, opt) => opt.method ? { ok: true, updated: 12 } : { ok: true, data: null, deleted: true, updated: 11 } });
   await h.client.ready; assert.equal(h.local.getItem('save'), null);
   h.local.setItem('save', 'new-game'); await h.client.push(); assert.equal(JSON.parse(h.requests.at(-1).options.body).base, 11);
+});
+
+test('large cache quota failures preserve dirty metadata and upload the native save after reload', async () => {
+  const first = harness({ fetcher: () => row({ save: 'original' }, 1) });
+  await first.client.ready;
+  const h = harness({ initial: Object.fromEntries(first.local.values), rejectWrites: k => k.includes('.cache.'),
+    fetcher: () => { throw new Error('offline'); } });
+  await h.client.ready;
+  h.local.setItem('save', 'large-offline-progress'); await h.client.push();
+  const next = harness({ initial: Object.fromEntries(h.local.values), fetcher: (url, opt) =>
+    opt.method ? { ok: true, updated: 2 } : row({ save: 'original' }, 1) });
+  await next.client.ready;
+  assert.equal(JSON.parse(next.requests[1].options.body).data.keys.save, 'large-offline-progress');
+  assert.equal(next.local.getItem('save'), 'large-offline-progress');
 });
