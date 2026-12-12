@@ -9,7 +9,7 @@
 
 ## 为什么是 Durable Object
 
-所有写操作汇到同一个实例，天然串行 —— 两台设备同时写同一个账号不会互相覆盖。
+所有写操作汇到同一个实例；进度比较和写入放在存储事务内，两台设备使用同一个旧版本时只有一份能写入。
 存储用 DO 自带的 SQLite，强一致，不用另外买数据库。
 
 ## 部署
@@ -18,6 +18,10 @@
 cd server
 npx wrangler deploy
 ```
+
+部署前运行 `npm test`（仓库根目录）验证存档并发、隔离、离线恢复及启动顺序。
+
+先部署新版 Worker，再发布前端；现有账号、令牌和旧存档继续沿用，Durable Object 绑定与迁移配置保持不变。
 
 首次部署前先登录一次：`npx wrangler login`。
 
@@ -31,7 +35,7 @@ openssl rand -hex 16 | tee ~/.arcade-admin-key | npx wrangler secret put ADMIN_K
 
 ## 接口
 
-全部 `Content-Type: application/json`，CORS 放开（`*`）。令牌放 `?token=` 或 `Authorization: Bearer`。
+全部 `Content-Type: application/json`；浏览器请求遵循现有官方站点 Origin 白名单。令牌放 `?token=` 或 `Authorization: Bearer`。
 
 ### 账号
 
@@ -62,7 +66,7 @@ openssl rand -hex 16 | tee ~/.arcade-admin-key | npx wrangler secret put ADMIN_K
 | POST | `/api/progress/delete` | `{token, game}` | 删掉一个游戏的存档 |
 | POST | `/api/progress/bulk` | `{token, items:{game:data}}` | 批量导入，已存在的跳过 |
 
-`game` 只允许 `[a-z0-9_-]{0,32}`；单个存档上限 256 KB；一个账号最多 80 个游戏。
+`game` 只允许 `[a-z0-9_-]{0,32}`；单个存档上限 120 KiB（UTF-8 字节数）；一个账号最多 80 个游戏。
 
 `data` 的结构由前端定，现在是 `{v:1, keys:{ "localStorage 键": "原始字符串" }}`。
 `base` 对不上时返回：
@@ -71,7 +75,10 @@ openssl rand -hex 16 | tee ~/.arcade-admin-key | npx wrangler secret put ADMIN_K
 { "ok": false, "code": "conflict", "updated": 1795431354941, "data": { "...": "..." } }
 ```
 
-客户端收到冲突就先拉服务器那份，再决定是否刷新页面 —— 保证旧档不会盖掉新档。
+客户端收到冲突先备份本机数据再应用云档；启动时直接使用云档，游玩期间刷新以更新内存。
+删除保存 `{data:null, deleted:true, updated:新版本}` 墓碑，阻止旧设备和批量导入复活旧档。
+版本取 `max(当前毫秒, 旧版本+1)`，同一毫秒内保存仍递增。
+存储读取异常返回错误，不能把读取故障误当成空存档。
 
 ### 管理
 
@@ -89,9 +96,9 @@ openssl rand -hex 16 | tee ~/.arcade-admin-key | npx wrangler secret put ADMIN_K
 | 项 | 值 |
 |---|---|
 | 账号数 | 300 |
-| 令牌有效期 | 30 天（重新登录即续，同一账号只保留最新一条） |
+| 令牌有效期 | 30 天（重新登录即续，同一账号最多保留 10 个会话，改密码撤销全部旧会话） |
 | 单账号游戏存档 | 80 个 |
-| 单个存档 | 256 KB |
+| 单个存档 | 120 KiB；同时保留 DO 单值 128 KiB 限制的封装余量 |
 | 请求体 | 512 KB |
 
 全家用完全够；真的撞上了改文件顶部的常量再 `deploy`。

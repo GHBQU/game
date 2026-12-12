@@ -38,12 +38,13 @@
 
 import { gate as gateCheck } from './calendar.js';
 
-const VERSION = 'arcade-unified-v2';
+const VERSION = 'arcade-unified-v3';
 const TOKEN_TTL = 30 * 24 * 3600 * 1000;   // 令牌 30 天
 const MAX_ACCOUNTS = 300;
 const MAX_GAMES = 80;
 const MAX_BODY = 512 * 1024;
-const MAX_SAVE = 256 * 1024;               // 单个游戏存档上限
+const MAX_SAVE = 120 * 1024;               // 给 DO 单值 128 KiB 限额留下序列化余量
+const MAX_SESSIONS = 10;                   // 换设备登录不踢掉其他设备，限制令牌数量
 const PBKDF2_ITER = 12000;
 const INVITE_DIGESTS = [
   '1248225cb05b01163d46216ba6eb7b739feb52de74859fbfaf2a80e8309042c8',
@@ -156,6 +157,56 @@ function fail(code, msg) {
   return { ok: false, code, msg };
 }
 
+function saveSize(data) {
+  if (!data || typeof data !== 'object') return { error: fail('data', '存档格式不对') };
+  // v1 是各游戏 localStorage 原始字符串快照；老版本的普通 JSON 存档仍然兼容。
+  if (data.v === 1) {
+    if (!data.keys || typeof data.keys !== 'object' || Array.isArray(data.keys) ||
+        Object.values(data.keys).some(value => typeof value !== 'string')) {
+      return { error: fail('data', 'v1 存档的 keys 必须是字符串映射') };
+    }
+  }
+  let serialized;
+  try { serialized = JSON.stringify(data); } catch (e) {
+    return { error: fail('data', '存档无法序列化') };
+  }
+  const size = enc.encode(serialized).byteLength;
+  if (size > MAX_SAVE) return { error: fail('big', '存档超过 120 KiB 上限') };
+  // KV 值还会带结构化序列化开销；大量小属性/小数组不能只按 JSON 文本计费。
+  // 对每个容器和属性预留余量，并为 updated/clientAt 等外层字段保留 4 KiB。
+  const pending = [data];
+  let overhead = 0;
+  while (pending.length) {
+    const value = pending.pop();
+    if (!value || typeof value !== 'object') continue;
+    const values = Object.values(value);
+    overhead += 32 + values.length * 16;
+    if (size + overhead > MAX_SAVE) return { error: fail('big', '存档结构超过存储上限') };
+    pending.push(...values.filter(value => value && typeof value === 'object'));
+  }
+  return { size };
+}
+
+function progressVersion(row) {
+  return row && Number.isSafeInteger(row.updated) && row.updated > 0 ? row.updated : 0;
+}
+
+function nextProgressVersion(row) {
+  return Math.max(Date.now(), progressVersion(row) + 1);
+}
+
+function progressConflict(game, row) {
+  return {
+    ok: false, code: 'conflict', game, updated: progressVersion(row),
+    data: row && !row.deleted ? row.data : null,
+    deleted: !!(row && row.deleted), msg: '云端存档已经变过了',
+  };
+}
+
+function validBase(body) {
+  return !Object.hasOwn(body, 'base') || (Number.isSafeInteger(body.base) && body.base >= 0);
+}
+
 /* ------------------------------------------------------------------ 入口 */
 export default {
   async fetch(request, env) {
@@ -187,11 +238,8 @@ export class ArcadeServer {
 
   /* ---------------- 底层 ---------------- */
   async get(key) {
-    try {
-      return await this.state.storage.get(key);
-    } catch (e) {
-      return null;
-    }
+    // 存储故障必须返回错误；把故障当空档会让客户端上传旧进度并覆盖云端。
+    return this.state.storage.get(key);
   }
 
   async put(key, val) {
@@ -202,6 +250,13 @@ export class ArcadeServer {
     await this.state.storage.delete(key);
   }
 
+  async savesFor(account, storage = this.state.storage) {
+    const prefix = 'save:' + account + ':';
+    const all = await storage.list({ prefix });
+    // 旧账号名允许冒号，前缀查询可能包含其他账号。游戏名不允许冒号，可据此隔离。
+    return new Map([...all].filter(([key]) => GAME_RE.test(key.slice(prefix.length))));
+  }
+
   async readJson(request) {
     let text;
     try {
@@ -209,7 +264,7 @@ export class ArcadeServer {
     } catch (e) {
       return null;
     }
-    if (!text || text.length > MAX_BODY) return null;
+    if (!text || enc.encode(text).byteLength > MAX_BODY) return null;
     try {
       const v = JSON.parse(text);
       return v && typeof v === 'object' && !Array.isArray(v) ? v : null;
@@ -239,19 +294,23 @@ export class ArcadeServer {
     return { key: rec.key, acc };
   }
 
-  async issueToken(key) {
+  async issueToken(key, { revokeExisting = false, account } = {}) {
     const now = Date.now();
-    // 先清掉过期令牌和这个账号的旧令牌，避免无限增长（也顺手实现「单账号单令牌」）
-    const all = await this.state.storage.list({ prefix: 'tok:' });
-    const dead = [];
-    for (const [k, v] of all) {
-      if (!v) continue;
-      if (v.exp < now || v.key === key) dead.push(k);
-    }
-    for (const k of dead) await this.state.storage.delete(k);
-
     const token = randomHex(24);
-    await this.put('tok:' + token, { key, exp: now + TOKEN_TTL, at: now });
+    await this.state.storage.transaction(async txn => {
+      const all = await txn.list({ prefix: 'tok:' });
+      const active = [];
+      for (const [k, v] of all) {
+        if (!v || v.exp < now || (revokeExisting && v.key === key)) await txn.delete(k);
+        else if (v.key === key) active.push([k, v]);
+      }
+      active.sort((a, b) => (a[1].at || 0) - (b[1].at || 0) || a[0].localeCompare(b[0]));
+      for (const [k] of active.slice(0, Math.max(0, active.length - MAX_SESSIONS + 1))) {
+        await txn.delete(k);
+      }
+      if (account) await txn.put('acc:' + key, account);
+      await txn.put('tok:' + token, { key, exp: now + TOKEN_TTL, at: now });
+    });
     return token;
   }
 
@@ -396,8 +455,7 @@ export class ArcadeServer {
     acc.hash = await pbkdf2Hex(newPw, salt, PBKDF2_ITER);
     acc.iter = PBKDF2_ITER;
     acc.updated = Date.now();
-    await this.put('acc:' + hit.key, acc);
-    const newToken = await this.issueToken(hit.key);
+    const newToken = await this.issueToken(hit.key, { revokeExisting: true, account: acc });
     return { ok: true, token: newToken, msg: '密码已更新' };
   }
 
@@ -450,7 +508,8 @@ export class ArcadeServer {
     if (!game) return fail('game', '缺少游戏名');
     const row = await this.get('save:' + hit.key + ':' + game);
     if (!row) return { ok: true, game, data: null, updated: 0 };
-    return { ok: true, game, data: row.data, updated: row.updated, clientAt: row.clientAt || 0 };
+    return { ok: true, game, data: row.deleted ? null : row.data, updated: progressVersion(row),
+      clientAt: row.clientAt || 0, deleted: !!row.deleted };
   }
 
   async progressSave(body, token) {
@@ -459,47 +518,34 @@ export class ArcadeServer {
     const game = cleanGame(body.game);
     if (!game) return fail('game', '缺少游戏名');
     const data = body.data;
-    if (!data || typeof data !== 'object') return fail('data', '存档格式不对');
-    let size = 0;
-    try {
-      size = JSON.stringify(data).length;
-    } catch (e) {
-      return fail('data', '存档无法序列化');
-    }
-    if (size > MAX_SAVE) return fail('big', '存档太大了');
+    const checked = saveSize(data);
+    if (checked.error) return checked.error;
+    if (!validBase(body)) return fail('base', '存档版本号格式不对');
     const key = 'save:' + hit.key + ':' + game;
-    const existing = await this.get(key);
-    /* 乐观锁：客户端带上它上次见到的版本号。
-       对不上说明别的设备已经写过，回冲突让客户端先拉新档，避免旧档覆盖新档。 */
-    if (typeof body.base === 'number') {
-      const cur = existing ? existing.updated || 0 : 0;
-      if (cur !== body.base) {
-        return {
-          ok: false,
-          code: 'conflict',
-          game,
-          updated: cur,
-          data: existing ? existing.data : null,
-          msg: '云端存档已经变过了',
-        };
+    return this.state.storage.transaction(async txn => {
+      const existing = await txn.get(key);
+      /* 读取版本、比较和写入放进同一个事务，两个设备不能同时通过旧版本检查。 */
+      if (Object.hasOwn(body, 'base') && progressVersion(existing) !== body.base) {
+        return progressConflict(game, existing);
       }
-    }
-    if (!existing) {
-      const all = await this.state.storage.list({ prefix: 'save:' + hit.key + ':' });
-      if (all.size >= MAX_GAMES) return fail('full', '这个账号的存档数量已达上限');
-    }
-    const now = Date.now();
-    await this.put(key, { data, updated: now, clientAt: Number(body.clientAt) || 0 });
-    return { ok: true, game, updated: now, size };
+      if (!existing) {
+        const all = await this.savesFor(hit.key, txn);
+        if (all.size >= MAX_GAMES) return fail('full', '这个账号的存档数量已达上限');
+      }
+      const updated = nextProgressVersion(existing);
+      const clientAt = Number.isFinite(body.clientAt) ? body.clientAt : 0;
+      await txn.put(key, { data, updated, clientAt });
+      return { ok: true, game, updated, size: checked.size };
+    });
   }
 
   async progressList(token) {
     const hit = await this.accountByToken(token);
     if (!hit) return fail('auth', '登录已失效，请重新登录');
-    const all = await this.state.storage.list({ prefix: 'save:' + hit.key + ':' });
+    const all = await this.savesFor(hit.key);
     const games = [];
     for (const [k, v] of all) {
-      if (!v) continue;
+      if (!v || v.deleted) continue;
       games.push({ game: k.slice(('save:' + hit.key + ':').length), updated: v.updated || 0 });
     }
     games.sort((a, b) => a.game.localeCompare(b.game));
@@ -509,11 +555,13 @@ export class ArcadeServer {
   async progressAll(token) {
     const hit = await this.accountByToken(token);
     if (!hit) return fail('auth', '登录已失效，请重新登录');
-    const all = await this.state.storage.list({ prefix: 'save:' + hit.key + ':' });
+    const all = await this.savesFor(hit.key);
     const items = {};
     for (const [k, v] of all) {
       if (!v) continue;
-      items[k.slice(('save:' + hit.key + ':').length)] = { data: v.data, updated: v.updated || 0 };
+      items[k.slice(('save:' + hit.key + ':').length)] = {
+        data: v.deleted ? null : v.data, updated: progressVersion(v), deleted: !!v.deleted,
+      };
     }
     return { ok: true, items };
   }
@@ -523,39 +571,53 @@ export class ArcadeServer {
     if (!hit) return fail('auth', '登录已失效，请重新登录');
     const game = cleanGame(body.game);
     if (!game) return fail('game', '缺少游戏名');
-    await this.del('save:' + hit.key + ':' + game);
-    return { ok: true, game };
+    if (!validBase(body)) return fail('base', '存档版本号格式不对');
+    const key = 'save:' + hit.key + ':' + game;
+    return this.state.storage.transaction(async txn => {
+      const existing = await txn.get(key);
+      if (Object.hasOwn(body, 'base') && progressVersion(existing) !== body.base) {
+        return progressConflict(game, existing);
+      }
+      if (!existing) {
+        const all = await this.savesFor(hit.key, txn);
+        if (all.size >= MAX_GAMES) return fail('full', '这个账号的存档数量已达上限');
+      }
+      // 删除也保留版本，防止另一台设备凭旧版本把刚删除的存档重新上传。
+      const updated = nextProgressVersion(existing);
+      await txn.put(key, { data: null, updated, deleted: true, clientAt: 0 });
+      return { ok: true, game, updated, data: null, deleted: true };
+    });
   }
 
   async progressBulk(body, token) {
     const hit = await this.accountByToken(token);
     if (!hit) return fail('auth', '登录已失效，请重新登录');
-    const items = body.items && typeof body.items === 'object' ? body.items : {};
+    const items = body.items && typeof body.items === 'object' && !Array.isArray(body.items) ? body.items : {};
     const done = [];
     const skipped = [];
-    const now = Date.now();
     for (const raw of Object.keys(items).slice(0, 40)) {
       const game = cleanGame(raw);
       const data = items[raw];
-      if (!game || !data || typeof data !== 'object') {
-        skipped.push(raw);
-        continue;
-      }
-      try {
-        if (JSON.stringify(data).length > MAX_SAVE) {
-          skipped.push(raw);
-          continue;
-        }
-      } catch (e) {
+      const checked = saveSize(data);
+      if (!game || checked.error) {
         skipped.push(raw);
         continue;
       }
       const key = 'save:' + hit.key + ':' + game;
-      if (await this.get(key)) {
-        skipped.push({ game, why: 'exists' });
+      const result = await this.state.storage.transaction(async txn => {
+        // 墓碑同样算已存在，旧设备的批量导入不能复活删除的存档。
+        if (await txn.get(key)) return 'exists';
+        const all = await this.savesFor(hit.key, txn);
+        if (all.size >= MAX_GAMES) return 'full';
+        const updated = nextProgressVersion(null);
+        const clientAt = Number.isFinite(body.clientAt) ? body.clientAt : 0;
+        await txn.put(key, { data, updated, clientAt });
+        return 'imported';
+      });
+      if (result !== 'imported') {
+        skipped.push({ game, why: result });
         continue;
       }
-      await this.put(key, { data, updated: now, clientAt: Number(body.clientAt) || 0 });
       done.push(game);
     }
     return { ok: true, imported: done, skipped };
@@ -594,7 +656,7 @@ export class ArcadeServer {
     await this.del('acc:' + key);
     const tokens = await this.state.storage.list({ prefix: 'tok:' });
     for (const [k, v] of tokens) if (v && v.key === key) await this.del(k);
-    const saves = await this.state.storage.list({ prefix: 'save:' + key + ':' });
+    const saves = await this.savesFor(key);
     for (const [k] of saves) await this.del(k);
     return { ok: true, name: acc.name || name };
   }

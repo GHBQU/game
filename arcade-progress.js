@@ -4,517 +4,248 @@
  * 修改、改编或再发布（包括借助 AI 工具进行的修改）。
  * 门禁与账号判定以服务端为准；改动前端代码不会改变服务端裁决。
  * -------------------------------------------------------------------------- */
-/* ==========================================================================
-   游戏厅 · 云存档同步
-   --------------------------------------------------------------------------
-   所有游戏共用同一个账号（arcade.js 管的那个），这里只管把各个游戏的
-   本机存档（localStorage）跟服务器那一份对齐。
-
-   用法：在游戏自己的脚本之前放一行，声明这个游戏有哪些存档键：
-
-     <script src="../../arcade-progress.js"
-             data-game="starfield-farm"
-             data-keys="xingye_nongzhuang_save_v1"></script>
-
-   也支持前缀（纸片勇者的档案是动态 id，没法穷举）：
-     data-prefix="paperhero.p.,paperhero.profiles"
-     data-exclude="paperhero.credentials.v1"
-
-   规则：
-     · 服务器是权威。开局先拉一次：服务器版本新就覆盖本机并刷新一次页面；
-       本机有未上传的改动就推上去。
-     · 之后任何对这些键的写入都会被拦下来，1.5 秒后自动同步。
-     · 推送带版本号（base），服务器发现别人已经写过就返回冲突，这一局以服务器为准。
-     · 没登录 / 服务器连不上 → 只写本机，等下次登录后自动补传，不丢档。
-
-   对外接口 window.ArcadeProgress：
-     game / status / ready
-     pull()        手动拉一次
-     push()        手动推一次
-     saveNow()     push 的别名
-     onChange(fn)  同步状态变化回调（'synced' / 'restored' / 'offline' / 'anon' / 'conflict'）
-   ========================================================================== */
+/* 游戏厅云存档：Cloudflare Worker 为远端，localStorage 为按账号隔离的离线缓存。
+ * 游戏脚本由 arcade-game.js 在 ready 完成后按顺序启动。
+ */
 (function () {
   'use strict';
-
-  /* 站点来源锁：非官方域名下停止云存档同步（连带保护服务端接口不被盗站调用）。 */
   if (window.__SITE_BLOCKED) return;
-
-  var DEFAULT_API = 'https://arcade.ghbqu.dpdns.org';
-  var K_SES = 'arcade.session.v1';
-  var DEBOUNCE = 1500;
-
-  /* ---------------- 读自己的配置 ---------------- */
   var SELF = document.currentScript;
-  if (!SELF) {
-    var all = document.getElementsByTagName('script');
-    for (var i = all.length - 1; i >= 0; i--) {
-      if (/arcade-progress\.js/.test(all[i].src || '')) { SELF = all[i]; break; }
-    }
-  }
-  function attr(name) {
-    return SELF && SELF.getAttribute ? String(SELF.getAttribute(name) || '').trim() : '';
-  }
-  function list(name) {
-    return attr(name).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-  }
-
-  var GAME = attr('data-game') || (location.pathname.split('/').filter(Boolean).slice(-2, -1)[0] || 'unknown');
-  var KEYS = list('data-keys');
-  var PREFIXES = list('data-prefix');
-  var EXCLUDES = list('data-exclude');
-  var TOAST = attr('data-toast') !== '0';
-
-  var K_META = 'arcadeprog.meta.' + GAME;
-
-  /* ---------------- 小工具 ---------------- */
+  function attr(name) { return SELF ? String(SELF.getAttribute(name) || '').trim() : ''; }
+  function list(name) { return attr(name).split(',').map(function (s) { return s.trim(); }).filter(Boolean); }
+  var GAME = attr('data-game');
+  var KEYS = list('data-keys'), PREFIXES = list('data-prefix'), EXCLUDES = list('data-exclude');
+  var API = attr('data-api') || 'https://arcade.ghbqu.dpdns.org';
+  API = API.replace(/\/+$/, '');
+  var K_SESSION = 'arcade.session.v1', ROOT = 'arcadeprog.v2.' + GAME;
+  var K_OWNER = ROOT + '.owner', K_BACKUP = 'arcadeprog.backup.' + GAME;
+  var rawSet = Storage.prototype.setItem, rawRemove = Storage.prototype.removeItem, rawClear = Storage.prototype.clear;
+  var storage = window.localStorage;
   function read(key, fallback) {
-    try {
-      var raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) { return fallback; }
+    try { var value = storage.getItem(key); return value === null ? fallback : JSON.parse(value); }
+    catch (e) { return fallback; }
   }
-  function writeLocal(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
-    catch (e) { return false; }
+  function write(key, value) {
+    try { rawSet.call(storage, key, JSON.stringify(value)); return true; } catch (e) { return false; }
   }
-  function session() {
-    var s = read(K_SES, null);
-    return s && s.token ? s : null;
-  }
-
-  /* 走哪台账号服务器。
-     有些游戏页根本不加载 arcade.js（星野农庄就是），只能自己判断：
-       · 页面上有 window.Arcade → 直接用它解析好的结果
-       · 否则读 localStorage 里的标记
-       · 标记是 'local' 但浏览器里有令牌 → 说明这是老版本留下的过期值，
-         账号明明在服务器上，照常同步（顺手把这个键修正过来，下次就不用再猜） */
-  function apiMode() {
-    if (window.Arcade && window.Arcade.apiMode) return window.Arcade.apiMode;
-    var v = '';
-    /* ?api=http://板子IP：页面在 Pages 上、后端在板子上 */
-    try {
-      var q = String(new URLSearchParams(location.search).get('api') || '').trim();
-      if (q) {
-        if (q !== 'local' && q !== 'same-origin' && !/^https?:\/\//i.test(q)) q = 'http://' + q;
-        localStorage.setItem('arcade.api-mode', q);
-        v = q;
-      }
-    } catch (e) {}
-    try { if (!v) v = localStorage.getItem('arcade.api-mode') || ''; } catch (e) {}
-    /* 板子/局域网托管整站时是 http 直接访问：没有标记也走同源，
-       否则直接打开某个游戏页会把存档推到云端，跨设备就对不上了 */
-    if (!v && location.protocol !== 'https:' && location.host) v = 'same-origin';
-    if (!v) v = DEFAULT_API;
-    if (v === 'local' && session()) {
-      v = DEFAULT_API;
-      try { localStorage.setItem('arcade.api-mode', v); } catch (e) {}
-    }
-    return v;
-  }
-  function apiBase() {
-    var v = apiMode();
-    if (v === 'local' || v === 'same-origin') return '';
-    return v.replace(/\/+$/, '');
-  }
-  function apiUrl(path) {
-    var base = apiBase();
-    if (base) return base + '/api' + path;
-    return '/api' + path;
-  }
-
+  function session() { var s = read(K_SESSION, null); return s && s.token ? s : null; }
+  function identity(s) { return API + '|' + (s ? String(s.name || s.token).toLowerCase() : 'guest'); }
   function inScope(key) {
-    if (!key) return false;
-    for (var i = 0; i < EXCLUDES.length; i++) {
-      if (key === EXCLUDES[i] || key.indexOf(EXCLUDES[i]) === 0) return false;
-    }
-    for (var j = 0; j < KEYS.length; j++) if (key === KEYS[j]) return true;
-    for (var k = 0; k < PREFIXES.length; k++) if (key.indexOf(PREFIXES[k]) === 0) return true;
-    return false;
+    key = String(key);
+    if (EXCLUDES.some(function (p) { return key.indexOf(p) === 0; })) return false;
+    return KEYS.indexOf(key) >= 0 || PREFIXES.some(function (p) { return key.indexOf(p) === 0; });
   }
-
-  /* ---------------- 快照 ---------------- */
-  function scopeKeys() {
-    var out = {};
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (inScope(k)) out[k] = localStorage.getItem(k);
-      }
-    } catch (e) {}
-    /* 显式声明的键要占位，才能感知「被删档」 */
-    for (var j = 0; j < KEYS.length; j++) {
-      if (out[KEYS[j]] !== undefined) continue;
-      if (EXCLUDES.indexOf(KEYS[j]) >= 0) continue;
-      try {
-        var v = localStorage.getItem(KEYS[j]);
-        if (v !== null) out[KEYS[j]] = v;
-      } catch (e) {}
+  function snapshot() {
+    var out = Object.create(null);
+    for (var i = 0; i < storage.length; i++) {
+      var key = storage.key(i);
+      if (inScope(key)) out[key] = storage.getItem(key);
     }
     return out;
   }
-
-  function isEmpty(keys) {
-    for (var k in keys) if (keys[k] != null && keys[k] !== '') return false;
-    return true;
+  function scoped(keys) {
+    var out = Object.create(null);
+    Object.keys(keys || {}).forEach(function (key) {
+      if (inScope(key) && typeof keys[key] === 'string') out[key] = keys[key];
+    });
+    return out;
   }
   function same(a, b) {
-    var ka = Object.keys(a || {}), kb = Object.keys(b || {});
-    if (ka.length !== kb.length) return false;
-    for (var i = 0; i < ka.length; i++) {
-      if (!(ka[i] in b)) return false;
-      if (String(a[ka[i]]) !== String(b[ka[i]])) return false;
-    }
-    return true;
+    var keys = Object.keys(a || {});
+    return keys.length === Object.keys(b || {}).length && keys.every(function (k) { return a[k] === b[k]; });
   }
-
-  /* ---------------- 状态 ---------------- */
-  var S = {
-    game: GAME,
-    status: 'idle',
-    ready: null,
-    keys: KEYS,
-    prefixes: PREFIXES,
-    meta: read(K_META, { updated: 0, at: 0 }) || { updated: 0, at: 0 },
-    suppress: false,
-    timer: null,
-    busy: false,
-    dirty: false,
-    restored: false,
-    notified: false,
-    listeners: []
-  };
-
-  function emit(status) {
-    S.status = status;
-    if (window.ArcadeProgress) window.ArcadeProgress.status = status;
-    for (var i = 0; i < S.listeners.length; i++) {
-      try { S.listeners[i](status, S); } catch (e) {}
-    }
+  function replace(keys) {
+    var want = scoped(keys), current = snapshot();
+    Object.keys(current).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(want, k)) rawRemove.call(storage, k); });
+    Object.keys(want).forEach(function (k) { rawSet.call(storage, k, want[k]); });
   }
-
-  function saveMeta() {
-    S.meta.at = Date.now();
-    writeLocal(K_META, S.meta);
+  var owner = identity(session()), cacheKey = ROOT + '.cache.' + encodeURIComponent(owner);
+  var previousOwner = read(K_OWNER, null), cached = read(cacheKey, null);
+  var meta = cached && cached.meta || { updated: 0, dirty: false };
+  // 第一次升级沿用旧缓存；此后换账号仅装载该账号自己的缓存。
+  if (previousOwner && previousOwner !== owner) {
+    replace(cached && cached.keys || {});
+  } else if (!cached && !previousOwner) {
+    var legacy = read('arcadeprog.meta.' + GAME, {});
+    meta.updated = Number(legacy.updated) || 0;
+    meta.dirty = Object.keys(snapshot()).length > 0;
   }
-
-  /* ---------------- 提示条 ---------------- */
-  var toastEl = null, toastTimer = null;
-  function toast(text) {
-    if (!TOAST) return;
-    try {
-      if (!toastEl) {
-        toastEl = document.createElement('div');
-        toastEl.style.cssText = [
-          'position:fixed', 'right:16px', 'bottom:16px', 'z-index:2147483647',
-          'padding:9px 14px', 'border-radius:10px',
-          'font:13px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif',
-          'background:rgba(20,20,22,.88)', 'color:#fff', 'box-shadow:0 6px 24px rgba(0,0,0,.28)',
-          'opacity:0', 'transform:translateY(6px)', 'transition:opacity .22s,transform .22s',
-          'pointer-events:none', 'max-width:70vw'
-        ].join(';');
-        document.body.appendChild(toastEl);
-      }
-      toastEl.textContent = text;
-      toastEl.style.opacity = '1';
-      toastEl.style.transform = 'translateY(0)';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        if (!toastEl) return;
-        toastEl.style.opacity = '0';
-        toastEl.style.transform = 'translateY(6px)';
-      }, 2600);
-    } catch (e) {}
+  write(K_OWNER, owner);
+  var status = 'idle', listeners = [], timer = null, retryTimer = null, retries = 0;
+  var flight = null, dirty = !!meta.dirty, generation = 0, initialized = false, switched = false;
+  function persist() { meta.dirty = dirty; write(cacheKey, { meta: meta, keys: snapshot() }); }
+  persist();
+  function emit(next) {
+    status = next; client.status = next;
+    listeners.forEach(function (fn) { try { fn(next, client); } catch (e) {} });
   }
-
-  /* 没登录时提醒一次：这一局的进度不会跟到别的设备 */
-  function hintAnon() {
-    var flag = 'arcadeprog.hint.' + GAME;
-    try {
-      if (sessionStorage.getItem(flag)) return;
-      sessionStorage.setItem(flag, '1');
-    } catch (e) {}
-    toast('未登录：进度只存在这台设备，回游戏厅登录后才会同步到云端');
+  function toast(message) {
+    if (attr('data-toast') === '0' || !document.body) return;
+    var el = document.createElement('div');
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:2147483647;padding:10px 14px;border-radius:10px;background:#202229;color:white;font:13px/1.5 sans-serif;max-width:75vw';
+    el.textContent = message; document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 4200);
   }
-
-  /* ---------------- 应用服务器数据到本机 ---------------- */
-  var K_BACKUP = 'arcadeprog.backup.' + GAME;
-
-  /* 覆盖之前先把本机这一份留底：换账号、误登录都不会把本地进度直接抹掉 */
-  function saveBackup(keys, why) {
-    if (!keys || isEmpty(keys)) return false;
-    return writeLocal(K_BACKUP, { at: Date.now(), why: why || 'remote', keys: keys });
+  function backup(keys, why) {
+    if (Object.keys(keys).length) write(K_BACKUP + '.' + encodeURIComponent(owner), { at: Date.now(), why: why, keys: keys });
   }
-
-  function applyRemote(keys) {
-    var want = keys || {};
-    var current = scopeKeys();
-    if (!isEmpty(current) && !same(current, want)) saveBackup(current, 'remote');
-    S.suppress = true;
-    try {
-      Object.keys(current).forEach(function (k) {
-        if (!(k in want)) { try { localStorage.removeItem(k); } catch (e) {} }
-      });
-      Object.keys(want).forEach(function (k) {
-        if (want[k] == null) { try { localStorage.removeItem(k); } catch (e) {} return; }
-        try { localStorage.setItem(k, want[k]); } catch (e) {}
-      });
-    } finally {
-      S.suppress = false;
-    }
+  function backupRecord() { return read(K_BACKUP + '.' + encodeURIComponent(owner), null); }
+  function accountChanged() {
+    if (identity(session()) === owner || switched) return false;
+    switched = true; clearTimeout(timer); clearTimeout(retryTimer);
+    // 当前游戏仍持有旧账号的内存状态，刷新后才能切换到新账号。
+    location.reload(); return true;
   }
-
-  function reloadOnce() {
-    var flag = 'arcadeprog.reloaded.' + GAME;
-    var token = String(S.meta.updated || 0);
-    try {
-      if (sessionStorage.getItem(flag) === token) return false;  // 已经为这一版刷过
-      sessionStorage.setItem(flag, token);
-    } catch (e) {}
-    location.reload();
-    return true;
+  function active() { return !switched && identity(session()) === owner; }
+  function retry() {
+    clearTimeout(retryTimer);
+    if (!session() || !active()) return;
+    retryTimer = setTimeout(function () { sync(); }, Math.min(30000, 1500 * Math.pow(2, retries++)));
   }
-
-  /* ---------------- 网络 ---------------- */
-  function request(path, body) {
-    var opt = { cache: 'no-store' };
+  function request(path, body, keepalive) {
+    var s = session(), controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timeout = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
+    var options = { cache: 'no-store', credentials: 'omit', headers: { Authorization: 'Bearer ' + s.token } };
+    if (controller) options.signal = controller.signal;
     if (body !== undefined) {
-      opt.method = 'POST';
-      opt.headers = { 'Content-Type': 'application/json' };
-      opt.body = JSON.stringify(body);
+      options.method = 'POST'; options.headers['Content-Type'] = 'application/json';
+      options.body = JSON.stringify(body);
+      // fetch keepalive 的浏览器预算约 64 KiB，大存档依靠持久缓存下次补传。
+      if (keepalive && new TextEncoder().encode(options.body).byteLength < 60000) options.keepalive = true;
     }
-    var ctrl = null;
-    if (window.AbortController) {
-      ctrl = new AbortController();
-      opt.signal = ctrl.signal;
-      setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 20000);
+    return fetch(API + '/api' + path, options).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).finally(function () { clearTimeout(timeout); });
+  }
+  function failed(result) {
+    if (!active()) return;
+    if (result && result.code === 'auth') { emit('auth'); toast('云存档登录已失效，请回游戏厅重新登录；本机进度已保留'); return; }
+    emit(result && (result.code === 'big' || result.code === 'data') ? 'error' : 'offline');
+    if (status === 'offline') retry();
+    else toast(result.msg || '云存档保存失败，本机进度已保留');
+  }
+  function applyRemote(row, conflict) {
+    var remote = scoped(row.data && row.data.keys || {}), current = snapshot();
+    var changed = !same(current, remote);
+    if (changed) { backup(current, conflict ? 'conflict' : 'remote'); replace(remote); }
+    meta.updated = Number(row.updated) || 0; dirty = false; persist();
+    emit(conflict ? 'conflict' : changed ? 'restored' : 'synced');
+    if (changed && initialized) {
+      toast(conflict ? '其他设备更新了存档，正在恢复云端进度' : '已恢复云端进度');
+      switched = true; setTimeout(function () { location.reload(); }, 100);
     }
-    return fetch(apiUrl(path), opt).then(function (r) {
-      return r.json();
+  }
+  function upload(keepalive) {
+    if (!dirty || !session() || !active()) return Promise.resolve(null);
+    var sent = snapshot(), sentGeneration = generation;
+    return request('/progress', { game: GAME, data: { v: 1, keys: sent }, base: meta.updated || 0 }, keepalive).then(function (row) {
+      if (!active()) return null;
+      if (!row || !row.ok) {
+        if (row && row.code === 'conflict') applyRemote(row, true);
+        else failed(row);
+        return row;
+      }
+      meta.updated = row.updated; dirty = generation !== sentGeneration;
+      persist(); retries = 0; emit(dirty ? 'pending' : 'synced');
+      return row;
     });
   }
-
-  function pull(quiet) {
-    var ses = session();
-    if (!ses) { emit('anon'); hintAnon(); return Promise.resolve(null); }
-    if (apiMode() === 'local') { emit('anon'); return Promise.resolve(null); }
-    return request('/progress?token=' + encodeURIComponent(ses.token) + '&game=' + encodeURIComponent(GAME))
-      .then(function (r) {
-        if (!r || !r.ok) {
-          if (r && r.code === 'auth') {
-            try { localStorage.removeItem(K_SES); } catch (e) {}
-            emit('anon');
-          } else {
-            emit('offline');
-          }
-          return null;
+  function exclusive(operation) {
+    if (flight) return flight;
+    flight = Promise.resolve().then(operation).catch(function () { failed(); return null; }).finally(function () {
+      flight = null;
+      if (dirty && active() && session() && status !== 'offline' && status !== 'auth' && status !== 'error') schedule();
+    });
+    return flight;
+  }
+  function sync() {
+    if (!session() || !active()) { if (!session()) emit('anon'); return Promise.resolve(null); }
+    return exclusive(function () {
+      emit('loading');
+      return request('/progress?game=' + encodeURIComponent(GAME)).then(function (row) {
+        if (!active()) return null;
+        if (!row || !row.ok) { failed(row); return null; }
+        if (row.data !== null && (!row.data || !row.data.keys ||
+            typeof row.data.keys !== 'object' || Array.isArray(row.data.keys) ||
+            Object.keys(row.data.keys).some(function (k) { return typeof row.data.keys[k] !== 'string'; }))) {
+          failed({ code: 'data', msg: '云存档格式无法识别，本机进度已保留' }); return null;
         }
-        return decide(r);
-      })
-      .catch(function () {
-        emit('offline');
-        return null;
+        var remote = scoped(row.data && row.data.keys || {}), local = snapshot();
+        var version = Number(row.updated) || 0;
+        if (version !== (meta.updated || 0)) {
+          // 新设备或其他设备更新：云端优先，本机覆盖前保留可恢复备份。
+          applyRemote(row, dirty && !!meta.updated);
+          return row;
+        }
+        if (same(local, remote)) {
+          dirty = false; persist(); retries = 0; emit('synced'); return row;
+        }
+        if (dirty || !version) { dirty = true; persist(); return upload(false); }
+        applyRemote(row, false); return row;
       });
-  }
-
-  /* 服务器回来了：判断该用谁的 */
-  function decide(r) {
-    var serverUpdated = r.updated || 0;
-    var serverData = (r.data && r.data.keys) || null;
-    var local = scopeKeys();
-    var localMeta = S.meta.updated || 0;
-
-    /* 服务器没有存档：立刻上传本机的 */
-    if (!serverUpdated || !serverData) {
-      S.meta.updated = serverUpdated || 0;
-      if (isEmpty(local)) { saveMeta(); emit('synced'); return null; }
-      return pushNow(true);
-    }
-
-    /* 服务器版本没变：本机如果有别的改动就推上去 */
-    if (serverUpdated === localMeta) {
-      if (same(local, serverData)) { emit('synced'); return r; }
-      if (isEmpty(local)) { applyRemote(serverData); saveMeta(); emit('synced'); return r; }
-      return pushNow(true);
-    }
-
-    /* 服务器比本机新：以服务器为准 */
-    if (serverUpdated > localMeta) {
-      if (same(local, serverData)) {
-        S.meta.updated = serverUpdated;
-        saveMeta();
-        emit('synced');
-        return r;
-      }
-      var looked = read(K_META + '.looked', 0);
-      S.meta.updated = serverUpdated;
-      saveMeta();
-      applyRemote(serverData);
-      S.restored = true;
-      S.notified = true;
-      emit('restored');
-      if (looked === serverUpdated) {
-        /* 已经为这一版刷过一次，说明是游戏又写回了旧值，不再刷，免死循环 */
-        return r;
-      }
-      writeLocal(K_META + '.looked', serverUpdated);
-      toast('已恢复云端进度');
-      setTimeout(function () { reloadOnce(); }, 120);
-      return r;
-    }
-
-    /* 本机 meta 反而更新（一般不会发生）：推上去 */
-    return pushNow(true);
-  }
-
-  function payload() {
-    return { v: 1, keys: scopeKeys() };
-  }
-
-  function pushNow(force) {
-    var ses = session();
-    if (!ses) { emit('anon'); return Promise.resolve(null); }
-    if (S.busy && !force) { S.dirty = true; return Promise.resolve(null); }
-    var data = payload();
-    if (!force && isEmpty(data.keys)) { emit('synced'); return Promise.resolve(null); }
-    S.busy = true;
-    return request('/progress', {
-      token: ses.token,
-      game: GAME,
-      data: data,
-      base: S.meta.updated || 0
-    }).then(function (r) {
-      S.busy = false;
-      if (!r || !r.ok) {
-        if (r && r.code === 'conflict') {
-          emit('conflict');
-          S.meta.updated = r.updated || 0;
-          saveMeta();
-          if (r.data && r.data.keys && !same(scopeKeys(), r.data.keys)) {
-            applyRemote(r.data.keys);
-            S.restored = true;
-            toast('云端进度更新了，已切换');
-            setTimeout(function () { reloadOnce(); }, 120);
-          }
-          return r;
-        }
-        if (r && r.code === 'auth') {
-          try { localStorage.removeItem(K_SES); } catch (e) {}
-          emit('anon');
-          return r;
-        }
-        emit('offline');
-        S.dirty = true;
-        return r;
-      }
-      S.meta.updated = r.updated || 0;
-      S.dirty = false;
-      saveMeta();
-      emit('synced');
-      if (!S.notified) {
-        S.notified = true;
-        var u = session();
-        toast('云存档已同步' + (u && u.name ? ' · ' + u.name : ''));
-      }
-      return r;
-    }).catch(function () {
-      S.busy = false;
-      S.dirty = true;
-      emit('offline');
-      return null;
     });
   }
-
-  function schedule() {
-    clearTimeout(S.timer);
-    S.timer = setTimeout(function () { pushNow(false); }, DEBOUNCE);
+  function push(keepalive) {
+    if (!initialized) return client.ready.then(function () { return push(keepalive); });
+    if (!session() || !active()) return Promise.resolve(null);
+    return exclusive(function () { return upload(keepalive); });
   }
-
-  /* ---------------- 拦下游戏对本机存档的写入 ---------------- */
-  var rawSet = Storage.prototype.setItem;
-  var rawRemove = Storage.prototype.removeItem;
-  var rawClear = Storage.prototype.clear;
-
+  function schedule() { clearTimeout(timer); timer = setTimeout(function () { push(false); }, 1500); }
+  function changed(key) {
+    if (key === K_SESSION) { accountChanged(); return; }
+    if (!inScope(key) || !active()) return;
+    generation++; dirty = true; persist(); emit('pending');
+    if (initialized && session()) schedule();
+  }
   Storage.prototype.setItem = function (key, value) {
-    rawSet.call(this, key, value);
-    if (this !== window.localStorage || S.suppress) return;
-    if (!inScope(key)) return;
-    S.dirty = true;
-    saveMeta();
-    if (session()) schedule();
+    rawSet.call(this, key, value); if (this === storage) changed(String(key));
   };
   Storage.prototype.removeItem = function (key) {
-    rawRemove.call(this, key);
-    if (this !== window.localStorage || S.suppress) return;
-    if (!inScope(key)) return;
-    S.dirty = true;
-    saveMeta();
-    if (session()) schedule();
+    rawRemove.call(this, key); if (this === storage) changed(String(key));
   };
   Storage.prototype.clear = function () {
+    var before = this === storage ? snapshot() : null;
     rawClear.call(this);
-    if (this !== window.localStorage || S.suppress) return;
-    S.dirty = true;
-    saveMeta();
-    if (session()) schedule();
-  };
-
-  /* 关页面前把没来得及推的推掉 */
-  function flush() {
-    if (!S.dirty || !session()) return;
-    clearTimeout(S.timer);
-    try {
-      var ses = session();
-      var body = JSON.stringify({
-        token: ses.token,
-        game: GAME,
-        data: payload(),
-        base: S.meta.updated || 0
-      });
-      fetch(apiUrl('/progress'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: body,
-        keepalive: true
-      }).catch(function () {});
-    } catch (e) {}
-  }
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'hidden') flush();
-  });
-  window.addEventListener('pagehide', flush);
-
-  /* ---------------- 对外 ---------------- */
-  window.ArcadeProgress = {
-    game: GAME,
-    keys: KEYS,
-    prefixes: PREFIXES,
-    status: 'idle',
-    ready: null,
-    pull: function () { return pull(); },
-    push: function () { return pushNow(true); },
-    saveNow: function () { return pushNow(true); },
-    snapshot: scopeKeys,
-    backup: function () { return read(K_BACKUP, null); },
-    /* 把上一次被云端覆盖前的本机存档装回来，并推上去 */
-    restoreBackup: function () {
-      var b = read(K_BACKUP, null);
-      if (!b || !b.keys) return false;
-      applyRemote(b.keys);
-      saveBackup(scopeKeys(), 'restore');
-      saveMeta();
-      pushNow(true);
-      return true;
-    },
-    onChange: function (fn) {
-      if (typeof fn === 'function') S.listeners.push(fn);
-      return this;
+    if (before) {
+      // clear 也会清会话，保留原账号的空快照待下次登录同步。
+      generation++; dirty = true; persist(); accountChanged();
     }
   };
-
-  S.ready = pull().then(function (r) {
-    window.ArcadeProgress.status = S.status;
-    return r;
+  var client = window.ArcadeProgress = {
+    game: GAME, keys: KEYS, prefixes: PREFIXES, status: status, ready: null,
+    snapshot: snapshot, pull: sync, push: function () { return push(false); }, saveNow: function () { return push(false); },
+    backup: backupRecord,
+    restoreBackup: function () {
+      var record = backupRecord(); if (!record || !active()) return false;
+      replace(record.keys); generation++; dirty = true; persist();
+      push(false).then(function (row) { if (row && row.ok) location.reload(); }); return true;
+    },
+    onChange: function (fn) { if (typeof fn === 'function') listeners.push(fn); return client; }
+  };
+  client.ready = sync().then(function (row) {
+    initialized = true;
+    if (status === 'offline') toast('云存档暂不可用，进度保存在本机，联网后自动补传');
+    if (dirty && status !== 'offline') schedule(); return row;
   });
-  window.ArcadeProgress.ready = S.ready;
-})();
+  window.addEventListener('online', function () { retries = 0; sync(); });
+  window.addEventListener('storage', function (event) {
+    if (event.key === K_SESSION || event.key === null) { accountChanged(); return; }
+    if (event.key && inScope(event.key)) changed(event.key);
+  });
+  function flush() { clearTimeout(timer); if (initialized && dirty && !flight && active()) push(true); }
+  function visibilityChanged() {
+    if (document.visibilityState === 'hidden') flush();
+    else if (initialized && active() && session()) sync();
+  }
+  function installLifecycle() {
+    window.removeEventListener('pagehide', flush);
+    document.removeEventListener('visibilitychange', visibilityChanged);
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', visibilityChanged);
+  }
+  installLifecycle();
+  // 游戏自己的临走存档先执行，再发最后一份云端快照。
+  window.addEventListener('arcade:game-ready', installLifecycle);
+}());

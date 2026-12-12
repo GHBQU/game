@@ -536,7 +536,7 @@ body.playing .arcade-back{opacity:0;pointer-events:none;transform:translateY(-8p
 <script src="../../arcade.js"></script>
 <script src="../../arcade-progress.js"
         data-game="night-survivors"
-        data-keys="ns.meta.v2,ns.best.v1"></script>
+        data-keys="ns.meta.v2"></script>
 <a class="arcade-back" href="../../">← 游戏厅</a>
 
 <div id="app">
@@ -807,7 +807,7 @@ body.playing .arcade-back{opacity:0;pointer-events:none;transform:translateY(-8p
   </div>
 </div>
 
-<script>
+<script type="text/arcade-game">
 /* ==== src/js/00-core.js ==== */
 "use strict";
 /* =====================================================================
@@ -1146,9 +1146,9 @@ const Meta = {
         base.best.level = Math.max(0, +d.best.level || 0);
       }
     }
-    /* 兼容旧版最高记录（ns.best.v1） */
+    /* 首次升级才导入经典版记录；之后两款游戏的存档互不覆盖。 */
     try {
-      const old = JSON.parse(localStorage.getItem("ns.best.v1") || "null");
+      const old = !d && JSON.parse(localStorage.getItem("ns.best.v1") || "null");
       if (old) {
         base.best.time = Math.max(base.best.time, +old.time || 0);
         base.best.kills = Math.max(base.best.kills, +old.kills || 0);
@@ -1156,6 +1156,7 @@ const Meta = {
       }
     } catch (e) {}
     this.data = base;
+    if (!d) this.save();
     return base;
   },
 
@@ -6675,5 +6676,6 @@ class UI {
 })();
 
 </script>
+<script src="../../arcade-game.js" defer></script>
 </body>
 </html>

@@ -581,8 +581,8 @@ body { display: flex; align-items: center; justify-content: center; }
 <script src="../../site-lock.js"></script>
 <script src="../../arcade-progress.js"
         data-game="starfield-farm"
-        data-keys="xingye_nongzhuang_save_classic"></script>
-<script>
+        data-keys="xingye_nongzhuang_save_v1,xingye_nongzhuang_save_classic,xingye_nongzhuang_classic_migrated"></script>
+<script type="text/arcade-game">
 /* ===== js/00_core.js ===== */
 /* =========================================================
    星野农庄 — 00 核心：常量 / 工具 / 随机 / 噪声 / 输入 / 音频
@@ -6566,10 +6566,11 @@ G.main.frame = function (ts) {
   requestAnimationFrame((t) => this.frame(t));
 };
 
-window.addEventListener('DOMContentLoaded', () => G.main.boot());
+if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', () => G.main.boot(), { once: true });
+else G.main.boot();
 
 </script>
-<script>
+<script type="text/arcade-game">
 (function () {
   const row = document.querySelector('.versionRow');
   if (!row) return;
@@ -6579,5 +6580,6 @@ window.addEventListener('DOMContentLoaded', () => G.main.boot());
   });
 })();
 </script>
+<script src="../../arcade-game.js" defer></script>
 </body>
 </html>

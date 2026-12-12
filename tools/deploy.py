@@ -35,7 +35,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(os.path.join(HERE, '..'))
 SERVER_FILES = ('config.py', 'arcade_core.py', 'wsproto.py', 'rooms.py', 'tunnel.py', 'main.py')
-SITE_FILES = ('index.html', 'arcade.js', 'arcade-progress.js', 'holidays.js', 'CNAME')
+SITE_FILES = ('index.html', 'arcade.js', 'arcade-progress.js', 'arcade-game.js', 'holidays.js', 'CNAME')
 SITE_DIRS = ('games',)
 
 

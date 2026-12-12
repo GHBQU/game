@@ -650,8 +650,8 @@ body { display: flex; align-items: center; justify-content: center; }
 <script src="../../site-lock.js"></script>
 <script src="../../arcade-progress.js"
         data-game="starfield-farm"
-        data-keys="xingye_nongzhuang_save_v1"></script>
-<script>
+        data-keys="xingye_nongzhuang_save_v1,xingye_nongzhuang_save_classic,xingye_nongzhuang_classic_migrated"></script>
+<script type="text/arcade-game">
 /* ===== js/00_core.js ===== */
 /* =========================================================
    星野农庄 — 00 核心：常量 / 工具 / 随机 / 噪声 / 输入 / 音频
@@ -779,7 +779,7 @@ G.input = {
     const touch = this.touch;
     if (!touch.controls) return;
     const driving = !!(G.life && G.state && G.state.vehicle);
-    const stateRef = G.state;
+    const stateRef = G.state || {};
     const hardBlocked = !stateRef || !stateRef.started || G.ui.isModalOpen() || stateRef.paused;
     const blockedCandidate = !!(hardBlocked || stateRef && stateRef.passOuting || Number(stateRef && stateRef.fade) > 0);
     if (blockedCandidate === touch.blockedCandidate) touch.blockedFrames += 1;
@@ -10006,10 +10006,11 @@ G.main.frame = function (ts) {
   requestAnimationFrame((t) => this.frame(t));
 };
 
-window.addEventListener('DOMContentLoaded', () => G.main.boot());
+if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', () => G.main.boot(), { once: true });
+else G.main.boot();
 
 </script>
-<script>
+<script type="text/arcade-game">
 (function () {
   const row = document.querySelector('.versionRow');
   if (!row) return;
@@ -10019,5 +10020,6 @@ window.addEventListener('DOMContentLoaded', () => G.main.boot());
   });
 })();
 </script>
+<script src="../../arcade-game.js" defer></script>
 </body>
 </html>
