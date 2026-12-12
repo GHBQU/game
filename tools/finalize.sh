@@ -11,7 +11,7 @@ echo "=== 2. 构建混淆发布版 dist/ ==="
 node tools/build-obfuscated.js
 
 echo "=== 3. 语法验证 ==="
-for f in arcade.js arcade-progress.js holidays.js site-lock.js assets/steam.js \
+for f in arcade.js arcade-progress.js arcade-game.js holidays.js site-lock.js assets/steam.js \
          assets/account-ui.js assets/library.js server/src/index.js server/src/calendar.js \
          dist/arcade.js dist/site-lock.js dist/assets/steam.js; do
   node --check "$f" && echo "OK $f"

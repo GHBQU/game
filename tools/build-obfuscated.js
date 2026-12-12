@@ -8,7 +8,7 @@
  *   npm i -D terser javascript-obfuscator   # 首次
  *   node tools/build-obfuscated.js
  *
- * 部署：GitHub Pages 目录选 /dist（记得把 CNAME 和 .nojekyll 一起带过去）。
+ * 部署：构建同时同步 docs/，GitHub Pages 目录选 /docs。
  * 混淆只是提高搬站改代码的成本；真正的安全是 server/ 的服务端判定与 Origin 白名单。
  */
 'use strict';
@@ -18,7 +18,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'dist');
 const ENTRIES = [
-  'arcade.js', 'arcade-progress.js', 'holidays.js',
+  'arcade.js', 'arcade-progress.js', 'arcade-game.js', 'holidays.js',
   'site-lock.js', 'assets/steam.js', 'assets/account-ui.js', 'assets/library.js',
   'games/60-seconds-reatomized/detail.js',
   'games/60-seconds-reatomized/download.config.js',
@@ -28,7 +28,7 @@ const ENTRIES = [
 const PUB_DIRS = new Set(['assets', 'games']);
 const PUB_ROOT_FILES = new Set([
   'CNAME', '.nojekyll', 'LICENSE', 'index.html', 'classic.html',
-  'site-lock.js', 'arcade.js', 'arcade-progress.js', 'holidays.js',
+  'site-lock.js', 'arcade.js', 'arcade-progress.js', 'arcade-game.js', 'holidays.js',
 ]);
 
 let terser = null, obfuscate = null;
@@ -109,7 +109,8 @@ async function build() {
   for (const rel of ENTRIES) {
     await obfuscateFile(rel);
   }
-  console.log('3/3 完成 -> dist/');
-  console.log('提示：把 GitHub Pages 目录指到 /dist，确认 dist/CNAME 与 dist/.nojekyll 存在。');
+  copyTree(OUT, path.join(ROOT, 'docs'));
+  console.log('3/3 完成 -> dist/ + docs/');
+  console.log('GitHub Pages 使用 main 分支的 /docs；dist/ 同时保留为独立部署产物。');
 }
 build().catch((e) => { console.error(e); process.exit(1); });

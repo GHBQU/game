@@ -64,6 +64,11 @@ const _v2 = new THREE.Vector3();
         cup: false,
         quality: 'high'
       };
+      this.progress = SK.Progress;
+      const savedSelection = this.progress ? this.progress.selection() : {};
+      for (const key of ['charId', 'cc', 'laps', 'diff', 'cup']) {
+        if (savedSelection[key] !== undefined) this.settings[key] = savedSelection[key];
+      }
 
       this.audio = new SK.AudioEngine();
       SK.audio = this.audio;
@@ -95,8 +100,8 @@ const _v2 = new THREE.Vector3();
 
       // 赛道 / 杯赛
       this.trackDef = null;
-      this.cupIndex = 0;
-      this.cupTrackIndex = 0;
+      this.cupIndex = savedSelection.cupIndex || 0;
+      this.cupTrackIndex = savedSelection.cupTrackIndex || 0;
       this.cupMode = false;
       this.cupRound = 0;
       this.cupPoints = null;
@@ -133,7 +138,7 @@ const _v2 = new THREE.Vector3();
       }
       await step(12, '正在生成天空与地形…');
       await step(26, '正在铺设赛道与护栏…', () => {
-        this.trackDef = SK.TRACKS[0];
+        this.trackDef = this._currentDef();
         this.track = new SK.Track(this.scene, this.trackDef);
         this._applyTheme();
       });
@@ -383,7 +388,9 @@ const _v2 = new THREE.Vector3();
             this.settings[key] = v;
             if (SK.audio) SK.audio.play('ui');
             if (cb) cb(v);
+            this._syncTrackUI();
           });
+          b.classList.toggle('on', parseFloat(b.dataset[attr]) === this.settings[key]);
         });
       };
       seg('ccSeg', 'cc', 'cc');
@@ -428,6 +435,7 @@ const _v2 = new THREE.Vector3();
       });
 
       document.getElementById('startBtn').addEventListener('click', () => this._onStart());
+      document.getElementById('resumeCupBtn').addEventListener('click', () => this._resumeCup());
       const netBtn = document.getElementById('netBtn');
       if (netBtn) netBtn.addEventListener('click', () => {
         SK.audio && SK.audio.play('ui');
@@ -483,6 +491,7 @@ const _v2 = new THREE.Vector3();
       });
 
       const tg = document.getElementById('cupToggle');
+      tg.checked = this.settings.cup;
       tg.addEventListener('change', () => {
         this.settings.cup = tg.checked;
         if (SK.audio) SK.audio.play('ui');
@@ -582,6 +591,20 @@ const _v2 = new THREE.Vector3();
         ? `<b>${cup.name}</b> · 杯赛 <span class="hl">${SK.tracksOfCup(this.cupIndex).length} 场</span><br>从「${SK.tracksOfCup(this.cupIndex)[0].name}」开始，逐场累计积分`
         : `<b>${def.name}</b> · ${def.themeData.name}<br>${(def.lengthApprox / 1000).toFixed(2)} km · 难度 <span class="hl">${'★'.repeat(def.rating)}</span>${feat.length ? ' · ' + feat.join(' / ') : ''}`;
 
+      if (this.progress) {
+        const record = this.settings.cup ? this.progress.cupRecord(this.cupIndex, this.settings)
+          : this.progress.raceRecord(def, this.settings, false);
+        if (record) sum.appendChild(document.createTextNode(this.settings.cup
+          ? ` · 最佳第 ${record.bestPosition} 名 / ${record.bestPoints} 分`
+          : ` · 最快 ${U.formatTime(record.bestTime)} / 最佳第 ${record.bestPosition} 名`));
+        const savedCup = this.progress.activeCup();
+        const resume = document.getElementById('resumeCupBtn');
+        resume.hidden = !savedCup;
+        resume.classList.toggle('hidden', !savedCup);
+        if (savedCup) resume.textContent = `继续${SK.CUPS[savedCup.cupIndex].name} · 第 ${savedCup.nextRound + 1} / 5 场`;
+        this._saveSelection();
+      }
+
       const btn = document.querySelector('#startBtn span');
       if (btn) btn.textContent = this.settings.cup ? '开始杯赛' : '开始比赛';
     }
@@ -593,6 +616,39 @@ const _v2 = new THREE.Vector3();
         this.cupMode = false;
         this._buildTrack(this._currentDef(), () => this.startRace());
       }
+    }
+
+    _saveSelection() {
+      if (this.progress) this.progress.setSelection({ ...this.settings,
+        cupIndex: this.cupIndex, cupTrackIndex: this.cupTrackIndex });
+    }
+
+    _saveCupProgress(nextRound) {
+      if (!this.progress || !this.cupMode || !this.cupRoster || nextRound >= 5) return;
+      const results = this.cupResults.slice(0, nextRound).map(r => ({
+        trackId: r.def.id, pts: r.pts, order: r.order
+      }));
+      const points = {};
+      results.forEach(r => Object.keys(r.pts).forEach(id => { points[id] = (points[id] || 0) + r.pts[id]; }));
+      this.progress.saveActiveCup({ cupIndex: this.cupIndex, nextRound,
+        settings: this.settings, roster: this.cupRoster, results, points });
+    }
+
+    _resumeCup() {
+      if (this._building || !this.progress) return;
+      const saved = this.progress.activeCup();
+      if (!saved) return;
+      for (const key of ['charId', 'cc', 'laps', 'diff']) this.settings[key] = saved.settings[key];
+      this.settings.cup = true;
+      this.cupMode = true;
+      this.cupIndex = saved.cupIndex;
+      this.cupTrackIndex = saved.nextRound;
+      this.cupRound = saved.nextRound;
+      this.cupRoster = saved.roster;
+      this.cupPoints = saved.points;
+      this.cupResults = saved.results.map(r => ({ ...r, def: SK.TRACKS.find(t => t.id === r.trackId) }));
+      this._saveSelection();
+      this._buildTrack(SK.tracksOfCup(this.cupIndex)[this.cupRound], () => this.startRace());
     }
 
     _onAgain() {
@@ -696,6 +752,11 @@ const _v2 = new THREE.Vector3();
         pts,
         order: order.map(k => ({ name: k.name, charId: k.charId, isPlayer: k.isPlayer, pos: k.position }))
       };
+      if (this.cupRound === 4 && this.progress) {
+        const ranked = this.karts.slice().sort((a, b) => this.cupPoints[b.charId] - this.cupPoints[a.charId]);
+        this.progress.recordCup(this.cupIndex, this.settings,
+          ranked.findIndex(k => k.isPlayer) + 1, this.cupPoints[this.player.charId] || 0);
+      } else this._saveCupProgress(this.cupRound + 1);
     }
 
     _hideCupFinal() {
@@ -704,6 +765,7 @@ const _v2 = new THREE.Vector3();
 
     _selectChar(id) {
       this.settings.charId = id;
+      this._saveSelection();
       document.querySelectorAll('.char-card').forEach(c => c.classList.toggle('on', c.dataset.id === id));
       const c = SK.Character.get(id);
       document.getElementById('ciName').textContent = c.name;
@@ -724,6 +786,13 @@ const _v2 = new THREE.Vector3();
     _showMenu() {
       this.state = 'menu';
       this.paused = false;
+      for (const [id, key, attr] of [['ccSeg', 'cc', 'cc'], ['lapSeg', 'laps', 'laps'], ['diffSeg', 'diff', 'diff']]) {
+        document.querySelectorAll('#' + id + ' button').forEach(b =>
+          b.classList.toggle('on', parseFloat(b.dataset[attr]) === this.settings[key]));
+      }
+      document.getElementById('cupToggle').checked = this.settings.cup;
+      this._selectChar(this.settings.charId);
+      this._syncTrackUI();
       document.getElementById('menu').classList.remove('hidden');
       document.getElementById('pause').classList.add('hidden');
       document.getElementById('hud').classList.add('hidden');
@@ -827,6 +896,12 @@ const _v2 = new THREE.Vector3();
         }
         if (this.cupMode) this.cupRoster = entries.map(e => ({ charId: e.charId, isPlayer: e.isPlayer }));
       }
+
+      if (!netSetup) {
+        this._saveSelection();
+        this._saveCupProgress(this.cupRound);
+      }
+      this._progressRecorded = false;
 
       for (let i = 0; i < entries.length; i++) {
         const e = entries[i];
@@ -948,7 +1023,7 @@ const _v2 = new THREE.Vector3();
           document.getElementById('camToggle').checked = this.settings.wide;
         }
         if (k === 'Enter' && this.state === 'menu') {
-          this.startRace();
+          this._onStart();
         }
         if (k === 'KeyR' && (this.state === 'racing' || this.state === 'finished')) {
           this.startRace();
@@ -1530,6 +1605,7 @@ const _v2 = new THREE.Vector3();
       });
       for (let i = 0; i < order.length; i++) order[i].position = i + 1;
       this.finalOrder = order;
+      if (!this.netSync) this._recordRace(false);
       if (this.cupMode) this._cupAddPoints(order);
 
       // 联机：把自己的成绩报给房主
@@ -1538,6 +1614,11 @@ const _v2 = new THREE.Vector3();
         p.lapTimes.forEach(t => { if (t < best) best = t; });
         SK.Net.room.reportSelfFinish(p.finishTime, best < Infinity ? best : 0);
       }
+    }
+
+    _recordRace(online) {
+      if (!this.progress || this._progressRecorded || !this.player || !this.player.finished) return;
+      this._progressRecorded = this.progress.recordRace(this.trackDef, this.settings, this.player, online);
     }
 
     /** 兜底：连续 7 秒几乎没前进 → 直接放回最近一次正常的赛道位置 */
@@ -1839,6 +1920,7 @@ const _v2 = new THREE.Vector3();
       this.finalOrder = this.karts.slice().sort((a, b) => a.position - b.position);
       for (let i = 0; i < this.finalOrder.length; i++) this.finalOrder[i].position = i + 1;
       this.state = 'finished';
+      this._recordRace(true);
       this.hud.showResults(this);
     }
 
@@ -1925,12 +2007,14 @@ const _v2 = new THREE.Vector3();
   }
 
   /* ================= 启动 ================= */
-  window.addEventListener('DOMContentLoaded', () => {
+  function bootGame() {
     const game = new Game();
     SK.game = game;
     game.boot().catch(err => {
       console.error(err);
       document.getElementById('loadText').textContent = '加载失败：' + err.message;
     });
-  });
+  }
+  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', bootGame, { once: true });
+  else bootGame();
 })();

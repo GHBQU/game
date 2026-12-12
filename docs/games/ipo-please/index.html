@@ -55,19 +55,19 @@
 <noscript>这个游戏需要开启 JavaScript。</noscript>
 <script src="../../site-lock.js"></script>
 <script src="../../arcade-progress.js" data-game="ipo-please" data-keys="ipo-please-lang,ipo-please-save-v1"></script>
-<script src="assets.js"></script>
-<script src="en.js"></script>
-<script src="i18n.js"></script>
-<script src="gfx.js"></script>
-<script src="sfx.js"></script>
-<script src="docs.js"></script>
-<script src="data.js"></script>
-<script src="booth.js"></script>
-<script src="world.js"></script>
-<script src="events.js"></script>
-<script src="screens.js"></script>
-<script src="main.js"></script>
-<script>
+<script type="text/arcade-game" data-src="assets.js"></script>
+<script type="text/arcade-game" data-src="en.js"></script>
+<script type="text/arcade-game" data-src="i18n.js"></script>
+<script type="text/arcade-game" data-src="gfx.js"></script>
+<script type="text/arcade-game" data-src="sfx.js"></script>
+<script type="text/arcade-game" data-src="docs.js"></script>
+<script type="text/arcade-game" data-src="data.js"></script>
+<script type="text/arcade-game" data-src="booth.js"></script>
+<script type="text/arcade-game" data-src="world.js"></script>
+<script type="text/arcade-game" data-src="events.js"></script>
+<script type="text/arcade-game" data-src="screens.js"></script>
+<script type="text/arcade-game" data-src="main.js"></script>
+<script type="text/arcade-game">
   document.getElementById('mute').addEventListener('click', () => toggleMute());
   const fullBtn = document.getElementById('full');
   const root = document.documentElement;
@@ -81,5 +81,6 @@
     if (p && p.then) p.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {});
   });
 </script>
+<script src="../../arcade-game.js" defer></script>
 </body>
 </html>

@@ -29,7 +29,7 @@
 | 2 | `wss://board.ghbqu.dpdns.org/ws` | 在公网（4G/别处 WiFi），板子经隧道可达 |
 | 3 | `wss://paper-hero.ghbqu.dpdns.org/ws` | 板子没通电、或隧道断了 |
 
-同一个房间协议、同一套存档接口，所以哪个后端在线都能玩，进度也都在同一个账号下。
+联机后端使用同一个房间协议；网页存档固定走统一 Cloudflare Worker，与联机后端分开选择。
 第二档是板子主动出站连 Cloudflare 中继，家里不需要公网 IP、也不需要电脑常开。
 局域网这一档的实测延迟：空载 RTT 1–4ms，单条消息转发中位 1.14ms、p95 2.46ms，
 八人房广播一轮 2.0ms —— 比绕公网低一个数量级。板子怎么烧、怎么传文件见 `esp32/README.md`。
@@ -86,7 +86,8 @@
 │   ├── steam.js                  #   12 款作品数据、路由、安装 / 运行 / 成就
 │   ├── arcade.css / library.js   #   旧版目录页用的样式与筛选
 ├── arcade.js                     # 账号、邀请码、防沉迷时间窗、游戏页守卫（账号走服务端）
-├── arcade-progress.js            # 云存档：各游戏存档键 ↔ 服务器双向同步
+├── arcade-progress.js            # 云存档、账号隔离缓存、离线补传和版本冲突
+├── arcade-game.js                # 云档读取后按顺序启动游戏
 ├── holidays.js                   # 法定节假日 / 调休上班日 / 寒暑假数据
 ├── server/                       # 统一账号与进度服务（Cloudflare Worker）
 │   ├── src/index.js              #   账号 + 按游戏存的进度，Durable Object
@@ -121,7 +122,7 @@
 | | 账号存哪 | 进度存哪 | 谁提供页面 | 需要常开什么 |
 |---|---|---|---|---|
 | **GitHub Pages**（小宇.是.gay） | `arcade.ghbqu.dpdns.org` | 同一台服务器 | GitHub | 无（Cloudflare 免费额度） |
-| **自己的 ESP32** | 板子 flash | 浏览器本机（板子还没实现进度接口，不跨设备） | 板子 | 只要板子 + 路由器 |
+| **自己的 ESP32** | 统一云账号才可使用云存档；板子账号仍在 flash | Cloudflare Worker；离线时缓存本机 | 板子 | 板子 + 路由器；云同步需要联网 |
 
 同一份 `index.html` 两边通用：`<meta name="arcade-api" content="https://arcade.ghbqu.dpdns.org">` 决定走哪台后端。ESP32 发站时会把这个 meta 改写成 `same-origin`，前端自动改调板子的 `/api/*`。详见 [esp32/README.md](esp32/README.md)。
 
@@ -172,42 +173,57 @@ crypto.subtle.digest('SHA-256', new TextEncoder().encode('arcade-invite-v1|' + �
 
 ### 云存档
 
-进度不再只躺在这台电脑上。`arcade-progress.js` 把每个游戏声明的存档键跟服务器对齐：
+全部 11 款网页游戏及星野农庄经典版使用 `https://arcade.ghbqu.dpdns.org` 的
+Cloudflare Worker + Durable Object 保存进度，继续使用游戏厅的统一账号。
+`localStorage` 是离线缓存；存档后端不再跟随 `?api=` 或遗留的板子地址切换。
+60 秒！重制版是 Android 下载项目，网页无法读取或上传 Android 应用沙箱中的存档。
+
+- 进入游戏先等待云档读取，再执行游戏代码，避免新建空档抢先覆盖已有进度。
+- 原有本机存档在云端无存档时自动导入。之后按账号、游戏与 Worker 地址隔离缓存。
+- 写存档后约 1.5 秒上传；断网会保留待上传状态，重新联网或再次打开后补传。
+- 多设备写入使用原子版本比较；遇到冲突优先恢复云端，并保留本机覆盖前的备份。
+- 删掉最后一个存档键也会同步空快照；服务端删除保留版本，阻止离线旧设备复活旧档。
+- 游戏退出时先执行游戏自己的存档，再尽力上传。浏览器强制关闭可能中断网络请求，
+  未上传的数据仍留在本机，待此浏览器再次打开补传。
+- 云档无法访问时允许离线游玩；登录失效会提示回游戏厅重新登录。
+- 游客与每个账号的缓存独立；游客进度保留在本机游客缓存，不自动并入登录账号。
+
+| 游戏 | 云端保存内容 / 恢复节点 |
+|---|---|
+| 暗夜幸存者 | 金币、天赋、角色、成就和最佳纪录；与经典版分开 |
+| 暗夜幸存者初代 | 最佳成绩 |
+| 深空幸存者 | 升级、角色、图鉴、最佳成绩及原有设置 |
+| 余烬守望 | 当前远征、日志、图鉴与原有设置；定时及离开页面时存档 |
+| 纸片勇者 | 档案列表、当前档案和每个档案的关卡进度；排除密码及离线会话 |
+| 迷渊回响 | 解锁层数和最佳成绩；设备画质、静音保持本机 |
+| 星野物语 | 原有完整游戏存档与设置；沿用手动、定时及换日存档 |
+| 星野农庄 / 经典版 | 两版完整模拟存档及迁移标记；同一份云快照包含两版，互不覆盖 |
+| IP, PLEASE / IPO, PLEASE | 语言与每日结算存档；从下一天继续 |
+| 超级卡丁车 8 | 昵称、选车与比赛设置、按赛制区分的赛道纪录、杯赛纪录；杯赛从未完成的那一场重开 |
+
+生存游戏的局外成长、迷宫纪录和剧情的每日结算仍沿用各游戏原有存档节点，
+不会把正在进行的战斗或比赛物理状态保存成任意时刻的快照。
+
+新游戏的加载模板如下。游戏代码使用惰性脚本，由 `arcade-game.js` 在云档准备好后依次执行：
 
 ```html
 <script src="../../arcade-progress.js"
-        data-game="starfield-farm"
-        data-keys="xingye_nongzhuang_save_v1"></script>
+        data-game="new-game" data-keys="new-game.save.v1"></script>
+<script type="text/arcade-game" data-src="game.js"></script>
+<script src="../../arcade-game.js"></script>
 ```
 
-- **开局**：先拉服务器那一份。服务器更新就覆盖本机并自动刷一次页面；本机有没上传的改动就补传上去。
-- **游玩中**：对这些键的写入会被拦下来，1.5 秒后自动同步；关页面时还会再补一枪。
-- **换设备**：同一个账号登录，第一局前就把进度接回来。
-- **没登录 / 连不上**：照常写本机，等下次登录自动补传，不会丢档。
-- **防覆盖**：推送带版本号，别的设备已经写过就返回冲突，以服务器为准，避免旧档覆盖新档。
-- **后端在哪**：默认 Cloudflare Worker；带 `?api=http://<板子IP>` 打开就改指向板子，记住之后刷新不用再带。板子发出的整站页面里，这一项已经是同源。
-- **后端地址怎么认**：游戏页大多不加载 `arcade.js`（星野农庄就没加载），
-  `arcade-progress.js` 自己判断走哪台服务器；老版本把 `arcade.api-mode` 写成过 `local`，
-  只要浏览器里还有令牌，就会被自动纠正回服务器模式，不会因为一个过期标记就一直不同步。
+动态档案可用 `data-prefix`，敏感键用 `data-exclude` 排除。游戏的 DOM 启动逻辑应检查
+`document.readyState`，因为代码执行时 DOM 已经准备好。
+开发调试可在云存档脚本显式设置 `data-api="http://127.0.0.1:8787"`。
 
-已接入：星野物语、星野农庄、暗夜幸存者（含经典版）、深空幸存者、余烬守望、纸片勇者、
-超级卡丁车 8、迷渊回响（只同步解锁层数与最佳成绩）、IP, PLEASE 与 IPO, PLEASE（语言选择）。
-新增游戏只要加那一行 `<script>`，写法和键名对上就行。
+`ArcadeProgress.ready` 等待初始读取；`saveNow()` 手动上传；`onChange(fn)` 监听同步状态。
+冲突覆盖前的本机备份按账号隔离，可用 `ArcadeProgress.backup()` 查看，
+确认后调用 `ArcadeProgress.restoreBackup()` 恢复。网络恢复前请保留原浏览器数据。
 
-**故意不同步的**：画质、静音这类跟设备性能绑的设置（`maze-quality` / `maze-muted`），
-以及本机密码镜像 `paperhero.credentials.v1`、离线密钥、`arcade.api-mode`。
-换一台设备不该把手机画质改成电脑画质。
-
-覆盖前会先留底：本机这一份存进 `arcadeprog.backup.<game>`，
-需要时在控制台 `ArcadeProgress.restoreBackup()` 就能装回去。
-
-数据长这样（`GET /api/progress?token=…&game=starfield-farm`）：
-
-```json
-{ "ok": true, "game": "starfield-farm",
-  "data": { "v": 1, "keys": { "xingye_nongzhuang_save_v1": "{\"day\":12}" } },
-  "updated": 1795431354941 }
-```
+读取使用 `GET /api/progress?game=starfield-farm`，令牌通过 `Authorization: Bearer …` 传递；
+保存使用 `POST /api/progress`，请求体为 `{game, data:{v:1,keys:{…}}, base}`。
+单游戏存档上限 120 KiB，按 UTF-8 字节计算；一个账号最多 80 个游戏。
 
 ### 防沉迷时间窗
 
@@ -277,13 +293,13 @@ python3 -m http.server 8899
 2. 为游戏添加一张 640 × 360 的自包含 SVG 插画封面。
 3. 在 `index.html` 的静态目录中添加名称、描述、类型、分类、平台和搜索关键词。
 4. 网页游戏沿用原有账号门禁；公开下载详情链接标注 `data-access="public"`。
-5. 本仓库没有构建步骤。运行页面语法与交互检查后，提交到 `main` 即会触发 GitHub Pages 部署。
+5. 运行 `npm test` 和 `npm run build`，将源码与 `docs/`、`dist/` 发布文件一起提交；合并到 `main` 会触发 Pages 部署。
 
 ## 部署
 
 分两块，互相独立：
 
-**页面（GitHub Pages）**：分支 `main`，目录选 **根目录 `/`**（不要选 `/docs`）。
+**页面（GitHub Pages）**：分支 `main`，目录选 **`/docs`**（与当前线上设置一致）。
 
 **站点来源锁**：`site-lock.js` 在每个页面最先加载，只在官方域名下运行：
 `xn--29s3l.xn--0iv.gay`（小宇.是.gay）、`ghbqu.github.io`、`localhost` / `127.0.0.1`（本地预览）。
@@ -295,9 +311,9 @@ python3 -m http.server 8899
 ```bash
 npm i -D terser javascript-obfuscator   # 首次
 node tools/add-site-lock.js             # 确保所有页面已加 site-lock.js（幂等）
-node tools/build-obfuscated.js          # 复制整站 + 混淆核心脚本 -> dist/
+npm run build                         # 复制整站 + 混淆核心脚本 -> dist/ 和 docs/
 ```
-然后把 GitHub Pages 目录指到 `/dist`，确认 `dist/CNAME` 与 `dist/.nojekyll` 存在。
+GitHub Pages 保持 `main` 分支的 `/docs`；`dist/` 可用于独立部署。两份产物由同一次构建生成。
 混淆只是提高搬站者改代码的成本，不是安全防护；真正生效的是服务端门禁和 Origin 白名单。
 
 **账号与进度（Cloudflare Worker）**：源码在 `server/`，见 [server/README.md](server/README.md)。
