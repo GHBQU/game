@@ -62,11 +62,11 @@ openssl rand -hex 16 | tee ~/.arcade-admin-key | npx wrangler secret put ADMIN_K
 | GET | `/api/progress` | `?token=&game=` | 取一个游戏的存档 |
 | POST | `/api/progress` | `{token, game, data, base}` | 写存档，`base` 是版本号（乐观锁） |
 | GET | `/api/progress/list` | `?token=` | 列出这个账号有哪些游戏的存档 |
-| GET | `/api/progress/all` | `?token=` | 一次取全部（换设备迁移用） |
+| GET | `/api/progress/all` | `?token=&cursor=` | 分页导出全部存档（换设备迁移用） |
 | POST | `/api/progress/delete` | `{token, game}` | 删掉一个游戏的存档 |
 | POST | `/api/progress/bulk` | `{token, items:{game:data}}` | 批量导入，已存在的跳过 |
 
-`game` 只允许 `[a-z0-9_-]{0,32}`；单个存档上限 120 KiB（UTF-8 字节数）；一个账号最多 80 个游戏。
+`game` 为 1–32 位字母、数字、下划线或连字符，首位为字母或数字；单个存档上限 8 MiB（UTF-8 字节数）；一个账号最多 80 个游戏。
 
 `data` 的结构由前端定，现在是 `{v:1, keys:{ "localStorage 键": "原始字符串" }}`。
 `base` 对不上时返回：
@@ -98,8 +98,8 @@ openssl rand -hex 16 | tee ~/.arcade-admin-key | npx wrangler secret put ADMIN_K
 | 账号数 | 300 |
 | 令牌有效期 | 30 天（重新登录即续，同一账号最多保留 10 个会话，改密码撤销全部旧会话） |
 | 单账号游戏存档 | 80 个 |
-| 单个存档 | 120 KiB；同时保留 DO 单值 128 KiB 限制的封装余量 |
-| 请求体 | 512 KB |
+| 单个存档 | 8 MiB，分成 64 KiB 数据块，元数据与分块事务写入 |
+| 请求体 | 12 MiB |
 
 全家用完全够；真的撞上了改文件顶部的常量再 `deploy`。
 
@@ -110,4 +110,16 @@ cd server
 npx wrangler dev            # 本地跑，数据在 .wrangler/ 里
 ```
 
-前端要指向本地时，把 `index.html` 的 `<meta name="arcade-api">` 改成 `http://127.0.0.1:8787`。
+账号接口本地调试可修改首页 `<meta name="arcade-api">`。游戏存档客户端固定使用独立的云地址；
+调试存档接口时，在游戏页 `arcade-progress.js` 标签设置 `data-api="http://127.0.0.1:8787"`。
+
+### 大型存档
+
+农庄新档约 1.5 MiB，经典版约 0.7 MiB，两个版本共用快照会超过单条存储的限制。
+新版将 JSON 的 UTF-8 字节分为 64 KiB 数据块，原存档键只保存版本、大小及块数。
+读取、CAS 保存、缩小存档后的多余分块清理、删档都在事务内完成；缺块返回错误，不能按空档处理。
+旧版内嵌 JSON 存档仍可直接读取，下次保存时自动转换。
+
+`GET /api/progress/all` 支持 `cursor`；大批量数据按约 8 MiB 响应预算分页，
+返回 `hasMore` 和 `nextCursor`，调用方有下一页时继续携带 `cursor=nextCursor`。
+常规少量存档仍在单次响应内返回。

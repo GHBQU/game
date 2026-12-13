@@ -1146,9 +1146,11 @@ const Meta = {
         base.best.level = Math.max(0, +d.best.level || 0);
       }
     }
-    /* 首次升级才导入经典版记录；之后两款游戏的存档互不覆盖。 */
+    /* 仅导入当前账号或首次升级的未归属经典档，避免迁入其他账号的纪录。 */
     try {
-      const old = !d && JSON.parse(localStorage.getItem("ns.best.v1") || "null");
+      const canMigrate = window.ArcadeProgress &&
+        window.ArcadeProgress.canImportLegacy("night-survivors-classic");
+      const old = !d && canMigrate && JSON.parse(localStorage.getItem("ns.best.v1") || "null");
       if (old) {
         base.best.time = Math.max(base.best.time, +old.time || 0);
         base.best.kills = Math.max(base.best.kills, +old.kills || 0);
