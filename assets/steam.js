@@ -262,6 +262,26 @@
       ],
       released: '2025-12-02', developer: 'wyc & DeepSeek', size: '6.8 MB',
       engine: 'HTML5 · Canvas', badge: '经典存档', badgeKind: ''
+    },
+    {
+      id: '60-seconds-web', title: '60 秒！重制版 · 网页版', en: '60 SECONDS! REATOMIZED · WEB',
+      cat: 'survival', platform: 'web',
+      cover: 'assets/covers/60-seconds.svg', url: 'games/60-seconds-reatomized/web/',
+      accent: '#eaa552', line: '生存 · 网页即玩', players: '单人',
+      tags: ['末日生存', '避难所', '浏览器即玩', '策略'],
+      short: '六十秒搜集物资，一家人躲进避难所。网页版打开即玩，不用安装。',
+      para: [
+        '警报响起的六十秒里，你只能带走有限的物资：罐头、水、收音机，或者孩子的玩具。门关上的那一刻，日子才真正开始。',
+        '避难所里的每一天都要分配食物、应对访客与疾病。换日子时会黑屏报出第几天，和原版一样。',
+        '这是从原游戏资源移植的网页版，浏览器直接运行；UOS ARM64 兼容运行包仍保留在下载专区。'
+      ],
+      features: [
+        { t: '六十秒的取舍', d: '物资有限，带什么、丢什么，每次都不同。' },
+        { t: '避难所日常', d: '分配口粮、应对事件与外出探险。' },
+        { t: '打开即玩', d: '无需安装，存档跟着账号走。' }
+      ],
+      released: '2026-12-21', developer: 'wyc', size: '浏览器即玩',
+      engine: 'HTML5 · WebGL', badge: '网页版', badgeKind: 'green'
     }
   ];
 
@@ -415,7 +435,8 @@
     'ip-please': ['第一份证件', '一个结局', '一小时值班'],
     'ipo-please': ['资金证明', '规则又厚了一页', '一小时审查'],
     'starfield-story': ['落脚的地方', '地图边缘', '一小时生活'],
-    'night-survivors-classic': ['回到最初的夜', '旧界面', '一小时怀旧']
+    'night-survivors-classic': ['回到最初的夜', '旧界面', '一小时怀旧'],
+    '60-seconds-web': ['躲进避难所', '活过第二天', '一小时守望']
   };
 
   function achievementsOf(g) {
@@ -433,7 +454,7 @@
       test: function () { return installedCount() >= 1; } },
     { id: 'collector.three', title: '三件套', desc: '库中同时有 3 款已安装作品', icon: 'i-grid',
       test: function () { return installedCount() >= 3; } },
-    { id: 'collector.all', title: '整店入库', desc: '把 12 款作品全部装进库', icon: 'i-trophy',
+    { id: 'collector.all', title: '整店入库', desc: '把 13 款作品全部装进库', icon: 'i-trophy',
       test: function () { return installedCount() >= GAMES.length; } },
     { id: 'explorer', title: '环球旅行', desc: '体验过 6 款不同作品', icon: 'i-compass',
       test: function () { return Object.keys(state.play).filter(function (id) { return BY_ID[id] && state.play[id] > 0; }).length >= 6; } },
