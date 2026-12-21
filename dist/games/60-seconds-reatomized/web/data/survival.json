@@ -1,0 +1,3896 @@
+{
+  "status": {
+    "Hat_TedsArmy": {
+      "source": "00a918f2e61b8e846a25d645dc33f1a6",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Hat_TedsArmy",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hat_Honeymoon": {
+      "source": "03c9dcee767ad024db44495e6db2f0e5",
+      "id": 1,
+      "offset": 92,
+      "identifier": "CharacterStatus_Hat_Honeymoon",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "OnExpedition": {
+      "source": "0a559f051d9011d47820cc763d13d323",
+      "id": 1,
+      "offset": 80,
+      "identifier": "status_onexpedition",
+      "term": null,
+      "priority": 0,
+      "draw": false,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Sick": {
+      "source": "12e5a159c5bf54744aa78541d37a66c8",
+      "id": 1,
+      "offset": 108,
+      "identifier": "CharacterStatus_Sick",
+      "term": "UI/CharStatus/srv_info_sick",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [
+        "FirstAid"
+      ],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "Progress0": {
+      "source": "154162f6b6cc8f147884ac2526574b59",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Progress0",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hat_Siberia": {
+      "source": "16f46c7de150ae547b70c3f5941dde3e",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Hat_Siberia",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Progress3": {
+      "source": "1759598645d760949bb9ba995253e640",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Progress3",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Progress1": {
+      "source": "2e627b5a352c3da4a9b44a89197a2fc5",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Progress1",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "VeryThirsty": {
+      "source": "35fe4853cc7f1554aadc1cdceace22bb",
+      "id": 1,
+      "offset": 124,
+      "identifier": "CharacterStatus_VeryThirsty",
+      "term": "UI/CharStatus/srv_info_dehydration",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "Hurt": {
+      "source": "379ff871e87d45e49982eee38e381553",
+      "id": 1,
+      "offset": 108,
+      "identifier": "CharacterStatus_Hurt",
+      "term": "UI/CharStatus/srv_info_hurt",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [
+        "FirstAid"
+      ],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "VeryHurt": {
+      "source": "4c69d77a5c54e434cb621a5d4e029530",
+      "id": 1,
+      "offset": 116,
+      "identifier": "CharacterStatus_VeryHurt",
+      "term": "UI/CharStatus/srv_info_veryhurt",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [
+        "FirstAid"
+      ],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "Hat_4thOfJuly": {
+      "source": "4e2dcc6ef65af23488796d97efa7cf58",
+      "id": 1,
+      "offset": 92,
+      "identifier": "CharacterStatus_Hat_4thOfJuly",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hat_Halloween": {
+      "source": "57339292d6d29f84e96d1632ceb91994",
+      "id": 1,
+      "offset": 92,
+      "identifier": "CharacterStatus_Hat_Halloween",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hat_Space01": {
+      "source": "6a63dc3032436874aa6247a977153379",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Hat_Space01",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "VeryCrazy": {
+      "source": "6d45ddc7fe81c614ca3946145b76b807",
+      "id": 1,
+      "offset": 120,
+      "identifier": "CharacterStatus_VeryCrazy",
+      "term": "UI/CharStatus/srv_info_verycrazy",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "Away": {
+      "source": "736efaa3458735c499d3c6f06b2985ac",
+      "id": 1,
+      "offset": 80,
+      "identifier": "CharacterStatus_Away",
+      "term": null,
+      "priority": 0,
+      "draw": false,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hat_Space04": {
+      "source": "799351b3700504d48b2b212e651f31f6",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Hat_Space04",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Crazy": {
+      "source": "7a921a4e16fb09b45b3aaab76d21c4e0",
+      "id": 1,
+      "offset": 112,
+      "identifier": "CharacterStatus_Crazy",
+      "term": "UI/CharStatus/srv_info_crazy",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "Hat_Holiday": {
+      "source": "7b3e98372ec0e7d4fbcd48d49ecc878c",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Hat_Holiday",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Progress2": {
+      "source": "7be2207b921e7ba4cb2caeb7e8613879",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Progress2",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hungry": {
+      "source": "839598f4cd4adea4195aac6799d0db71",
+      "id": 1,
+      "offset": 116,
+      "identifier": "CharacterStatus_Hungry",
+      "term": "UI/CharStatus/srv_info_hungry",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "Hat_Babysitter": {
+      "source": "8b5879f6e99fcd74a9bb61c729bb580c",
+      "id": 1,
+      "offset": 92,
+      "identifier": "CharacterStatus_Hat_Babysitter",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "DeadRobot": {
+      "source": "8d2df2f537bdf7b428aff13ca94a3783",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_DeadRobot",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": true
+    },
+    "Tired": {
+      "source": "8d3a8d998ef176140ab78c6d4875cfc3",
+      "id": 1,
+      "offset": 112,
+      "identifier": "CharacterStatus_Tired",
+      "term": "UI/CharStatus/srv_info_tired",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "Thirsty": {
+      "source": "92542d5aade2fcd4795ae8c2386bb055",
+      "id": 1,
+      "offset": 116,
+      "identifier": "CharacterStatus_Thirsty",
+      "term": "UI/CharStatus/srv_info_thirsty",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "Hat_Matryoshka": {
+      "source": "926ec589abf3c5d4a96e0b6032fcddba",
+      "id": 1,
+      "offset": 92,
+      "identifier": "CharacterStatus_Hat_Matryoshka",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hat_SoupHot": {
+      "source": "92db6e48e07a32e48ad176d1acb73aba",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Hat_SoupHot",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "DeadThirsty": {
+      "source": "943dfc42b7fccdb4dbfbfe5f1fd38802",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_DeadThirsty",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": true
+    },
+    "Hat_TrappersDelight": {
+      "source": "9937e32b5f73c294285606d9bb068469",
+      "id": 1,
+      "offset": 96,
+      "identifier": "CharacterStatus_Hat_TrappersDelight",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hat_Space03": {
+      "source": "a52aa9f24f1ab0f4681fe939f56ce4f3",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Hat_Space03",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hat_Anniversary": {
+      "source": "a85c34dc48f155c488918efdd77104cb",
+      "id": 1,
+      "offset": 92,
+      "identifier": "CharacterStatus_Hat_Anniversary",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "DeadExpedition": {
+      "source": "b26ad5735b3ae6f40be1d759ea7e439b",
+      "id": 1,
+      "offset": 92,
+      "identifier": "CharacterStatus_DeadExpedition",
+      "term": null,
+      "priority": 0,
+      "draw": false,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": true
+    },
+    "Special": {
+      "source": "b763f8898768dbf45b3597187f674825",
+      "id": 1,
+      "offset": 84,
+      "identifier": "CharacterStatus_Special",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "DeadHurt": {
+      "source": "bb22fe3f3da9a0f44b150235685010a1",
+      "id": 1,
+      "offset": 84,
+      "identifier": "CharacterStatus_DeadHurt",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": true
+    },
+    "Hat_Beren": {
+      "source": "bc0360e5cb504534a82e35d086b441f5",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Hat_Beren",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "DeadCaptured": {
+      "source": "bc0b926d50335a64f90f3de44011deff",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_DeadCaptured",
+      "term": null,
+      "priority": 0,
+      "draw": false,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": true
+    },
+    "FailedScavenge": {
+      "source": "bf5c890d5951148fda5ec579c3399d26",
+      "id": 1,
+      "offset": 92,
+      "identifier": "CharacterStatus_FailedScavenge",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "DeadSick": {
+      "source": "c2b3e260ee9b6b54d81c1fbbb6601511",
+      "id": 1,
+      "offset": 84,
+      "identifier": "CharacterStatus_DeadSick",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": true
+    },
+    "VerySick": {
+      "source": "c3c20553d694356418d35254e7d62324",
+      "id": 1,
+      "offset": 116,
+      "identifier": "CharacterStatus_VerySick",
+      "term": "UI/CharStatus/srv_info_verysick",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [
+        "FirstAid"
+      ],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "Unexpeditable": {
+      "source": "c3e14c221163dcf4a9182085863fa779",
+      "id": 1,
+      "offset": 92,
+      "identifier": "CharacterStatus_Unexpeditable",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Gone": {
+      "source": "c63cb65360658664cbd850a05f7d3f12",
+      "id": 1,
+      "offset": 80,
+      "identifier": "CharacterStatus_Gone",
+      "term": null,
+      "priority": 0,
+      "draw": false,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hat_NuclearWinter": {
+      "source": "ca4170334e10ca34bb493d47d04cb871",
+      "id": 1,
+      "offset": 96,
+      "identifier": "CharacterStatus_Hat_NuclearWinter",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Fatigued": {
+      "source": "cb1b91bdb21907d41af804ea5ac4727f",
+      "id": 1,
+      "offset": 116,
+      "identifier": "CharacterStatus_Fatigued",
+      "term": "UI/CharStatus/srv_info_fatigued",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "Hat_LoneWolf": {
+      "source": "cb7e21d9ba5b0364a9affc5def48cebb",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Hat_LoneWolf",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Dead": {
+      "source": "e73070475aa39d5469c2e0a22e036d7e",
+      "id": 1,
+      "offset": 80,
+      "identifier": "CharacterStatus_Dead",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": true,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": true
+    },
+    "DeadHungry": {
+      "source": "ea73b6e1b8e4c6b40809d83d18e932b0",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_DeadHungry",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": true
+    },
+    "VeryHungry": {
+      "source": "ebb4b9dad4cd8a34bb7bf4d15724d59a",
+      "id": 1,
+      "offset": 124,
+      "identifier": "CharacterStatus_VeryHungry",
+      "term": "UI/CharStatus/srv_info_starvation",
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": true,
+      "positive": false,
+      "negative": true,
+      "dead": false
+    },
+    "Hat_DieForValhalla": {
+      "source": "f2c487810c9fb0d4b82a6d30f08a2f42",
+      "id": 1,
+      "offset": 96,
+      "identifier": "CharacterStatus_Hat_DieForValhalla",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hat_ScoutCamp": {
+      "source": "f384f40414a18d241b2b71f398855d24",
+      "id": 1,
+      "offset": 92,
+      "identifier": "CharacterStatus_Hat_ScoutCamp",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "DeadCrazy": {
+      "source": "f39c3bf66a3cf71438bc073c9014e0f8",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_DeadCrazy",
+      "term": null,
+      "priority": 0,
+      "draw": false,
+      "endsGame": false,
+      "canDepart": false,
+      "preventsReturn": false,
+      "canChoose": false,
+      "canRation": false,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": true
+    },
+    "Hat_Space02": {
+      "source": "f8f26ead494bd2d4a8821f7e4b4b3c5e",
+      "id": 1,
+      "offset": 88,
+      "identifier": "CharacterStatus_Hat_Space02",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    },
+    "Hat_ChineseNewYear": {
+      "source": "f93c2f55739b8d74796b25cc50ae1f79",
+      "id": 1,
+      "offset": 96,
+      "identifier": "CharacterStatus_Hat_ChineseNewYear",
+      "term": null,
+      "priority": 0,
+      "draw": true,
+      "endsGame": false,
+      "canDepart": true,
+      "preventsReturn": false,
+      "canChoose": true,
+      "canRation": true,
+      "disallow": [],
+      "requiredFor": [],
+      "ignoreDaily": false,
+      "ignoreDailyNeeds": [],
+      "ignoreAll": false,
+      "ignoreAllNeeds": [],
+      "visible": false,
+      "positive": false,
+      "negative": false,
+      "dead": false
+    }
+  },
+  "characters": {
+    "Dad": {
+      "source": "61c7c448bda1efb44bc7dbb546e4a4ba",
+      "id": 1,
+      "offset": 264,
+      "actions": {
+        "Thirsty": {
+          "enter": "Thirsty_OnPersist",
+          "persist": "Thirsty_OnPersist",
+          "exit": "Thirsty_OnExit"
+        },
+        "VeryThirsty": {
+          "enter": "VeryThirsty_OnPersist",
+          "persist": "VeryThirsty_OnPersist",
+          "exit": "Thirsty_OnExit"
+        },
+        "Hungry": {
+          "enter": "Hungry_OnPersist",
+          "persist": "Hungry_OnPersist",
+          "exit": "Hungry_OnExit"
+        },
+        "VeryHungry": {
+          "enter": "VeryHungry_OnPersist",
+          "persist": "VeryHungry_OnPersist",
+          "exit": "VeryHungry_OnExit"
+        },
+        "Sick": {
+          "enter": "Sick_OnEnter",
+          "persist": "Sick_OnPersist",
+          "exit": "Sick_OnExit"
+        },
+        "VerySick": {
+          "enter": "VerySick_OnPersist",
+          "persist": "VerySick_OnPersist",
+          "exit": "Sick_OnExit"
+        },
+        "Crazy": {
+          "enter": "Crazy_OnEnter",
+          "persist": "Crazy_OnPersist",
+          "exit": "Crazy_OnExit"
+        },
+        "VeryCrazy": {
+          "enter": "VeryCrazy_OnPersist",
+          "persist": "VeryCrazy_OnPersist",
+          "exit": "VeryCrazy_OnExit"
+        },
+        "Hurt": {
+          "enter": "Hurt_OnEnter",
+          "persist": "Hurt_OnPersist",
+          "exit": "Hurt_OnExit"
+        },
+        "VeryHurt": {
+          "enter": "VeryHurt_OnPersist",
+          "persist": "VeryHurt_OnPersist",
+          "exit": "VeryHurt_OnExit"
+        },
+        "Tired": {
+          "enter": "Tired_OnEnter",
+          "persist": "Tired_OnPersist",
+          "exit": "Tired_OnExit"
+        },
+        "Fatigued": {
+          "enter": "Fatigued_OnEnter",
+          "exit": "Fatigued_OnExit"
+        },
+        "Dead": {
+          "enter": "Dead_OnEnter"
+        },
+        "Progress0": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        },
+        "Progress1": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        },
+        "Progress2": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        },
+        "Progress3": {
+          "enter": "Progress_OnEnter"
+        }
+      },
+      "initial": [
+        "Progress0"
+      ],
+      "needs": {
+        "Hunger": {
+          "offset": 1108,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Health": {
+          "offset": 1224,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Sanity": {
+          "offset": 1340,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Energy": {
+          "offset": 1456,
+          "value": 1.0,
+          "daily": 0.0
+        }
+      }
+    },
+    "Mom": {
+      "source": "e1744e656755bed4c993a4871b550887",
+      "id": 1,
+      "offset": 240,
+      "actions": {
+        "Thirsty": {
+          "enter": "Thirsty_OnPersist",
+          "persist": "Thirsty_OnPersist",
+          "exit": "Thirsty_OnExit"
+        },
+        "VeryThirsty": {
+          "enter": "VeryThirsty_OnPersist",
+          "persist": "VeryThirsty_OnPersist",
+          "exit": "Thirsty_OnExit"
+        },
+        "Hungry": {
+          "enter": "Hungry_OnPersist",
+          "persist": "Hungry_OnPersist",
+          "exit": "Hungry_OnExit"
+        },
+        "VeryHungry": {
+          "enter": "VeryHungry_OnPersist",
+          "persist": "VeryHungry_OnPersist",
+          "exit": "VeryHungry_OnExit"
+        },
+        "Sick": {
+          "enter": "Sick_OnEnter",
+          "persist": "Sick_OnPersist",
+          "exit": "Sick_OnExit"
+        },
+        "VerySick": {
+          "enter": "VerySick_OnPersist",
+          "persist": "VerySick_OnPersist",
+          "exit": "Sick_OnExit"
+        },
+        "Crazy": {
+          "enter": "Crazy_OnEnter",
+          "persist": "Crazy_OnPersist",
+          "exit": "Crazy_OnExit"
+        },
+        "VeryCrazy": {
+          "enter": "VeryCrazy_OnPersist",
+          "persist": "VeryCrazy_OnPersist",
+          "exit": "VeryCrazy_OnExit"
+        },
+        "Hurt": {
+          "enter": "Hurt_OnEnter",
+          "persist": "Hurt_OnPersist",
+          "exit": "Hurt_OnExit"
+        },
+        "VeryHurt": {
+          "enter": "VeryHurt_OnPersist",
+          "persist": "VeryHurt_OnPersist",
+          "exit": "VeryHurt_OnExit"
+        },
+        "Tired": {
+          "enter": "Tired_OnEnter",
+          "persist": "Tired_OnPersist",
+          "exit": "Tired_OnExit"
+        },
+        "Fatigued": {
+          "enter": "Fatigued_OnEnter",
+          "exit": "Fatigued_OnExit"
+        },
+        "Dead": {
+          "enter": "Dead_OnEnter"
+        },
+        "Progress0": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        },
+        "Progress1": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        },
+        "Progress2": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        },
+        "Progress3": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        }
+      },
+      "initial": [
+        "Progress0"
+      ],
+      "needs": {
+        "Hunger": {
+          "offset": 1084,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Health": {
+          "offset": 1200,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Sanity": {
+          "offset": 1316,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Energy": {
+          "offset": 1432,
+          "value": 1.0,
+          "daily": 0.0
+        }
+      }
+    },
+    "Daughter": {
+      "source": "3b178d3761ebff4468076d6fbcf73ef8",
+      "id": 1,
+      "offset": 252,
+      "actions": {
+        "Thirsty": {
+          "enter": "Thirsty_OnPersist",
+          "persist": "Thirsty_OnPersist",
+          "exit": "Thirsty_OnExit"
+        },
+        "VeryThirsty": {
+          "enter": "VeryThirsty_OnPersist",
+          "persist": "VeryThirsty_OnPersist",
+          "exit": "Thirsty_OnExit"
+        },
+        "Hungry": {
+          "enter": "Hungry_OnPersist",
+          "persist": "Hungry_OnPersist",
+          "exit": "Hungry_OnExit"
+        },
+        "VeryHungry": {
+          "enter": "VeryHungry_OnPersist",
+          "persist": "VeryHungry_OnPersist",
+          "exit": "VeryHungry_OnExit"
+        },
+        "Sick": {
+          "enter": "Sick_OnEnter",
+          "persist": "Sick_OnPersist",
+          "exit": "Sick_OnExit"
+        },
+        "VerySick": {
+          "enter": "VerySick_OnPersist",
+          "persist": "VerySick_OnPersist",
+          "exit": "Sick_OnExit"
+        },
+        "Crazy": {
+          "enter": "Crazy_OnEnter",
+          "persist": "Crazy_OnPersist",
+          "exit": "Crazy_OnExit"
+        },
+        "VeryCrazy": {
+          "enter": "VeryCrazy_OnPersist",
+          "persist": "VeryCrazy_OnPersist",
+          "exit": "VeryCrazy_OnExit"
+        },
+        "Hurt": {
+          "enter": "Hurt_OnEnter",
+          "persist": "Hurt_OnPersist",
+          "exit": "Hurt_OnExit"
+        },
+        "VeryHurt": {
+          "enter": "VeryHurt_OnPersist",
+          "persist": "VeryHurt_OnPersist",
+          "exit": "VeryHurt_OnExit"
+        },
+        "Tired": {
+          "enter": "Tired_OnEnter",
+          "persist": "Tired_OnPersist",
+          "exit": "Tired_OnExit"
+        },
+        "Fatigued": {
+          "enter": "Fatigued_OnEnter",
+          "exit": "Fatigued_OnExit"
+        },
+        "Dead": {
+          "enter": "Dead_OnEnter"
+        },
+        "Special": {
+          "enter": "Special_OnPersist",
+          "persist": "Special_OnPersist"
+        },
+        "Progress0": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        },
+        "Progress1": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        },
+        "Progress2": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        }
+      },
+      "initial": [
+        "Progress0"
+      ],
+      "needs": {
+        "Hunger": {
+          "offset": 1096,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Health": {
+          "offset": 1212,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Sanity": {
+          "offset": 1328,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Energy": {
+          "offset": 1444,
+          "value": 1.0,
+          "daily": 0.0
+        }
+      }
+    },
+    "Son": {
+      "source": "245e48bacd3ed4e48bde93cf240410c4",
+      "id": 1,
+      "offset": 240,
+      "actions": {
+        "Thirsty": {
+          "enter": "Thirsty_OnPersist",
+          "persist": "Thirsty_OnPersist",
+          "exit": "Thirsty_OnExit"
+        },
+        "VeryThirsty": {
+          "enter": "VeryThirsty_OnPersist",
+          "persist": "VeryThirsty_OnPersist",
+          "exit": "Thirsty_OnExit"
+        },
+        "Hungry": {
+          "enter": "Hungry_OnPersist",
+          "persist": "Hungry_OnPersist",
+          "exit": "Hungry_OnExit"
+        },
+        "VeryHungry": {
+          "enter": "VeryHungry_OnPersist",
+          "persist": "VeryHungry_OnPersist",
+          "exit": "VeryHungry_OnExit"
+        },
+        "Sick": {
+          "enter": "Sick_OnEnter",
+          "persist": "Sick_OnPersist",
+          "exit": "Sick_OnExit"
+        },
+        "VerySick": {
+          "enter": "VerySick_OnPersist",
+          "persist": "VerySick_OnPersist",
+          "exit": "Sick_OnExit"
+        },
+        "Crazy": {
+          "enter": "Crazy_OnEnter",
+          "persist": "Crazy_OnPersist",
+          "exit": "Crazy_OnExit"
+        },
+        "VeryCrazy": {
+          "enter": "VeryCrazy_OnPersist",
+          "persist": "VeryCrazy_OnPersist",
+          "exit": "VeryCrazy_OnExit"
+        },
+        "Hurt": {
+          "enter": "Hurt_OnEnter",
+          "persist": "Hurt_OnPersist",
+          "exit": "Hurt_OnExit"
+        },
+        "VeryHurt": {
+          "enter": "VeryHurt_OnPersist",
+          "persist": "VeryHurt_OnPersist",
+          "exit": "VeryHurt_OnExit"
+        },
+        "Tired": {
+          "enter": "Tired_OnEnter",
+          "persist": "Tired_OnPersist",
+          "exit": "Tired_OnExit"
+        },
+        "Fatigued": {
+          "enter": "Fatigued_OnEnter",
+          "exit": "Fatigued_OnExit"
+        },
+        "Dead": {
+          "enter": "Dead_OnEnter"
+        },
+        "Progress0": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        },
+        "Progress1": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        },
+        "Progress2": {
+          "enter": "Progress_OnEnter",
+          "persist": "Progress_OnPersist"
+        }
+      },
+      "initial": [
+        "Progress0"
+      ],
+      "needs": {
+        "Hunger": {
+          "offset": 1036,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Health": {
+          "offset": 1152,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Sanity": {
+          "offset": 1268,
+          "value": 1.0,
+          "daily": 0.0
+        },
+        "Energy": {
+          "offset": 1384,
+          "value": 1.0,
+          "daily": 0.0
+        }
+      }
+    }
+  },
+  "inventory": {
+    "items": {
+      "Suitcase": {
+        "source": "a815515a6a5976c4cafae035f08657ff",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_suitcase",
+        "icon": "Misc/Icons/Items/suitcase",
+        "damageable": false,
+        "durability": 100
+      },
+      "GasMask": {
+        "source": "0ed5fc114b77dc740ba7c9b42c5df8e2",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_gasmask",
+        "icon": "Misc/Icons/Items/gasmask",
+        "damageable": true,
+        "durability": 100
+      },
+      "Cards": {
+        "source": "1627d6d73c135fc44aed95899d666df6",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_cards",
+        "icon": "Misc/Icons/Items/cards",
+        "damageable": false,
+        "durability": 100
+      },
+      "Checkers": {
+        "source": "982b9dbb2a2484946b59a3424294f360",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_checkers",
+        "icon": "Misc/Icons/Items/checkers",
+        "damageable": false,
+        "durability": 100
+      },
+      "FirstAid": {
+        "source": "3b2bea8075ac9374493a29b557336ac0",
+        "id": 1,
+        "type": "SecondsRemedium",
+        "term": "UI/Item/item_firstaid",
+        "icon": "Misc/Icons/Items/firstaid",
+        "influences": {
+          "Health": 1.0
+        },
+        "add": [],
+        "remove": [
+          "Hurt",
+          "VeryHurt",
+          "Sick",
+          "VerySick"
+        ],
+        "damageable": true
+      },
+      "Axe": {
+        "source": "47806539888a6e44d943dd381046d4fe",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_axe",
+        "icon": "Misc/Icons/Items/axe",
+        "damageable": false,
+        "durability": 100
+      },
+      "HandBook": {
+        "source": "5095190ff7a56684096ffa23b2d525cf",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_handbook",
+        "icon": "Misc/Icons/Items/handbook",
+        "damageable": false,
+        "durability": 100
+      },
+      "Harmonica": {
+        "source": "dd0301a2ba09cc34193498472d4a72a0",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_harmonica",
+        "icon": "Misc/Icons/Items/harmonica",
+        "damageable": false,
+        "durability": 100
+      },
+      "Map": {
+        "source": "5584732fa37180944a0b1dc57d51b8af",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_map",
+        "icon": "Misc/Icons/Items/map",
+        "damageable": true,
+        "durability": 100
+      },
+      "Padlock": {
+        "source": "9f53668af30b9d344a9aab79259c0c9d",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_padlock",
+        "icon": "Misc/Icons/Items/padlock",
+        "damageable": false,
+        "durability": 100
+      },
+      "Radio": {
+        "source": "3036fb0cbd2e65a44ac924be9a5aaf88",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_radio",
+        "icon": "Misc/Icons/Items/radio",
+        "damageable": true,
+        "durability": 100
+      },
+      "Rifle": {
+        "source": "5f9672ebd0986f34cbf027fc61e94a0f",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_gun",
+        "icon": "Misc/Icons/Items/rifle",
+        "damageable": true,
+        "durability": 100
+      },
+      "Spray": {
+        "source": "e39649cdae909944389650732cdaf90e",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_spray",
+        "icon": "Misc/Icons/Items/spray",
+        "damageable": false,
+        "durability": 100
+      },
+      "Ammo": {
+        "source": "c34dfab1d86640d40a939c72a0aa3e54",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_ammo",
+        "icon": "Misc/Icons/Items/ammo",
+        "damageable": false,
+        "durability": 100
+      },
+      "Torch": {
+        "source": "c55572afbad23d849b6086205ef31584",
+        "id": 1,
+        "type": "SecondsItem",
+        "term": "UI/Item/item_torch",
+        "icon": "Misc/Icons/Items/torch",
+        "damageable": true,
+        "durability": 100
+      },
+      "Food": {
+        "source": "2a56840e00eb13a46aad7f520301e232",
+        "id": 1,
+        "type": "SecondsConsumableRemedium",
+        "term": "UI/Item/item_soup",
+        "icon": "Misc/Icons/Items/food1",
+        "serving": 0.25,
+        "influences": {
+          "Hunger": 0.15000000596046448
+        },
+        "add": [],
+        "remove": []
+      },
+      "Water": {
+        "source": "a94cd0ebf520d6e499dd7b39b9216c4a",
+        "id": 1,
+        "type": "SecondsConsumableRemedium",
+        "term": "UI/Item/item_water",
+        "icon": "Misc/Icons/Items/water1",
+        "serving": 0.25,
+        "influences": {},
+        "add": [],
+        "remove": []
+      }
+    },
+    "order": [
+      "Suitcase",
+      "GasMask",
+      "Cards",
+      "Checkers",
+      "FirstAid",
+      "Axe",
+      "HandBook",
+      "Harmonica",
+      "Map",
+      "Padlock",
+      "Radio",
+      "Rifle",
+      "Spray",
+      "Ammo",
+      "Torch",
+      "Food",
+      "Water"
+    ],
+    "usage": 25,
+    "manager": {
+      "source": "level37",
+      "id": 4969
+    }
+  },
+  "expedition": {
+    "places": [
+      {
+        "source": "1b32597d3c9b0c24f8e6945851da371a",
+        "id": 1,
+        "indexOffset": 56,
+        "event": "ExpeditionAstro",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "c647f870d92374449b942512ae33e569",
+        "id": 1,
+        "indexOffset": 80,
+        "event": "ExpeditionBackyard",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "a9eb0f3d6342ad74182624d42a2b258d",
+        "id": 1,
+        "indexOffset": 104,
+        "event": "ExpeditionBank",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "73fa2ea89f3dca24d89f2dd30e848802",
+        "id": 1,
+        "indexOffset": 128,
+        "event": "ExpeditionBar",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "0c0da20899134c547b96216ba3c3c542",
+        "id": 1,
+        "indexOffset": 152,
+        "event": "ExpeditionBoat",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "5c8e6d255e88fdf4ab8605fc2743226d",
+        "id": 1,
+        "indexOffset": 176,
+        "event": "ExpeditionBowling",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "89cd848f0c91643418919bcfbcae0a22",
+        "id": 1,
+        "indexOffset": 200,
+        "event": "ExpeditionBuStation",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "302c11a5f0e6c0b408672fd06b665114",
+        "id": 1,
+        "indexOffset": 224,
+        "event": "ExpeditionChurch",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "febae1db0305e4e4c8a8bef695fbd90b",
+        "id": 1,
+        "indexOffset": 248,
+        "event": "ExpeditionCinema",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "7e1d0740a835b9f4a984913e8fc1e356",
+        "id": 1,
+        "indexOffset": 272,
+        "event": "ExpeditionCityHall",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "82f44faa16fc2734297f452a316e8ab2",
+        "id": 1,
+        "indexOffset": 296,
+        "event": "ExpeditionDog",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "24554039328a83e4ca1d869706a6d19f",
+        "id": 1,
+        "indexOffset": 320,
+        "event": "ExpeditionDrop1",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "4e90ae4bdb620bc488c9f6e6f67d3158",
+        "id": 1,
+        "indexOffset": 344,
+        "event": "ExpeditionDrop2",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "da38c9407bfda8c45b3f6e5044b4f5e3",
+        "id": 1,
+        "indexOffset": 368,
+        "event": "ExpeditionEthan",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "8d3d94ee963dd2543982d6bda07e6312",
+        "id": 1,
+        "indexOffset": 392,
+        "event": "ExpeditionFireStation",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "17348611bb3e0bf4a9131769a8acd130",
+        "id": 1,
+        "indexOffset": 416,
+        "event": "ExpeditionGarbage",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "d061ab0f19eb9c340b232aa3ec0dc142",
+        "id": 1,
+        "indexOffset": 440,
+        "event": "ExpeditionGasStation",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "def39e1c91dbf1d40974b5b4372b6c20",
+        "id": 1,
+        "indexOffset": 464,
+        "event": "ExpeditionHospital",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "75b52746e1355b848b17f0648358465f",
+        "id": 1,
+        "indexOffset": 488,
+        "event": "ExpeditionHotel",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "65d6b5702d1f5b54d8c0d7b150dd3c36",
+        "id": 1,
+        "indexOffset": 512,
+        "event": "ExpeditionHouse",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "bc3da8e375752e546a1cfeb2541b5930",
+        "id": 1,
+        "indexOffset": 536,
+        "event": "ExpeditionLibrary",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "0ecb796b5998ddf42b3c7dc15ebb4e1c",
+        "id": 1,
+        "indexOffset": 560,
+        "event": "ExpeditionMetro",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "3ca6a615ab10c924e892597afd417671",
+        "id": 1,
+        "indexOffset": 584,
+        "event": "ExpeditionMuseum",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "fa4150fd162bf1446b03b084f3babb53",
+        "id": 1,
+        "indexOffset": 608,
+        "event": "ExpeditionMutant",
+        "enabled": true,
+        "characters": [
+          "Daughter"
+        ],
+        "statuses": [
+          "Special"
+        ],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "6e999469e56c97544b4ba407846ddb6a",
+        "id": 1,
+        "indexOffset": 656,
+        "event": "ExpeditionNeighbourhood",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "491fe1c2c5c3c5d4da469895d59c7bc3",
+        "id": 1,
+        "indexOffset": 680,
+        "event": "ExpeditionParking",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "340731da3567fbf4d94bf29dfe4c0512",
+        "id": 1,
+        "indexOffset": 704,
+        "event": "ExpeditionPolice",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "b58d25939abfdab43b0dd4ac8308be4f",
+        "id": 1,
+        "indexOffset": 728,
+        "event": "ExpeditionSchool",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "55eda67078d4c2e43852ce98ac432590",
+        "id": 1,
+        "indexOffset": 752,
+        "event": "ExpeditionStealing",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "093216689a34bbb45b98706e1a9a0160",
+        "id": 1,
+        "indexOffset": 776,
+        "event": "ExpeditionStore",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "e40105021f9e4aa49a6e129d688c6749",
+        "id": 1,
+        "indexOffset": 800,
+        "event": "ExpeditionSupermarket",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "362aee1157899704e8d71d13c735c535",
+        "id": 1,
+        "indexOffset": 824,
+        "event": "ExpeditionTheater",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "00882a4bb80e13646b11ea454ffb30ab",
+        "id": 1,
+        "indexOffset": 848,
+        "event": "ExpeditionTrade",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "b1fb018a5e1c3bc499c071cf12e8679e",
+        "id": 1,
+        "indexOffset": 872,
+        "event": "ExpeditionWarehouse",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "d3d7f9f9205648d4394be55dc56c301b",
+        "id": 1,
+        "indexOffset": 896,
+        "event": "ExpeditionZoo",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": false,
+        "minDays": "ExpeditionTimeMin",
+        "maxDays": "ExpeditionTimeMax"
+      },
+      {
+        "source": "577323b3012863a48a55d2907b6787cb",
+        "id": 1,
+        "indexOffset": 920,
+        "event": "ExpeditionTutorial",
+        "enabled": true,
+        "characters": [],
+        "statuses": [],
+        "tutorial": true,
+        "minDays": "ExpeditionTimeTutorial",
+        "maxDays": "ExpeditionTimeTutorial"
+      }
+    ],
+    "special": "ExpeditionMutant",
+    "specialStatus": "Special",
+    "away": "OnExpedition",
+    "missing": "DeadExpedition",
+    "forced": [
+      "Childhood1",
+      "Childhood2",
+      "DadStory1",
+      "DaughterStory1",
+      "MomStory2",
+      "CatA5QuestRecon",
+      "CatA5QuestRecon2",
+      "CatA5QuestRecon3",
+      "CatS4QuestLab",
+      "CatS4QuestLab2",
+      "CatS4QuestLab3"
+    ]
+  },
+  "controllers": {
+    "layers": {
+      "GoalLayer": [
+        {
+          "source": "level5",
+          "id": 2388,
+          "priority": 4,
+          "function": "Function_EndgameConditionCheck"
+        },
+        {
+          "source": "sharedassets5.assets",
+          "id": 683,
+          "priority": 10,
+          "event": "EndingDirector"
+        }
+      ],
+      "Update": [
+        {
+          "source": "sharedassets5.assets",
+          "id": 701,
+          "priority": 6,
+          "event": "NeedsDirector"
+        },
+        {
+          "source": "sharedassets5.assets",
+          "id": 685,
+          "priority": 7,
+          "event": "FineReporter"
+        },
+        {
+          "source": "sharedassets5.assets",
+          "id": 684,
+          "priority": 9,
+          "event": "ExpeditionDirector"
+        }
+      ],
+      "SystemEvents": [
+        {
+          "source": "sharedassets5.assets",
+          "id": 697,
+          "priority": 3,
+          "event": "JournalDisplayMetagameProgress"
+        }
+      ]
+    },
+    "rationing": [
+      "Dad",
+      "Mom",
+      "Daughter",
+      "Son"
+    ],
+    "assessments": [
+      "ExpeditionPrintPrognosis",
+      "ExpeditionShowAssessmentDad",
+      "ExpeditionShowAssessmentMom",
+      "ExpeditionShowAssessmentDaughter",
+      "ExpeditionShowAssessmentSon"
+    ],
+    "send": "ExpeditionPrintCurrent"
+  },
+  "visuals": {
+    "Bunker_Decor_PaukaCat_Id": [
+      {
+        "name": "Bunker_Decor_Cat_Pauka",
+        "pos": [
+          16.85,
+          -7.98,
+          0.0,
+          4.54,
+          4.83,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -1309888911,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Cat_Pauka.png"
+      }
+    ],
+    "Bunker_Ending_Alone": [
+      {
+        "name": "Ending_Alone",
+        "pos": [
+          0.0,
+          -4.08,
+          -0.3,
+          46.08,
+          26.4825,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 15,
+        "file": "SurvivalUI/Ending_Alone.png"
+      }
+    ],
+    "Bunker_Decor_BerenCat_Id": [
+      {
+        "name": "Bunker_Decor_Cat_Beren",
+        "pos": [
+          11.05,
+          2.3,
+          -0.5,
+          3.1,
+          3.99,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -1309888911,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Cat_Beren.png"
+      }
+    ],
+    "Bunker_Decor_BloodHand_Id": [
+      {
+        "name": "Bunker_Decor_BloodHand",
+        "pos": [
+          -0.24,
+          5.09,
+          0.0,
+          1.73,
+          2.86,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_BloodHand.png"
+      }
+    ],
+    "Bunker_Decor_Cow_Id": [
+      {
+        "name": "Bunker_Decor_Drawing_Cow",
+        "pos": [
+          -15.03,
+          -3.1,
+          0.0,
+          1.82,
+          1.29,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Drawing_Cow.png"
+      }
+    ],
+    "Bunker_Decor_Photo_Id": [
+      {
+        "name": "Bunker_Decor_Photograph",
+        "pos": [
+          9.36,
+          -1.08,
+          0.0,
+          1.53,
+          1.64,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Photograph.png"
+      }
+    ],
+    "Bunker_Decor_SolidCat_Id": [
+      {
+        "name": "Bunker_Decor_Cat_Solid",
+        "pos": [
+          11.21,
+          -8.4,
+          0.0,
+          7.21,
+          3.05,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 7,
+        "file": "Shelter/Bunker_Decor_Cat_Solid.png"
+      }
+    ],
+    "Bunker_Decor_Plant_AdultGood": [
+      {
+        "name": "Bunker_Decor_Plant_Good",
+        "pos": [
+          -14.031,
+          -4.257,
+          0.0,
+          2.58,
+          5.85,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -935819305,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Plant_Good.png"
+      }
+    ],
+    "Bunker_State_Burnt": [
+      {
+        "name": "Bunker_Background_Burnt",
+        "pos": [
+          0.022,
+          2.447,
+          0.5,
+          50.3385,
+          28.8968,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": -9,
+        "file": "Shelter/Bunker_Background_Burnt.png"
+      },
+      {
+        "name": "Bunker_Cabinet_Burnt",
+        "pos": [
+          10.3429,
+          -1.8382,
+          0.5,
+          3.4325,
+          6.9452,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": 15,
+        "file": "Shelter/Bunker_Cabinet_Burnt.png"
+      },
+      {
+        "name": "Bunker_Shelf_Burnt",
+        "pos": [
+          -17.9471,
+          1.7241,
+          0.5,
+          1.7797,
+          2.711,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": 15,
+        "file": "Shelter/Bunker_Shelf_Burnt.png"
+      },
+      {
+        "name": "Bunker_Crates_Burnt",
+        "pos": [
+          0.1844,
+          -9.9164,
+          0.5,
+          12.8648,
+          2.9051,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -935819305,
+        "order": 15,
+        "file": "Shelter/Bunker_Crates_Burnt.png"
+      }
+    ],
+    "Bunker_Decor_Plant_AdultEvil_Dead": [
+      {
+        "name": "Bunker_Decor_Plant_Evil_Cut",
+        "pos": [
+          -13.741,
+          -5.437,
+          0.0,
+          3.13,
+          4.0,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -935819305,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Plant_Evil_Cut.png"
+      }
+    ],
+    "Bunker_Decor_EmptyCan2_Id": [
+      {
+        "name": "Bunker_Decor_EmptyCan_02",
+        "pos": [
+          13.0,
+          -8.5,
+          0.0,
+          3.31,
+          1.79,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 6,
+        "file": "Shelter/Bunker_Decor_EmptyCan_02.png"
+      }
+    ],
+    "Bunker_Ending_CatDoc": [
+      {
+        "name": "Ending_CatDoc",
+        "pos": [
+          0.99,
+          -0.78,
+          -0.3,
+          6.27,
+          12.11,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -1309888911,
+        "order": 0,
+        "file": "SurvivalUI/Ending_CatDoc.png"
+      }
+    ],
+    "Bunker_Ending_Absence_Raiders": [
+      {
+        "name": "Ending_Absence_Background",
+        "pos": [
+          0.0,
+          -0.0003,
+          -0.3,
+          50.4,
+          30.7367,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 1974883655,
+        "order": 0,
+        "file": "SurvivalUI/Ending_Absence_Background.png"
+      },
+      {
+        "name": "Ending_Absence_Raiders",
+        "pos": [
+          0.0,
+          4.0836,
+          -0.3,
+          50.4,
+          22.5695,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 1974883655,
+        "order": 1,
+        "file": "SurvivalUI/Ending_Absence_Raiders.png"
+      }
+    ],
+    "Bunker_Decor_MithCat_Id": [
+      {
+        "name": "Bunker_Decor_Cat_Mith",
+        "pos": [
+          -3.33,
+          -3.88,
+          0.0,
+          5.69,
+          1.84,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Cat_Mith.png"
+      }
+    ],
+    "Bunker_Ending_Absence_Gman": [
+      {
+        "name": "Ending_Absence_Background",
+        "pos": [
+          0.0,
+          -0.0005,
+          -0.3,
+          50.4,
+          30.7385,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 1974883655,
+        "order": 0,
+        "file": "SurvivalUI/Ending_Absence_Background.png"
+      },
+      {
+        "name": "Ending_Absence_Gman",
+        "pos": [
+          0.3008,
+          -2.8371,
+          -0.3,
+          24.48,
+          15.9627,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 1974883655,
+        "order": 1,
+        "file": "SurvivalUI/Ending_Absence_Gman.png"
+      }
+    ],
+    "Bunker_Cat_Sharikov_Shelf": [
+      {
+        "name": "Bunker_Decor_Sharikov_02_Tail_10",
+        "pos": [
+          -14.0452,
+          0.9258,
+          -0.1,
+          1.28,
+          1.74,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 5,
+        "file": "Shelter/Bunker_Decor_Sharikov_02_Tail_10.png"
+      },
+      {
+        "name": "Bunker_Decor_Sharikov_02",
+        "pos": [
+          -15.18,
+          3.42,
+          -0.1,
+          2.88,
+          4.68,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 6,
+        "file": "Shelter/Bunker_Decor_Sharikov_02.png"
+      }
+    ],
+    "Bunker_State_Crash": [
+      {
+        "name": "Bunker_Background_Cracks",
+        "pos": [
+          0.017,
+          0.017,
+          0.5,
+          50.3985,
+          28.7886,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": -9,
+        "file": "Shelter/Bunker_Background_Cracks.png"
+      }
+    ],
+    "Bunker_Decor_MatCat_Id": [
+      {
+        "name": "Bunker_Decor_Cat_Mat",
+        "pos": [
+          4.08,
+          -2.99,
+          0.0,
+          1.99,
+          2.06,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -1973187897,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Cat_Mat.png"
+      }
+    ],
+    "Bunker_Ending_Absence_Others": [
+      {
+        "name": "Ending_Absence_Background",
+        "pos": [
+          0.0,
+          0.0003,
+          -0.3,
+          50.4,
+          30.7377,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 1974883655,
+        "order": 0,
+        "file": "SurvivalUI/Ending_Absence_Background.png"
+      },
+      {
+        "name": "Ending_Absence_Others",
+        "pos": [
+          0.0563,
+          -0.0001,
+          -0.3,
+          41.7252,
+          30.7371,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 1974883655,
+        "order": 1,
+        "file": "SurvivalUI/Ending_Absence_Others.png"
+      }
+    ],
+    "Bunker_Decor_EmptyCan3_Id": [
+      {
+        "name": "Bunker_Decor_EmptyCan_03",
+        "pos": [
+          -7.7,
+          -0.08,
+          0.0,
+          1.45,
+          2.62,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_EmptyCan_03.png"
+      }
+    ],
+    "Bunker_Ending_XmasGifts": [
+      {
+        "name": "Ending_XmasGifts",
+        "pos": [
+          -0.13,
+          -7.37,
+          -0.3,
+          16.58,
+          10.96,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 15,
+        "file": "SurvivalUI/Ending_XmasGifts.png"
+      }
+    ],
+    "Bunker_Decor_Plane3_Id": [
+      {
+        "name": "Bunker_Decor_PaperPlane_03",
+        "pos": [
+          17.55,
+          -10.2,
+          0.0,
+          1.92,
+          1.22,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_PaperPlane_03.png"
+      }
+    ],
+    "Bunker_Decor_Pancake_Id": [
+      {
+        "name": "Bunker_Decor_Pancake",
+        "pos": [
+          -13.2646,
+          -7.12,
+          -0.11,
+          7.31,
+          7.99,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 7,
+        "file": "Shelter/Bunker_Decor_Pancake.png"
+      },
+      {
+        "name": "Bunker_Decor_Pancake_Tail_05",
+        "pos": [
+          -16.7968,
+          -8.3942,
+          -0.11,
+          2.61,
+          2.68,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 8,
+        "file": "Shelter/Bunker_Decor_Pancake_Tail_05.png"
+      }
+    ],
+    "Bunker_State_Flood": [
+      {
+        "name": "Bunker_Background_Flood",
+        "pos": [
+          -0.002,
+          -6.7907,
+          0.5,
+          50.3562,
+          13.4852,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": -9,
+        "file": "Shelter/Bunker_Background_Flood.png"
+      },
+      {
+        "name": "Bunker_Crates_Flood",
+        "pos": [
+          0.5407,
+          -8.8699,
+          0.5,
+          12.5243,
+          4.5862,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -935819305,
+        "order": 3,
+        "file": "Shelter/Bunker_Crates_Flood.png"
+      },
+      {
+        "name": "Bunker_Cabinet_Flood",
+        "pos": [
+          7.16,
+          -4.45,
+          0.5,
+          8.6504,
+          0.6622,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": 14,
+        "file": "Shelter/Bunker_Cabinet_Flood.png"
+      }
+    ],
+    "Bunker_Decor_MetagameDoodle_Car_Id": [
+      {
+        "name": "Bunker_Decor_Drawing_Truck",
+        "pos": [
+          -12.04,
+          1.27,
+          0.0,
+          1.39,
+          1.11,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Drawing_Truck.png"
+      }
+    ],
+    "Bunker_Ending_CatAgent": [
+      {
+        "name": "Ending_CatAgent",
+        "pos": [
+          0.21,
+          -3.35,
+          -0.3,
+          45.72,
+          27.8606,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 10,
+        "file": "SurvivalUI/Ending_CatAgent.png"
+      }
+    ],
+    "Bunker_Decor_Robot_Id": [
+      {
+        "name": "Bunker_Decor_Drawing_RobotGentleman",
+        "pos": [
+          -16.17,
+          -2.59,
+          0.0,
+          0.87,
+          2.28,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Drawing_RobotGentleman.png"
+      }
+    ],
+    "Bunker_Decor_EmptyBottle3_id": [
+      {
+        "name": "Bunker_Decor_UsedWater_03",
+        "pos": [
+          10.13,
+          -7.91,
+          0.0,
+          2.42,
+          1.45,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_UsedWater_03.png"
+      }
+    ],
+    "Bunker_Decor_Plane2_Id": [
+      {
+        "name": "Bunker_Decor_PaperPlane_02",
+        "pos": [
+          15.37,
+          -6.65,
+          0.0,
+          1.36,
+          0.88,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_PaperPlane_02.png"
+      }
+    ],
+    "Bunker_Ending_Rescue": [
+      {
+        "name": "Ending_Rescue",
+        "pos": [
+          0.0,
+          -3.85,
+          -0.3,
+          50.4049,
+          21.08,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 10,
+        "file": "SurvivalUI/Ending_Rescue.png"
+      }
+    ],
+    "Bunker_Decor_EmptyCan1_Id": [
+      {
+        "name": "Bunker_Decor_EmptyCan_01",
+        "pos": [
+          -6.41,
+          -10.18,
+          0.0,
+          1.94,
+          1.62,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 1,
+        "file": "Shelter/Bunker_Decor_EmptyCan_01.png"
+      }
+    ],
+    "Bunker_Decor_Plane1_Id": [
+      {
+        "name": "Bunker_Decor_PaperPlane_01",
+        "pos": [
+          9.05,
+          -10.26,
+          0.0,
+          2.0,
+          0.86,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_PaperPlane_01.png"
+      }
+    ],
+    "Bunker_Decor_RadCat_Id": [
+      {
+        "name": "Bunker_Decor_Cat_Rad",
+        "pos": [
+          -11.96,
+          -0.1,
+          0.0,
+          2.93,
+          4.96,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -1309888911,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Cat_Rad.png"
+      }
+    ],
+    "Bunker_Decor_Plant_AdultEvil": [
+      {
+        "name": "Bunker_Decor_Plant_Evil",
+        "pos": [
+          -13.661,
+          -4.607,
+          0.0,
+          3.29,
+          5.68,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -935819305,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Plant_Evil.png"
+      }
+    ],
+    "Bunker_Decor_Lumberjack_Id": [
+      {
+        "name": "Bunker_Decor_Drawing_Lumberjack",
+        "pos": [
+          17.08,
+          -3.9,
+          0.0,
+          2.21,
+          2.91,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Drawing_Lumberjack.png"
+      }
+    ],
+    "Bunker_Ending_Rebuild": [
+      {
+        "name": "Ending_Rebuild",
+        "pos": [
+          -1.49,
+          -5.71,
+          -0.3,
+          43.2138,
+          23.2,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 10,
+        "file": "SurvivalUI/Ending_Rebuild.png"
+      }
+    ],
+    "Bunker_Ending_Soviets": [
+      {
+        "name": "Ending_RescueSoviet",
+        "pos": [
+          0.0,
+          -3.25,
+          -0.3,
+          50.4106,
+          22.35,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 10,
+        "file": "SurvivalUI/Ending_RescueSoviet.png"
+      }
+    ],
+    "Bunker_Cat_Sharikov_Crates": [
+      {
+        "name": "Bunker_Decor_Sharikov_03_Tail_10",
+        "pos": [
+          -6.0197,
+          -8.8292,
+          -1.1,
+          1.85,
+          1.67,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 6,
+        "file": "Shelter/Bunker_Decor_Sharikov_03_Tail_10.png"
+      },
+      {
+        "name": "Bunker_Decor_Sharikov_03",
+        "pos": [
+          -4.05,
+          -5.87,
+          -1.1,
+          3.46,
+          5.67,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 7,
+        "file": "Shelter/Bunker_Decor_Sharikov_03.png"
+      }
+    ],
+    "Bunker_Ending_Absence_Unknown": [
+      {
+        "name": "Ending_Absence_Background",
+        "pos": [
+          0.0,
+          0.0038,
+          -0.3,
+          50.4,
+          30.7324,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 1974883655,
+        "order": 0,
+        "file": "SurvivalUI/Ending_Absence_Background.png"
+      }
+    ],
+    "Bunker_Decor_Checklist_Id": [
+      {
+        "name": "Bunker_Decor_Drawing_Checklist",
+        "pos": [
+          17.74,
+          -1.01,
+          0.0,
+          1.0,
+          1.59,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Drawing_Checklist.png"
+      }
+    ],
+    "Bunker_Decor_Roach2_Id": [
+      {
+        "name": "Bunker_Decor_Roach_02",
+        "pos": [
+          10.18,
+          -8.78,
+          -0.5,
+          2.87,
+          1.32,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Roach_02.png"
+      }
+    ],
+    "Bunker_Decor_Roach1_Id": [
+      {
+        "name": "Bunker_Decor_Roach_01",
+        "pos": [
+          -8.5,
+          -10.06,
+          0.0,
+          2.87,
+          1.32,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -1309888911,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Roach_01.png"
+      }
+    ],
+    "Bunker_Ending_Absence_Sect": [
+      {
+        "name": "Ending_Absence_Background",
+        "pos": [
+          0.0,
+          0.0002,
+          -0.3,
+          50.4,
+          30.7353,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 1974883655,
+        "order": 0,
+        "file": "SurvivalUI/Ending_Absence_Background.png"
+      },
+      {
+        "name": "Ending_Absence_Sect",
+        "pos": [
+          -0.1146,
+          -1.8572,
+          -0.3,
+          29.43,
+          25.8218,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 1974883655,
+        "order": 1,
+        "file": "SurvivalUI/Ending_Absence_Sect.png"
+      }
+    ],
+    "Bunker_Decor_DeerMeCat_Id": [
+      {
+        "name": "Bunker_Decor_Cat_Deerme",
+        "pos": [
+          -7.98,
+          -4.61,
+          0.0,
+          3.8,
+          3.03,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -1973187897,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Cat_Deerme.png"
+      }
+    ],
+    "Bunker_Decor_Heart_Id": [
+      {
+        "name": "Bunker_Decor_Heart",
+        "pos": [
+          -10.36,
+          1.25,
+          0.0,
+          1.27,
+          1.2,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Heart.png"
+      }
+    ],
+    "Bunker_Decor_VeraCat_Id": [
+      {
+        "name": "Bunker_Decor_Cat_Vera",
+        "pos": [
+          5.31,
+          -10.2,
+          0.0,
+          3.9,
+          7.26,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 2,
+        "file": "Shelter/Bunker_Decor_Cat_Vera.png"
+      }
+    ],
+    "Bunker_Decor_MetagameDoodle_Tank_Id": [
+      {
+        "name": "Bunker_Decor_Drawing_Tank",
+        "pos": [
+          -13.33,
+          0.34,
+          0.0,
+          1.38,
+          1.15,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 2125627441,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Drawing_Tank.png"
+      }
+    ],
+    "Bunker_Decor_EmptyBottle2_id": [
+      {
+        "name": "Bunker_Decor_UsedWater_02",
+        "pos": [
+          -16.2,
+          -9.5,
+          0.0,
+          3.3,
+          1.58,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_UsedWater_02.png"
+      }
+    ],
+    "Bunker_Decor_Plant_Growing": [
+      {
+        "name": "Bunker_Decor_Plant_Growing",
+        "pos": [
+          -14.271,
+          -5.767,
+          0.0,
+          1.47,
+          2.88,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -935819305,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Plant_Growing.png"
+      }
+    ],
+    "Bunker_Cat_Sharikov_Cabinet": [
+      {
+        "name": "Bunker_Decor_Sharikov_01_Tail_10",
+        "pos": [
+          7.2855,
+          6.5808,
+          -0.1,
+          1.07,
+          1.5,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -935819305,
+        "order": -1,
+        "file": "Shelter/Bunker_Decor_Sharikov_01_Tail_10.png"
+      },
+      {
+        "name": "Bunker_Decor_Sharikov_01",
+        "pos": [
+          4.81,
+          7.93,
+          -0.1,
+          4.27,
+          1.96,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -935819305,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Sharikov_01.png"
+      }
+    ],
+    "Bunker_Ending_Absence_Cat": [
+      {
+        "name": "Ending_Absence_Background",
+        "pos": [
+          0.0,
+          0.0001,
+          -0.3,
+          50.4,
+          30.737,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 1974883655,
+        "order": 0,
+        "file": "SurvivalUI/Ending_Absence_Background.png"
+      },
+      {
+        "name": "Ending_Absence_Cat",
+        "pos": [
+          -2.405,
+          -5.4568,
+          -0.3,
+          33.59,
+          17.8108,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": 1974883655,
+        "order": 1,
+        "file": "SurvivalUI/Ending_Absence_Cat.png"
+      }
+    ],
+    "Bunker_Ending_Raiders": [
+      {
+        "name": "Ending_Raiders",
+        "pos": [
+          0.0,
+          -3.55,
+          -0.3,
+          50.4052,
+          21.72,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 10,
+        "file": "SurvivalUI/Ending_Raiders.png"
+      }
+    ],
+    "Bunker_Decor_Plant_EmptyCan": [
+      {
+        "name": "Bunker_Decor_Plant_SoupCan",
+        "pos": [
+          -14.271,
+          -6.157,
+          0.0,
+          1.47,
+          2.11,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -935819305,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_Plant_SoupCan.png"
+      }
+    ],
+    "Bunker_Decor_EmptyBottle1_Id": [
+      {
+        "name": "Bunker_Decor_UsedWater_01",
+        "pos": [
+          16.17,
+          -8.39,
+          0.0,
+          1.92,
+          1.51,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -43179707,
+        "order": 0,
+        "file": "Shelter/Bunker_Decor_UsedWater_01.png"
+      }
+    ],
+    "Bunker_Decor_AzyaCat_Id": [
+      {
+        "name": "Bunker_Decor_Cat_Azya",
+        "pos": [
+          -15.13,
+          -10.0,
+          -0.5,
+          15.78,
+          14.63,
+          0.0
+        ],
+        "flip": [
+          false,
+          false
+        ],
+        "layer": -773379939,
+        "order": 9,
+        "file": "Shelter/Bunker_Decor_Cat_Azya.png"
+      }
+    ],
+    "Vehicle_Journal_Weapon_Car_MachineGun": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Car_Weapon_MachineGun.png",
+        "order": 2
+      }
+    ],
+    "Vehicle_Journal_Armor_Tank_Spikes": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Tank_Armor_Spikes.png",
+        "order": 1
+      }
+    ],
+    "Vehicle_Journal_Armor_Car_Spikes": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Car_Armor_Spikes.png",
+        "order": 1
+      }
+    ],
+    "Vehicle_Journal_Weapon_Tank_Cannon": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Tank_Weapon_Cannon.png",
+        "order": 2
+      }
+    ],
+    "Vehicle_Journal_Decor_Tank_Graffitti": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Tank_Decor_Graffiti.png",
+        "order": 3
+      }
+    ],
+    "Vehicle_Journal_Weapon_Tank_MachineGun": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Tank_Weapon_MachineGun.png",
+        "order": 2
+      }
+    ],
+    "Vehicle_Journal_Decor_Car_Graffitti": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Car_Decor_Graffiti.png",
+        "order": 3
+      }
+    ],
+    "Vehicle_Journal_Movement_Tank_Caterpillar": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Tank_Movement_Caterpillar.png",
+        "order": 4
+      }
+    ],
+    "Vehicle_Journal_Body_Tank": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Tank_Body.png",
+        "order": 0
+      }
+    ],
+    "Vehicle_Journal_Movement_Car_Wheels": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Car_Movement_Wheels.png",
+        "order": 4
+      }
+    ],
+    "Vehicle_Journal_Decor_Car_Skulls": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Car_Decor_Skulls.png",
+        "order": 3
+      }
+    ],
+    "Vehicle_Journal_Armor_Tank_Grills": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Tank_Armor_Grills.png",
+        "order": 1
+      }
+    ],
+    "Vehicle_Journal_Movement_Car_Caterpillar": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Car_Movement_Caterpillar.png",
+        "order": 4
+      }
+    ],
+    "Vehicle_Journal_Body_Car": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Car_Body.png",
+        "order": 0
+      }
+    ],
+    "Vehicle_Journal_Weapon_Car_Cannon": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Car_Weapon_Cannon.png",
+        "order": 2
+      }
+    ],
+    "Vehicle_Journal_Decor_Tank_Skulls": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Tank_Decor_Skulls.png",
+        "order": 3
+      }
+    ],
+    "Vehicle_Journal_Decor_Car_Flags": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Car_Decor_Flags.png",
+        "order": 3
+      }
+    ],
+    "Vehicle_Journal_Decor_Tank_Flags": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Tank_Decor_Flags.png",
+        "order": 3
+      }
+    ],
+    "Vehicle_Journal_Armor_Tank_Metal": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Tank_Armor_Metal.png",
+        "order": 1
+      }
+    ],
+    "Vehicle_Journal_Armor_Car_Metal": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Car_Armor_Metal.png",
+        "order": 1
+      }
+    ],
+    "Vehicle_Journal_Movement_Tank_Wheels": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Tank_Movement_Wheels.png",
+        "order": 4
+      }
+    ],
+    "Vehicle_Journal_Armor_Car_Grills": [
+      {
+        "file": "SurvivalUI/Vehicle_Journal_Car_Armor_Grills.png",
+        "order": 1
+      }
+    ]
+  }
+}

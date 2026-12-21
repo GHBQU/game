@@ -1,0 +1,1173 @@
+{
+  "setup": {
+    "source": "sharedassets37.assets",
+    "id": 728
+  },
+  "hands": {
+    "source": "level2",
+    "id": 3268,
+    "capacity": 4
+  },
+  "items": {
+    "Food": {
+      "source": "a33178cb1fc85c74d996e8355fb23749",
+      "id": 1,
+      "term": "UI/Item/item_soup",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Can_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Soup.png",
+      "prefab": {
+        "source": "f5908da5db61efb4d85eda5dd0dc2517",
+        "id": 1,
+        "name": "i_soup"
+      },
+      "controller": {
+        "source": "f5908da5db61efb4d85eda5dd0dc2517",
+        "id": 10
+      }
+    },
+    "Water": {
+      "source": "c9ce19fd0a6f68647a089127b4f95587",
+      "id": 1,
+      "term": "UI/Item/item_water",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Water_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Water.png",
+      "prefab": {
+        "source": "fab93a05a0c889643b22a9458861a391",
+        "id": 1,
+        "name": "i_water"
+      },
+      "controller": {
+        "source": "fab93a05a0c889643b22a9458861a391",
+        "id": 10
+      }
+    },
+    "Ammo": {
+      "source": "bee6a48d68cccd946993647fd9a8d73f",
+      "id": 1,
+      "term": "UI/Item/item_ammo",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Ammo_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Ammo.png",
+      "prefab": {
+        "source": "621571daa93a7d54984481c8074d3104",
+        "id": 1,
+        "name": "i_ammo"
+      },
+      "controller": {
+        "source": "621571daa93a7d54984481c8074d3104",
+        "id": 9
+      }
+    },
+    "Axe": {
+      "source": "d2b580521e5e6114e92533c20358d2a4",
+      "id": 1,
+      "term": "UI/Item/item_axe",
+      "character": false,
+      "weight": 2,
+      "icon": "Common/Axe_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Axe.png",
+      "prefab": {
+        "source": "376b9500ff7ac0746a51ab281e5699bc",
+        "id": 2,
+        "name": "i_axe"
+      },
+      "controller": {
+        "source": "376b9500ff7ac0746a51ab281e5699bc",
+        "id": 10
+      }
+    },
+    "Checkers": {
+      "source": "e0111ffe153b8d046a1eae6d44ed7522",
+      "id": 1,
+      "term": "UI/Item/item_checkers",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Checker_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Checkers.png",
+      "prefab": {
+        "source": "bf1ab6eb569520f47b675823c3e757c4",
+        "id": 2,
+        "name": "i_checkers"
+      },
+      "controller": {
+        "source": "bf1ab6eb569520f47b675823c3e757c4",
+        "id": 10
+      }
+    },
+    "FirstAid": {
+      "source": "1b8d640ecee0c684e9633351757f9d37",
+      "id": 1,
+      "term": "UI/Item/item_firstaid",
+      "character": false,
+      "weight": 2,
+      "icon": "Common/FirstAid_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Medkit.png",
+      "prefab": {
+        "source": "8d2bb8506b77448428c8f8c86d9cca49",
+        "id": 2,
+        "name": "i_first_aid_kit"
+      },
+      "controller": {
+        "source": "8d2bb8506b77448428c8f8c86d9cca49",
+        "id": 10
+      }
+    },
+    "GasMask": {
+      "source": "3542587791d6e5046b7df3898d1d8d3e",
+      "id": 1,
+      "term": "UI/Item/item_gasmask",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Gasmask_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Gasmask.png",
+      "prefab": {
+        "source": "aa92ebeb39d65594fb4626f695745c1c",
+        "id": 1,
+        "name": "i_gas_mask"
+      },
+      "controller": {
+        "source": "aa92ebeb39d65594fb4626f695745c1c",
+        "id": 10
+      }
+    },
+    "Rifle": {
+      "source": "f558686afed41244daecbfd79f4c56c8",
+      "id": 1,
+      "term": "UI/Item/item_gun",
+      "character": false,
+      "weight": 2,
+      "icon": "Common/Rifle_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Rifle.png",
+      "prefab": {
+        "source": "3e75e799a1fd77b42bbbc5d259ba0200",
+        "id": 1,
+        "name": "i_gun"
+      },
+      "controller": {
+        "source": "3e75e799a1fd77b42bbbc5d259ba0200",
+        "id": 10
+      }
+    },
+    "Map": {
+      "source": "82af944dfd0bb20419147fbf5440667a",
+      "id": 1,
+      "term": "UI/Item/item_map",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Map_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Map.png",
+      "prefab": {
+        "source": "4cef89cac716b2e4184de4ce9d694f08",
+        "id": 2,
+        "name": "i_map"
+      },
+      "controller": {
+        "source": "4cef89cac716b2e4184de4ce9d694f08",
+        "id": 10
+      }
+    },
+    "Cards": {
+      "source": "d9d185ecc39383a4a85789472e20e72d",
+      "id": 1,
+      "term": "UI/Item/item_cards",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Cards_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Cards.png",
+      "prefab": {
+        "source": "5595e0b1f0956f1418dced19ce7dbbb6",
+        "id": 2,
+        "name": "i_playing_cards"
+      },
+      "controller": {
+        "source": "5595e0b1f0956f1418dced19ce7dbbb6",
+        "id": 10
+      }
+    },
+    "HandBook": {
+      "source": "c095db476968fd14c87dd0b5e372e211",
+      "id": 1,
+      "term": "UI/Item/item_handbook",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Handbook_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Book.png",
+      "prefab": {
+        "source": "3ec7c8c546d5f58498622f22f50dd83b",
+        "id": 2,
+        "name": "i_scout_handbook"
+      },
+      "controller": {
+        "source": "3ec7c8c546d5f58498622f22f50dd83b",
+        "id": 10
+      }
+    },
+    "Radio": {
+      "source": "98b44618ec7f65e48ae1bae5d0cf7c09",
+      "id": 1,
+      "term": "UI/Item/item_radio",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Radio_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Radio.png",
+      "prefab": {
+        "source": "c370dfaba96d7184da1b11d4af28a583",
+        "id": 2,
+        "name": "i_small_radio"
+      },
+      "controller": {
+        "source": "c370dfaba96d7184da1b11d4af28a583",
+        "id": 10
+      }
+    },
+    "Spray": {
+      "source": "453c1c908eda5d1419210a103212afae",
+      "id": 1,
+      "term": "UI/Item/item_spray",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/BugSpray_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Bugspray.png",
+      "prefab": {
+        "source": "0fd34fe7c82fee744b9e8916440c0b34",
+        "id": 2,
+        "name": "i_spray"
+      },
+      "controller": {
+        "source": "0fd34fe7c82fee744b9e8916440c0b34",
+        "id": 10
+      }
+    },
+    "Torch": {
+      "source": "91bbd26ca7be2254bb5aa2283ed5ec3e",
+      "id": 1,
+      "term": "UI/Item/item_torch",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Torch_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Torchlight.png",
+      "prefab": {
+        "source": "0f3bfb310073b6a479e4a423564136f4",
+        "id": 2,
+        "name": "i_torch"
+      },
+      "controller": {
+        "source": "0f3bfb310073b6a479e4a423564136f4",
+        "id": 10
+      }
+    },
+    "Daughter": {
+      "source": "d337cc508393a4448a760e2237942526",
+      "id": 1,
+      "term": "UI/Character/name_ted1_daughter",
+      "character": true,
+      "weight": 3,
+      "icon": "Common/MaryJane_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_MJ.png",
+      "prefab": {
+        "source": "076b0d25e9b59f5498c884a7344f42ce",
+        "id": 60,
+        "name": "i_daughter"
+      },
+      "controller": {
+        "source": "076b0d25e9b59f5498c884a7344f42ce",
+        "id": 126
+      }
+    },
+    "Mom": {
+      "source": "15157758ad6b16841852e156d8037113",
+      "id": 1,
+      "term": "UI/Character/name_ted1_mom",
+      "character": true,
+      "weight": 2,
+      "icon": "Common/Dolores_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Dolores.png",
+      "prefab": {
+        "source": "0555904c38c0b4d468251cc178bc25b0",
+        "id": 33,
+        "name": "i_mom"
+      },
+      "controller": {
+        "source": "0555904c38c0b4d468251cc178bc25b0",
+        "id": 84
+      }
+    },
+    "Son": {
+      "source": "7f51ed664de42924a9730b16f7c7c0c4",
+      "id": 1,
+      "term": "UI/Character/name_ted1_son",
+      "character": true,
+      "weight": 2,
+      "icon": "Common/Timmy_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Timmy.png",
+      "prefab": {
+        "source": "c7c25e852ab77dc4b98e0a50e254d651",
+        "id": 1,
+        "name": "i_son"
+      },
+      "controller": {
+        "source": "c7c25e852ab77dc4b98e0a50e254d651",
+        "id": 108
+      }
+    },
+    "Suitcase": {
+      "source": "cc2fbe0dbb471424398ef15070b5e02f",
+      "id": 1,
+      "term": "UI/Item/item_suitcase",
+      "character": false,
+      "weight": 3,
+      "icon": "Common/Suitcase_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Suitcase.png",
+      "prefab": {
+        "source": "94830ee04e420ae4fbb53e63bff56a3e",
+        "id": 2,
+        "name": "i_suitcase"
+      },
+      "controller": {
+        "source": "94830ee04e420ae4fbb53e63bff56a3e",
+        "id": 9
+      }
+    },
+    "Padlock": {
+      "source": "88434dcc773180940b5ddcfb416d0e4b",
+      "id": 1,
+      "term": "UI/Item/item_padlock",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Padlock_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Padlock.png",
+      "prefab": {
+        "source": "62751b54d8828c24eb941d4f6712ac0d",
+        "id": 2,
+        "name": "i_padlock"
+      },
+      "controller": {
+        "source": "62751b54d8828c24eb941d4f6712ac0d",
+        "id": 9
+      }
+    },
+    "Dad": {
+      "source": "sharedassets2.assets",
+      "id": 768,
+      "term": "UI/Character/name_ted1_dad",
+      "character": true,
+      "weight": 3,
+      "icon": "Common/Ted_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Ted.png",
+      "prefab": {
+        "source": "sharedassets3.assets",
+        "id": 83,
+        "name": "i_dad"
+      },
+      "controller": {
+        "source": "sharedassets3.assets",
+        "id": 170
+      }
+    },
+    "Harmonica": {
+      "source": "sharedassets2.assets",
+      "id": 769,
+      "term": "UI/Item/item_harmonica",
+      "character": false,
+      "weight": 1,
+      "icon": "Common/Harmonica_PickableObject.png",
+      "menuIcon": "MenuUI/NewGame_ChallengeDescription_Icon_Harmonica.png",
+      "prefab": {
+        "source": "sharedassets3.assets",
+        "id": 57,
+        "name": "i_harmonica"
+      },
+      "controller": {
+        "source": "sharedassets3.assets",
+        "id": 173
+      }
+    }
+  },
+  "speeds": {
+    "Mom": {
+      "source": "sharedassets37.assets",
+      "id": 1247,
+      "scavenge": 7.2,
+      "explore": 4.0
+    },
+    "Dad": {
+      "source": "sharedassets37.assets",
+      "id": 1256,
+      "scavenge": 7.15,
+      "explore": 4.0
+    }
+  },
+  "spawns": [
+    "Food",
+    "Food",
+    "Food",
+    "Food",
+    "Food",
+    "Food",
+    "Food",
+    "Food",
+    "Water",
+    "Water",
+    "Water",
+    "Water",
+    "Water",
+    "Water",
+    "Water",
+    "Water",
+    "Ammo",
+    "Axe",
+    "Checkers",
+    "FirstAid",
+    "GasMask",
+    "Rifle",
+    "Map",
+    "Cards",
+    "HandBook",
+    "Radio",
+    "Spray",
+    "Torch",
+    "Daughter",
+    "Mom",
+    "Son",
+    "Suitcase",
+    "Padlock",
+    "Dad",
+    "Harmonica"
+  ],
+  "difficulty": [
+    {
+      "source": "sharedassets37.assets",
+      "id": 723,
+      "index": 0,
+      "name": "Easy",
+      "term": "Menu/Difficulty/menu_game_easy",
+      "description": "Menu/Difficulty/menu_game_easy_dsc",
+      "explore": 20,
+      "scavenge": 60,
+      "survival": {
+        "FamilyMembers": [
+          4,
+          4
+        ],
+        "WaterSupply": [
+          6,
+          8
+        ],
+        "FoodSupply": [
+          6,
+          8
+        ]
+      }
+    },
+    {
+      "source": "sharedassets37.assets",
+      "id": 725,
+      "index": 1,
+      "name": "Medium",
+      "term": "Menu/Difficulty/menu_game_normal",
+      "description": "Menu/Difficulty/menu_game_normal_dsc",
+      "explore": 10,
+      "scavenge": 60,
+      "survival": {
+        "FamilyMembers": [
+          2,
+          4
+        ],
+        "WaterSupply": [
+          4,
+          6
+        ],
+        "FoodSupply": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "source": "sharedassets37.assets",
+      "id": 724,
+      "index": 2,
+      "name": "Hard",
+      "term": "Menu/Difficulty/menu_game_hard",
+      "description": "Menu/Difficulty/menu_game_hard_dsc",
+      "explore": 0,
+      "scavenge": 60,
+      "survival": {
+        "FamilyMembers": [
+          2,
+          2
+        ],
+        "WaterSupply": [
+          2,
+          3
+        ],
+        "FoodSupply": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "serving": 0.25,
+  "equipment": {
+    "source": "level5",
+    "id": 2636,
+    "capacity": 4,
+    "suitcase": "Suitcase",
+    "special": "Special"
+  },
+  "goals": {
+    "GoalTwinsRebuildFun": "Events-Story/Goal/Twins/RebuildFun",
+    "GoalArmyRescueTime": "Events-Story/Goal/Army/RescueTime",
+    "GoalTwinsAwait": "Events-Story/Goal/Twins/Await",
+    "GoalArmyRescueMission23": "Events-Story/Goal/Army/RescueMissionx3",
+    "GoalArmyRescueMission31": "Events-Story/Goal/Army/RescueMission31",
+    "GoalArmyRescueMission13": "Events-Story/Goal/Army/RescueMissionx3",
+    "GoalTwinsRebuildMeet": "Events-Story/Goal/Twins/RebuildMeet",
+    "GoalArmyRescueMission11": "Events-Story/Goal/Army/RescueMission11",
+    "GoalArmyRescueMission32": "Events-Story/Goal/Army/RescueMission32",
+    "GoalTwinsRebuildCall": "Events-Story/Goal/Twins/RebuildCall",
+    "GoalTwinsRebuildRoach": "Events-Story/Goal/Twins/RebuildRoach",
+    "GoalArmyRescueRadio": "Events-Story/Goal/Army/RescueRadio",
+    "GoalArmyRescueMission33": "Events-Story/Goal/Army/RescueMissionx3",
+    "GoalArmyRescueMission21": "Events-Story/Goal/Army/RescueMission21",
+    "GoalTwinsRebuildHeal": "Events-Story/Goal/Twins/RebuildHeal",
+    "GoalTwinsRebuildPlace": "Events-Story/Goal/Twins/RebuildPlace",
+    "GoalArmyMissionDefault": "Events-Story/Goal/Army/RescueMissionDefault",
+    "GoalArmyRescueMissionHarmonica": "Events-Story/Goal/Army/RescueMissionHarmonica",
+    "GoalArmyRescueMission12": "Events-Story/Goal/Army/RescueMission12",
+    "GoalTwinsRebuildLocation": "Events-Story/Goal/Twins/RebuildLocation",
+    "GoalTwinsRebuildSchool": "Events-Story/Goal/Twins/RebuildSchool",
+    "GoalTwinsRebuildEnd": "Events-Story/Goal/Twins/RebuildEnd",
+    "GoalArmyRescueMission22": "Events-Story/Goal/Army/RescueMission22",
+    "GoalTwinsRebuildSharing": "Events-Story/Goal/Twins/RebuildSharing",
+    "GoalTwinsRebuildRescue": "Events-Story/Goal/Twins/RebuildRescue"
+  },
+  "story": [
+    "RescueRadio",
+    "RescueMission11",
+    "RescueMission21",
+    "RescueMission31",
+    "RescueMission12",
+    "RescueMission22",
+    "RescueMission32",
+    "RescueMissionHarmonica",
+    "RescueMission13",
+    "RescueTime",
+    "RebuildCall",
+    "RebuildMeet",
+    "RebuildRescue1",
+    "RebuildRescue2",
+    "RebuildSharing",
+    "RebuildPlace",
+    "RebuildLocation",
+    "RebuildHeal",
+    "RebuildFun",
+    "RebuildRoach",
+    "RebuildSchool",
+    "RebuildEnd"
+  ],
+  "regular": [
+    "VisitorsTraders1",
+    "VisitorsTraders2",
+    "VisitorsTraders3",
+    "ARat",
+    "Rodents",
+    "GiftGood",
+    "VisitorsWanderer",
+    "VisitorsCoconuts",
+    "SecretRoom",
+    "NedsSafe",
+    "BehindMap",
+    "TooQuiet",
+    "VisitorsMutant1",
+    "VisitorsMutant2",
+    "Fishcase",
+    "Trapcase",
+    "Stench",
+    "Mushroom",
+    "LostAmmo",
+    "Noises",
+    "Washing",
+    "VisitorsWolverines",
+    "PipeMalfunction",
+    "RadioBroadcast1",
+    "RadioBroadcast2",
+    "VisitorsBeggar",
+    "VisitorsDoctors",
+    "FixGasmask",
+    "FixFirstAid",
+    "FixTorch",
+    "FixMap",
+    "FixRifle",
+    "MissingFamily",
+    "VisitorBob",
+    "RadioProblems",
+    "Insomnia"
+  ],
+  "special": [
+    "FakeRescueTime",
+    "InvasionAssault",
+    "CounterAttack",
+    "ExpeditionInjury2",
+    "ExpeditionInjury3",
+    "ExpeditionInjury4"
+  ],
+  "destinationList": {
+    "source": "sharedassets5.assets",
+    "id": 698,
+    "threshold": 2,
+    "special": "Destination_Mutant",
+    "status": "Special"
+  },
+  "destinations": {
+    "Destination_Astro": {
+      "source": "1b32597d3c9b0c24f8e6945851da371a",
+      "id": 1,
+      "event": "ExpeditionAstro",
+      "offset": 56,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionAstro/srv_expedition_astro_d1"
+      ],
+      "summary": "Expeditions/ExpeditionAstro/srv_expedition_astro_short"
+    },
+    "Destination_Backyard": {
+      "source": "c647f870d92374449b942512ae33e569",
+      "id": 1,
+      "event": "ExpeditionBackyard",
+      "offset": 80,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionBackyard/srv_expedition_backyard_d1"
+      ],
+      "summary": "Expeditions/ExpeditionBackyard/srv_expedition_backyard_short"
+    },
+    "Destination_Bank": {
+      "source": "a9eb0f3d6342ad74182624d42a2b258d",
+      "id": 1,
+      "event": "ExpeditionBank",
+      "offset": 104,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionBank/srv_expedition_bank_s1",
+        "Expeditions/ExpeditionBank/srv_expedition_bank_s2"
+      ],
+      "summary": "Expeditions/ExpeditionBank/srv_expedition_bank_short"
+    },
+    "Destination_Bar": {
+      "source": "73fa2ea89f3dca24d89f2dd30e848802",
+      "id": 1,
+      "event": "ExpeditionBar",
+      "offset": 128,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionBar/srv_expedition_bar_s1",
+        "Expeditions/ExpeditionBar/srv_expedition_bar_s2",
+        "Expeditions/ExpeditionBar/srv_expedition_bar_s3"
+      ],
+      "summary": "Expeditions/ExpeditionBar/srv_expedition_bar_s1_short"
+    },
+    "Destination_Boat": {
+      "source": "0c0da20899134c547b96216ba3c3c542",
+      "id": 1,
+      "event": "ExpeditionBoat",
+      "offset": 152,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionBoat/srv_expedition_boat_s1",
+        "Expeditions/ExpeditionBoat/srv_expedition_boat_s2",
+        "Expeditions/ExpeditionBoat/srv_expedition_boat_s3"
+      ],
+      "summary": "Expeditions/ExpeditionBoat/srv_expedition_boat_s1_short"
+    },
+    "Destination_Bowling": {
+      "source": "5c8e6d255e88fdf4ab8605fc2743226d",
+      "id": 1,
+      "event": "ExpeditionBowling",
+      "offset": 176,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionBowling/srv_expedition_bowling_s1",
+        "Expeditions/ExpeditionBowling/srv_expedition_bowling_s2"
+      ],
+      "summary": "Expeditions/ExpeditionBowling/srv_expedition_bowling_short"
+    },
+    "Destination_BusStation": {
+      "source": "89cd848f0c91643418919bcfbcae0a22",
+      "id": 1,
+      "event": "ExpeditionBuStation",
+      "offset": 200,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionBusStation/srv_expedition_busstation_s1",
+        "Expeditions/ExpeditionBusStation/srv_expedition_busstation_s2",
+        "Expeditions/ExpeditionBusStation/srv_expedition_busstation_s3"
+      ],
+      "summary": "Expeditions/ExpeditionBusStation/srv_expedition_busstation_s1_short"
+    },
+    "Destination_Church": {
+      "source": "302c11a5f0e6c0b408672fd06b665114",
+      "id": 1,
+      "event": "ExpeditionChurch",
+      "offset": 224,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionChurch/srv_expedition_church_s1",
+        "Expeditions/ExpeditionChurch/srv_expedition_church_s2",
+        "Expeditions/ExpeditionChurch/srv_expedition_church_s3"
+      ],
+      "summary": "Expeditions/ExpeditionChurch/srv_expedition_church_s1_short"
+    },
+    "Destination_Cinema": {
+      "source": "febae1db0305e4e4c8a8bef695fbd90b",
+      "id": 1,
+      "event": "ExpeditionCinema",
+      "offset": 248,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionCinema/srv_expedition_cinema_s1",
+        "Expeditions/ExpeditionCinema/srv_expedition_cinema_s2"
+      ],
+      "summary": "Expeditions/ExpeditionCinema/srv_expedition_cinema_short"
+    },
+    "Destination_Cityhall": {
+      "source": "7e1d0740a835b9f4a984913e8fc1e356",
+      "id": 1,
+      "event": "ExpeditionCityHall",
+      "offset": 272,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionCityHall/srv_expedition_cityhall_s1",
+        "Expeditions/ExpeditionCityHall/srv_expedition_cityhall_s2"
+      ],
+      "summary": "Expeditions/ExpeditionCityHall/srv_expedition_cityhall_short"
+    },
+    "Destination_Dog": {
+      "source": "82f44faa16fc2734297f452a316e8ab2",
+      "id": 1,
+      "event": "ExpeditionDog",
+      "offset": 296,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionDog/srv_expedition_dog_s1",
+        "Expeditions/ExpeditionDog/srv_expedition_dog_s2",
+        "Expeditions/ExpeditionDog/srv_expedition_dog_s3"
+      ],
+      "summary": "Expeditions/ExpeditionDog/srv_expedition_dog_s1_short"
+    },
+    "Destination_Drop1": {
+      "source": "24554039328a83e4ca1d869706a6d19f",
+      "id": 1,
+      "event": "ExpeditionDrop1",
+      "offset": 320,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionDrop1/srv_expedition_drop1_s1",
+        "Expeditions/ExpeditionDrop1/srv_expedition_drop1_s2",
+        "Expeditions/ExpeditionDrop1/srv_expedition_drop1_s3"
+      ],
+      "summary": "Expeditions/ExpeditionDrop1/srv_expedition_drop1_s1_short"
+    },
+    "Destination_Drop2": {
+      "source": "4e90ae4bdb620bc488c9f6e6f67d3158",
+      "id": 1,
+      "event": "ExpeditionDrop2",
+      "offset": 344,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionDrop2/srv_expedition_drop2_s1",
+        "Expeditions/ExpeditionDrop2/srv_expedition_drop2_s2",
+        "Expeditions/ExpeditionDrop2/srv_expedition_drop2_s3"
+      ],
+      "summary": "Expeditions/ExpeditionDrop2/srv_expedition_drop2_s1_short"
+    },
+    "Destination_Ethan": {
+      "source": "da38c9407bfda8c45b3f6e5044b4f5e3",
+      "id": 1,
+      "event": "ExpeditionEthan",
+      "offset": 368,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionEthan/srv_expedition_ethan_s1",
+        "Expeditions/ExpeditionEthan/srv_expedition_ethan_s2"
+      ],
+      "summary": "Expeditions/ExpeditionEthan/srv_expedition_ethan_short"
+    },
+    "Destination_Firestation": {
+      "source": "8d3d94ee963dd2543982d6bda07e6312",
+      "id": 1,
+      "event": "ExpeditionFireStation",
+      "offset": 392,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionFirestation/srv_expedition_firestation_s1",
+        "Expeditions/ExpeditionFirestation/srv_expedition_firestation_s2"
+      ],
+      "summary": "Expeditions/ExpeditionFirestation/srv_expedition_firestation_short"
+    },
+    "Destination_Garbage": {
+      "source": "17348611bb3e0bf4a9131769a8acd130",
+      "id": 1,
+      "event": "ExpeditionGarbage",
+      "offset": 416,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionGarbage/srv_expedition_garbage_s1",
+        "Expeditions/ExpeditionGarbage/srv_expedition_garbage_s2",
+        "Expeditions/ExpeditionGarbage/srv_expedition_garbage_s3"
+      ],
+      "summary": "Expeditions/ExpeditionGarbage/srv_expedition_garbage_s1_short"
+    },
+    "Destination_GasStation": {
+      "source": "d061ab0f19eb9c340b232aa3ec0dc142",
+      "id": 1,
+      "event": "ExpeditionGasStation",
+      "offset": 440,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionGasStation/srv_expedition_gasstation_s1",
+        "Expeditions/ExpeditionGasStation/srv_expedition_gasstation_s2",
+        "Expeditions/ExpeditionGasStation/srv_expedition_gasstation_s3"
+      ],
+      "summary": "Expeditions/ExpeditionGasStation/srv_expedition_gasstation_s1_short"
+    },
+    "Destination_Hospital": {
+      "source": "def39e1c91dbf1d40974b5b4372b6c20",
+      "id": 1,
+      "event": "ExpeditionHospital",
+      "offset": 464,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionHospital/srv_expedition_hospital_s1",
+        "Expeditions/ExpeditionHospital/srv_expedition_hospital_s2",
+        "Expeditions/ExpeditionHospital/srv_expedition_hospital_s3"
+      ],
+      "summary": "Expeditions/ExpeditionHospital/srv_expedition_hospital_s1_short"
+    },
+    "Destination_Hotel": {
+      "source": "75b52746e1355b848b17f0648358465f",
+      "id": 1,
+      "event": "ExpeditionHotel",
+      "offset": 488,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionHotel/srv_expedition_hotel_s1",
+        "Expeditions/ExpeditionHotel/srv_expedition_hotel_s2"
+      ],
+      "summary": "Expeditions/ExpeditionHotel/srv_expedition_hotel_s1_short"
+    },
+    "Destination_House": {
+      "source": "65d6b5702d1f5b54d8c0d7b150dd3c36",
+      "id": 1,
+      "event": "ExpeditionHouse",
+      "offset": 512,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionHouse/srv_expedition_house1_s1",
+        "Expeditions/ExpeditionHouse/srv_expedition_house1_s2",
+        "Expeditions/ExpeditionHouse/srv_expedition_house1_s3"
+      ],
+      "summary": "Expeditions/ExpeditionHouse/srv_expedition_house1_s1_short"
+    },
+    "Destination_Library": {
+      "source": "bc3da8e375752e546a1cfeb2541b5930",
+      "id": 1,
+      "event": "ExpeditionLibrary",
+      "offset": 536,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionLibrary/srv_expedition_library_s1",
+        "Expeditions/ExpeditionLibrary/srv_expedition_library_s2"
+      ],
+      "summary": "Expeditions/ExpeditionLibrary/srv_expedition_library_short"
+    },
+    "Destination_Metro": {
+      "source": "0ecb796b5998ddf42b3c7dc15ebb4e1c",
+      "id": 1,
+      "event": "ExpeditionMetro",
+      "offset": 560,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionMetro/srv_expedition_metro_s1",
+        "Expeditions/ExpeditionMetro/srv_expedition_metro_s2"
+      ],
+      "summary": "Expeditions/ExpeditionMetro/srv_expedition_metro_short"
+    },
+    "Destination_Museum": {
+      "source": "3ca6a615ab10c924e892597afd417671",
+      "id": 1,
+      "event": "ExpeditionMuseum",
+      "offset": 584,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionMuseum/srv_expedition_museum_s1",
+        "Expeditions/ExpeditionMuseum/srv_expedition_museum_s2"
+      ],
+      "summary": "Expeditions/ExpeditionMuseum/srv_expedition_museum_short"
+    },
+    "Destination_Mutant": {
+      "source": "fa4150fd162bf1446b03b084f3babb53",
+      "id": 1,
+      "event": "ExpeditionMutant",
+      "offset": 608,
+      "characters": [
+        "Daughter"
+      ],
+      "statuses": [
+        "Special"
+      ],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionMutant/srv_expedition_mutant_s1",
+        "Expeditions/ExpeditionMutant/srv_expedition_mutant_s2",
+        "Expeditions/ExpeditionMutant/srv_expedition_mutant_s3"
+      ],
+      "summary": "Expeditions/ExpeditionMutant/srv_expedition_mutant_short"
+    },
+    "Destination_Neighbourhood": {
+      "source": "6e999469e56c97544b4ba407846ddb6a",
+      "id": 1,
+      "event": "ExpeditionNeighbourhood",
+      "offset": 656,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionNbhood/srv_expedition_nbhood_s1",
+        "Expeditions/ExpeditionNbhood/srv_expedition_nbhood_s2",
+        "Expeditions/ExpeditionNbhood/srv_expedition_nbhood_s3"
+      ],
+      "summary": "Expeditions/ExpeditionNbhood/srv_expedition_nbhood_s1_short"
+    },
+    "Destination_Parking": {
+      "source": "491fe1c2c5c3c5d4da469895d59c7bc3",
+      "id": 1,
+      "event": "ExpeditionParking",
+      "offset": 680,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionParking/srv_expedition_parking_s1",
+        "Expeditions/ExpeditionParking/srv_expedition_parking_s2"
+      ],
+      "summary": "Expeditions/ExpeditionParking/srv_expedition_parking_short"
+    },
+    "Destination_Police": {
+      "source": "340731da3567fbf4d94bf29dfe4c0512",
+      "id": 1,
+      "event": "ExpeditionPolice",
+      "offset": 704,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionPolice/srv_expedition_police_s1",
+        "Expeditions/ExpeditionPolice/srv_expedition_police_s2",
+        "Expeditions/ExpeditionPolice/srv_expedition_police_s3"
+      ],
+      "summary": "Expeditions/ExpeditionPolice/srv_expedition_police_s1_short"
+    },
+    "Destination_School": {
+      "source": "b58d25939abfdab43b0dd4ac8308be4f",
+      "id": 1,
+      "event": "ExpeditionSchool",
+      "offset": 728,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionSchool/srv_expedition_school_s1",
+        "Expeditions/ExpeditionSchool/srv_expedition_school_s2"
+      ],
+      "summary": "Expeditions/ExpeditionSchool/srv_expedition_school_s1_short"
+    },
+    "Destination_Stealing": {
+      "source": "55eda67078d4c2e43852ce98ac432590",
+      "id": 1,
+      "event": "ExpeditionStealing",
+      "offset": 752,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionStealing/srv_expedition_stealing_s1",
+        "Expeditions/ExpeditionStealing/srv_expedition_stealing_s2",
+        "Expeditions/ExpeditionStealing/srv_expedition_stealing_s3"
+      ],
+      "summary": "Expeditions/ExpeditionStealing/srv_expedition_stealing_s1_short"
+    },
+    "Destination_Store": {
+      "source": "093216689a34bbb45b98706e1a9a0160",
+      "id": 1,
+      "event": "ExpeditionStore",
+      "offset": 776,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionStore/srv_expedition_store_s1",
+        "Expeditions/ExpeditionStore/srv_expedition_store_s2",
+        "Expeditions/ExpeditionStore/srv_expedition_store_s3"
+      ],
+      "summary": "Expeditions/ExpeditionStore/srv_expedition_store_s1_short"
+    },
+    "Destination_Supermarket": {
+      "source": "e40105021f9e4aa49a6e129d688c6749",
+      "id": 1,
+      "event": "ExpeditionSupermarket",
+      "offset": 800,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionSupermarket/srv_expedition_supermarket_s1",
+        "Expeditions/ExpeditionSupermarket/srv_expedition_supermarket_s2",
+        "Expeditions/ExpeditionSupermarket/srv_expedition_supermarket_s3"
+      ],
+      "summary": "Expeditions/ExpeditionSupermarket/srv_expedition_supermarket_s1_short"
+    },
+    "Destination_Theater": {
+      "source": "362aee1157899704e8d71d13c735c535",
+      "id": 1,
+      "event": "ExpeditionTheater",
+      "offset": 824,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionTheater/srv_expedition_theater_s1",
+        "Expeditions/ExpeditionTheater/srv_expedition_theater_s2"
+      ],
+      "summary": "Expeditions/ExpeditionTheater/srv_expedition_theater_short"
+    },
+    "Destination_Trade": {
+      "source": "00882a4bb80e13646b11ea454ffb30ab",
+      "id": 1,
+      "event": "ExpeditionTrade",
+      "offset": 848,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionTrade/srv_expedition_trade1_s1",
+        "Expeditions/ExpeditionTrade/srv_expedition_trade1_s2"
+      ],
+      "summary": "Expeditions/ExpeditionTrade/srv_expedition_trade1_s1_short"
+    },
+    "Destination_Warehouse": {
+      "source": "b1fb018a5e1c3bc499c071cf12e8679e",
+      "id": 1,
+      "event": "ExpeditionWarehouse",
+      "offset": 872,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionWarehouse/srv_expedition_warehouse_s1",
+        "Expeditions/ExpeditionWarehouse/srv_expedition_warehouse_s1"
+      ],
+      "summary": "Expeditions/ExpeditionWarehouse/srv_expedition_warehouse_s1_short"
+    },
+    "Destination_Zoo": {
+      "source": "d3d7f9f9205648d4394be55dc56c301b",
+      "id": 1,
+      "event": "ExpeditionZoo",
+      "offset": 896,
+      "characters": [],
+      "statuses": [],
+      "minDays": "ExpeditionTimeMin",
+      "maxDays": "ExpeditionTimeMax",
+      "descriptions": [
+        "Expeditions/ExpeditionZoo/srv_expedition_zoo_s1"
+      ],
+      "summary": "Expeditions/ExpeditionZoo/srv_expedition_zoo_short"
+    }
+  }
+}

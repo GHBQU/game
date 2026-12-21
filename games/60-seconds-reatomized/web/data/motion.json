@@ -1,0 +1,74 @@
+{
+  "Dad": {
+    "cell": 144,
+    "columns": 12,
+    "rows": 32,
+    "directions": 8,
+    "actions": {
+      "idle": {
+        "id": 6,
+        "name": "idle",
+        "frames": 6,
+        "duration": 2.9333,
+        "row": 0
+      },
+      "run": {
+        "id": 3,
+        "name": "run",
+        "frames": 12,
+        "duration": 0.9833,
+        "row": 8
+      },
+      "grab": {
+        "id": 5,
+        "name": "grab",
+        "frames": 5,
+        "duration": 1.5167,
+        "row": 16
+      },
+      "drop": {
+        "id": 2,
+        "name": "drop",
+        "frames": 5,
+        "duration": 1.5167,
+        "row": 24
+      }
+    }
+  },
+  "Mom": {
+    "cell": 144,
+    "columns": 12,
+    "rows": 32,
+    "directions": 8,
+    "actions": {
+      "idle": {
+        "id": 117,
+        "name": "mom_idle",
+        "frames": 6,
+        "duration": 6.6667,
+        "row": 0
+      },
+      "run": {
+        "id": 118,
+        "name": "mom_run",
+        "frames": 12,
+        "duration": 0.55,
+        "row": 8
+      },
+      "grab": {
+        "id": 116,
+        "name": "mom_grab",
+        "frames": 5,
+        "duration": 1.5167,
+        "row": 16
+      },
+      "drop": {
+        "id": 122,
+        "name": "mom_drop",
+        "frames": 5,
+        "duration": 1.5167,
+        "row": 24
+      }
+    }
+  }
+}

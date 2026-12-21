@@ -1,0 +1,6434 @@
+{
+  "Absence": {
+    "source": "408ae0379087cc74f88d2f97fa580ca0",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "AbsenceTroubleChanceIncrease": {
+    "source": "a904619f8ddc6e546abcffe67a371749",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 20,
+    "second": 20
+  },
+  "AbsenceTroubleStartChance": {
+    "source": "a481542e2cc2d1241bef403840b72083",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": 20,
+    "second": 20
+  },
+  "AchievementDangerZone_FirstAidDamaged": {
+    "source": "0dc5050bacdf4b24593667e0641b0707",
+    "id": 1,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "AchievementDangerZone_GasmaskDamaged": {
+    "source": "deb68140c9d51204d948c3fbdc67e34d",
+    "id": 1,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "AchievementDangerZone_MapDamaged": {
+    "source": "dfb8dd7273d4f254db1f2df9e2f0c113",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "AchievementDangerZone_RadioDamaged": {
+    "source": "2f4238e3543b8594bbb7098bbdfae98e",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "AchievementDangerZone_RifleDamaged": {
+    "source": "c506a61c58e996c40920ac94daf3c2c4",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "AchievementDangerZone_TorchDamaged": {
+    "source": "60f060e3d5b1225459682da9164bac0a",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "AirlockOut": {
+    "source": "sharedassets1.assets",
+    "id": 497,
+    "type": "Int",
+    "offset": 44,
+    "value": 0,
+    "second": 0
+  },
+  "AllowSurvivalInteraction": {
+    "source": "sharedassets2.assets",
+    "id": 774,
+    "type": "Bool",
+    "offset": 60,
+    "value": true,
+    "second": false
+  },
+  "Ammo1": {
+    "source": "2b91e1047a2c8a8488708c4ee141fd25",
+    "id": 1,
+    "type": "Bool",
+    "offset": 40,
+    "value": false,
+    "second": false
+  },
+  "Ammo2": {
+    "source": "aa36cfe9848800d4fa76ab5893c9f3d4",
+    "id": 1,
+    "type": "Bool",
+    "offset": 40,
+    "value": false,
+    "second": false
+  },
+  "Ammo3": {
+    "source": "6cdc035972d6794469251de9dced489d",
+    "id": 1,
+    "type": "Bool",
+    "offset": 40,
+    "value": false,
+    "second": false
+  },
+  "Analitics_FakeRescueTime_DogDefendedCount": {
+    "source": "d938b5f97d72a8b46b180163ca2b1bbd",
+    "id": 1,
+    "type": "Int",
+    "offset": 76,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_FakeRescueTime_EndgameCount": {
+    "source": "5eaa0669bd6e92e468afad46368ec3bb",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_FakeRescueTime_MutantDefendedCount": {
+    "source": "2a9c584fbaf0ceb419fbb1a1a45ce8ac",
+    "id": 1,
+    "type": "Int",
+    "offset": 80,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_FakeRescueTime_RobberyEverythingCount": {
+    "source": "91b999b8467e1994a9cb3f1f39bdb496",
+    "id": 1,
+    "type": "Int",
+    "offset": 80,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_InvasionAssualt_DogDefendedCount": {
+    "source": "46c9cc1470678a544ac0ce63f8dd08ae",
+    "id": 1,
+    "type": "Int",
+    "offset": 76,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_InvasionAssualt_EndgameCount": {
+    "source": "24e9e45c26f98ab438698c52ceb6c262",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_InvasionAssualt_KidnapCount": {
+    "source": "40e02952f8062be4e9d0d7226c08bc69",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_InvasionAssualt_MutantDefendedCount": {
+    "source": "1af3c75b843ba074e82e3554587557d3",
+    "id": 1,
+    "type": "Int",
+    "offset": 80,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_VisitorsAttackers_DogDefendedCount": {
+    "source": "8ccb4fccd0db3aa40a18074b9f471877",
+    "id": 1,
+    "type": "Int",
+    "offset": 80,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_VisitorsAttackers_InjuryCount": {
+    "source": "47e5deb2c33aecc449d97f05d35c80e7",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_VisitorsAttackers_KidnapCount": {
+    "source": "6d821190b8bd76349bb17273bc894bf6",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_VisitorsAttackers_MutantDefendedCount": {
+    "source": "94d67e387a2c75e4e980534eb8fcec61",
+    "id": 1,
+    "type": "Int",
+    "offset": 80,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_VisitorsAttackers_RobberyEverythingCount": {
+    "source": "f36b004da950efb408fd388c9c7c4e3e",
+    "id": 1,
+    "type": "Int",
+    "offset": 84,
+    "value": 0,
+    "second": 0
+  },
+  "Analitics_VisitorsAttackers_RobberySuppliesOnlyCount": {
+    "source": "2a276e5e02524d94798085ff85023c0d",
+    "id": 1,
+    "type": "Int",
+    "offset": 88,
+    "value": 0,
+    "second": 0
+  },
+  "Anniversary_Completed": {
+    "source": "b70155bf72150a54f9d60e5214b8efdb",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "ApocalypsesSurvived": {
+    "source": "sharedassets6.assets",
+    "id": 72,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "AverageSurvivalTime": {
+    "source": "sharedassets6.assets",
+    "id": 73,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "AxelInSpace_Unlock_Achievement": {
+    "source": "76d02936accf5cf4d96230c018139cb1",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "Babysitter_Completed": {
+    "source": "15940e7d1871b3a46835a9bb5c32df62",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "Beren_Completed": {
+    "source": "c7bee7cc6f752ae448e8c76d26801d86",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "BlockCatBag": {
+    "source": "d8457b1fb31e9a1418f96854e8e6ef48",
+    "id": 1,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "BonusChance": {
+    "source": "849e6918abf45f348b5a49fc61105347",
+    "id": 1,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "Bugspray1": {
+    "source": "8854e699f38cc9448b7d64b92eba59d9",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "Bugspray2": {
+    "source": "33119cea81824a94ba32fce3b0dacbdf",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "Bugspray3": {
+    "source": "bdfc5a4d7ee8d804388c2d698ca146ec",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "CanAskForRating": {
+    "source": "sharedassets37.assets",
+    "id": 749,
+    "type": "Bool",
+    "offset": 52,
+    "value": true,
+    "second": false
+  },
+  "Cards1": {
+    "source": "59c1a6641f4f249488629881c36fe1d2",
+    "id": 1,
+    "type": "Bool",
+    "offset": 40,
+    "value": false,
+    "second": false
+  },
+  "Cards2": {
+    "source": "262578d5f9ae38247aa9e10401d179a0",
+    "id": 1,
+    "type": "Bool",
+    "offset": 40,
+    "value": false,
+    "second": false
+  },
+  "Cards3": {
+    "source": "6c51003064d5c1548b4be445cde0ccc2",
+    "id": 1,
+    "type": "Bool",
+    "offset": 40,
+    "value": false,
+    "second": false
+  },
+  "CatRoach": {
+    "source": "f13c42875592bd24bb43693c14dd9116",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "CatRoach2": {
+    "source": "504f184cd198ac040b3673898b8c97c3",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "CatStartMax": {
+    "source": "10f1e6a7770f9994db68e005a35b0fa3",
+    "id": 1,
+    "type": "Int",
+    "offset": 44,
+    "value": 30,
+    "second": 30
+  },
+  "CatStartMin": {
+    "source": "0369d0cf9cb84a841a26242bc5af59a7",
+    "id": 1,
+    "type": "Int",
+    "offset": 44,
+    "value": 21,
+    "second": 21
+  },
+  "CatSuddenDeathCounter": {
+    "source": "d0767b505e1659f4bb3c215cf5861c12",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 1,
+    "second": 1
+  },
+  "Chaseaway": {
+    "source": "74ba4fe193bd8c949af9a47c73d6805f",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "Checkers1": {
+    "source": "3a4a676b08f57f1499c19b48a1d0ffa7",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "Checkers2": {
+    "source": "5c150537d1c753444a2a968dc4c44004",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "Checkers3": {
+    "source": "92e08c53d14caa04e99dc02efa40947d",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "ChineseNewYear_Completed": {
+    "source": "01a64907f0d41b1408aa115d5d3ba039",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "ConfigItemsAddedCount": {
+    "source": "830513915ecbd76469fe30a44704cf0f",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "ConfigMaxItemsToAdd": {
+    "source": "b39e8bc08c57805439e6cc62c220d808",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "ContinueAvailable": {
+    "source": "384d588cf2a243c4088c71ed04b030d1",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "CounterAttackScheduleTimeout": {
+    "source": "f56774bb895345a48b52d5d9dc8d8f17",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 4,
+    "second": 4
+  },
+  "CrazyDeathTimeout": {
+    "source": "241d9c327496ffd4a9f1c6dee4bdd285",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 29,
+    "second": 29
+  },
+  "CrazyDeathTimeoutDad": {
+    "source": "74a3fb7c09bdd0e47a35fac56cb2508b",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 29,
+    "second": 29
+  },
+  "CrazyDeathTimeoutDaughter": {
+    "source": "73319e68d9201f84c96a4cb3487ae366",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": 29,
+    "second": 29
+  },
+  "CrazyDeathTimeoutMax": {
+    "source": "cc00ad2f866eddf4098fb9063aba7895",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 37,
+    "second": 37
+  },
+  "CrazyDeathTimeoutMin": {
+    "source": "7278189fc7049084a9d48cf2334a7b14",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 21,
+    "second": 21
+  },
+  "CrazyDeathTimeoutMom": {
+    "source": "45efc0eca9fe44045ba044a79a15a07f",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 29,
+    "second": 29
+  },
+  "CrazyDeathTimeoutSon": {
+    "source": "d0f46cff2d67958438727f859df4be9f",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 29,
+    "second": 29
+  },
+  "CrazySabotageDad": {
+    "source": "cf605c026e3a1fc4b800229a86ec93d8",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "CrazySabotageDaughter": {
+    "source": "b1e2d375bc577ad43a866f74b2febe5f",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "CrazySabotageMom": {
+    "source": "db61130b713fc4c4fa89ace53a1702a5",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "CrazySabotageSon": {
+    "source": "6032c369465e6064396bb18511882785",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "CrazySabotageTimeout": {
+    "source": "8f6714d7814a4b742a999b8f78324154",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 10,
+    "second": 10
+  },
+  "CrazySabotageTimeoutDad": {
+    "source": "a66d903ad4774424a97af05fbe2511bf",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 10,
+    "second": 10
+  },
+  "CrazySabotageTimeoutDaughter": {
+    "source": "e70e1510cfed31b4f844679c358b9014",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 10,
+    "second": 10
+  },
+  "CrazySabotageTimeoutMax": {
+    "source": "23ad5a474708d794db31737504f3e5ea",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 14,
+    "second": 14
+  },
+  "CrazySabotageTimeoutMin": {
+    "source": "8331da6a928ac834389b6c559d4df74a",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 7,
+    "second": 7
+  },
+  "CrazySabotageTimeoutMom": {
+    "source": "4f53603d886a554418ce537b2f25e966",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 10,
+    "second": 10
+  },
+  "CrazySabotageTimeoutSon": {
+    "source": "f4707ec5f0e711a4982d7ff2b4bcf0d6",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 10,
+    "second": 10
+  },
+  "CurrentEndingIndex": {
+    "source": "34715ffa441d61047a1967c0474eecd2",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "DayOfHighStakesOccurence": {
+    "source": "3afcd34131714764d9c31012c6f95a08",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": 0,
+    "second": 0
+  },
+  "DayOfRobberyOccurance": {
+    "source": "7a3628b5a053158448c735b646513aed",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "DayOfSkipDays": {
+    "source": "2be3b2925a6cd9242b70ccb1142db698",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "DeadHandWasApocalypseWon": {
+    "source": "5ea8191cde8a63a47a80dc63dfe661ba",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "DeadHandWasScavengeWon": {
+    "source": "974b35e7883134e42856d7310e5fae74",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "DeadHandWasSurvivalWon": {
+    "source": "9d17af351694e1c44879a44c920ea01c",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "DeadRobotIncreasedChance": {
+    "source": "7905f8d5ff2e11f45a42f016b6d66d01",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "DebugLoseGame": {
+    "source": "sharedassets5.assets",
+    "id": 805,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "DefenseEffect": {
+    "source": "107ae19ad3fcb6349a4abdb802be8ac4",
+    "id": 1,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "DestinationItemTextsPriority": {
+    "source": "9144df6332410404e87890e336ef7f68",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": -4,
+    "second": -4
+  },
+  "DieForValhalla_Completed": {
+    "source": "1961ee5fb292f8e4685bd1452ca5a6c6",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "Difficulty": {
+    "source": "4feb38ddb65e8594d88b484c2ec5c7d2",
+    "id": 1,
+    "type": "Int",
+    "offset": 44,
+    "value": 0,
+    "second": 0
+  },
+  "DogHarmonica": {
+    "source": "7a8a5649b66a03a4682f22f9131552d7",
+    "id": 1,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "DogHungry": {
+    "source": "d598694bf5426364a905686240129f8b",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "DoggyOccuranceMultiplier": {
+    "source": "9a7f941a0767876418815f29e5a2f51b",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": 0,
+    "second": 0
+  },
+  "EndCountdown": {
+    "source": "84d069c0e82870342ad95e392c61c3f9",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 25,
+    "second": 25
+  },
+  "EndCountdownChance": {
+    "source": "6f0ac1aaf5ddc6f409fbb2e1f3dae1b4",
+    "id": 1,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "EndCountdownChanceIncrease": {
+    "source": "79adea41bcc87f7469b8982c783e159b",
+    "id": 1,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.15,
+    "second": 0.15
+  },
+  "EndCountdownTimeDrop": {
+    "source": "a88a72f4204982e47bd25813c9f2d6e7",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 5,
+    "second": 5
+  },
+  "EndCountdownTimeMax": {
+    "source": "4df5adf8c94f52e4290db0717b141f97",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 35,
+    "second": 35
+  },
+  "EndCountdownTimeMin": {
+    "source": "e50dd509a2066504b8c7f6f8aa9f2a05",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 15,
+    "second": 15
+  },
+  "EndgameTextPriority": {
+    "source": "sharedassets5.assets",
+    "id": 803,
+    "type": "Int",
+    "offset": 52,
+    "value": -12,
+    "second": -12
+  },
+  "EnergyIncreaseMax": {
+    "source": "024e72e87e793d5428085c3ab3c6552d",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.05,
+    "second": 0.05
+  },
+  "EnergyIncreaseMin": {
+    "source": "0ecd941031542f040b5881332b31c808",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.01,
+    "second": 0.01
+  },
+  "EnergyIncreaseMultiplierOnRation": {
+    "source": "4062fff4b1a683f49a012d49c040c4ab",
+    "id": 1,
+    "type": "Float",
+    "offset": 68,
+    "value": 2.0,
+    "second": 2.0
+  },
+  "EnergyLevel": {
+    "source": "908545f600a6dde4fa6f34339a8378b3",
+    "id": 1,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "EnergyLevelDad": {
+    "source": "69448c1815118c043914fd51c5b2fcfd",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "EnergyLevelDaughter": {
+    "source": "ce68c94d07fa6654a9b09f96776ac2e3",
+    "id": 1,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "EnergyLevelMax": {
+    "source": "b4d712f28dca4374bb40018dfe7e83a1",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "EnergyLevelMin": {
+    "source": "06ea4dd05bb79934aa4c748cf7c61238",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.15,
+    "second": 0.15
+  },
+  "EnergyLevelMom": {
+    "source": "d0f2a7a59b54c1e4f8acbcb0108cbca1",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "EnergyLevelSon": {
+    "source": "9f6690cc01f910d4d88f85fee170d562",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "EnolaGayWasApocalypseWon": {
+    "source": "0c1b2edb4983b074a82d680137dcb2be",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "EnolaGayWasScavengeWon": {
+    "source": "1ce986fa7cffbe743a759619f551066a",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "EnolaGayWasSurvivalWon": {
+    "source": "adb8a3760b3c2f14daab94a6d0174192",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "Evil": {
+    "source": "b5e0bccb1e76bff4d9fff44e05e23b77",
+    "id": 1,
+    "type": "Bool",
+    "offset": 40,
+    "value": false,
+    "second": false
+  },
+  "ExpeditionAstroWasWaterAwarded": {
+    "source": "b9dbaf971c55f0e41801d294bce851aa",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "ExpeditionAutoEndTextPriority": {
+    "source": "16f4d43019e2cf946b07ed19019111d8",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": -6,
+    "second": -6
+  },
+  "ExpeditionBanditsDodgeChance": {
+    "source": "5642d44c3866ff140b28fd24e48d944a",
+    "id": 1,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.25,
+    "second": 0.25
+  },
+  "ExpeditionBanditsTextPriority": {
+    "source": "aa3418570e6aff8448609d55e93fa521",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": -8,
+    "second": -8
+  },
+  "ExpeditionBrokenItemsTextPriority": {
+    "source": "eff8c2ec64d634a4c91259e44091f365",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": -7,
+    "second": -7
+  },
+  "ExpeditionChanceIncrease": {
+    "source": "3fb3594ccb8770b4ea2853648a01363f",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.08,
+    "second": 0.08
+  },
+  "ExpeditionCountDad": {
+    "source": "ec7ded6265d8da34281cfcfc66678340",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "ExpeditionCountDaughter": {
+    "source": "def3275aed8924c48a19397c0edf16f1",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "ExpeditionCountMom": {
+    "source": "a41931d95f7f0de4091a64c21e64466d",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "ExpeditionCountSon": {
+    "source": "91166b642b884244bb81162008029695",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "ExpeditionDescriptionTextPriority": {
+    "source": "1dce44a1e59162a49bf5a8aef14f64f1",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": -3,
+    "second": -3
+  },
+  "ExpeditionDestination_WasAnyItemFound": {
+    "source": "67280c019cc03ed45904ccdc96127ba3",
+    "id": 1,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "ExpeditionDestination_WasAnyItemFoundOnYield": {
+    "source": "b39851c0ba5a39c46bbb8df92903c164",
+    "id": 1,
+    "type": "Bool",
+    "offset": 80,
+    "value": false,
+    "second": false
+  },
+  "ExpeditionEnergyDropMax": {
+    "source": "b447775c1c3f3694fabe8cd79f2ef0ec",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "ExpeditionEnergyDropMin": {
+    "source": "1971a1c3e4890ad438b1db73bddfcd31",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.9,
+    "second": 0.9
+  },
+  "ExpeditionInjuryTimeMax": {
+    "source": "a265e63ba0dac634cba182283f59887d",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 5,
+    "second": 5
+  },
+  "ExpeditionInjuryTimeMin": {
+    "source": "210e8a3f4adfed84b9321e5592cdad33",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 2,
+    "second": 2
+  },
+  "ExpeditionInventoryDamageChance": {
+    "source": "9f8be9a4cf2b0d347ad4453a7f4fd85e",
+    "id": 1,
+    "type": "Float",
+    "offset": 68,
+    "value": 0.4,
+    "second": 0.4
+  },
+  "ExpeditionInventoryDamageChanceEasy": {
+    "source": "578a482f14efb1c4f80062b4e852ac2d",
+    "id": 1,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.3,
+    "second": 0.3
+  },
+  "ExpeditionInventoryDamageChanceHard": {
+    "source": "c7feccef646ce21459072749a81a837e",
+    "id": 1,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "ExpeditionInventoryDamageChanceNormal": {
+    "source": "42433323045f02c4b9dc6ec5cbba2d71",
+    "id": 1,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.4,
+    "second": 0.4
+  },
+  "ExpeditionPadlockTextPriority": {
+    "source": "453aca4af4ae623488c8ccb2b1f2c16c",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": -2,
+    "second": -2
+  },
+  "ExpeditionRelationshipBoostSuppliesBarrier": {
+    "source": "7467c8755da24514284f061b9398d49d",
+    "id": 1,
+    "type": "Int",
+    "offset": 76,
+    "value": 5,
+    "second": 5
+  },
+  "ExpeditionReturnReportTextPriority": {
+    "source": "f0d0bf5f1d068db4ca08fab3b95b0283",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": -1,
+    "second": -1
+  },
+  "ExpeditionSicknessChanceFallout": {
+    "source": "ee013023a42361d4285e168c9c430507",
+    "id": 1,
+    "type": "Float",
+    "offset": 68,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "ExpeditionSicknessChanceFalloutEasy": {
+    "source": "51fca1aab5e735d40a66d07a32c93b5b",
+    "id": 1,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.75,
+    "second": 0.75
+  },
+  "ExpeditionSicknessChanceFalloutHard": {
+    "source": "dccc6c3413998664dab51308cb4808e3",
+    "id": 1,
+    "type": "Float",
+    "offset": 72,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "ExpeditionSicknessChanceFalloutNormal": {
+    "source": "1888222cce6b33d4280dd462a1e34469",
+    "id": 1,
+    "type": "Float",
+    "offset": 72,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "ExpeditionSicknessChancePostFallout": {
+    "source": "e344fb33e4205774d913ce42ef624a40",
+    "id": 1,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.3,
+    "second": 0.3
+  },
+  "ExpeditionSicknessChancePostFalloutEasy": {
+    "source": "35fe600434d39b044adb94a7da60d68f",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "ExpeditionSicknessChancePostFalloutHard": {
+    "source": "1304abbb7b95a1c4c97b7cedeeafbb1f",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "ExpeditionSicknessChancePostFalloutNormal": {
+    "source": "8be1f8aa1ae490b41aee4d20c79ed9c8",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 0.4,
+    "second": 0.4
+  },
+  "ExpeditionStartingSuppliesCount": {
+    "source": "78169729116ac3746af654bb678dbfc6",
+    "id": 1,
+    "type": "Float",
+    "offset": 68,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "ExpeditionTimeMax": {
+    "source": "ee13d618cbe46ba40abfa74828b155ed",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 7,
+    "second": 7
+  },
+  "ExpeditionTimeMin": {
+    "source": "98c73351de169004982a82d55ee94141",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 4,
+    "second": 4
+  },
+  "ExpeditionTimeTutorial": {
+    "source": "d0c5afa7c4907d34c93b60c830e527ed",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 1,
+    "second": 1
+  },
+  "ExpeditionYieldItemTermPriority": {
+    "source": "3ea0840269025fd41a0f0c8c40557690",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": -5,
+    "second": -5
+  },
+  "ExpeditionsSuccessful": {
+    "source": "sharedassets1.assets",
+    "id": 295,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "ExpeditionsUndertaken": {
+    "source": "sharedassets1.assets",
+    "id": 296,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "FairTradeCounter": {
+    "source": "385ff1bec2f22a548836e2a3e17276b7",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "FakeExpeditionTime": {
+    "source": "a986359aa89ad5a48bdc3683bd747016",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "FalloutTime": {
+    "source": "d83f3e62cf9421844981ad7f38679c58",
+    "id": 1,
+    "type": "Int",
+    "offset": 44,
+    "value": 0,
+    "second": 0
+  },
+  "FalloutTimeMax": {
+    "source": "b573ec0881207214cbc584ffacbfcbd8",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 21,
+    "second": 21
+  },
+  "FalloutTimeMin": {
+    "source": "9f8cdcd9faf2d3941b3ea2bca6570967",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 7,
+    "second": 7
+  },
+  "FatigueBarrier": {
+    "source": "4ebd09142c46d64439b0a3ceae02feb2",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 25,
+    "second": 25
+  },
+  "FatigueBarrierDad": {
+    "source": "2b6d8969fb42a95478b929ebd1496380",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 25,
+    "second": 25
+  },
+  "FatigueBarrierDaughter": {
+    "source": "2b64a482eed602f4bb99cad736e64eea",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 25,
+    "second": 25
+  },
+  "FatigueBarrierMax": {
+    "source": "d9aa04b524515d84098377b1baf3d958",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 30,
+    "second": 30
+  },
+  "FatigueBarrierMin": {
+    "source": "436edf05dea9e5f4e9263f59c5aaed2a",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 20,
+    "second": 20
+  },
+  "FatigueBarrierMom": {
+    "source": "17faa1853a292a641944f31448732a9c",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 25,
+    "second": 25
+  },
+  "FatigueBarrierSon": {
+    "source": "0bb35bfe1ac10124a932ce5e31c9b5e4",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 25,
+    "second": 25
+  },
+  "FineReporterTextPriority": {
+    "source": "71e3576347977d040a7c2d2ebb5f1247",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": -11,
+    "second": -11
+  },
+  "FireIsFirstAidRationedToAnyone": {
+    "source": "47523ed1bc334564499731c079f8d04c",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "FoodDecorShowChance": {
+    "source": "b7dc9bad0a9e1ef4b82d76467b60880c",
+    "id": 1,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "GetItemCraftingIndex_TempIndex": {
+    "source": "sharedassets5.assets",
+    "id": 969,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "GetRandomItem_TempCount": {
+    "source": "sharedassets5.assets",
+    "id": 970,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "HPIncreaseMin": {
+    "source": "721fb3e105e110e449aca3ba1df5ee61",
+    "id": 1,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "Halloween_Completed": {
+    "source": "73b67606b4e15e648915f7e822e9eb2d",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "Harmonica1": {
+    "source": "26ceb0c8930f124439ce9f55be2aafb4",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "Harmonica2": {
+    "source": "d546eaeeab01fe246b4483e0bd8fbd5e",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "HarmonicaDefense": {
+    "source": "39853d769dc0b8c4ebd2d4bf5aed51fe",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "HatIndex_Dad": {
+    "source": "sharedassets5.assets",
+    "id": 806,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "HatIndex_Daughter": {
+    "source": "sharedassets5.assets",
+    "id": 807,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "HatIndex_Mom": {
+    "source": "sharedassets5.assets",
+    "id": 808,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "HatIndex_Son": {
+    "source": "sharedassets5.assets",
+    "id": 809,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "HatUnlocked_4thOfJuly": {
+    "source": "07d585343f125a74489aa0d67a96f51e",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_Anniversary": {
+    "source": "05a842e54504c8448836330b772fe6bd",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_Babysitter": {
+    "source": "68574079e25c5794eaf88158364fd1d7",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_Beren": {
+    "source": "7712b5acf6ad5e444b2569c6c5fa5b86",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_ChineseNewYear": {
+    "source": "c4a36f26a91b6944b81c14bd460a7691",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_DieForValhalla": {
+    "source": "2795d8488094947498c0ca606cec35dd",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_Halloween": {
+    "source": "56790e9218904544da3c9d9cf3610c9f",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_Holiday": {
+    "source": "4db3d8cd44e175045a232c94675a80d8",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_Honeymoon": {
+    "source": "a866d5aa0fa15b54485cad8e1df4259c",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_LoneWolf": {
+    "source": "dcc2d5aab08b5774a8c9bde99aaf2c8d",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_Matryoshka": {
+    "source": "10553ee82547631409868aa3f86d15d1",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_NuclearWinter": {
+    "source": "baa0a389ec6f459498ad1d42a1514283",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_ScoutCamp": {
+    "source": "dd2c65871405c1347989172094e12a18",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_Siberia": {
+    "source": "3c3089969f99a46499d71f06da4fea04",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_SoupHot": {
+    "source": "b595961cd6ab5ce4697321347033a87c",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_Space01": {
+    "source": "sharedassets5.assets",
+    "id": 695,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_TedsArmy": {
+    "source": "5a1a87083093f2f41af2d39c8ab925b6",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HatUnlocked_TrappersDelight": {
+    "source": "13ceaf4952533fb4ca6050e5afee91c2",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "HealthIncreaseMax": {
+    "source": "a61bcaf7be90adb409434ae5fc80f5dd",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.05,
+    "second": 0.05
+  },
+  "HealthIncreaseMin": {
+    "source": "ef4ea659e6e741349b93e7963fe43953",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.01,
+    "second": 0.01
+  },
+  "HealthMax": {
+    "source": "968fb6c8b8b9cfd4c9b29947a5c3e700",
+    "id": 1,
+    "type": "Float",
+    "offset": 44,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "HealthMin": {
+    "source": "b37f53d02a9e8c244b01ca56dbc83c93",
+    "id": 1,
+    "type": "Float",
+    "offset": 44,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "HealthPostExpeditionMin": {
+    "source": "7d05bcbcf78eb2343a7fe49779a8c3f0",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.15,
+    "second": 0.15
+  },
+  "HighStakesDelay": {
+    "source": "d043ed3364ea9ab45a924bcfa4a9fe67",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 20,
+    "second": 20
+  },
+  "HistoryTextTextPriority": {
+    "source": "sharedassets5.assets",
+    "id": 804,
+    "type": "Int",
+    "offset": 56,
+    "value": -13,
+    "second": -13
+  },
+  "Holidays_Completed": {
+    "source": "3b1ba46de99f6874faf159cab9837c18",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "Honeymoon_Completed": {
+    "source": "912cc87de8d03104093b2601ff5c15ef",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "HungerFoodModifier": {
+    "source": "e8efbede327d1414fac517b9c2bca8c5",
+    "id": 1,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.02,
+    "second": 0.02
+  },
+  "HungerIncreaseMed": {
+    "source": "acb9f31fae2fd934b8533e4964fa3820",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "HungerLevel": {
+    "source": "c6ab473c9bdbbde48a3a3eeaeb1f20bf",
+    "id": 1,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "HungerLevelDad": {
+    "source": "843949f58fdcb434da4c820bfbb93a5a",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "HungerLevelDaughter": {
+    "source": "87355c10669a7d6449fa2b1da7b0ba79",
+    "id": 1,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "HungerLevelMargin": {
+    "source": "79ba0ede6f9c4644bb01abdc047c8b1f",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.02,
+    "second": 0.02
+  },
+  "HungerLevelMax": {
+    "source": "9915cc1d7d71c714e8866b8124ad727e",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "HungerLevelMin": {
+    "source": "938a7e76a9be7a2418a5c0046f7f9445",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.15,
+    "second": 0.15
+  },
+  "HungerLevelMom": {
+    "source": "6380ad3dd1559394cb0805c1d4964d4a",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "HungerLevelSon": {
+    "source": "0a8579ef69178cf4c8c4c6b3ee9f0d1c",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "HurtHealthDropMax": {
+    "source": "e4fd8594619c4384b96077f9b83b2d73",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.11,
+    "second": 0.11
+  },
+  "HurtHealthDropMin": {
+    "source": "bde43e4339016354398fc3a47369cfc6",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.01,
+    "second": 0.01
+  },
+  "HurtTimeout": {
+    "source": "c17cfd65aa162e64d976aa0600f3f125",
+    "id": 1,
+    "type": "Int",
+    "offset": 44,
+    "value": 7,
+    "second": 7
+  },
+  "HurtTimeoutDad": {
+    "source": "684b72956bb043f48b2ee1cb50c70d6d",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 7,
+    "second": 7
+  },
+  "HurtTimeoutDaughter": {
+    "source": "90df0fb07379b71478828c92307a639c",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 7,
+    "second": 7
+  },
+  "HurtTimeoutMax": {
+    "source": "e1f0c467bd3f43f408dbb9b1f253dcfe",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 7,
+    "second": 7
+  },
+  "HurtTimeoutMom": {
+    "source": "8cfb6082399b6a54987758b1dd2b884c",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 7,
+    "second": 7
+  },
+  "HurtTimeoutSon": {
+    "source": "6b887151fd068bc47bc54e5f43f6f09d",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 7,
+    "second": 7
+  },
+  "InvasionAssaultRecurrenceMax": {
+    "source": "a629a5d9d3d9ac4478901fb934728259",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 5,
+    "second": 5
+  },
+  "InvasionAssaultRecurrenceMin": {
+    "source": "7c9a7e354ceb0dd43a34027c5d94a623",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 3,
+    "second": 3
+  },
+  "IsAbsence": {
+    "source": "375847846959a2240b2516f9ad1e4f46",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "IsBabyUnlocked": {
+    "source": "sharedassets5.assets",
+    "id": 1120,
+    "type": "Bool",
+    "offset": 48,
+    "value": true,
+    "second": false
+  },
+  "IsCatLabFakeExpedition": {
+    "source": "cbd720e787209564fba243d213d20ee2",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "IsCatReconFakeExpedition": {
+    "source": "13b7114aa96b784489119ef18b693b66",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "IsCountdown": {
+    "source": "af85ba29617192b45a6c197b7d44f567",
+    "id": 1,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "IsDeeDeeUnlocked": {
+    "source": "sharedassets5.assets",
+    "id": 1121,
+    "type": "Bool",
+    "offset": 52,
+    "value": true,
+    "second": false
+  },
+  "IsEmmetUnlocked": {
+    "source": "sharedassets5.assets",
+    "id": 1122,
+    "type": "Bool",
+    "offset": 52,
+    "value": true,
+    "second": false
+  },
+  "IsEndgame": {
+    "source": "b8c305692d2576a4699a828e4e0a6fae",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "IsFallout": {
+    "source": "fe0f88ed05fc05b48aac62de3ad2fe26",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": true,
+    "second": false
+  },
+  "IsFlyingObjectInverted": {
+    "source": "sharedassets37.assets",
+    "id": 748,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "IsGameShouldBeSafe": {
+    "source": "sharedassets5.assets",
+    "id": 840,
+    "type": "Bool",
+    "offset": 52,
+    "value": true,
+    "second": false
+  },
+  "IsHatchVisible": {
+    "source": "d7a8474c96a81a84f994aa444e4be293",
+    "id": 1,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "IsMaeganUnlocked": {
+    "source": "sharedassets5.assets",
+    "id": 1123,
+    "type": "Bool",
+    "offset": 52,
+    "value": true,
+    "second": false
+  },
+  "IsScavengeOnly": {
+    "source": "46eacc0031468d948a8ab4770989c7c6",
+    "id": 1,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "IsSurvivalChallenge": {
+    "source": "2094c73ca1b72f6429cf02de1e8a5c24",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "IsTomUnlocked": {
+    "source": "sharedassets5.assets",
+    "id": 1124,
+    "type": "Bool",
+    "offset": 48,
+    "value": true,
+    "second": false
+  },
+  "IsTubaDisabled": {
+    "source": "9b04219aa91ebe84aa32ca5fb9fc0273",
+    "id": 1,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "IsTutorial": {
+    "source": "4d199eea118d5504daa3559b3575c6a7",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "ItemDisableAxe": {
+    "source": "c9b86f1a4c3653343b717b12caca25b3",
+    "id": 1,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "ItemDisableFirstaid": {
+    "source": "c34891b942cf24f408dddc1e49a87cb1",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "ItemDisableHandbook": {
+    "source": "ad58213312ff91f47bd65c6ee0e2369c",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "ItemDisableRifle": {
+    "source": "ecb8e9abe9de0584f9bf23e174ac5455",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "ItsTutorial": {
+    "source": "sharedassets1.assets",
+    "id": 500,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "JournalTabEventAttention": {
+    "source": "sharedassets5.assets",
+    "id": 827,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "JournalTabEventEnabled": {
+    "source": "sharedassets5.assets",
+    "id": 832,
+    "type": "Bool",
+    "offset": 56,
+    "value": true,
+    "second": false
+  },
+  "JournalTabExpeditionAttention": {
+    "source": "sharedassets5.assets",
+    "id": 828,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "JournalTabExpeditionEnabled": {
+    "source": "sharedassets5.assets",
+    "id": 833,
+    "type": "Bool",
+    "offset": 64,
+    "value": true,
+    "second": false
+  },
+  "JournalTabGoalsAttention": {
+    "source": "sharedassets5.assets",
+    "id": 829,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "JournalTabGoalsEnabled": {
+    "source": "sharedassets5.assets",
+    "id": 834,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "JournalTabMetagameAttention": {
+    "source": "640d16001065c504582196a22aacb88d",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "JournalTabMetagameEnabled": {
+    "source": "f550c81b698120a4a9e2790336a56391",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "JournalTabRationingAttention": {
+    "source": "sharedassets5.assets",
+    "id": 830,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "JournalTabRationingEnabled": {
+    "source": "sharedassets5.assets",
+    "id": 835,
+    "type": "Bool",
+    "offset": 60,
+    "value": true,
+    "second": false
+  },
+  "JournalTabReportAttention": {
+    "source": "sharedassets5.assets",
+    "id": 831,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "KidnapDad": {
+    "source": "da3e3e69c97c74d46bbe1634ee73b342",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "KidnapDaughter": {
+    "source": "07bf57d619155ef4a9f4c3d3786201b9",
+    "id": 1,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "KidnapMom": {
+    "source": "a891b3eb3d34ccd43a8f23179916cfdf",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "KidnapSon": {
+    "source": "093e45c7bec37ba4fa10f58c4286e719",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "LoneWolf_Completed": {
+    "source": "20bf0a998a24e8047ba3ffc986a9cfe9",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "LongestSurvival": {
+    "source": "sharedassets6.assets",
+    "id": 74,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "ManhattanProjectWasApocalypseWon": {
+    "source": "f512b853d377e334ea7a3cf633ea20c6",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "ManhattanProjectWasScavengeWon": {
+    "source": "b728908912abb7e49af2bb3ea8c3c65a",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "ManhattanProjectWasSurvivalWon": {
+    "source": "b24e9a253980d374e97c7a322866a99e",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "Matryoshka_Completed": {
+    "source": "e9348bdead983d14e9e0e80edc100e68",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "MenuFirstTimeInThisSession": {
+    "source": "sharedassets1.assets",
+    "id": 501,
+    "type": "Bool",
+    "offset": 60,
+    "value": true,
+    "second": false
+  },
+  "MetagameCompletedShowTank": {
+    "source": "935fffc76c3715345935517691badb10",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "MetagameCompletedShowTruck": {
+    "source": "f8a0dad63e25ed54c867017782a8b1f7",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "MetagameExpeditionProgressTextPriority": {
+    "source": "91643a4c2b8cddb4eb1f04899301d57e",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": -9,
+    "second": -9
+  },
+  "MetagameGlobalProgress": {
+    "source": "b7e01e491a9c7aa4aa30b1b64ea01e32",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "MetagamePassCount": {
+    "source": "1d05aaaf8a8fcbd4a89047697facd05d",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "MetagameProgressBlock": {
+    "source": "e200ca896fda3ef4b91268008f0358b4",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "MetagameStageProgress": {
+    "source": "85cd2c38df736504eb0a93183b35164f",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "MetagameVehicleArmor": {
+    "source": "398d1762d3fa30840b615af68c3fd4b0",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "MetagameVehicleBody": {
+    "source": "fcd1b7301d1cb9544a46075a9c8a7220",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "MetagameVehicleDeco": {
+    "source": "6004da1f17f2dd845abd51bafadda28f",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "MetagameVehicleMovement": {
+    "source": "16bd283e13e9b994396a1f725e11103d",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "MetagameVehicleWeapon": {
+    "source": "8fe8a5f2b49542845a4bb671e1924300",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "MostSuppliesCollected": {
+    "source": "3629004f7588aba4089c314f9f03859e",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "Murica_Completed": {
+    "source": "7486386fa2e102347bd3fd454e8b98dc",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "MutiniesSurvived": {
+    "source": "sharedassets1.assets",
+    "id": 498,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "NewOrder_WasFirestationVisited": {
+    "source": "771f8b42e513bd1428f8dc6509f00bcd",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "NewOrder_WasPolicestationVisited": {
+    "source": "109b849ff74d3474a9b3f1dbcfcaa54e",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "NoManLeftBehind_was-someone-lost": {
+    "source": "4d9bfaea05046334e834f1dceea0a901",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "NuclearWinter_Completed": {
+    "source": "dcf060f5c7bced749ae0105efa9bb9b6",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "NukeDropsSurvived": {
+    "source": "17bc7564777a0d74aa67dfd7ad10ce75",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "OnlySurvival": {
+    "source": "308475d04830a524286f09406c2808ac",
+    "id": 1,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "Padlock1": {
+    "source": "4ece1e05778778745a70c294038e1985",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "Padlock2": {
+    "source": "24f63b00cdc900d4191773aa91cdbdaa",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "Padlock3": {
+    "source": "b35603fe4fbaf8c40822701900a741e8",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "PerishedDuringNukeDrop": {
+    "source": "d1be3c8281b126e419b6250a924ffb66",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "PerishedFromHunger": {
+    "source": "8e93d4aacf3753342afa9089ff71e7fb",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "PerishedFromInjuries": {
+    "source": "6acd9738d07d5464a93d67534d9640b2",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "PerishedFromSickness": {
+    "source": "1ae6e43dd6340ce44aac5a8c0cc3ea44",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "PerishedInExplosion": {
+    "source": "5203e2ccd026b3246ac021b2da6a4d9a",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "PerishedOnExpeditions": {
+    "source": "ffe4c6b1878384542ad8c19a56cb9a85",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "PerishedPostApocalypse": {
+    "source": "sharedassets6.assets",
+    "id": 75,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "PerishedWithThirst": {
+    "source": "5ef7b25751b92af46881f105db5cf3d5",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "PrintRandomBanditsText": {
+    "source": "052c9b8888ab1c848ab5fab6c065ba22",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "ProgressCountdown": {
+    "source": "10885928d8afce34a819378c733bf572",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 1,
+    "second": 1
+  },
+  "ProgressDadFirstDayMax": {
+    "source": "4ab7ca3551669da4ca409490b0e9a392",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 1,
+    "second": 1
+  },
+  "ProgressDadFirstDayMin": {
+    "source": "229c66c312ad6cc4ba5265d73c570e9a",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 1,
+    "second": 1
+  },
+  "ProgressDaysMax": {
+    "source": "cb9b2ff6d53721343b65aa4d49d1309a",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 18,
+    "second": 18
+  },
+  "ProgressDaysMin": {
+    "source": "00a34a7f1adc57b44898cac084ddb3aa",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 15,
+    "second": 15
+  },
+  "ProgressMomFirstDayMax": {
+    "source": "79824a134fc183840a89940af642e7f4",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 8,
+    "second": 8
+  },
+  "ProgressMomFirstDayMin": {
+    "source": "fba641265b6b5f74f9dcadac0311ffde",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 5,
+    "second": 5
+  },
+  "ProgressTimeoutDad": {
+    "source": "016e290fa8da53f46b04d1d25387089b",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 1,
+    "second": 1
+  },
+  "ProgressTimeoutDaughter": {
+    "source": "eaeed0c87e29bf1499bc4f87b32ecf45",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 1,
+    "second": 1
+  },
+  "ProgressTimeoutMom": {
+    "source": "a40df6759b4705b49886b40899634844",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 1,
+    "second": 1
+  },
+  "ProgressTimeoutSon": {
+    "source": "cea680aaeac13804bac0cef82fa880af",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 1,
+    "second": 1
+  },
+  "Radio1": {
+    "source": "7df586c316f16854f81c5306ca42253f",
+    "id": 1,
+    "type": "Bool",
+    "offset": 40,
+    "value": false,
+    "second": false
+  },
+  "Radio2": {
+    "source": "259021490fc6576439a23bde5f0a47ca",
+    "id": 1,
+    "type": "Bool",
+    "offset": 40,
+    "value": false,
+    "second": false
+  },
+  "Radio3": {
+    "source": "cb2f514a86e7d5342b1df8330706af65",
+    "id": 1,
+    "type": "Bool",
+    "offset": 40,
+    "value": false,
+    "second": false
+  },
+  "RadioBroadcast4Drop": {
+    "source": "2e280825430423e438fd9893c60f64f0",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "RaidersFollowChance": {
+    "source": "044999066ccee7d4386301b03fe6a777",
+    "id": 1,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "RaidersFollowChanceMaxEasy": {
+    "source": "d72835896d2ee5b448309944f2546cb0",
+    "id": 1,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.18,
+    "second": 0.18
+  },
+  "RaidersFollowChanceMaxHard": {
+    "source": "9bf2206e898f5ea488d7d16caced6b93",
+    "id": 1,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.25,
+    "second": 0.25
+  },
+  "RaidersFollowChanceMaxNormal": {
+    "source": "8e1498b05487c4c42872acb7022e1a1d",
+    "id": 1,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.22,
+    "second": 0.22
+  },
+  "RaidersFollowChanceMinEasy": {
+    "source": "7d4d30060aa0ed541abf954bee50cf11",
+    "id": 1,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.15,
+    "second": 0.15
+  },
+  "RaidersFollowChanceMinHard": {
+    "source": "cf63579209a52c948a47bb7b6180c8f8",
+    "id": 1,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.22,
+    "second": 0.22
+  },
+  "RaidersFollowChanceMinNormal": {
+    "source": "8c9041e9e96ef23468ee33b56f825845",
+    "id": 1,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.18,
+    "second": 0.18
+  },
+  "RatingQuestionsCount": {
+    "source": "sharedassets37.assets",
+    "id": 750,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "RelationshipDadDaughter": {
+    "source": "741c4c3328a04b44dba4d7464ea6e989",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "RelationshipDadMom": {
+    "source": "d9b2241c8b07c394db4ccd0ea7399eb5",
+    "id": 1,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "RelationshipDadSon": {
+    "source": "9d3e3538747665644be8690c58513bff",
+    "id": 1,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "RelationshipDecreaseMax": {
+    "source": "e23f82c0678d4554a982655de3dade50",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "RelationshipDecreaseMed": {
+    "source": "ae4f2421eebd8344fb6681306ebcff37",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.125,
+    "second": 0.125
+  },
+  "RelationshipDecreaseMin": {
+    "source": "8f2d375d87c37214aa11b526b5b6872b",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.05,
+    "second": 0.05
+  },
+  "RelationshipIncreaseMax": {
+    "source": "d5155c2c8aa8b3d488055e65b652a1f9",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "RelationshipIncreaseMed": {
+    "source": "f1b5b1510c974ef4d97775f9173fd76f",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.125,
+    "second": 0.125
+  },
+  "RelationshipIncreaseMin": {
+    "source": "9877e95c11e90e0419b49866e25641e6",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.05,
+    "second": 0.05
+  },
+  "RelationshipMinimumCrewCount": {
+    "source": "008e857a406b4864ca3d04a3f926cbe0",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 3,
+    "second": 3
+  },
+  "RelationshipMomDaughter": {
+    "source": "3469cc2ac68b4924cac6525f66cd6791",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "RelationshipMomSon": {
+    "source": "cceb3efb547622b4c843c1a18931894f",
+    "id": 1,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "RelationshipNegativeLevel": {
+    "source": "2bce0295bd2cdaf43bfc5b893350eda7",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "RelationshipParentingErrorsCount": {
+    "source": "c58e24c9f5594784d8336146c970512a",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "RelationshipPositiveLevel": {
+    "source": "05af9d6c35d5b8244968e9d7e0bfa283",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.8,
+    "second": 0.8
+  },
+  "RelationshipSonDaughter": {
+    "source": "ca26889734dc9e94797b6a1582df0c45",
+    "id": 1,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "RescueDaughter": {
+    "source": "44a1672ba1d7e294c915cab7a07c21a9",
+    "id": 1,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "RobberyOccuranceDayThreshold": {
+    "source": "665ad11e69751a442b91adcba2b7db61",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "SanityDecreaseMed": {
+    "source": "c2079dc5798472b47a459c2707bcc07c",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "SanityDecreaseMin": {
+    "source": "e3be1913603ab214a97b5f35a3c4f953",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "SanityIncreaseMed": {
+    "source": "92fbda6ff7aaa264f82551fd6dc61471",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "SanityIncreaseMin": {
+    "source": "869864bccdabb5c4bbe7ec912dcabd05",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "SanityLevel": {
+    "source": "82cb55a91d9bc6b46be1329ea6b3cde1",
+    "id": 1,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "SanityLevelDad": {
+    "source": "0e513bb9ea7f3004ab3a53cf137b4945",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "SanityLevelDaughter": {
+    "source": "0553b57d34adc304390a643d56068108",
+    "id": 1,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "SanityLevelMax": {
+    "source": "7a4fd93284130a1489a4863d479edd97",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "SanityLevelMin": {
+    "source": "39a800f91ba2c75429fe1e53f3e0b6f6",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.15,
+    "second": 0.15
+  },
+  "SanityLevelMom": {
+    "source": "72c988f5ad522bc4092c36ce2b8b0d05",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "SanityLevelSon": {
+    "source": "84c37e697cd6dd942b5da53991ae7a68",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "SchedulePlanetQuest_QuestIndex": {
+    "source": "sharedassets5.assets",
+    "id": 887,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "ScoutCamp_Completed": {
+    "source": "4b6976dfaf006c342b8ee93794919b03",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "Setting_ControlMode": {
+    "source": "b66e1a8c2a5c44b0b8048f9fcbb4e2a9",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 5,
+    "second": 5
+  },
+  "Setting_Fullscreen": {
+    "source": "sharedassets1.assets",
+    "id": 280,
+    "type": "Bool",
+    "offset": 52,
+    "value": true,
+    "second": false
+  },
+  "Setting_Gamma": {
+    "source": "sharedassets1.assets",
+    "id": 281,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "Setting_MasterVolume": {
+    "source": "sharedassets1.assets",
+    "id": 285,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "Setting_MusicVolume": {
+    "source": "sharedassets1.assets",
+    "id": 287,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "Setting_Quality": {
+    "source": "sharedassets1.assets",
+    "id": 288,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "Setting_Resolution_Height": {
+    "source": "sharedassets1.assets",
+    "id": 289,
+    "type": "Int",
+    "offset": 60,
+    "value": -1,
+    "second": -1
+  },
+  "Setting_Resolution_Width": {
+    "source": "sharedassets1.assets",
+    "id": 290,
+    "type": "Int",
+    "offset": 60,
+    "value": -1,
+    "second": -1
+  },
+  "Setting_Rotation_Sensitivity_Gamepad": {
+    "source": "1ccf93e1fa3cd4ec2a394d00a0edd126",
+    "id": 1,
+    "type": "Float",
+    "offset": 72,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "Setting_Rotation_Sensitivity_Keyboard": {
+    "source": "1d13a6b43f04e4a27b9c40ab3094ac63",
+    "id": 1,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.3,
+    "second": 0.3
+  },
+  "Setting_Rotation_Sensitivity_Mouse": {
+    "source": "889e0bccede0943778c83f3ddea6c63b",
+    "id": 1,
+    "type": "Float",
+    "offset": 72,
+    "value": 1.75,
+    "second": 1.75
+  },
+  "Setting_Rotation_Sensitivity_Touch": {
+    "source": "b49302ea666faa24292a26c1bf6e8402",
+    "id": 1,
+    "type": "Float",
+    "offset": 72,
+    "value": 1.75,
+    "second": 1.75
+  },
+  "Setting_SoundVolume": {
+    "source": "sharedassets1.assets",
+    "id": 291,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "ShouldCheckAskRatingConditions": {
+    "source": "sharedassets2.assets",
+    "id": 775,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "ShouldDisplaySendExpeditionPage": {
+    "source": "391919edac75cb94caf3f6c2a2947132",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "ShouldShowTutorialExpeditionPage": {
+    "source": "7bcc94792a01b62409a89caf2d6fe965",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "ShowJournalButtonDestroyed": {
+    "source": "27ce191e73532344e97cb881c011f5da",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "ShownTutorialInChallenge": {
+    "source": "sharedassets5.assets",
+    "id": 741,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "ShownTutorialInSurvival": {
+    "source": "sharedassets5.assets",
+    "id": 742,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "Siberia_Completed": {
+    "source": "73d8b9a8c4ea95345b878514def92993",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "SickHealthDropMax": {
+    "source": "70bf7ff2549dd554e9db8e3fa90db0d7",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.06,
+    "second": 0.06
+  },
+  "SickHealthDropMin": {
+    "source": "ede0f391252366f4fa852e46b245dc13",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.01,
+    "second": 0.01
+  },
+  "SickHealthRationedIncrease": {
+    "source": "8f666a19d68a15148a471874da736744",
+    "id": 1,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.02,
+    "second": 0.02
+  },
+  "SickLevel": {
+    "source": "a9c4b4d91547b5b44895d227073767bd",
+    "id": 1,
+    "type": "Float",
+    "offset": 44,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "SickLevelDad": {
+    "source": "8ef4f1cc93a1db843b8a4ffe21115dce",
+    "id": 1,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "SickLevelDaughter": {
+    "source": "99705b359a617ca40b9728a591e089f1",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "SickLevelMargin": {
+    "source": "708ffbce60357ce47bfe373433ada455",
+    "id": 1,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.05,
+    "second": 0.05
+  },
+  "SickLevelMax": {
+    "source": "2519ae9102ef25940b1028507fceebef",
+    "id": 1,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "SickLevelMin": {
+    "source": "62408f97001376c4c88d467ff88e5bcc",
+    "id": 1,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.15,
+    "second": 0.15
+  },
+  "SickLevelMom": {
+    "source": "6663cf3eef8a65a42a0c3a0f260a4658",
+    "id": 1,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "SickLevelSon": {
+    "source": "f7ee92adebd95014488b1f3ed510db02",
+    "id": 1,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "SicknessTimeout": {
+    "source": "979ce60fd2de21a46b1d3a374b3c2434",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 14,
+    "second": 14
+  },
+  "SicknessTimeoutDad": {
+    "source": "e5bc45b4aae3881488d582a8d04ee136",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 14,
+    "second": 14
+  },
+  "SicknessTimeoutDaughter": {
+    "source": "e8684a90116e8e44e82afa994c31c507",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 14,
+    "second": 14
+  },
+  "SicknessTimeoutMax": {
+    "source": "2f2efdaf2a2fde04ebd04fc8a49f5d33",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 14,
+    "second": 14
+  },
+  "SicknessTimeoutMom": {
+    "source": "7663ad18be52a12429aa5c2479b41976",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 14,
+    "second": 14
+  },
+  "SicknessTimeoutSon": {
+    "source": "a69f588fb93a38c418b6eb5975bcb838",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 14,
+    "second": 14
+  },
+  "SkinIndex_Ammo": {
+    "source": "sharedassets5.assets",
+    "id": 810,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Axe": {
+    "source": "sharedassets5.assets",
+    "id": 811,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Cards": {
+    "source": "sharedassets5.assets",
+    "id": 812,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Checkers": {
+    "source": "sharedassets5.assets",
+    "id": 813,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Dog": {
+    "source": "sharedassets5.assets",
+    "id": 814,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Firstaid": {
+    "source": "sharedassets5.assets",
+    "id": 815,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_GasMask": {
+    "source": "sharedassets5.assets",
+    "id": 816,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Handbook": {
+    "source": "sharedassets5.assets",
+    "id": 817,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Harmonica": {
+    "source": "sharedassets5.assets",
+    "id": 818,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Map": {
+    "source": "sharedassets5.assets",
+    "id": 819,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Radio": {
+    "source": "sharedassets5.assets",
+    "id": 820,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Rifle": {
+    "source": "sharedassets5.assets",
+    "id": 821,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Suitcase": {
+    "source": "sharedassets5.assets",
+    "id": 822,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "SkinIndex_Torch": {
+    "source": "sharedassets5.assets",
+    "id": 823,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "SkinUnlocked_SurvivalChallenge01": {
+    "source": "069c6804bfded0a4eaa7c023628e960d",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "SkinUnlocked_SurvivalChallenge02": {
+    "source": "997af82ca6ade7b40aea7c02a5b5bef1",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "SkinUnlocked_SurvivalChallenge03": {
+    "source": "88b7c307c4864d94d92df876e9c3302c",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "SkinUnlocked_SurvivalChallenge04": {
+    "source": "e3f3b4d66e4af2045828965a4d1bd1a6",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "SkinUnlocked_SurvivalChallenge05": {
+    "source": "e2e6cda8999124348a21c1bd24954bba",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "SkinUnlocked_SurvivalChallenge06": {
+    "source": "b606a63330c878d439679f7f853ce3ef",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "SkipDecrementingCrazyDadTimeout": {
+    "source": "880c02f6948493847846f68f14bd8e85",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "SkipDecrementingCrazyDaughterTimeout": {
+    "source": "dace0fcfb9060c84f9690bf319f63f62",
+    "id": 1,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "SkipDecrementingCrazyMomTimeout": {
+    "source": "ae51dbe4561bfb74bb5449c6a025a78d",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "SkipDecrementingCrazySonTimeout": {
+    "source": "22e32451bc693884fb24280b34bd0a06",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "SkipDoloresFineProcessing": {
+    "source": "dcc6a9294dd707c49b3e099fbed9b64f",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "SkipMJFineProcessing": {
+    "source": "c0386e57b64de9e448314f5543a4b9c8",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "SkipTedFineProcessing": {
+    "source": "ac23f70057ead0b4d86b000a030cb05d",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "SkipTimmyFineProcessing": {
+    "source": "26c1688971fc0c44691f694b30799dbc",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "SoupHot_Completed": {
+    "source": "4a42edb67596ab04f8942c9c88b09695",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "SpecialDaughterDefended": {
+    "source": "5eb6c7fa53c0f0e499ac3238fd7c3dfd",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "StartDeadFamilyMemberPenalty": {
+    "source": "16d35035336784c4a946dc74a3951e9f",
+    "id": 1,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.25,
+    "second": 0.25
+  },
+  "Stat_ItemsCollectedFromExpeditions": {
+    "source": "ebb8d8cb05068e64da85b486b59cf619",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "StatusReportsTextPriority": {
+    "source": "37ee0ffdaf7103c489f2ea6a0efc8a71",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": -10,
+    "second": -10
+  },
+  "StorylineStartMax": {
+    "source": "e00f0ed02078a714e92080075c213717",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 15,
+    "second": 15
+  },
+  "StorylineStartMin": {
+    "source": "ec1508e24b612fb40a545ed0826997c7",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 7,
+    "second": 7
+  },
+  "SuddenDeath_TempItemVariant": {
+    "source": "sharedassets5.assets",
+    "id": 851,
+    "type": "Int",
+    "offset": 60,
+    "value": 0,
+    "second": 0
+  },
+  "SundayClicked": {
+    "source": "sharedassets5.assets",
+    "id": 680,
+    "type": "Bool",
+    "offset": 48,
+    "value": false,
+    "second": false
+  },
+  "SuperSecretBonus": {
+    "source": "9961ebf0729527e4195caeb2121724c0",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "SurvivalChallenge01_Doggy5RecurrenceMax": {
+    "source": "f7e310d666f6a9248a046fbba95ab091",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 8,
+    "second": 8
+  },
+  "SurvivalChallenge01_Doggy5RecurrenceMin": {
+    "source": "5c0ecc7169874ce4cbe3b1ac30a4e010",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 7,
+    "second": 7
+  },
+  "SurvivalChallenge01_Doggy6ConsecutiveFailureCount": {
+    "source": "3ce756879e57b794d98f07eedce6092f",
+    "id": 1,
+    "type": "Int",
+    "offset": 84,
+    "value": 0,
+    "second": 0
+  },
+  "SurvivalChallenge01_Doggy6ConsecutiveSuccessCount": {
+    "source": "56ca05115008ae442a6368b4cfd85e23",
+    "id": 1,
+    "type": "Int",
+    "offset": 84,
+    "value": 0,
+    "second": 0
+  },
+  "SurvivalChallenge01_Doggy6RecurrenceMax": {
+    "source": "70a91096fbcdf57469f9d0a87d743879",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 9,
+    "second": 9
+  },
+  "SurvivalChallenge01_Doggy6RecurrenceMin": {
+    "source": "d1f8a5441a166c84cbe771e1bbe07497",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 7,
+    "second": 7
+  },
+  "SurvivalChallenge01_GoalDaysToSurvive": {
+    "source": "60e542d240a021c4c91b25315e3a69d1",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 50,
+    "second": 50
+  },
+  "SurvivalChallenge01_IsChallengeActive": {
+    "source": "e6861e4f37d07774e987e9af9b831b00",
+    "id": 1,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "SurvivalChallenge01_Report1Day": {
+    "source": "6035fd60109d9984e87400eedd5dde06",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 10,
+    "second": 10
+  },
+  "SurvivalChallenge01_Report2Day": {
+    "source": "040e2a7e86175f0438a370a0ec47f3b2",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 20,
+    "second": 20
+  },
+  "SurvivalChallenge01_Report3Day": {
+    "source": "f9fe02dfb970e154a8ee30879ffce994",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 30,
+    "second": 30
+  },
+  "SurvivalChallenge01_Report4Day": {
+    "source": "ced175a58bfc8574b995041f87e52cb9",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 40,
+    "second": 40
+  },
+  "SurvivalChallenge01_SoupStartingAmount": {
+    "source": "8631b2ebc69bf2246af42b18b280506e",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 2.0,
+    "second": 2.0
+  },
+  "SurvivalChallenge01_VisitorsAttackersFirstDayMax": {
+    "source": "0cfcec221dab30f44bba8e3ee9829042",
+    "id": 1,
+    "type": "Int",
+    "offset": 84,
+    "value": 5,
+    "second": 5
+  },
+  "SurvivalChallenge01_VisitorsAttackersFirstDayMin": {
+    "source": "f3e24e5d19634524c99068b57b7da84a",
+    "id": 1,
+    "type": "Int",
+    "offset": 84,
+    "value": 1,
+    "second": 1
+  },
+  "SurvivalChallenge01_VisitorsAttackersReccurenceMax": {
+    "source": "40cc9e03e473509449c630d9163d6035",
+    "id": 1,
+    "type": "Int",
+    "offset": 84,
+    "value": 15,
+    "second": 15
+  },
+  "SurvivalChallenge01_VisitorsAttackersReccurenceMin": {
+    "source": "07e45533fdf008e4db59606932e88568",
+    "id": 1,
+    "type": "Int",
+    "offset": 84,
+    "value": 13,
+    "second": 13
+  },
+  "SurvivalChallenge01_WaterStartingAmount": {
+    "source": "b891e18d3ad153843b6c6f868b4b4e32",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "SurvivalChallenge02_BanditCountdownMax": {
+    "source": "a186ace94ecfc6f49adf9dd12f2f8273",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 35,
+    "second": 35
+  },
+  "SurvivalChallenge02_BanditCountdownMin": {
+    "source": "761b20af0af9a7c49997b301e8e95093",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 15,
+    "second": 15
+  },
+  "SurvivalChallenge02_Day70SoupAwardedMin": {
+    "source": "6d5a3fa8ac051c8468f4f77bab781e0a",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "SurvivalChallenge02_Day70WaterAwardedMax": {
+    "source": "b76d4f7040f6236418c19a46491b23db",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 3.0,
+    "second": 3.0
+  },
+  "SurvivalChallenge02_Day70WaterAwardedMin": {
+    "source": "7beb32f16fb128c40bdf9ecbba1d893b",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "SurvivalChallenge02_EventDay": {
+    "source": "1a9235e5c10ab154485747eda224ddf4",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 70,
+    "second": 70
+  },
+  "SurvivalChallenge02_GoalDaysToSurvive": {
+    "source": "e1c2359adf3765a4cb286d6c2898933d",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 99,
+    "second": 99
+  },
+  "SurvivalChallenge02_InvasionAssaultRecurrenceMax": {
+    "source": "5d530ad37b3758e4798e815fd65760f7",
+    "id": 1,
+    "type": "Int",
+    "offset": 84,
+    "value": 7,
+    "second": 7
+  },
+  "SurvivalChallenge02_InvasionAssaultRecurrenceMin": {
+    "source": "2cb40e99f884d0045a89adfd57d537c9",
+    "id": 1,
+    "type": "Int",
+    "offset": 84,
+    "value": 5,
+    "second": 5
+  },
+  "SurvivalChallenge02_IsChallengeActive": {
+    "source": "e6116bdaa9c6cf74cb191d4f2669f7d0",
+    "id": 1,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "SurvivalChallenge02_Report1Day": {
+    "source": "4fc533e84528c9e4f8a8b7cc8517d355",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 10,
+    "second": 10
+  },
+  "SurvivalChallenge02_Report2Day": {
+    "source": "49aa36d603cfd8a4da66d92f8ba38a13",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 20,
+    "second": 20
+  },
+  "SurvivalChallenge02_Report3Day": {
+    "source": "7b5126ca80b00aa41a976919a8262350",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 30,
+    "second": 30
+  },
+  "SurvivalChallenge02_Report4Day": {
+    "source": "d6b66add7e0d72b49af4104c1bb785dc",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 40,
+    "second": 40
+  },
+  "SurvivalChallenge02_Report5Day": {
+    "source": "171c21a9112eabb43bf04285dc8e82f4",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 50,
+    "second": 50
+  },
+  "SurvivalChallenge02_Report6Day": {
+    "source": "13362114be1b5424f9fa966f0dd9e319",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 60,
+    "second": 60
+  },
+  "SurvivalChallenge02_Report7Day": {
+    "source": "7ba13decaf025124fa8348c3ce70a9c0",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 80,
+    "second": 80
+  },
+  "SurvivalChallenge02_Report8Day": {
+    "source": "adc6dea429a315e488e2185237adb5f1",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 90,
+    "second": 90
+  },
+  "SurvivalChallenge02_SoupStartingAmount": {
+    "source": "f33d004f85ff7f945a17370e05435728",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 5.0,
+    "second": 5.0
+  },
+  "SurvivalChallenge02_WaterStartingAmount": {
+    "source": "46ef6d4ad6113e24dbea4f5f8aadecf6",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 5.0,
+    "second": 5.0
+  },
+  "SurvivalChallenge03_IsChallengeActive": {
+    "source": "2384e52246591f94ba814bc54eabab14",
+    "id": 1,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "SurvivalChallenge03_RandomItemsToAdd": {
+    "source": "610b1206ad294e543a32672fe45c5b8e",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 5,
+    "second": 5
+  },
+  "SurvivalChallenge03_SoupStartingAmount": {
+    "source": "0463278c52e12754ba856128a467a583",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 4.0,
+    "second": 4.0
+  },
+  "SurvivalChallenge03_WasGoalAchieved": {
+    "source": "453875bb856c2ab438537470e557cffa",
+    "id": 1,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "SurvivalChallenge03_WaterStartingAmount": {
+    "source": "fe7fa6a8632dc544293ae89f857623b2",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 4.0,
+    "second": 4.0
+  },
+  "SurvivalChallenge04_GoalDaysToSurvive": {
+    "source": "bd6a572cd89ec46409a4d903115e7e3a",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 50,
+    "second": 50
+  },
+  "SurvivalChallenge04_IsChallengeActive": {
+    "source": "703648552669bb04faabe2b72ed3f911",
+    "id": 1,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "SurvivalChallenge04_RandomItemsToAdd": {
+    "source": "cd29b21fc234fb84192501dda28d798a",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 5,
+    "second": 5
+  },
+  "SurvivalChallenge04_Report1Day": {
+    "source": "8b14e5ff06ff3a548bc1428c4e0d5ee2",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 10,
+    "second": 10
+  },
+  "SurvivalChallenge04_Report2Day": {
+    "source": "9153fd0b01e5f5541b8e6cad7ed82c19",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 20,
+    "second": 20
+  },
+  "SurvivalChallenge04_Report3Day": {
+    "source": "30312b2bb6cad2942adf8f74ea6055ba",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 30,
+    "second": 30
+  },
+  "SurvivalChallenge04_Report4Day": {
+    "source": "767d0ebeceadfbc4297b827b94b3bd11",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 40,
+    "second": 40
+  },
+  "SurvivalChallenge04_SoupStartingAmount": {
+    "source": "5030596fda55bd2489c7bbe7859af046",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 4.0,
+    "second": 4.0
+  },
+  "SurvivalChallenge04_WaterStartingAmount": {
+    "source": "9cc84acc6aa5ec742af5c624965cd14f",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 4.0,
+    "second": 4.0
+  },
+  "SurvivalChallenge05_BanditCountdownMax": {
+    "source": "96dfdb782c425a7488bef8c3520be621",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 35,
+    "second": 35
+  },
+  "SurvivalChallenge05_BanditCountdownMin": {
+    "source": "6b8a484737302a74b9e588156d0e8746",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 15,
+    "second": 15
+  },
+  "SurvivalChallenge05_GoalExpeditionsToSucceed": {
+    "source": "63d5b6e6f1ca5e74798c9d15dcc72f4d",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 7,
+    "second": 7
+  },
+  "SurvivalChallenge05_IsChallengeActive": {
+    "source": "a7136e1d65f6cbb46aa54e01a6ae7a05",
+    "id": 1,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "SurvivalChallenge05_SoupStartingAmount": {
+    "source": "c5676c9a18f33ca4694441b9985140a1",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 2.0,
+    "second": 2.0
+  },
+  "SurvivalChallenge05_WaterStartingAmount": {
+    "source": "3503055d81cf6754db959bde20c31923",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 2.0,
+    "second": 2.0
+  },
+  "SurvivalChallenge06_GoalDaysToSurvive": {
+    "source": "0a3ac719ff0fc284991efa9ac3b55a5a",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 30,
+    "second": 30
+  },
+  "SurvivalChallenge06_InvasionFailed": {
+    "source": "a485ace75ad9fa747943d530174f3f01",
+    "id": 1,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "SurvivalChallenge06_IsChallengeActive": {
+    "source": "e40b1d05e985932438609ac57654035e",
+    "id": 1,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "SurvivalChallenge06_RandomItemsToAddCount": {
+    "source": "375d8afc189ed45489e3ad7e4bff7430",
+    "id": 1,
+    "type": "Int",
+    "offset": 76,
+    "value": 3,
+    "second": 3
+  },
+  "SurvivalChallenge06_SoupStartingAmount": {
+    "source": "6b77f633107968a4b8da0455cd2e856f",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "SurvivalChallenge06_WaterStartingAmount": {
+    "source": "cc224d56312199847ba916e8f3fea410",
+    "id": 1,
+    "type": "Float",
+    "offset": 76,
+    "value": 3.0,
+    "second": 3.0
+  },
+  "SurvivalChallengeCompletedCount": {
+    "source": "8f90e712e986d7d4cbeb0925e2a416ee",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "TedsArmy_Completed": {
+    "source": "3cf617deb257a1c42b8311891f4d9aae",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "TestIntVariable": {
+    "source": "sharedassets5.assets",
+    "id": 978,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "ThirstDeathTimeout": {
+    "source": "0711c985786d911428926d070b1d6b21",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 5,
+    "second": 5
+  },
+  "ThirstDeathTimeoutDad": {
+    "source": "5a2e03eb2bc23c14aa50a96b7c294ad7",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 5,
+    "second": 5
+  },
+  "ThirstDeathTimeoutDaughter": {
+    "source": "0e2ceec83f7985d47b087aa3d9625abf",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": 5,
+    "second": 5
+  },
+  "ThirstDeathTimeoutMax": {
+    "source": "e1bc069da8b43934194a626cb6886b77",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 5,
+    "second": 5
+  },
+  "ThirstDeathTimeoutMom": {
+    "source": "a21dc86435ec5e14caf564497dd9529f",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 5,
+    "second": 5
+  },
+  "ThirstDeathTimeoutSon": {
+    "source": "ebc43d3c5274f6146bb0d4a863d43891",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 5,
+    "second": 5
+  },
+  "TimesDefendedBunker": {
+    "source": "059dbea862835e4448ac49dcb0a3e2c9",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "TimmyWallDoodleTime1": {
+    "source": "33d7bb23b53a5a241abf7a7bac9f3514",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "TimmyWallDoodleTime2": {
+    "source": "b0eeff7cf633b8c4b92225088484077d",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "TimmyWallDoodleTime3": {
+    "source": "be92bde54f8e2a943b197a4e6801dc57",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "TimmyWallDoodleTimeMax": {
+    "source": "774dc8dcbee98e24db86839bb90239e1",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 8,
+    "second": 8
+  },
+  "TimmyWallDoodleTimeMin": {
+    "source": "650063a4a5031344bb3d5834acc269cb",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": 5,
+    "second": 5
+  },
+  "TotalItemsCollected": {
+    "source": "2f2f20c62511815409927121001031ab",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "TotalSoupConsumedVariable": {
+    "source": "sharedassets5.assets",
+    "id": 825,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "TotalSurvival": {
+    "source": "sharedassets6.assets",
+    "id": 76,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "TotalWaterConsumedVariable": {
+    "source": "sharedassets5.assets",
+    "id": 826,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "TotalWinDayCount": {
+    "source": "sharedassets6.assets",
+    "id": 77,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "TotalWonGamesCount": {
+    "source": "sharedassets2.assets",
+    "id": 776,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "TraitorsDiscovered": {
+    "source": "sharedassets1.assets",
+    "id": 499,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "TrappersDelight_Completed": {
+    "source": "713ff43fc4af250459b4dfdfe9a42922",
+    "id": 1,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "TripEffect": {
+    "source": "d168494eee9b3df489af968ed8e72709",
+    "id": 1,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "TutorialCompleted": {
+    "source": "sharedassets1.assets",
+    "id": 502,
+    "type": "Bool",
+    "offset": 52,
+    "value": true,
+    "second": false
+  },
+  "VeryCrazyLevel": {
+    "source": "26e8f46541a2c0e40b0b8f052be67996",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 5,
+    "second": 5
+  },
+  "VeryHurtLevel": {
+    "source": "874f7500dc2041a45a71fc07fd688c7c",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 4,
+    "second": 4
+  },
+  "VerySickLevel": {
+    "source": "ead307bbb41f479469a0e598ad499d59",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 4,
+    "second": 4
+  },
+  "WasExpeditorThirstyReplenished": {
+    "source": "d5633e4f4a7bc254c966bbf78d1de413",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "WasHatSuccessfullyChanged": {
+    "source": "sharedassets5.assets",
+    "id": 824,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "WasItemUsedOrDestroyed_CurrentItemCounter": {
+    "source": "50c307555bc040c4ca361ad5afcd669b",
+    "id": 1,
+    "type": "Int",
+    "offset": 76,
+    "value": 0,
+    "second": 0
+  },
+  "WasItemUsedOrDestroyed_PeopleDeadOnExpedition": {
+    "source": "fb3cd81e4848d704782b313079127336",
+    "id": 1,
+    "type": "Int",
+    "offset": 80,
+    "value": 0,
+    "second": 0
+  },
+  "WasLastExpeditionSuccessful": {
+    "source": "82f985ca4914c964580c7bd074e7320f",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "WasPadlockConsumed": {
+    "source": "af77106135500dc4c90d28d72bba0eed",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "WasScavengeFailed": {
+    "source": "2745f75399dcf954893cd8578b471c86",
+    "id": 1,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "WaterDecorShowChance": {
+    "source": "b24253fb2e5a6f54fba39229490507c9",
+    "id": 1,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "WednesdayClicked": {
+    "source": "sharedassets5.assets",
+    "id": 681,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "WinRatio": {
+    "source": "sharedassets6.assets",
+    "id": 78,
+    "type": "Float",
+    "offset": 44,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "achievement_Bingpot_goalCounter": {
+    "source": "d2d92a5deb8c6b64d8b735679ed94cbe",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_Bingpot_progress": {
+    "source": "c4232e34cad6152419956f5fd1058be4",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_Bingpot_wasAprilPersonalGoalReached": {
+    "source": "a594621224c0e814ca77768e83861397",
+    "id": 1,
+    "type": "Bool",
+    "offset": 84,
+    "value": false,
+    "second": false
+  },
+  "achievement_Bingpot_wasBabyPersonalGoalReached": {
+    "source": "e1426eeb0c5ec4842bd78c5de4baf963",
+    "id": 1,
+    "type": "Bool",
+    "offset": 80,
+    "value": false,
+    "second": false
+  },
+  "achievement_Bingpot_wasDeedeePersonalGoalReached": {
+    "source": "88238848983a8b84ab2137924e335099",
+    "id": 1,
+    "type": "Bool",
+    "offset": 84,
+    "value": false,
+    "second": false
+  },
+  "achievement_Bingpot_wasEmmetPersonalGoalReached": {
+    "source": "288cd48ae49a38d4bbb25f500d231944",
+    "id": 1,
+    "type": "Bool",
+    "offset": 84,
+    "value": false,
+    "second": false
+  },
+  "achievement_Bingpot_wasMaeganPersonalGoalReached": {
+    "source": "562ccbc2690c63447b9bbb242386802f",
+    "id": 1,
+    "type": "Bool",
+    "offset": 84,
+    "value": false,
+    "second": false
+  },
+  "achievement_Bingpot_wasTomPersonalGoalReached": {
+    "source": "abcfe8ccf52e6104ea899da443f54c87",
+    "id": 1,
+    "type": "Bool",
+    "offset": 80,
+    "value": false,
+    "second": false
+  },
+  "achievement_BovineDomain_progress": {
+    "source": "ab2324674112fdd49b096378d798cb66",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_Crafty_progress": {
+    "source": "3b85496d931971747bc8e43a1895a627",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_EcoShuttle_progress": {
+    "source": "c71c6de820a3cd141b76f86f2da7533e",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_ExtremeMakeover_progress": {
+    "source": "sharedassets5.assets",
+    "id": 1107,
+    "type": "Int",
+    "offset": 72,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_ExtremeMakeoverv2_progress": {
+    "source": "4b03abf0efd314442931e4a4680093df",
+    "id": 1,
+    "type": "Int",
+    "offset": 72,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_FeelsLikeHome_progress": {
+    "source": "2b454678b5c34b54f8eb40bfc8b0975f",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_FixItFelix_progress": {
+    "source": "15761c4357a4fb34d9eab40fbe79f3fc",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_GiantLeap_progress": {
+    "source": "e336856a4a5d4c64d8ac5720c7554860",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_Improvinator_progress": {
+    "source": "3ec9c44b78e6af04fa2a1662062cff2a",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_IntergalacticBreakup_isAnyCharacterSoulmate": {
+    "source": "90534d572def7fa4b9c3c3c24810dbf4",
+    "id": 1,
+    "type": "Bool",
+    "offset": 92,
+    "value": false,
+    "second": false
+  },
+  "achievement_SmallStep_progress": {
+    "source": "37171078a6be6fe4ba7a7949d4f41a49",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_SpaceExplorer_progress": {
+    "source": "a72fa5c5083ef984cb13c34218550c27",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "achievement_ThatsNoMoon_progress": {
+    "source": "3a3bf9997c9a3cc489714fad6cec1751",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "afraid-bb-days-left": {
+    "source": "sharedassets5.assets",
+    "id": 949,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "afraid-dd-days-left": {
+    "source": "sharedassets5.assets",
+    "id": 950,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "afraid-ee-days-left": {
+    "source": "sharedassets5.assets",
+    "id": 951,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "afraid-mm-days-left": {
+    "source": "sharedassets5.assets",
+    "id": 952,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "afraid-status-stay-days-max": {
+    "source": "sharedassets5.assets",
+    "id": 953,
+    "type": "Int",
+    "offset": 60,
+    "value": 5,
+    "second": 5
+  },
+  "afraid-status-stay-days-min": {
+    "source": "sharedassets5.assets",
+    "id": 954,
+    "type": "Int",
+    "offset": 60,
+    "value": 2,
+    "second": 2
+  },
+  "afraid-tt-days-left": {
+    "source": "sharedassets5.assets",
+    "id": 955,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "attribute-change-high": {
+    "source": "sharedassets5.assets",
+    "id": 1042,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.15,
+    "second": 0.15
+  },
+  "attribute-change-low": {
+    "source": "sharedassets5.assets",
+    "id": 1043,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.05,
+    "second": 0.05
+  },
+  "attribute-change-medium": {
+    "source": "sharedassets5.assets",
+    "id": 1044,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "bool-false": {
+    "source": "sharedassets5.assets",
+    "id": 1045,
+    "type": "Bool",
+    "offset": 44,
+    "value": false,
+    "second": false
+  },
+  "bool-true": {
+    "source": "sharedassets5.assets",
+    "id": 1046,
+    "type": "Bool",
+    "offset": 44,
+    "value": true,
+    "second": false
+  },
+  "chance-certain": {
+    "source": "sharedassets5.assets",
+    "id": 1047,
+    "type": "Float",
+    "offset": 52,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "chance-high": {
+    "source": "sharedassets5.assets",
+    "id": 1048,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.75,
+    "second": 0.75
+  },
+  "chance-low": {
+    "source": "sharedassets5.assets",
+    "id": 1049,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.25,
+    "second": 0.25
+  },
+  "chance-medium": {
+    "source": "sharedassets5.assets",
+    "id": 1050,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "chance-none": {
+    "source": "sharedassets5.assets",
+    "id": 1051,
+    "type": "Float",
+    "offset": 48,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "config-survival-character-diff": {
+    "source": "sharedassets5.assets",
+    "id": 903,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "config-survival-item-diff": {
+    "source": "sharedassets5.assets",
+    "id": 910,
+    "type": "Int",
+    "offset": 60,
+    "value": 0,
+    "second": 0
+  },
+  "config-survival-resourcepack-diff": {
+    "source": "sharedassets5.assets",
+    "id": 916,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "config-survival-soup-diff": {
+    "source": "sharedassets5.assets",
+    "id": 921,
+    "type": "Int",
+    "offset": 60,
+    "value": 0,
+    "second": 0
+  },
+  "crafting-operation-reminder-days-timeout": {
+    "source": "sharedassets5.assets",
+    "id": 1114,
+    "type": "Int",
+    "offset": 76,
+    "value": 7,
+    "second": 7
+  },
+  "crafting-reminder-times-shown": {
+    "source": "sharedassets5.assets",
+    "id": 1115,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "day-span-average": {
+    "source": "sharedassets5.assets",
+    "id": 1052,
+    "type": "Int",
+    "offset": 52,
+    "value": 5,
+    "second": 5
+  },
+  "day-span-long": {
+    "source": "sharedassets5.assets",
+    "id": 1053,
+    "type": "Int",
+    "offset": 48,
+    "value": 10,
+    "second": 10
+  },
+  "day-span-short": {
+    "source": "sharedassets5.assets",
+    "id": 1054,
+    "type": "Int",
+    "offset": 48,
+    "value": 3,
+    "second": 3
+  },
+  "day-span-very-long": {
+    "source": "sharedassets5.assets",
+    "id": 1055,
+    "type": "Int",
+    "offset": 52,
+    "value": 20,
+    "second": 20
+  },
+  "days-since-last-crafting-or-reminder": {
+    "source": "sharedassets5.assets",
+    "id": 1116,
+    "type": "Int",
+    "offset": 72,
+    "value": -1,
+    "second": -1
+  },
+  "days-since-last-expedition-or-reminder": {
+    "source": "sharedassets5.assets",
+    "id": 1117,
+    "type": "Int",
+    "offset": 72,
+    "value": 0,
+    "second": 0
+  },
+  "days-to-mutiny-max": {
+    "source": "sharedassets5.assets",
+    "id": 924,
+    "type": "Int",
+    "offset": 52,
+    "value": 2,
+    "second": 2
+  },
+  "days-to-mutiny-min": {
+    "source": "sharedassets5.assets",
+    "id": 925,
+    "type": "Int",
+    "offset": 52,
+    "value": 1,
+    "second": 1
+  },
+  "days-to-next-planet": {
+    "source": "sharedassets5.assets",
+    "id": 890,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "days-to-next-planet-max": {
+    "source": "sharedassets5.assets",
+    "id": 888,
+    "type": "Int",
+    "offset": 56,
+    "value": 7,
+    "second": 7
+  },
+  "days-to-next-planet-min": {
+    "source": "sharedassets5.assets",
+    "id": 889,
+    "type": "Int",
+    "offset": 56,
+    "value": 4,
+    "second": 4
+  },
+  "downgrade-suit-on-expedition-failure": {
+    "source": "sharedassets5.assets",
+    "id": 1104,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "durability-change-high": {
+    "source": "sharedassets5.assets",
+    "id": 1056,
+    "type": "Int",
+    "offset": 56,
+    "value": 100,
+    "second": 100
+  },
+  "durability-change-medium": {
+    "source": "sharedassets5.assets",
+    "id": 1057,
+    "type": "Int",
+    "offset": 60,
+    "value": 75,
+    "second": 75
+  },
+  "durability-change-small": {
+    "source": "sharedassets5.assets",
+    "id": 1058,
+    "type": "Int",
+    "offset": 56,
+    "value": 50,
+    "second": 50
+  },
+  "expedition-operation-reminder-days-timeout": {
+    "source": "sharedassets5.assets",
+    "id": 1118,
+    "type": "Int",
+    "offset": 76,
+    "value": 10,
+    "second": 10
+  },
+  "expedition-reminder-times-shown": {
+    "source": "sharedassets5.assets",
+    "id": 1119,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "expedition_communicator-esq-change-high": {
+    "source": "sharedassets5.assets",
+    "id": 982,
+    "type": "Float",
+    "offset": 76,
+    "value": 0.3,
+    "second": 0.3
+  },
+  "expedition_communicator-esq-change-medium": {
+    "source": "sharedassets5.assets",
+    "id": 983,
+    "type": "Float",
+    "offset": 76,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "expedition_communicator-esq-change-small": {
+    "source": "sharedassets5.assets",
+    "id": 984,
+    "type": "Float",
+    "offset": 76,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "expedition_esq-communicator-modifier": {
+    "source": "sharedassets5.assets",
+    "id": 985,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "expedition_esq-starting-modifier": {
+    "source": "sharedassets5.assets",
+    "id": 986,
+    "type": "Float",
+    "offset": 68,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "expedition_esq_evaluation_max_number": {
+    "source": "sharedassets5.assets",
+    "id": 987,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.4,
+    "second": 0.4
+  },
+  "expedition_length-average_max": {
+    "source": "sharedassets5.assets",
+    "id": 988,
+    "type": "Int",
+    "offset": 64,
+    "value": 3,
+    "second": 3
+  },
+  "expedition_length-average_min": {
+    "source": "sharedassets5.assets",
+    "id": 989,
+    "type": "Int",
+    "offset": 64,
+    "value": 3,
+    "second": 3
+  },
+  "expedition_length-long_max": {
+    "source": "sharedassets5.assets",
+    "id": 990,
+    "type": "Int",
+    "offset": 60,
+    "value": 4,
+    "second": 4
+  },
+  "expedition_length-long_min": {
+    "source": "sharedassets5.assets",
+    "id": 991,
+    "type": "Int",
+    "offset": 60,
+    "value": 4,
+    "second": 4
+  },
+  "expedition_length-short_max": {
+    "source": "sharedassets5.assets",
+    "id": 992,
+    "type": "Int",
+    "offset": 60,
+    "value": 2,
+    "second": 2
+  },
+  "expedition_length-short_min": {
+    "source": "sharedassets5.assets",
+    "id": 993,
+    "type": "Int",
+    "offset": 60,
+    "value": 2,
+    "second": 2
+  },
+  "expedition_reward-soup-maximum": {
+    "source": "sharedassets5.assets",
+    "id": 994,
+    "type": "Float",
+    "offset": 68,
+    "value": 5.0,
+    "second": 5.0
+  },
+  "expedition_reward-soup-medium": {
+    "source": "sharedassets5.assets",
+    "id": 995,
+    "type": "Float",
+    "offset": 64,
+    "value": 3.0,
+    "second": 3.0
+  },
+  "expedition_reward-soup-minimum": {
+    "source": "sharedassets5.assets",
+    "id": 996,
+    "type": "Float",
+    "offset": 68,
+    "value": 1.0,
+    "second": 1.0
+  },
+  "expedition_survival-quotient": {
+    "source": "sharedassets5.assets",
+    "id": 997,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "expedition_threat-esq-change-high": {
+    "source": "sharedassets5.assets",
+    "id": 998,
+    "type": "Float",
+    "offset": 68,
+    "value": 0.3,
+    "second": 0.3
+  },
+  "expedition_threat-esq-change-medium": {
+    "source": "sharedassets5.assets",
+    "id": 999,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.15,
+    "second": 0.15
+  },
+  "expedition_threat-esq-change-small": {
+    "source": "sharedassets5.assets",
+    "id": 1000,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "expedition_threat-need-change-high": {
+    "source": "sharedassets5.assets",
+    "id": 1001,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.3,
+    "second": 0.3
+  },
+  "expedition_threat-need-change-medium": {
+    "source": "sharedassets5.assets",
+    "id": 1002,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "expedition_threat-need-change-small": {
+    "source": "sharedassets5.assets",
+    "id": 1003,
+    "type": "Float",
+    "offset": 72,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "expedition_was-any-undertaken": {
+    "source": "sharedassets5.assets",
+    "id": 1004,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "firstaid-health-boost-lvl1": {
+    "source": "sharedassets5.assets",
+    "id": 1059,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "firstaid-health-boost-lvl2": {
+    "source": "sharedassets5.assets",
+    "id": 1060,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.7,
+    "second": 0.7
+  },
+  "gc18-pacing-tier-1": {
+    "source": "sharedassets5.assets",
+    "id": 933,
+    "type": "Int",
+    "offset": 52,
+    "value": 6,
+    "second": 6
+  },
+  "gc18-pacing-tier-2": {
+    "source": "sharedassets5.assets",
+    "id": 934,
+    "type": "Int",
+    "offset": 52,
+    "value": 12,
+    "second": 12
+  },
+  "gc18-pacing-tier-3": {
+    "source": "sharedassets5.assets",
+    "id": 935,
+    "type": "Int",
+    "offset": 52,
+    "value": 24,
+    "second": 24
+  },
+  "goal_april_counter": {
+    "source": "900c20bf46292bf4c9e39f3cdd9615bd",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "goal_april_value": {
+    "source": "af3e6678eb8416a459b399e890f82d2c",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 10,
+    "second": 10
+  },
+  "goal_baby_counter": {
+    "source": "612b35b9a96da0a4a804767bf5f17677",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "goal_baby_value": {
+    "source": "2873868d64cc8984a9de77fffcd8041d",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 3,
+    "second": 3
+  },
+  "goal_deedee_value": {
+    "source": "d94ef655c650aa24986f484c5e51c65f",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 7,
+    "second": 7
+  },
+  "goal_emmet_value": {
+    "source": "ff6a5082de1d601448bd76d4c411507d",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 5,
+    "second": 5
+  },
+  "goal_maegan_starting-crew": {
+    "source": "sharedassets5.assets",
+    "id": 1108,
+    "type": "Int",
+    "offset": 60,
+    "value": 0,
+    "second": 0
+  },
+  "goal_maegan_value": {
+    "source": "62b3cb21a2c218c4787894279b9cdcfa",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 30,
+    "second": 30
+  },
+  "goal_tom_value": {
+    "source": "79c8653038763e6468031af803bca60b",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 3,
+    "second": 3
+  },
+  "hello-world-counter": {
+    "source": "c5f95ad0df3c21b409389906c09df7a0",
+    "id": 1,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "hoarder-gift-delay-days": {
+    "source": "sharedassets5.assets",
+    "id": 958,
+    "type": "Int",
+    "offset": 56,
+    "value": 12,
+    "second": 12
+  },
+  "hoarder-gifts-count": {
+    "source": "sharedassets5.assets",
+    "id": 959,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "hoarder-next-gift-day": {
+    "source": "sharedassets5.assets",
+    "id": 960,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "ignored-planets-count": {
+    "source": "sharedassets5.assets",
+    "id": 891,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "last-expedition-end-day": {
+    "source": "sharedassets5.assets",
+    "id": 1105,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "last-expedition-start-day": {
+    "source": "sharedassets5.assets",
+    "id": 1106,
+    "type": "Int",
+    "offset": 60,
+    "value": 0,
+    "second": 0
+  },
+  "main-story-act-2-days-to-hello-world-max": {
+    "source": "sharedassets5.assets",
+    "id": 870,
+    "type": "Int",
+    "offset": 76,
+    "value": 5,
+    "second": 5
+  },
+  "main-story-act-2-days-to-hello-world-min": {
+    "source": "sharedassets5.assets",
+    "id": 871,
+    "type": "Int",
+    "offset": 76,
+    "value": 3,
+    "second": 3
+  },
+  "main-story-act1": {
+    "source": "19991f8d7d4391246be3adf8ecf3a568",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 0,
+    "second": 0
+  },
+  "main-story-act1-days-to-black-hole-max": {
+    "source": "sharedassets5.assets",
+    "id": 861,
+    "type": "Int",
+    "offset": 72,
+    "value": 3,
+    "second": 3
+  },
+  "main-story-act1-days-to-black-hole-min": {
+    "source": "sharedassets5.assets",
+    "id": 862,
+    "type": "Int",
+    "offset": 72,
+    "value": 2,
+    "second": 2
+  },
+  "main-story-act1-days-to-void-attack-max": {
+    "source": "sharedassets5.assets",
+    "id": 863,
+    "type": "Int",
+    "offset": 72,
+    "value": 3,
+    "second": 3
+  },
+  "main-story-act1-days-to-void-attack-min": {
+    "source": "sharedassets5.assets",
+    "id": 864,
+    "type": "Int",
+    "offset": 72,
+    "value": 2,
+    "second": 2
+  },
+  "main-story-act1-first-contact-day-max": {
+    "source": "sharedassets5.assets",
+    "id": 865,
+    "type": "Int",
+    "offset": 72,
+    "value": 10,
+    "second": 10
+  },
+  "main-story-act1-first-contact-day-min": {
+    "source": "sharedassets5.assets",
+    "id": 866,
+    "type": "Int",
+    "offset": 72,
+    "value": 6,
+    "second": 6
+  },
+  "main-story-act1-stage-contact": {
+    "source": "3123c4f7d1ec85544806e1e1ae63fdb3",
+    "id": 1,
+    "type": "Int",
+    "offset": 64,
+    "value": 1,
+    "second": 1
+  },
+  "main-story-act1-stage-last-chance": {
+    "source": "sharedassets5.assets",
+    "id": 867,
+    "type": "Int",
+    "offset": 68,
+    "value": 4,
+    "second": 4
+  },
+  "main-story-act1-stage-planets": {
+    "source": "sharedassets5.assets",
+    "id": 868,
+    "type": "Int",
+    "offset": 64,
+    "value": 2,
+    "second": 2
+  },
+  "main-story-act1-stage-starter": {
+    "source": "sharedassets5.assets",
+    "id": 869,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "main-story-act1-stage-void": {
+    "source": "16c7b1632ec4d9f45946bed25a171b2f",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": 3,
+    "second": 3
+  },
+  "main-story-act2": {
+    "source": "sharedassets5.assets",
+    "id": 883,
+    "type": "Int",
+    "offset": 48,
+    "value": 1,
+    "second": 1
+  },
+  "main-story-act2-stage-fix-comms": {
+    "source": "sharedassets5.assets",
+    "id": 872,
+    "type": "Int",
+    "offset": 64,
+    "value": 1,
+    "second": 1
+  },
+  "main-story-act2-stage-starter": {
+    "source": "sharedassets5.assets",
+    "id": 873,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "main-story-act3": {
+    "source": "3dfc5f17f32eb684f8448c2c9255ec2f",
+    "id": 1,
+    "type": "Int",
+    "offset": 48,
+    "value": 2,
+    "second": 2
+  },
+  "main-story-act3-quest-wait-days-max": {
+    "source": "sharedassets5.assets",
+    "id": 874,
+    "type": "Int",
+    "offset": 68,
+    "value": 8,
+    "second": 8
+  },
+  "main-story-act3-quest-wait-days-min": {
+    "source": "sharedassets5.assets",
+    "id": 875,
+    "type": "Int",
+    "offset": 68,
+    "value": 4,
+    "second": 4
+  },
+  "main-story-act3-quest1-failed": {
+    "source": "sharedassets5.assets",
+    "id": 876,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "main-story-act3-quest1-index": {
+    "source": "sharedassets5.assets",
+    "id": 877,
+    "type": "Int",
+    "offset": 64,
+    "value": 0,
+    "second": 0
+  },
+  "main-story-act3-quest1-ongoing": {
+    "source": "221587db318dc49448a9a963c4f9c8c2",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "main-story-act3-quest2-failed": {
+    "source": "sharedassets5.assets",
+    "id": 878,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "main-story-act3-quest2-index": {
+    "source": "sharedassets5.assets",
+    "id": 879,
+    "type": "Int",
+    "offset": 64,
+    "value": 1,
+    "second": 1
+  },
+  "main-story-act3-quest2-ongoing": {
+    "source": "539fad5f0a794d04b862cc184c6f3736",
+    "id": 1,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "main-story-act3-stage-end-quest": {
+    "source": "sharedassets5.assets",
+    "id": 880,
+    "type": "Int",
+    "offset": 64,
+    "value": 2,
+    "second": 2
+  },
+  "main-story-act3-stage-quest": {
+    "source": "sharedassets5.assets",
+    "id": 881,
+    "type": "Int",
+    "offset": 60,
+    "value": 1,
+    "second": 1
+  },
+  "main-story-act3-stage-start-quest": {
+    "source": "sharedassets5.assets",
+    "id": 882,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "main-story-current-act": {
+    "source": "17dc5ae030681b14292cf92240f93dce",
+    "id": 1,
+    "type": "Int",
+    "offset": 56,
+    "value": -1,
+    "second": -1
+  },
+  "main-story-current-stage": {
+    "source": "04a47558b9ad7e941bc42e20b12835da",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": -1,
+    "second": -1
+  },
+  "main-story-final-act": {
+    "source": "sharedassets5.assets",
+    "id": 884,
+    "type": "Int",
+    "offset": 56,
+    "value": 2,
+    "second": 2
+  },
+  "main-story-null": {
+    "source": "sharedassets5.assets",
+    "id": 885,
+    "type": "Int",
+    "offset": 48,
+    "value": -1,
+    "second": -1
+  },
+  "main-story-the-end": {
+    "source": "sharedassets5.assets",
+    "id": 886,
+    "type": "Int",
+    "offset": 52,
+    "value": 3,
+    "second": 3
+  },
+  "make-signal-strong-again-counter": {
+    "source": "sharedassets5.assets",
+    "id": 1073,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "mission-april-01_day-span": {
+    "source": "de2ced6a309ec924882a6a6d26888c21",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": 20,
+    "second": 20
+  },
+  "mission-emmet-01_chemicals-needed": {
+    "source": "5da9bdd6bc2b5ad4aa213989184bbc49",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": 200,
+    "second": 200
+  },
+  "mission-emmet-01_day-span": {
+    "source": "8409d0c5a2efa83428163b39aee3a0d7",
+    "id": 1,
+    "type": "Int",
+    "offset": 60,
+    "value": 30,
+    "second": 30
+  },
+  "need-change-high": {
+    "source": "sharedassets5.assets",
+    "id": 1005,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.3,
+    "second": 0.3
+  },
+  "need-change-huge": {
+    "source": "sharedassets5.assets",
+    "id": 1006,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.4,
+    "second": 0.4
+  },
+  "need-change-medium": {
+    "source": "sharedassets5.assets",
+    "id": 1007,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "need-change-small": {
+    "source": "sharedassets5.assets",
+    "id": 1008,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "need-change-tiny": {
+    "source": "sharedassets5.assets",
+    "id": 1009,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.05,
+    "second": 0.05
+  },
+  "need-health-ceiling": {
+    "source": "sharedassets5.assets",
+    "id": 1015,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "need-hunger-ceiling": {
+    "source": "sharedassets5.assets",
+    "id": 1016,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.7,
+    "second": 0.7
+  },
+  "need-morale-ceiling": {
+    "source": "sharedassets5.assets",
+    "id": 1017,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "need-sanity-ceiling": {
+    "source": "sharedassets5.assets",
+    "id": 1018,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "need-start-range-max": {
+    "source": "sharedassets5.assets",
+    "id": 1010,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.6,
+    "second": 0.6
+  },
+  "need-start-range-min": {
+    "source": "sharedassets5.assets",
+    "id": 1011,
+    "type": "Float",
+    "offset": 56,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "personality-reaction-high": {
+    "source": "sharedassets5.assets",
+    "id": 1061,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.2,
+    "second": 0.2
+  },
+  "personality-reaction-medium": {
+    "source": "sharedassets5.assets",
+    "id": 1062,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "personality-reaction-small": {
+    "source": "sharedassets5.assets",
+    "id": 1063,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.05,
+    "second": 0.05
+  },
+  "planet-landing-aborted": {
+    "source": "sharedassets5.assets",
+    "id": 892,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "planet-landing-items-to-damage-max": {
+    "source": "sharedassets5.assets",
+    "id": 974,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "planet-landing-items-to-damage-min": {
+    "source": "sharedassets5.assets",
+    "id": 975,
+    "type": "Int",
+    "offset": 68,
+    "value": 1,
+    "second": 1
+  },
+  "planet-landing-unlock-hard-events": {
+    "source": "sharedassets5.assets",
+    "id": 976,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "planet-mootopia-index": {
+    "source": "sharedassets5.assets",
+    "id": 893,
+    "type": "Int",
+    "offset": 56,
+    "value": 2,
+    "second": 2
+  },
+  "planet-mootopia-seen": {
+    "source": "sharedassets5.assets",
+    "id": 894,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "planet-null-index": {
+    "source": "sharedassets5.assets",
+    "id": 895,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "planet-phobonos-index": {
+    "source": "sharedassets5.assets",
+    "id": 896,
+    "type": "Int",
+    "offset": 56,
+    "value": 3,
+    "second": 3
+  },
+  "planet-phobonos-seen": {
+    "source": "sharedassets5.assets",
+    "id": 897,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "planet-robotofu-index": {
+    "source": "sharedassets5.assets",
+    "id": 898,
+    "type": "Int",
+    "offset": 56,
+    "value": 1,
+    "second": 1
+  },
+  "planet-robotofu-seen": {
+    "source": "sharedassets5.assets",
+    "id": 899,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  },
+  "previouslySelectedCaptain": {
+    "source": "sharedassets1.assets",
+    "id": 503,
+    "type": "Int",
+    "offset": 60,
+    "value": -1,
+    "second": -1
+  },
+  "progress1_potential_activation_day": {
+    "source": "sharedassets5.assets",
+    "id": 1109,
+    "type": "Int",
+    "offset": 68,
+    "value": 5,
+    "second": 5
+  },
+  "progress2_potential_activation_day": {
+    "source": "sharedassets5.assets",
+    "id": 1110,
+    "type": "Int",
+    "offset": 68,
+    "value": 20,
+    "second": 20
+  },
+  "progress3_potential_activation_day": {
+    "source": "sharedassets5.assets",
+    "id": 1111,
+    "type": "Int",
+    "offset": 68,
+    "value": 35,
+    "second": 35
+  },
+  "progress_change_stage1_length": {
+    "source": "sharedassets5.assets",
+    "id": 1112,
+    "type": "Int",
+    "offset": 64,
+    "value": 10,
+    "second": 10
+  },
+  "progress_change_stage2_length": {
+    "source": "sharedassets5.assets",
+    "id": 1113,
+    "type": "Int",
+    "offset": 64,
+    "value": 5,
+    "second": 5
+  },
+  "quest_Haven-Hunt_Glade-Radiozone-is-goal-active": {
+    "source": "sharedassets5.assets",
+    "id": 1074,
+    "type": "Bool",
+    "offset": 84,
+    "value": false,
+    "second": false
+  },
+  "quest_Haven-Hunt_was-fortress-failed": {
+    "source": "sharedassets5.assets",
+    "id": 1075,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "quest_Haven-Hunt_was-fortress-visited": {
+    "source": "sharedassets5.assets",
+    "id": 1076,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "quest_Haven-Hunt_was-glade-visited": {
+    "source": "sharedassets5.assets",
+    "id": 1077,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "quest_Haven-Hunt_was-radiozone-visited": {
+    "source": "sharedassets5.assets",
+    "id": 1078,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "quest_Haven-Hunt_was_Fortress_task-done": {
+    "source": "sharedassets5.assets",
+    "id": 1079,
+    "type": "Bool",
+    "offset": 76,
+    "value": false,
+    "second": false
+  },
+  "quest_Mystery-of-the-Tower_Moon-Tower_task-done": {
+    "source": "sharedassets5.assets",
+    "id": 1080,
+    "type": "Bool",
+    "offset": 84,
+    "value": false,
+    "second": false
+  },
+  "quest_Mystery-of-the-Tower_Pyramid_task-done": {
+    "source": "sharedassets5.assets",
+    "id": 1081,
+    "type": "Bool",
+    "offset": 80,
+    "value": false,
+    "second": false
+  },
+  "quest_Mystery-of-the-Tower_Star-Tower_task-done": {
+    "source": "sharedassets5.assets",
+    "id": 1082,
+    "type": "Bool",
+    "offset": 84,
+    "value": false,
+    "second": false
+  },
+  "quest_Mystery-of-the-Tower_Sun-Tower_task-done": {
+    "source": "sharedassets5.assets",
+    "id": 1083,
+    "type": "Bool",
+    "offset": 80,
+    "value": false,
+    "second": false
+  },
+  "quest_Mystery-of-the-Tower_are-towers-unlocked": {
+    "source": "sharedassets5.assets",
+    "id": 1084,
+    "type": "Bool",
+    "offset": 80,
+    "value": false,
+    "second": false
+  },
+  "quest_Mystery-of-the-Tower_is-quest-active": {
+    "source": "sharedassets5.assets",
+    "id": 1085,
+    "type": "Bool",
+    "offset": 76,
+    "value": false,
+    "second": false
+  },
+  "quest_Mystery-of-the-Towers_are-goals-simple": {
+    "source": "sharedassets5.assets",
+    "id": 1086,
+    "type": "Bool",
+    "offset": 80,
+    "value": false,
+    "second": false
+  },
+  "quest_Robolove_Repair-Tools_was_Lighter_used": {
+    "source": "sharedassets5.assets",
+    "id": 1087,
+    "type": "Bool",
+    "offset": 80,
+    "value": false,
+    "second": false
+  },
+  "quest_Robolove_Repair-Tools_was_Tape_used": {
+    "source": "sharedassets5.assets",
+    "id": 1088,
+    "type": "Bool",
+    "offset": 76,
+    "value": false,
+    "second": false
+  },
+  "quest_Robolove_The-Parts_was_Artifact_used": {
+    "source": "sharedassets5.assets",
+    "id": 1089,
+    "type": "Bool",
+    "offset": 76,
+    "value": false,
+    "second": false
+  },
+  "quest_Robolove_The-Parts_was_Gun_used": {
+    "source": "sharedassets5.assets",
+    "id": 1090,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "quest_Tunnel-of-Hate_Haven_task-done": {
+    "source": "sharedassets5.assets",
+    "id": 1091,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "quest_Tunnel-of-Hate_Power-amount": {
+    "source": "sharedassets5.assets",
+    "id": 1092,
+    "type": "Int",
+    "offset": 68,
+    "value": 100,
+    "second": 100
+  },
+  "quest_Tunnel-of-Hate_enemy-prepardness": {
+    "source": "sharedassets5.assets",
+    "id": 1093,
+    "type": "Float",
+    "offset": 76,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "quest_Tunnel-of-Hate_is-quest-active": {
+    "source": "sharedassets5.assets",
+    "id": 1094,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "quest_You-Were-Always-The-Caretaker_find-relay-active": {
+    "source": "sharedassets5.assets",
+    "id": 1095,
+    "type": "Bool",
+    "offset": 88,
+    "value": false,
+    "second": false
+  },
+  "quest_naughty-neighbors_are-prisoners-friends": {
+    "source": "sharedassets5.assets",
+    "id": 1096,
+    "type": "Int",
+    "offset": 80,
+    "value": 0,
+    "second": 0
+  },
+  "quest_naughty-neighbors_progress": {
+    "source": "e9db18a7ffa14c349b9764942c914566",
+    "id": 1,
+    "type": "Int",
+    "offset": 68,
+    "value": 0,
+    "second": 0
+  },
+  "quest_robodog_bark-active": {
+    "source": "sharedassets5.assets",
+    "id": 1097,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "quest_robodog_directions-active": {
+    "source": "sharedassets5.assets",
+    "id": 1098,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "quest_robodog_negative_path_progress": {
+    "source": "sharedassets5.assets",
+    "id": 1099,
+    "type": "Int",
+    "offset": 72,
+    "value": 0,
+    "second": 0
+  },
+  "quest_robodog_was-assembly-visited": {
+    "source": "sharedassets5.assets",
+    "id": 1100,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "quest_robodog_was-graveyard-visited": {
+    "source": "sharedassets5.assets",
+    "id": 1101,
+    "type": "Bool",
+    "offset": 72,
+    "value": false,
+    "second": false
+  },
+  "quest_robodog_was-museum-visited": {
+    "source": "sharedassets5.assets",
+    "id": 1102,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "relationship-is-romance-active": {
+    "source": "sharedassets5.assets",
+    "id": 1065,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "resource_change_high": {
+    "source": "sharedassets5.assets",
+    "id": 1012,
+    "type": "Int",
+    "offset": 56,
+    "value": 40,
+    "second": 40
+  },
+  "resource_change_low": {
+    "source": "sharedassets5.assets",
+    "id": 1013,
+    "type": "Int",
+    "offset": 52,
+    "value": 10,
+    "second": 10
+  },
+  "resource_change_medium": {
+    "source": "sharedassets5.assets",
+    "id": 1014,
+    "type": "Int",
+    "offset": 56,
+    "value": 20,
+    "second": 20
+  },
+  "sabotage-counter": {
+    "source": "sharedassets5.assets",
+    "id": 927,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "sabotage-days-to-next-incident-max": {
+    "source": "sharedassets5.assets",
+    "id": 928,
+    "type": "Int",
+    "offset": 68,
+    "value": 5,
+    "second": 5
+  },
+  "sabotage-days-to-next-incident-min": {
+    "source": "sharedassets5.assets",
+    "id": 929,
+    "type": "Int",
+    "offset": 68,
+    "value": 2,
+    "second": 2
+  },
+  "ship-clear-damage": {
+    "source": "sharedassets5.assets",
+    "id": 936,
+    "type": "Bool",
+    "offset": 52,
+    "value": false,
+    "second": false
+  },
+  "ship-comms-activation-day": {
+    "source": "sharedassets5.assets",
+    "id": 937,
+    "type": "Int",
+    "offset": 60,
+    "value": 1,
+    "second": 1
+  },
+  "ship-crafting-activated": {
+    "source": "sharedassets5.assets",
+    "id": 938,
+    "type": "Bool",
+    "offset": 60,
+    "value": true,
+    "second": false
+  },
+  "ship-damage-broken-window": {
+    "source": "sharedassets5.assets",
+    "id": 940,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "ship-damage-heavy": {
+    "source": "sharedassets5.assets",
+    "id": 941,
+    "type": "Int",
+    "offset": 52,
+    "value": 3,
+    "second": 3
+  },
+  "ship-damage-light": {
+    "source": "sharedassets5.assets",
+    "id": 942,
+    "type": "Int",
+    "offset": 52,
+    "value": 1,
+    "second": 1
+  },
+  "ship-damage-medium": {
+    "source": "sharedassets5.assets",
+    "id": 943,
+    "type": "Int",
+    "offset": 52,
+    "value": 2,
+    "second": 2
+  },
+  "ship-damage-to-process": {
+    "source": "sharedassets5.assets",
+    "id": 944,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "ship-seat-progress-activation-day": {
+    "source": "sharedassets5.assets",
+    "id": 945,
+    "type": "Int",
+    "offset": 68,
+    "value": 25,
+    "second": 25
+  },
+  "ship-soup-progress-counter": {
+    "source": "sharedassets5.assets",
+    "id": 946,
+    "type": "Int",
+    "offset": 60,
+    "value": 0,
+    "second": 0
+  },
+  "ship-starlog-paper2-potential-show-day": {
+    "source": "sharedassets5.assets",
+    "id": 947,
+    "type": "Int",
+    "offset": 72,
+    "value": 15,
+    "second": 15
+  },
+  "ship-starlog-paper3-potential-show-day": {
+    "source": "sharedassets5.assets",
+    "id": 948,
+    "type": "Int",
+    "offset": 72,
+    "value": 30,
+    "second": 30
+  },
+  "side-story-sudden-death-attack-count": {
+    "source": "sharedassets5.assets",
+    "id": 852,
+    "type": "Int",
+    "offset": 72,
+    "value": 0,
+    "second": 0
+  },
+  "side-story-sudden-death-chance-increase": {
+    "source": "sharedassets5.assets",
+    "id": 853,
+    "type": "Float",
+    "offset": 76,
+    "value": 0.35,
+    "second": 0.35
+  },
+  "side-story-sudden-death-current-chance": {
+    "source": "sharedassets5.assets",
+    "id": 854,
+    "type": "Float",
+    "offset": 76,
+    "value": 0.0,
+    "second": 0.0
+  },
+  "side-story-sudden-death-next-day-max": {
+    "source": "sharedassets5.assets",
+    "id": 855,
+    "type": "Int",
+    "offset": 72,
+    "value": 4,
+    "second": 4
+  },
+  "side-story-sudden-death-next-day-min": {
+    "source": "sharedassets5.assets",
+    "id": 856,
+    "type": "Int",
+    "offset": 72,
+    "value": 3,
+    "second": 3
+  },
+  "side-story-sudden-death-push-day-max": {
+    "source": "sharedassets5.assets",
+    "id": 857,
+    "type": "Int",
+    "offset": 72,
+    "value": 55,
+    "second": 55
+  },
+  "side-story-sudden-death-push-day-min": {
+    "source": "sharedassets5.assets",
+    "id": 858,
+    "type": "Int",
+    "offset": 72,
+    "value": 45,
+    "second": 45
+  },
+  "sock-sanity-boost-lvl1": {
+    "source": "sharedassets5.assets",
+    "id": 1066,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.5,
+    "second": 0.5
+  },
+  "sock-sanity-boost-lvl2": {
+    "source": "sharedassets5.assets",
+    "id": 1067,
+    "type": "Float",
+    "offset": 60,
+    "value": 0.7,
+    "second": 0.7
+  },
+  "soup-hunger-boost": {
+    "source": "sharedassets5.assets",
+    "id": 1068,
+    "type": "Float",
+    "offset": 52,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "soup-reward-big": {
+    "source": "sharedassets5.assets",
+    "id": 1069,
+    "type": "Int",
+    "offset": 48,
+    "value": 4,
+    "second": 4
+  },
+  "soup-reward-medium": {
+    "source": "sharedassets5.assets",
+    "id": 1070,
+    "type": "Int",
+    "offset": 52,
+    "value": 2,
+    "second": 2
+  },
+  "soup-reward-small": {
+    "source": "sharedassets5.assets",
+    "id": 1071,
+    "type": "Int",
+    "offset": 52,
+    "value": 1,
+    "second": 1
+  },
+  "status-attribute-modifier-major": {
+    "source": "sharedassets5.assets",
+    "id": 1019,
+    "type": "Float",
+    "offset": 68,
+    "value": 0.25,
+    "second": 0.25
+  },
+  "status-attribute-modifier-mild": {
+    "source": "sharedassets5.assets",
+    "id": 1020,
+    "type": "Float",
+    "offset": 68,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "status-first-entry_alert": {
+    "source": "sharedassets5.assets",
+    "id": 1021,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "status-first-entry_hurt": {
+    "source": "sharedassets5.assets",
+    "id": 1022,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "status-first-entry_insane": {
+    "source": "sharedassets5.assets",
+    "id": 1023,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "status-first-entry_insubordinate": {
+    "source": "sharedassets5.assets",
+    "id": 1024,
+    "type": "Bool",
+    "offset": 68,
+    "value": false,
+    "second": false
+  },
+  "status-first-entry_sick": {
+    "source": "sharedassets5.assets",
+    "id": 1025,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "status-first-entry_tired": {
+    "source": "sharedassets5.assets",
+    "id": 1026,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "status-first-entry_vigorous": {
+    "source": "sharedassets5.assets",
+    "id": 1027,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "status-first-entry_weak": {
+    "source": "sharedassets5.assets",
+    "id": 1028,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "status-first-entry_well-fed": {
+    "source": "sharedassets5.assets",
+    "id": 1029,
+    "type": "Bool",
+    "offset": 64,
+    "value": false,
+    "second": false
+  },
+  "status-health-daily-change": {
+    "source": "sharedassets5.assets",
+    "id": 1031,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.075,
+    "second": 0.075
+  },
+  "status-health-daily-change-big": {
+    "source": "sharedassets5.assets",
+    "id": 1030,
+    "type": "Float",
+    "offset": 68,
+    "value": 0.105,
+    "second": 0.105
+  },
+  "status-morale-daily-change": {
+    "source": "sharedassets5.assets",
+    "id": 1032,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.025,
+    "second": 0.025
+  },
+  "status-need-daily-change-high": {
+    "source": "sharedassets5.assets",
+    "id": 1033,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.1,
+    "second": 0.1
+  },
+  "status-need-daily-change-low": {
+    "source": "sharedassets5.assets",
+    "id": 1034,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.025,
+    "second": 0.025
+  },
+  "status-need-daily-change-medium": {
+    "source": "sharedassets5.assets",
+    "id": 1035,
+    "type": "Float",
+    "offset": 68,
+    "value": 0.05,
+    "second": 0.05
+  },
+  "status-sanity-daily-change": {
+    "source": "sharedassets5.assets",
+    "id": 1036,
+    "type": "Float",
+    "offset": 64,
+    "value": 0.025,
+    "second": 0.025
+  },
+  "status-trait-daily-change-medium": {
+    "source": "sharedassets5.assets",
+    "id": 1037,
+    "type": "Float",
+    "offset": 68,
+    "value": 0.02,
+    "second": 0.02
+  },
+  "status-trait-daily-change-small": {
+    "source": "sharedassets5.assets",
+    "id": 1038,
+    "type": "Float",
+    "offset": 68,
+    "value": 0.01,
+    "second": 0.01
+  },
+  "status-trait-resource-daily-bonus-base": {
+    "source": "sharedassets5.assets",
+    "id": 1039,
+    "type": "Int",
+    "offset": 72,
+    "value": 1,
+    "second": 1
+  },
+  "status-trait-resource-daily-bonus-extra": {
+    "source": "sharedassets5.assets",
+    "id": 1040,
+    "type": "Int",
+    "offset": 72,
+    "value": 2,
+    "second": 2
+  },
+  "status-trait-resource-daily-bonus-super": {
+    "source": "sharedassets5.assets",
+    "id": 1041,
+    "type": "Int",
+    "offset": 72,
+    "value": 3,
+    "second": 3
+  },
+  "sudden-death-counter": {
+    "source": "sharedassets5.assets",
+    "id": 859,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "sudden-death-last-stage-index": {
+    "source": "sharedassets5.assets",
+    "id": 860,
+    "type": "Int",
+    "offset": 64,
+    "value": 3,
+    "second": 3
+  },
+  "survival-config-chemicals": {
+    "source": "sharedassets5.assets",
+    "id": 979,
+    "type": "Int",
+    "offset": 60,
+    "value": 0,
+    "second": 0
+  },
+  "survival-config-minerals": {
+    "source": "sharedassets5.assets",
+    "id": 980,
+    "type": "Int",
+    "offset": 60,
+    "value": 0,
+    "second": 0
+  },
+  "survival-config-power": {
+    "source": "sharedassets5.assets",
+    "id": 981,
+    "type": "Int",
+    "offset": 56,
+    "value": 0,
+    "second": 0
+  },
+  "tired-bb-days-left": {
+    "source": "sharedassets5.assets",
+    "id": 964,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "tired-dd-days-left": {
+    "source": "sharedassets5.assets",
+    "id": 965,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "tired-ee-days-left": {
+    "source": "sharedassets5.assets",
+    "id": 966,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "tired-mm-days-left": {
+    "source": "sharedassets5.assets",
+    "id": 967,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "tired-tt-days-left": {
+    "source": "sharedassets5.assets",
+    "id": 968,
+    "type": "Int",
+    "offset": 52,
+    "value": 0,
+    "second": 0
+  },
+  "was_communicator_damaged": {
+    "source": "sharedassets5.assets",
+    "id": 1103,
+    "type": "Bool",
+    "offset": 60,
+    "value": false,
+    "second": false
+  },
+  "was_communicator_fixed": {
+    "source": "f78018501d79f9443846fa99e2cfb87b",
+    "id": 1,
+    "type": "Bool",
+    "offset": 56,
+    "value": false,
+    "second": false
+  }
+}

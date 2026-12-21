@@ -1,0 +1,2777 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#201d1b">
+  <title>60 Seconds! Reatomized</title>
+  <link rel="icon" type="image/png" href="assets/MenuSprites/Icon_512x512.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/shelter.css">
+  <link rel="stylesheet" href="css/house.css">
+</head>
+<body>
+  <main id="game" aria-label="60 Seconds! Reatomized" tabindex="-1">
+    <div id="view"></div>
+    <div id="modal"></div>
+    <div id="daySplash" class="day-splash" role="status" aria-live="polite" hidden></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="tooltip" role="tooltip" hidden></div>
+    <noscript>请启用 JavaScript 运行本地游戏。</noscript>
+  </main>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/rapier.min.js"></script>
+  <script src="assets/world/world.js"></script>
+  <script src="assets/actors/actors.js"></script>
+  <script src="src/tables.js"></script>
+  <!-- This inline module is a local copy of the source modules for file:// use. -->
+  <script type="module">
+// ─── src/ui.mjs ───
+export const DATA = globalThis.localPackage;
+export const txt = key => DATA.zh[key] || '';
+export const escape = value=>String(value??'').replace(/[&<>'"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[x]));
+export const image = (file,cls='',attrs='') => `<img draggable="false" alt="" class="${cls}" src="assets/${file}" ${attrs}>`;
+export const icon = key => image(DATA.items[key].icon,'item-icon');
+export const nameOf = key=>txt(DATA.items[key]?.term);
+export const dayLabel = day=>txt('UI/Survival/srv_day').replace('{0}',day);
+export const slug = k=>k.replace(/[^A-Za-z0-9]/g,'');
+export const number = x=>{
+  const frac=['','¼','½','¾'][Math.round((Math.abs(x)%1)*4)];
+  return (x<0?'−':'')+(Math.floor(Math.abs(x))||(!frac?'0':''))+(frac||'');
+};
+export const tip = message=>`data-tip="${escape(message)}"`;
+export const btn = (action,label,cls='',attrs='')=>`<button type="button" class="${cls}" data-act="${action}" ${attrs}>${label}</button>`;
+export const pressed = b=>`aria-pressed="${!!b}"`;
+export const disabled = b=>b?'disabled':'';
+export const head = (str)=>`<h2>${escape(str)}</h2>`;
+const inlineItems={gun:'Rifle',bugspray:'Spray'};
+for (const k of Object.keys(DATA.items))inlineItems[k.toLowerCase()]=k;
+export function storyText(key,day=1,character='') {
+  // Parse the original TMP text as text plus the supported inline image and line-break tokens.
+  const raw=txt(key).replace(/\{\[0\]\}|\{0\}/g,String(day))
+    .replaceAll('{[CHARACTER_NAME]}',nameOf(character));
+  return raw.split(/(<[^>]*>)/g).map(part=>{
+    if(/^<br\s*\/?\s*>$/i.test(part) || part==='\n')return '<br>';
+    const code=part.match(/<sprite[^>]*name="([^"]+)"/i)?.[1]?.toLowerCase();
+    if(code) {
+      const key=inlineItems[code] || inlineItems[code.replace(/\d+$/,'')];
+      if(key) {
+        const asset=/^(?:water|food)[1-5]$/.test(code)?code:key.toLowerCase();
+        return `<span class="inline-item" role="img" aria-label="${nameOf(key)}" ${tip(nameOf(key))}>${image('SurvivalUI/'+asset+'.png','item-icon')}</span>`;
+      }
+    }
+    return part.startsWith('<')?'':escape(part).replace(/\n/g,'<br>');
+  }).join('');
+}
+export function place(r,w,h,ox=0,oy=0) {
+  const [x,y,,sx,sy,angle]=r.pos;
+  const flip=r.flip||[0,0];
+  return `left:${50+100*(x+ox)/w}%;top:${50-100*(y+oy)/h}%;width:${sx*100/w}%;height:${sy*100/h}%;--angle:${-angle}deg;--flipX:${flip[0]?-1:1};--flipY:${flip[1]?-1:1}`;
+}
+export function sprite(r,w,h,ox=0,oy=0,cls='') {
+  return r?image(r.file,'sprite '+cls,`style="${place(r,w,h,ox,oy)}"`):'';
+}
+export const pauseButton = ()=>btn('pause','<span>Ⅱ</span>','pause-btn',`aria-label="暂停菜单" ${tip('暂停菜单  Esc')}`);
+export const menuText = key=>txt('Menu/Main/menu_'+key);
+export const pauseText = key=>txt('Menu/ErrorPause/menu_pause_'+key);
+export const optionText = key=>txt('Menu/Options/menu_options_'+key);
+export const bookPic = (key,cls='')=>image('SurvivalUI/Journal_'+key+'.png',cls);
+export function saved(key,backup=null) {
+  try{return JSON.parse(localStorage.getItem('sixty.local.'+key))??backup;} catch {return backup;}
+}
+export function persist(key,object) {
+  try {
+    if(object===null)localStorage.removeItem('sixty.local.'+key);
+    else localStorage.setItem('sixty.local.'+key,JSON.stringify(object));
+    return true;
+  } catch {return false;}
+}
+
+export class Sound {
+  constructor(settings) { this.settings=settings;this.active=false;this.music=null;this.effects=new Set(); }
+  unlock() { if(!this.active){this.active=true;this.refresh();} }
+  refresh() {
+    const muted=this.settings.muted || document.hidden;
+    if(this.music) {
+      this.music.volume=(this.settings.music/100)*.55;
+      if(muted || !this.music.volume || !this.active)this.music.pause();
+      else if(this.music.paused)this.music.play().catch(()=>{});
+    }
+    for(const a of this.effects){a.volume=muted?0:this.settings.fx/100*.67;}
+  }
+  theme(name) {
+    if(this.now===name)return;
+    this.music?.pause();this.music=null;this.now=name;
+    if(name){this.music=new Audio('assets/Audio/'+name+'.wav');this.music.loop=true;this.refresh();}
+  }
+  play(name) {
+    if(!this.active || !name || this.settings.muted || !this.settings.fx || document.hidden)return;
+    const a=new Audio('assets/Audio/'+name+'.wav');a.volume=this.settings.fx/100*.67;
+    if(this.effects.size>=7){const oldest=this.effects.values().next().value;oldest.pause();this.effects.delete(oldest);}
+    this.effects.add(a);
+    const done=()=>this.effects.delete(a);
+    a.addEventListener('ended',done,{once:true});a.addEventListener('error',done,{once:true});
+    a.play().catch(done);
+  }
+  event(path) {
+    const fx={Knock:'Knock1',Transmission:'RadioTune',PhoneRing:'PhoneRing',CashRegister:'CashRegister',Cards:'Cards',MapDraw:'MapDraw',Mask:'Mask',Torch:'TorchClick',Suitcase:'Suitcase3',BunkerDoorOpen:'BunkerDoorOpen',Padlock:'Padlock',Water:'Water',Harmonica:'Harmonica1',Eating:'Eating',Geiger:'Geiger'};
+    const key=fx[path?.split('/').at(-1)];if(key)this.play('Survival/'+key);
+  }
+}
+
+// ─── src/event-scheduler.mjs ───
+
+// An Event can be shared by several decks. Its current state belongs to the
+// event, not to a copy of the card inside one of the decks.
+export function prepareScheduler(game) {
+  const cfg=game.data['event-config'], s=game.s;
+  s.deck=cfg.deckLists[cfg.startDecks].slice();
+  s.eventStates={};
+  s.achieved={};
+  s.schedule=[];
+  s.executed={};
+}
+
+function testConditions(game,name,scheduled) {
+  const event=game.data.events[name];
+  if (!event) return {ok:false};
+  for (const key of event.conditions || []) {
+    const r=execute(game,key,'ConditionEvaluation',null,{scheduled});
+    if (!r.condition) return {ok:false,retry:r.retry};
+  }
+  return {ok:true};
+}
+export function eligible(game,name) {
+  return testConditions(game,name,false).ok;
+}
+
+function byWeight(game, options) {
+  const sum=options.reduce((acc,entry)=>Math.fround(acc+entry[1]),0);
+  if (!sum) return game.pick(options)?.[0];
+  const roll=Math.fround(game.random()*sum);
+  let upto=0;
+  for(const [name,weight] of options) {
+    upto=Math.fround(upto+weight);
+    if (roll<upto) return name;
+  }
+  return options.at(-1)?.[0];
+}
+export function pickFromDeck(game,only) {
+  const {s,data}=game, decks=data['event-config'].decks;
+  const active=[], discarded=[], pools={};
+  for (const key of only?[only]:s.deck) {
+    const deck=decks[key];
+    if (!deck||(!only&&deck.probability<=0)) continue;
+    const first=[], second=[];
+    for (const entry of deck.entries) {
+      const [name]=entry;
+      const state=s.eventStates[name]??data.events[name].start;
+      if (state===3||!eligible(game,name)) continue;
+      (state===1?first:second).push(entry);
+    }
+    pools[key]=first.length?first:second;
+    if (pools[key].length) (first.length?active:discarded).push([key,deck.probability]);
+  }
+  const candidates=active.length?active:discarded;
+  if (!candidates.length) return null;
+  const key=byWeight(game,game.shuffle(candidates));
+  return byWeight(game,pools[key]);
+}
+
+// Scheduler.AddSurvivalEventToSpecificDay probes the roll through max,
+// then probes earlier slots down to min before exceeding the range.
+// Reports and system listeners can share a day with a survival choice.
+export function schedule(game,name,days,{min=days,max=days,force=false,ignore=false}={}) {
+  const {s,data}=game, event=data.events[name];
+  if (!event) return;
+  const base=s.day;
+  let due=base+days;
+  if (event.script==='SurvivalEvent') {
+    const busy=day=>s.schedule.find(e=>e.due===day&&data.events[e.name].script==='SurvivalEvent');
+    if (force&&busy(due)?.name!==name) {
+      let occupant=busy(due);
+      for(let n=due+1;occupant;n++) {
+        const next=busy(n);
+        occupant.due=n;
+        occupant=next;
+      }
+    } else if (busy(due)) {
+      let next=due+1;
+      while (next<=base+max&&busy(next)) next++;
+      if (next>base+max) {
+        next=due-1;
+        while(next>=base+min&&busy(next)) next--;
+        if(next<base+min) {
+          next=base+max+1;
+          while (busy(next)) next++;
+        }
+      }
+      due=next;
+    }
+  }
+  const slot={name,due};
+  if (force) slot.force=true;
+  if (ignore) slot.ignore=true;
+  s.schedule.push(slot);
+  return slot;
+}
+
+export function drawEvent(game) {
+  const {s,data}=game;
+  const index=s.schedule.findIndex(e=>e.due<=s.day&&data.events[e.name].script==='SurvivalEvent');
+  if(index!==-1) {
+    const [slot]=s.schedule.splice(index,1);
+    if(s.day===1) return slot.name;
+    const {ok,retry}=testConditions(game,slot.name,true);
+    if (ok||slot.ignore) return slot.name;
+    if (retry) schedule(game,slot.name,Math.max(1,retry.days),retry);
+  }
+  return pickFromDeck(game);
+}
+
+export function runReports(game,phase) {
+  const {s,data}=game, kind=phase==='System'?'SystemEvent':'ReportEvent';
+  const response={terms:[],history:[],lines:[],sounds:[],calls:[]};
+  // ActualDay is already incremented when the previous day's reports run.
+  // Zero-delay registrations from inside a report belong to the next batch.
+  const due=s.schedule.filter(e=>e.due<s.day&&data.events[e.name].script===kind);
+  s.schedule=s.schedule.filter(e=>!due.includes(e));
+  for (const {name} of due) {
+    const r=execute(game,name,'OnReport');
+    for(const key of ['terms','history','lines','sounds','calls']) response[key].push(...(r[key]||[]));
+    if(r.ending&&!response.ending) {
+      for(const key of ['ending','won','visual','jingle','title','path']) response[key]=r[key];
+    }
+  }
+  return response;
+}
+
+// ─── src/events.mjs ───
+
+// Unity serializes the item as Handbook. The inventory and art use HandBook.
+export const itemKey=value=>value==='Handbook'?'HandBook':value;
+const eventPorts=new WeakMap();
+function inputsFor(graph) {
+  if (eventPorts.has(graph)) return eventPorts.get(graph);
+  const map={};
+  for (const [id,n] of Object.entries(graph)) {
+    for (const [out,dest,port] of n.links) (map[dest]??={})[port]=[id,out];
+  }
+  eventPorts.set(graph,map);
+  return map;
+}
+
+function endingKey(name,args,won) {
+  if (name==='SetProperEndgame') {
+    for(const ending of ['Army','Twins','Agent','Doctor','CatLady','Metagame']) {
+      if(args['is'+ending+'End']) return ending.toLowerCase();
+    }
+  }
+  if (name==='Function_EndgameConditionCheck') return 'dead';
+  if (name==='Function_ExecuteEndingAbsence'||name.startsWith('Absence')) return 'absence';
+  if (name==='InitialEvent'||name==='ConfigurationEvent') return won?'safe':'late';
+  if (name.startsWith('CatDomEnd')) return 'catdom';
+  if (name.startsWith('CatLadyEnd')) return 'catlady';
+  if (name.startsWith('Invasion')||name==='FakeRescueTime') return 'raiders';
+  return name;
+}
+
+export function execute(game,name,phase,answer=null,args={}) {
+  const spec=game.data.events[name], graph=spec?.nodes;
+  const response={terms:[],lines:[],history:[],choices:[],amounts:{},sounds:[],visual:'',kind:'',path:[],calls:[],out:{}};
+  if (!graph) return response;
+  const start=Object.keys(graph).find(id=>graph[id].type===phase);
+  if (!start) return response;
+  const s=game.s, inputs=inputsFor(graph), results={}, spriteDefs=game.data['event-config'].sprites;
+  const outgoing=(id,key)=>graph[id].links.find(([p])=>p.trim()===key)?.[1];
+  const input=(id,label,fallback)=>{
+    const link=inputs[id]?.[label];
+    return link?value(...link):fallback;
+  };
+  const property=(id,label)=>itemKey(input(id,label,graph[id].item));
+  const who=id=>input(id,'Character',graph[id].character??args.Character??args.StatusCharacter);
+  const choice=(id,prefix,standard)=>standard.map((v,i)=>itemKey(input(id,prefix+' '+(i+1),v)));
+  const connected=id=>Object.keys(inputs[id]||{}).filter(key=>/^[A-Z]$/.test(key));
+  const valuesOf=(id,prefix)=>Object.keys(inputs[id]||{}).filter(p=>p.startsWith(prefix))
+    .sort((a,b)=>Number(a.slice(prefix.length))-Number(b.slice(prefix.length))).map(p=>input(id,p));
+  const range=(lo,hi)=>hi<=lo?lo:game.integer(lo,hi-1);
+  function value(id,port) {
+    const n=graph[id], get=(k,d)=>input(id,k,d);
+    if (Object.hasOwn(results[id]||{},port)) return results[id][port];
+    switch(n.type) {
+      case 'Bool':case 'Float':case 'Int':case 'String':return n.value;
+      case 'GetCharacterParameter':case 'GetInputValue':return args[n.name]??({Int:0,Float:0,Bool:false,String:''})[n.kind]??null;
+      case 'GetCurrentDay':return s.day;
+      case 'GetCaptain':return s.player;
+      case 'GetExpeditionCharacter':return s.trip?.person;
+      case 'GetTimeSinceRationing':return s.people[who(id)]?.[n.item==='Water'?'dry':'fast']||0;
+      case 'IsRemediumRationed':return !!s.draft[n.item]?.includes(who(id));
+      case 'GetNeedValue':return s.people[who(id)]?.[n.need]??0;
+      case 'IsInGame':return !!s.people[who(id)];
+      case 'IsAlive':return !!s.people[who(id)]&&!s.people[who(id)].dead;
+      case 'BreakCharacterV2':return s.player===who(id);
+      case 'IsSomeoneOnExpedition':case 'IsExpeditionOngoing':return !!s.trip;
+      case 'IsGameFinished':return port==='Is Won'?!!(response.won||s.ending?.success):!!(response.ending||s.ending);
+      case 'IsEventScheduleV2': {
+        const target=get('Event',n.target);
+        return (n.includeToday&&s.event?.name===target)||s.schedule.some(e=>e.name===target&&(n.includeToday||e.due>s.day));
+      }
+      case 'WasEventExecuted':case 'WasExpeditionExecuted': {
+        const previous=s.executed[n.target];
+        return port==='Was Successful'?!!previous?.success:!!previous;
+      }
+      case 'IsNull':return get('Object')==null;
+      case 'GetRandomValue':case 'GetRandomRoundedValue': {
+        const lo=get('Min',n.a), hi=get('Max',n.b);
+        if(n.kind==='Int')return range(lo,hi);
+        const v=Math.fround(lo+(hi-lo)*game.random());
+        if (!n.scale) return v;
+        const scaled=Math.fround(v*n.scale);
+        return Math.fround((n.floor?Math.floor(scaled):Math.ceil(scaled))/n.scale);
+      }
+      case 'IntToFloat':return Math.fround(get('Value',0));
+      case 'FloatToInt': {
+        const value=get('Value',0), lo=Math.floor(value);
+        return value-lo===.5&&lo%2===0?lo:Math.round(value);
+      }
+      case 'ChangeSign':return -get('Value ',n.value);
+      case 'IsListEmpty':case 'ExecuteIfListEmpty':return !get('List')?.length;
+      case 'Count':return get('List')?.length||0;
+      case 'Add':case 'Multiply':case 'Divide':case 'Subtract': {
+        const values=n.args.map((link,i)=>link?value(...link):n.values[i]);
+        // A final blank editor port is ignored by Divide/Multiply, even if
+        // its serialized default is zero. All preceding slots count.
+        if ((n.type==='Multiply'||n.type==='Divide')&&values.at(-1)===0&&!n.args.at(-1)) values.pop();
+        return values.reduce((a,b)=>Math.fround(n.type==='Add'?a+b:n.type==='Subtract'?a-b:n.type==='Divide'?a/b:a*b));
+      }
+      case 'GetText':return n.term;
+      case 'GetRandomText':return game.pick(valuesOf(id,'Term ').filter(Boolean));
+      case 'GetRandomVisualId':return game.pick(valuesOf(id,'VisualId ').filter(Boolean));
+      case 'GetVariable':case 'SetVariable':case 'IncrementIntVariable':case 'DecrementIntVariable':return game.variable(n.name);
+      case 'GetVisualId':return n.visual;
+      case 'GetCharacter':return n.character;
+      case 'GetCharacterStatus':return n.status;
+      case 'GetFunction':return n.name;
+      case 'GetCrew':return game.filterCrew(n.filters);
+      case 'FilterOutCharacter':return (get('Characters')||[]).filter(k=>k!==get('Filtered out character',n.character));
+      case 'FilterOutWithStatus':case 'FilterOutWithoutStatus':
+        return (get('Characters')||[]).filter(k=>game.has(k,n.status)===(n.type==='FilterOutWithoutStatus'));
+      case 'GetCrewCountAdditionalFilters':return game.filterCrew(n.filters).length;
+      case 'GetItems':case 'GetEnabledItems':return game.filterItems(n,n.type==='GetEnabledItems');
+      case 'GetEmptyList':return [];
+      case 'GetListElement':return get('List')?.[get('Element index',n.count)];
+      case 'IntList':case 'TermList':return valuesOf(id,'Value ');
+      case 'ListDifference': {
+        const b=get('List 2')||[];
+        return (get('List 1')||[]).filter(v=>!b.includes(v));
+      }
+      case 'GetExpeditionItems':return s.trip?.gear||[];
+      case 'GetItem':case 'Consumable':return itemKey(n.item);
+      case 'GetAvailableConsumable':case 'GetAvailableConsumableV2': {
+        const key=property(id,'Consumable');
+        if(port==='Planned consumption')return (s.draft[key]?.length||0)*(game.spec(key)?.serving??1);
+        return s.stock[key]||0;
+      }
+      case 'GetTotalConsumption':return s.stats[n.item.toLowerCase()]||0;
+      case 'GetYesNoStats':return n.value?s.stats.yes:s.stats.no;
+      case 'GetExpeditionTime':return s.trip?(port==='Left Days'?s.trip.duration-s.trip.elapsed:s.trip.elapsed):0;
+      case 'SRGetCharacterResult':case 'SRGetItemResultOption':case 'GetItemResultOption':return answer==='no'?null:answer;
+      case 'CastToItem':case 'CastToCharacter':case 'CastToStatus':return get('Object');
+      case 'HasStatus':return game.has(who(id),get('Status',n.status));
+      case 'IsVisualShown':return n.visual?s.visuals[n.group]===n.visual:!!s.visuals[n.group];
+      case 'IsItemDamaged':return !!s.broken[property(id,'Item')];
+      case 'BreakItem':case 'BreakItemLegacy':case 'SRBreakItem':case 'IsItemAvailable': {
+        const key=property(id,'Item');
+        if (port==='Is On Expedition') return game.carried(key);
+        if (port==='Durability') return game.durability(key);
+        if (port==='Is damage') return !!s.broken[key];
+        if (port==='Icon Term') return game.data.items[key]?.term;
+        if (port==='Is max level') return game.durability(key)>=100;
+        return game.owned(key);
+      }
+      case 'Negate':return !get('Value',n.value);
+      case 'Or':return connected(id).some(key=>get(key));
+      case 'And':return connected(id).every(key=>get(key));
+      case 'Equal':case 'NotEqual': {
+        const a=itemKey(get('Value 1',n.a)), b=itemKey(get('Value 2',n.b));
+        return n.type==='Equal'?a===b:a!==b;
+      }
+      case 'Greater':return get('A',n.a)>get('B',n.b);
+      case 'GreaterOrEqual':return get('A',n.a)>=get('B',n.b);
+      case 'Smaller':return get('A',n.a)<get('B',n.b);
+      case 'SmallerOrEqual':return get('A',n.a)<=get('B',n.b);
+      case 'SurvivalEvent':return n.target;
+      case 'GetRandomEventFromDeck':return pickFromDeck(game,n.name);
+      case 'IsDeckActive':return s.deck.includes(n.name);
+      case 'IsGoalAchieved':return !!s.achieved[n.name];
+      case 'GetSoundSlotForCharacter':return who(id);
+      case 'ExpeditionCount':return s.stats.trips;
+      default:return undefined;
+    }
+  }
+
+  function call(id,fn) {
+    const params={};
+    for (const key of Object.keys(inputs[id]||{})) {
+      if(key!=='In'&&key!=='IN'&&key!=='Function')params[key]=input(id,key);
+    }
+    const nested=execute(game,fn,'Start',null,params);
+    results[id]=nested.out;
+    response.calls.push([fn,nested.path],...nested.calls);
+    for (const key of ['terms','lines','history','sounds']) response[key].push(...nested[key]);
+    for (const key of ['ending','won','title','jingle']) if(nested[key]!=null)response[key]=nested[key];
+    if(nested.visual&&(!response.visual||nested.visual.startsWith('Bunker_Ending')))response.visual=nested.visual;
+  }
+
+  function flow(entry) {
+    let id=entry;
+    while(id!=null) {
+      if (response.path.length>=8192)throw new Error('Cycle in '+name+' at '+id);
+      response.path.push(Number(id));
+      const n=graph[id], get=(p,d)=>input(id,p,d);
+      let port='Out';
+      switch(n.type) {
+        case 'EndFlow':case 'EndCharacterReturnEvaluation':return;
+        case 'OnStatus':port=args.onExpedition?'On Expedition':'Normal';break;
+        case 'OnExpeditionEnd':port=args.returned?'Character Returned':'Character Lost';break;
+        case 'SetConditionResult':response.condition=!!get('Result',n.value);return;
+        case 'SetOutputValue':response.out[n.name]=get('Value');break;
+        case 'SetEndGameText':response.title=get('Term',n.term);break;
+        case 'SetDayTitle':s.dayTitle=n.term;break;
+        case 'SetTooltipTerm':(s.tooltips??={})[n.slot]=get('Value to set',n.term);break;
+        case 'SetSoundSlotEvent': {
+          const slot=get('Sound slot',n.slot);
+          (s.soundSlots??={})[slot]=n.sound;
+          if(n.sound&&slot?.endsWith('Jingle')) response.jingle=n.sound;
+          break;
+        }
+        case 'ExecuteIfListEmpty': {
+          const empty=!get('List')?.length;
+          results[id]={'Is Empty Bool':empty};port=empty?'Out Empty':'Out Not Empty';break;
+        }
+        case 'AddCrewMember':game.addMember(who(id));break;
+        case 'Repeat': {
+          const count=get('Repeats Amount',n.count);
+          for(let i=0;i<count;i++)flow(outgoing(id,'Loop'));
+          break;
+        }
+        case 'If': {
+          const condition=!!get('Condition',n.value);
+          results[id]={Result:condition};
+          port=condition?'True':'False';break;
+        }
+        case 'Chance': {
+          const total=n.weights.reduce((a,b)=>a+b,0),roll=Math.fround(game.random()*total);
+          let sum=0,index=0;
+          for(;index<n.weights.length-1;index++) if(roll<=(sum+=n.weights[index]))break;
+          // Duplicate labels such as two 50% outputs need the serialized order.
+          id=n.links[index]?.[1];continue;
+        }
+        case 'Foreach': {
+          for(const element of [...(get('List')||[])]) {
+            results[id]={Element:element};
+            flow(outgoing(id,'Loop'));
+          }
+          port='End Loop';break;
+        }
+        case 'Switch': {
+          const match=n.values.map(itemKey).indexOf(itemKey(get('Value')));
+          port=match<0?'Default':n.ports[match];break;
+        }
+        case 'DisplayText':case 'DisplayTextV2':case 'DisplayTextV3':case 'DisplayTextIcon': {
+          const term=get('Term',get('Icon Term',n.term));
+          if(term) {
+            const line={term,character:get('Character',n.character)||'',priority:get('Priority',get('Display Priority',n.priority||0))};
+            const vars=get('Variables',valuesOf(id,'Var ')),terms=get('Terms');
+            if(vars?.length)line.variables=vars;
+            if(terms?.length)line.terms=terms;
+            if(n.type==='DisplayTextIcon')Object.assign(line,{iconType:n.iconType,amount:get('Amount',n.amount)});
+            response.terms.push(term);response.lines.push(line);
+          }
+          break;
+        }
+        case 'AddHistoryText': {
+          const term=get('Term',n.term);
+          if(term)response.history.push({term,day:get('Use Current Day',n.currentDay)?s.day:get('Day',n.day)});
+          break;
+        }
+        case 'ShowVisual': {
+          const visual=get('Visual Id to display',n.visual);
+          if(visual) {
+            s.visuals[n.group]=visual;
+            if (!response.visual||visual.startsWith('Bunker_Ending')||n.group==='Doodles_OnAction')response.visual=visual;
+          }
+          break;
+        }
+        case 'HideVisual':delete s.visuals[n.group];break;
+        case 'PlaySoundV2':case 'PlaySoundWithPriority':if(n.sound)response.sounds.push(n.sound);break;
+        case 'DisplayYesNo':response.kind='yesno';response.choices=['yes','no'];return;
+        case 'SRDisplayChooseItem':case 'DisplayChooseItem':
+          response.kind='item';response.choices=choice(id,'Item',n.items).filter(Boolean);return;
+        case 'DisplayChooseSprite':
+          response.kind='item';
+          for(const slot of n.sprites) {
+            if(!spriteDefs[slot])continue;
+            const {item,amount}=spriteDefs[slot];
+            response.choices.push(itemKey(item));response.amounts[itemKey(item)]=amount;
+          }
+          return;
+        case 'DisplayChooseCharacterV2':case 'DisplayChooseCharacter':
+          response.kind='character';response.choices=choice(id,'Character',n.characters).filter(Boolean);return;
+        case 'DisplayChooseCharacterList':response.kind='character';response.choices=get('Character list',[]);return;
+        case 'GetYesNoResult':port=answer==='yes'?'Yes':'No';s.stats[port.toLowerCase()]++;break;
+        case 'SRGetCharacterResult':case 'SRGetCharacterResultList': {
+          const options=n.characters?choice(id,'Character',n.characters):get('CharacterList',[]);
+          const index=answer?options.indexOf(answer):-1;
+          port=index>=0?'Character '+(index+1):'No Choice';break;
+        }
+        case 'GetSpriteResult': {
+          const source=graph[inputs[id]?.Result?.[0]];
+          const index=answer?source.sprites.findIndex(k=>spriteDefs[k]?.item===answer):-1;
+          results[id]={Choice:index};
+          port=index>=0?'Choice '+(index+1):'No Choice';break;
+        }
+        case 'SRGetItemResultOption':case 'GetItemResultOption': {
+          const options=choice(id,'Item',n.items);
+          const index=answer?options.indexOf(answer):-1;
+          if(index>=0&&n.use[index])game.useItem(answer);
+          port=index>=0?'Item '+(index+1):'No Choice';break;
+        }
+        case 'GetRandomCrewMember': {
+          const k=game.pick(game.filterCrew(n.filters));
+          results[id]={'Crew member':k,'Member matching criteria found':!!k};break;
+        }
+        case 'GetRandomCharacterFromList':results[id]={Character:game.pick(get('Character list',[]))};break;
+        case 'ExecuteFunction':call(id,n.name);break;
+        case 'ExecuteFunctionOnly':call(id,get('Function',n.name));break;
+        case 'AddToList':case 'RemoveFromList': {
+          const list=get('List')||[];
+          if(n.type==='AddToList') {
+            list.push(get('Item to add'));results[id]={'List with addition':list};
+          } else {
+            const index=list.indexOf(get('Item to remove'));
+            if(index>=0)list.splice(index,1);
+            results[id]={'List with removal':list};
+          }
+          break;
+        }
+        case 'AddConsumable':case 'RemoveConsumable': {
+          const amount=get('Amount',n.amount);
+          if(game.change(property(id,'Consumable'),n.type==='AddConsumable'?amount:-amount)&&name==='AddExpeditionItem')s.stats.found++;
+          break;
+        }
+        case 'SetItemEnabled': {
+          const key=property(id,'Item');
+          if(n.enabled)game.disabled.delete(key);else game.disabled.add(key);
+          break;
+        }
+        case 'AddItemVisual':case 'RemoveItemVisual':
+          if(game.change(property(id,'Item'),n.type==='AddItemVisual'?1:-1)&&name==='AddExpeditionItem')s.stats.found++;
+          break;
+        case 'DamageItemV2':game.damage(property(id,'Item'));break;
+        case 'UseItemWithDurability':game.useItem(property(id,'Item'),range(n.min,n.max));break;
+        case 'SetItemDurability':game.setDurability(property(id,'Item'),n.amount);break;
+        case 'RemoveExpeditionItem': {
+          const key=property(id,'Item');
+          if(game.carried(key)) {
+            s.trip.gear=s.trip.gear.filter(k=>k!==key);
+            if(!game.spec(key)?.serving)game.change(key,-1);
+          }
+          break;
+        }
+        case 'FixItem':game.fix(property(id,'Item'));break;
+        case 'SetVariable':s.vars[n.name]=get('Data');break;
+        case 'IncrementIntVariable':s.vars[n.name]=game.variable(n.name)+1;break;
+        case 'DecrementIntVariable':s.vars[n.name]=game.variable(n.name)-1;break;
+        case 'AddStatus':case 'RemoveStatus': {
+          const k=who(id),status=get('Status',n.status),adding=n.type==='AddStatus';
+          if(game.status(k,status,adding)&&n.runEvent)game.onStatus(k,status,adding?'enter':'exit');
+          break;
+        }
+        case 'SetTimeSinceRationing': {
+          const person=s.people[who(id)];
+          if(person)person[n.item==='Water'?'dry':'fast']=n.amount;
+          break;
+        }
+        case 'ModifyNeed':case 'SetNeed': {
+          const c=s.people[who(id)];
+          if(c)game.setNeed(c,n.need,n.type==='ModifyNeed'?c[n.need]+get('Change amount',n.amount):get('Value to set',n.amount));
+          break;
+        }
+        case 'ScheduleV2':case 'ScheduleV3':case 'Reschedule': {
+          const min=get('Min',n.min),max=get('Max',n.max),days=range(min,max);
+          const options={min,max,force:n.force,ignore:n.ignore};
+          if(n.type==='Reschedule') {
+            if(args.scheduled)response.retry={...options,days};
+            return;
+          }
+          game.schedule(get('Event',n.target),days,options);break;
+        }
+        case 'Deschedule': {
+          const target=get('Event',n.target);
+          s.schedule=s.schedule.filter(x=>x.name!==target);break;
+        }
+        case 'ActivateDeck':if(!s.deck.includes(n.name))s.deck.push(n.name);break;
+        case 'DeactivateDeck':s.deck=s.deck.filter(k=>k!==n.name);break;
+        case 'AddGoal':if(!s.goals.includes(n.name))s.goals.push(n.name);break;
+        case 'FinishGoal':case 'RemoveActiveGoal':
+          if(n.type==='FinishGoal')s.achieved[n.name]=n.achieved;
+          s.goals=s.goals.filter(x=>x!==n.name);break;
+        case 'EnableSystem':case 'DisableSystem':s.systems[n.name]=n.type==='EnableSystem';break;
+        case 'LockExpeditionDestination':if(!s.visited.includes(n.name))s.visited.push(n.name);break;
+        case 'SkipDays':s.skipDays=get('Days To Skip',n.count);break;
+        case 'UnlockAchievement':case 'UnlockMedal':(s.unlocks??={})[n.name]=true;break;
+        case 'ProgressAchievement':(s.progress??={})[n.name]=get('Progress',0);break;
+        case 'AddGlobalStats':s.stats[n.name]=(s.stats[n.name]||0)+n.value;break;
+        case 'EndGame':response.won=n.won;response.ending=endingKey(name,args,n.won);break;
+      }
+      id=outgoing(id,port);
+    }
+  }
+  if (spec.script==='SurvivalEvent'&&phase==='OnPrepare')s.eventStates[name]=spec.end;
+  flow(start);
+  if (spec.script==='SurvivalEvent'&&phase==='OnPrepare') {
+    // SetInitialPhase moves the card to its end state. Execute marks the
+    // event as seen after OnPrepare, before the choice and its report.
+    s.executed[name]={day:s.day,success:s.executed[name]?.success??spec.wasSuccessful};
+  }
+  if (spec.script==='SurvivalEvent'&&phase==='OnReport') {
+    const decision=response.path.some(i=>/^(SR)?Get(YesNo|Item|Character|Sprite)Result/.test(graph[i].type));
+    s.executed[name]={day:s.executed[name]?.day??s.day,success:decision?!!answer&&answer!=='no':spec.wasSuccessful};
+    s.eventStates[name]=spec.end;
+  }
+  if (phase==='OnExpeditionEnd')s.executed[name]={day:s.day,success:args.returned};
+  return response;
+}
+
+// ─── src/game.mjs ───
+
+export const FAMILY = ['Dad','Mom','Daughter','Son'];
+const rationKeys = ['Food','Water','FirstAid'];
+const dayDraft = () => ({Food:[], Water:[], FirstAid:[], answer:null, plan:false, person:null, gear:[], destination:null});
+const timedNeeds = {Food:'fast',Water:'dry'};
+
+// Sets are useful in the interpreter. Keep the backing array on the save as well.
+class DisabledItems extends Set {
+  constructor(s) {
+    super();
+    this.state=s;
+    for(const k of s?.disabled||[])super.add(k);
+  }
+  add(k){super.add(k);this.record();return this;}
+  delete(k){const existed=super.delete(k);this.record();return existed;}
+  clear(){super.clear();this.record();}
+  record(){if(this.state)this.state.disabled=[...this];}
+}
+
+export class Game {
+  constructor(data,state=null,profile={}) {
+    this.data=data;
+    this.rules=data.survival;
+    this.family=FAMILY;
+    this.persistent=data['event-config'].persistent;
+    this.profile=Object.fromEntries(this.persistent.filter(k=>Object.hasOwn(profile||{},k)).map(k=>[k,profile[k]]));
+    this.s=state;
+    this.disabled=new DisabledItems(state);
+  }
+  profileState(){
+    const vars=this.s?.vars||{};
+    return {...this.profile,...Object.fromEntries(this.persistent.filter(k=>Object.hasOwn(vars,k)).map(k=>[k,vars[k]]))};
+  }
+  random() {
+    let x=this.s.rng;
+    x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+    this.s.rng=x>>>0;
+    return this.s.rng/4294967296;
+  }
+  integer(lo,hi){return lo+Math.floor(this.random()*(hi-lo+1));}
+  between(prefix){return this.variable(prefix+'Min')+this.random()*(this.variable(prefix+'Max')-this.variable(prefix+'Min'));}
+  pick(list){return list.length?list[this.integer(0,list.length-1)]:null;}
+  shuffle(list){
+    const copy=list.slice();
+    for(let i=copy.length-1;i>0;i--){const j=this.integer(0,i); [copy[i],copy[j]]=[copy[j],copy[i]];}
+    return copy;
+  }
+  variable(k) {
+    const vars=this.s.vars;
+    if(k in vars)return vars[k];
+    const v=this.data['event-config']?.defaults?.[k]??this.data.defaults?.[k];
+    if(Array.isArray(v))return vars[k]=v.slice();
+    return v===undefined?0:v;
+  }
+  text(key){return this.data.zh[key]||'';}
+  label(k){return this.text(this.data.items[k]?.term);}
+
+  // Stock and equipment are separate in ItemList. A broken item still occupies
+  // its slot. Bringing home a replacement restores its base durability.
+  spec(k){return this.rules.inventory.items[k];}
+  items(){return this.rules.inventory.order.filter(k=>!this.spec(k).serving);}
+  carried(k){return this.s.trip?.gear.includes(k)||false;}
+  owned(k){return !!this.s.stock[k] && (!!this.spec(k)?.serving || !this.carried(k));}
+  usable(k){return this.owned(k)&&!this.s.broken[k]&&!this.disabled.has(k);}
+  filterItems({available=true,items=true,remedies=true,consumables=true}={},enabledOnly=false) {
+    return this.rules.inventory.order.filter(k=>{
+      const type=this.spec(k).type;
+      if(!(type==='SecondsItem'?items:type==='SecondsRemedium'?remedies:consumables))return false;
+      if(enabledOnly&&this.disabled.has(k))return false;
+      return this.owned(k)===available;
+    });
+  }
+  change(k,amount) {
+    const item=this.spec(k);if(!item)return false;
+    const s=this.s, before=s.stock[k]||0, damaged=!!s.broken[k];
+    s.stock[k]=Math.max(0,Math.min(item.serving?item.maxAmount??Infinity:1,Math.fround(before+amount)));
+    if(!s.stock[k] || (amount>0&&(!before||damaged))){
+      delete s.broken[k];delete s.durability[k];
+    }
+    return before!==s.stock[k] || damaged!==!!s.broken[k];
+  }
+  durability(k) {
+    if(!this.s.stock[k]||this.s.broken[k])return 0;
+    return this.s.durability[k]??this.spec(k)?.durability??100;
+  }
+  setDurability(k,amount) {
+    const item=this.spec(k), s=this.s;
+    if(!item||!s.stock[k])return false;
+    if(amount<=0){
+      if(!item.damageable||s.broken[k])return this.change(k,-1);
+      s.broken[k]=true;delete s.durability[k];
+    } else {
+      delete s.broken[k];
+      s.durability[k]=Math.min(amount,item.durability??100);
+    }
+    return true;
+  }
+  fix(k){return this.setDurability(k,this.spec(k)?.durability??100);}
+  damage(k){return this.setDurability(k,0);}
+  useItem(k,amount=this.rules.inventory.usage) {
+    const item=this.spec(k);
+    if(!item)return false;
+    // The SecondsItem override invokes SetDamage even for a partial use.
+    if(item.serving)return this.change(k,-1);
+    if(item.type==='SecondsItem'||item.type==='SecondsRemedium')return this.damage(k);
+    return this.setDurability(k,this.durability(k)-amount);
+  }
+
+  addMember(k) {
+    const def=this.rules.characters[k];
+    if(!def||this.s.people[k])return;
+    const c=this.s.people[k]={key:k,dry:0,fast:0,flags:{},previous:[],
+      sick:false,hurt:false,crazy:false,dead:false,gone:false,special:false};
+    for(const [name,need] of Object.entries(def.needs))c[name]=need.value;
+    for(const status of def.initial)this.status(k,status,true);
+  }
+  setNeed(c,need,amount) {
+    if(!c||!this.rules.characters[c.key]?.needs[need])return;
+    const f=Math.fround(amount);
+    c[need]=f>=1-1e-6?1:Math.max(0,f);
+  }
+  has(k,what){return !!this.s.people[k]?.flags[what];}
+  statuses(k){return Object.keys(this.s.people[k]?.flags||{});}
+  statusRules(k){return this.statuses(k).map(st=>this.rules.status[st]).filter(Boolean);}
+  status(k,what,on=true) {
+    const c=this.s.people[k];
+    if(!c||!what||!!c.flags[what]===!!on)return false;
+    if(on)c.flags[what]=true;else delete c.flags[what];
+    const f=c.flags;
+    c.sick=!!(f.Sick||f.VerySick);c.hurt=!!(f.Hurt||f.VeryHurt);
+    c.crazy=!!(f.Crazy||f.VeryCrazy);c.special=!!f.Special;
+    c.gone=!!(f.Gone||f.Away);c.dead=this.statusRules(k).some(st=>st.dead);
+    return true;
+  }
+  filterCrew({includeCaptain=true,liveOnly=true,excludeExpedition=false,excludeChoice=false,excludeInvisible=false}={}) {
+    return FAMILY.filter(k=>{
+      if(!this.s.people[k]||(!includeCaptain&&k===this.s.player))return false;
+      return !this.statusRules(k).some(info=>(liveOnly&&info.dead)||(excludeExpedition&&!info.canDepart)
+        ||(excludeChoice&&!info.canChoose)||(excludeInvisible&&!info.draw));
+    });
+  }
+  crew(homeOnly=false){return this.filterCrew({excludeInvisible:homeOnly}).filter(k=>!this.has(k,'Gone')&&!this.has(k,'Away'));}
+  conditions(k) {
+    const rules=this.rules.status;
+    return this.statuses(k).filter(st=>rules[st]?.visible)
+      .sort((a,b)=>rules[b].priority-rules[a].priority);
+  }
+  onStatus(k,st,phase) {
+    const event=this.rules.characters[k].actions[st]?.[phase];
+    if(event)this.collect(execute(this,event,'OnStatus',null,{StatusCharacter:k,onExpedition:this.has(k,'OnExpedition')}));
+  }
+  persistStatuses() {
+    for(const k of FAMILY) {
+      const c=this.s.people[k];if(!c)continue;
+      for(const st of Object.keys(this.rules.characters[k].actions)) {
+        if(c.previous.includes(st)&&this.has(k,st))this.onStatus(k,st,'persist');
+      }
+    }
+  }
+  checkStatuses() {
+    for(const k of FAMILY) {
+      const c=this.s.people[k];if(!c)continue;
+      const lost=c.previous.filter(st=>!this.has(k,st));
+      for(const st of lost)this.onStatus(k,st,'exit');
+      const gained=this.statuses(k).filter(st=>!c.previous.includes(st));
+      for(const st of gained)this.onStatus(k,st,'enter');
+      c.previous=this.statuses(k);
+    }
+  }
+
+  begin({mode='full',level=0,player='Dad',seed=Date.now()}={}) {
+    this.s={version:2,rng:(seed>>>0)||1,seed:seed>>>0,mode,player,level,day:0,phase:'scavenge',
+      vars:{...this.profile,Difficulty:level,OnlySurvival:mode==='survival',IsScavengeOnly:mode==='scavenge'},
+      stock:{Food:0,Water:0},people:{},broken:{},durability:{},disabled:[],systems:{},visuals:{},
+      stats:{days:0,accepted:0,yes:0,no:0,found:0,trips:0,returned:0,food:0,water:0,saved:0},
+      visited:[],executed:{},goals:[],schedule:[],deck:[],history:[],report:[],lines:[],changes:{},draft:dayDraft(),
+      event:null,ending:null,trip:null,ready:false,notice:null,skipDays:0};
+    this.disabled=new DisabledItems(this.s);
+    if(mode==='survival')this.enter([player]);
+    return this.s;
+  }
+  enter(delivered) {
+    const s=this.s;
+    if(s.phase!=='scavenge')return;
+    s.stats.saved=delivered.length;
+    for(const key of delivered) {
+      if(FAMILY.includes(key))this.addMember(key);
+      else this.change(key,1);
+    }
+    // GameFlow.Awake starts this flag true. FinalizeLevel clears it on
+    // JumpToShelter. Depositing another adult does not clear the flag.
+    s.vars.WasScavengeFailed=!s.people[s.player];
+    if(s.vars.WasScavengeFailed) {
+      this.addMember(s.player);
+      this.status(s.player,'FailedScavenge');
+    }
+    s.phase='shelter';s.day=1;
+    prepareScheduler(this);
+    const initial=this.data['event-config'].initial;
+    this.collect(execute(this,initial,'OnReport'));
+    if(s.ending)return;
+    this.checkStatuses();
+    this.beginDay();
+  }
+  schedule(name,days,options={}){return schedule(this,name,days,options);}
+  eligible(name){return eligible(this,name);}
+  drawEvent(){return drawEvent(this);}
+  event(name) {
+    const prep=execute(this,name,'OnPrepare');
+    const action=execute(this,name,'OnAction');
+    return {name,kind:action.kind||'',choices:action.choices||[],amounts:action.amounts||{},
+      terms:action.terms||[],lines:action.lines||[],history:action.history||[],visual:action.visual||prep.visual,
+      sound:prep.sounds?.[0]||action.sounds?.[0]||'',trace:action.path};
+  }
+  beginDay() {
+    const s=this.s;
+    s.draft=dayDraft();s.event=null;
+    const key=this.drawEvent();
+    if(key)s.event=this.event(key);
+    s.ready=!!this.variable('ShouldDisplaySendExpeditionPage');
+    s.assessment=[];
+    if(this.expeditionPage()){
+      const controllers=this.rules.controllers;
+      const names=s.ready?[controllers.send]:controllers.assessments;
+      s.assessment=names.map(name=>execute(this,name,'Start').out?.Output).filter(Boolean);
+    }
+    this.finishReport();
+  }
+  expeditionPage(){
+    const {s}=this;
+    if(s.trip||s.systems.ExpeditionSystem===false||!this.variable('JournalTabExpeditionEnabled'))return false;
+    return s.ready||(s.day>=2&&!this.variable('IsTutorial')&&!this.rules.expedition.forced.includes(s.event?.name));
+  }
+  pages(){
+    const s=this.s;
+    const available=[0];
+    if(this.variable('JournalTabRationingEnabled'))available.push(1);
+    if((s.event?.terms?.length||s.event?.kind)&&this.variable('JournalTabEventEnabled'))available.push(2);
+    if(this.expeditionPage())available.push(3);
+    if(s.goals.length||this.variable('JournalTabGoalsEnabled'))available.push(4);
+    if(this.variable('JournalTabMetagameEnabled'))available.push(5);
+    return available;
+  }
+
+  // Draft choices lock the corresponding item, serving or character until
+  // JournalController.TryToEndDay releases those locks before running reports.
+  available(k,except='') {
+    const {draft,event,stock}=this.s;
+    if(!this.usable(k))return 0;
+    let n=stock[k]||0;
+    if(except!=='ration')n-=(draft[k]?.length||0)*(this.spec(k)?.serving??1);
+    if(except!=='event'&&event?.kind==='item'&&draft.answer===k)n-=event.amounts?.[k]??1;
+    if(except!=='gear'&&draft.gear.includes(k))n--;
+    return Math.max(0,n);
+  }
+  rationEligible(key,k) {
+    if(!this.s.people[k]||!rationKeys.includes(key))return false;
+    const rules=this.statusRules(k);
+    if(rules.some(info=>!info.canRation||info.disallow.includes(key)))return false;
+    return key!=='FirstAid'||rules.some(info=>info.requiredFor.includes(key));
+  }
+  canRation(key,k) {
+    if(!this.rationEligible(key,k))return false;
+    return this.s.draft[key].includes(k)||this.available(key)>=(this.spec(key).serving??1);
+  }
+  ration(key,k) {
+    if(!this.canRation(key,k))return false;
+    const chosen=this.s.draft[key], i=chosen.indexOf(k);
+    if(i<0)chosen.push(k);else chosen.splice(i,1);
+    return true;
+  }
+  rationBoth(k) {
+    const d=this.s.draft;
+    const on=!(d.Food.includes(k)&&d.Water.includes(k));
+    let changed=false;
+    for(const key of ['Food','Water'])if(d[key].includes(k)!==on&&this.ration(key,k))changed=true;
+    return changed;
+  }
+  rationAllEligible(key) {
+    const list=this.rules.controllers.rationing.filter(k=>this.rationEligible(key,k));
+    return this.available(key,'ration')>=list.length*(this.spec(key).serving??1)?list:[];
+  }
+  rationEveryone(key) {
+    if(!timedNeeds[key])return false;
+    const list=this.rationAllEligible(key), selected=this.s.draft[key];
+    if(!list.length&&!selected.length)return false;
+    this.s.draft[key]=list.every(k=>selected.includes(k))?[]:list;
+    return true;
+  }
+  canChoose(key) {
+    const {event,draft}=this.s;
+    if(!event)return false;
+    if(key==='no')return true;
+    if(!event.choices.includes(key))return false;
+    if(event.kind==='item')return this.available(key,'event')>=(event.amounts?.[key]??1);
+    if(event.kind==='character')return this.filterCrew({excludeChoice:true}).includes(key)&&key!==draft.person;
+    return key==='yes';
+  }
+  choose(key) {
+    if(!this.canChoose(key))return false;
+    const d=this.s.draft;
+    d.answer=d.answer===key?null:key;
+    return true;
+  }
+  canSend(k) {
+    return !this.s.trip&&this.s.draft.answer!==k&&this.filterCrew({excludeExpedition:true}).includes(k);
+  }
+  prepare() {
+    if(this.s.ready||!this.expeditionPage())return false;
+    this.s.draft.plan=!this.s.draft.plan;
+    return true;
+  }
+  selectExplorer(k) {
+    const {s}=this,d=s.draft;
+    if(!s.ready||!this.expeditionPage()||!this.canSend(k))return false;
+    d.person=d.person===k?null:k;
+    if(!d.person||this.has(d.person,this.data.equipment.special))d.gear=[];
+    d.destination=d.person?this.destinationFor(d.person):null;
+    return true;
+  }
+  slots() {
+    const {suitcase,capacity,special}=this.data.equipment,d=this.s.draft;
+    if(!d.person||this.has(d.person,special))return 0;
+    return d.gear[0]===suitcase?capacity:1;
+  }
+  canPack(k) {
+    const {gear}=this.s.draft;
+    return !!this.slots()&&!!this.spec(k)&&(gear.includes(k)||
+      (this.available(k,'gear')>=1&&gear.filter(Boolean).length<this.slots()));
+  }
+  setSlot(index,k) {
+    const d=this.s.draft;
+    if(index<0||index>=this.slots())return false;
+    if(k&&(this.available(k,'gear')<1||d.gear.includes(k)))return false;
+    d.gear[index]=k;
+    d.gear=d.gear.slice(0,this.slots());
+    while(d.gear.length&&!d.gear.at(-1))d.gear.pop();
+    return true;
+  }
+  cycleSlot(index,direction=1) {
+    const {gear}=this.s.draft;
+    if(index<0||index>=this.slots())return false;
+    const keys=[null,...this.rules.inventory.order], start=keys.indexOf(gear[index]||null);
+    for(let n=1;n<=keys.length;n++) {
+      const k=keys[(start+(direction<0?-n:n)+keys.length)%keys.length];
+      if(!k||(!gear.includes(k)&&this.available(k,'gear')>=1))return this.setSlot(index,k);
+    }
+    return false;
+  }
+  pack(k) {
+    if(!this.canPack(k))return false;
+    const {gear}=this.s.draft;
+    if(gear.includes(k))return this.setSlot(gear.indexOf(k),null);
+    const empty=Array.from({length:this.slots()},(_,i)=>i).find(i=>!gear[i]);
+    return this.setSlot(empty,k);
+  }
+  consumeRations() {
+    const {s}=this;
+    for(const k of this.rules.controllers.rationing) {
+      const c=s.people[k];if(!c)continue;
+      c.dry++;c.fast++;
+      for(const key of rationKeys) {
+        if(!s.draft[key].includes(k))continue;
+        const item=this.spec(key);
+        if(item.serving) {
+          this.change(key,-item.serving);
+          s.stats[key.toLowerCase()]+=item.serving;
+          c[timedNeeds[key]]=0;
+        } else this.useItem(key);
+        for(const [need,amount] of Object.entries(item.influences))this.setNeed(c,need,c[need]+amount);
+        for(const status of item.add)this.status(k,status,true);
+        for(const status of item.remove)this.status(k,status,false);
+      }
+      for(const [name,need] of Object.entries(this.rules.characters[k].needs)){
+        if(!need.daily||this.statusRules(k).some(info=>info.ignoreDaily||info.ignoreDailyNeeds.includes(name)))continue;
+        this.setNeed(c,name,c[name]+need.daily);
+      }
+    }
+  }
+
+  destinationFor(person) {
+    const {places,special,specialStatus}=this.rules.expedition;
+    const s=this.s, open=p=>p.enabled&&!s.visited.includes(p.event);
+    if(this.has(person,specialStatus))return special;
+    const possible=places.filter(p=>p.tutorial===!!this.variable('IsTutorial')&&
+      (!p.characters.length||p.characters.includes(person))&&p.statuses.every(st=>this.has(person,st)));
+    if(possible.filter(open).length<=this.data.destinationList.threshold)s.visited=[];
+    return this.pick(possible.filter(open))?.event;
+  }
+  depart() {
+    const s=this.s,d=s.draft,person=d.person;
+    if(!person||!this.canSend(person))return;
+    const gear=d.gear.filter(k=>k&&this.available(k,'gear')>=1);
+    const dest=d.destination||this.destinationFor(person);
+    const place=this.rules.expedition.places.find(p=>p.event===dest);
+    if(!place)return;
+    const duration=this.integer(this.variable(place.minDays),this.variable(place.maxDays));
+    s.trip={person,gear,dest,depart:s.day,due:s.day+duration,duration,elapsed:0};
+    for(const k of gear)if(this.spec(k).serving)this.change(k,-1);
+    this.status(person,this.rules.expedition.away,true);
+    s.lastExplorer=person;s.stats.trips++;
+  }
+  expeditionReports() {
+    const {s}=this,t=s.trip;
+    if(!t)return;
+    if(t.elapsed===0)this.collect(execute(this,t.dest,'OnExpeditionStart'));
+    if(t.elapsed<t.duration)return;
+    this.collect(execute(this,t.dest,'OnEvaluateCharacterReturn'));
+    t.returned=!this.statusRules(t.person).some(info=>info.preventsReturn);
+    this.collect(execute(this,t.dest,'OnExpeditionEnd',null,{returned:t.returned}));
+  }
+  updateExpedition() {
+    const s=this.s,t=s.trip;if(!t)return;
+    if(t.elapsed<t.duration){t.elapsed++;return;}
+    const returned=!this.statusRules(t.person).some(info=>info.preventsReturn);
+    if(!returned)this.status(t.person,this.rules.expedition.missing,true);
+    for(const k of t.gear) {
+      if(this.spec(k)?.serving){if(returned)this.change(k,1);}
+      else if(!returned)this.change(k,-1);
+    }
+    this.status(t.person,this.rules.expedition.away,false);
+    if(returned)s.stats.returned++;
+    s.lastTrip={person:t.person,dest:t.dest,days:t.elapsed,returned};
+    s.trip=null;
+  }
+
+  note(term,character='',priority=0) {
+    if(!term||!this.text(term))return;
+    this.s.lines.push({term,character,priority});
+    this.s.report.push(term);
+  }
+  log(term,character='',day=this.s.day){
+    if(this.text(term))this.s.history.push([day,term,character]);
+  }
+  collect(response) {
+    if(!response)return;
+    if(response.lines?.length)this.s.lines.push(...response.lines);
+    else for(const t of response.terms||[])this.note(t);
+    for(const entry of response.history||[]) {
+      if(typeof entry==='string')this.log(entry);
+      else if(Array.isArray(entry))this.log(entry[1],entry[2],entry[0]);
+      else if(entry)this.log(entry.term,entry.character,entry.day);
+    }
+    if(response.ending)this.end(response.ending,response);
+  }
+  finishReport(){
+    const s=this.s;
+    s.lines.sort((a,b)=>(b.priority||0)-(a.priority||0));
+    s.report=s.lines.map(line=>line.term).filter(Boolean);
+  }
+  layer(name) {
+    for(const controller of this.rules.controllers.layers[name]||[]) {
+      this.collect(execute(this,controller.event||controller.function,controller.event?'OnReport':'Start'));
+    }
+  }
+  checkEnding() {
+    this.layer('GoalLayer');
+    return !!this.s.ending;
+  }
+  next() {
+    const s=this.s;
+    if(s.phase!=='shelter')return false;
+    if(s.event&&s.draft.answer&&!this.canChoose(s.draft.answer))return false;
+    const before={...s.stock},damaged={...s.broken};
+    s.report=[];s.lines=[];s.changes={};s.lastTrip=null;s.lastChoice=null;
+    // EndOfDayManager increments ActualDay before notifying the listeners.
+    do {
+      const d=s.draft;
+      s.stats.days=s.day++;
+      if(s.skipDays>0)s.skipDays--;
+      if(s.ready&&d.person)this.depart();
+      s.vars.ShouldDisplaySendExpeditionPage=!!d.plan&&!s.trip;
+      // ScheduledDay.ExecuteEndDay: survival, scheduled reports, expeditions.
+      if(s.event) {
+        if(d.answer&&d.answer!=='no')s.stats.accepted++;
+        const result=execute(this,s.event.name,'OnReport',d.answer);
+        s.lastChoice={name:s.event.name,answer:d.answer,path:result.path,sounds:result.sounds};
+        this.collect(result);
+      }
+      this.collect(runReports(this,'OnReport'));
+      this.expeditionReports();
+      // Update slots 5, 6, 7, 9, 10, 15. Then system slots 3, 5, 10.
+      this.consumeRations();
+      this.layer('Update');
+      this.updateExpedition();
+      this.persistStatuses();
+      this.layer('SystemEvents');
+      this.collect(runReports(this,'System'));
+      this.checkStatuses();
+      this.checkEnding();
+      if(s.ending){this.finishReport();return true;}
+      this.beginDay();
+    } while(s.skipDays>0);
+    for(const k of Object.keys(s.stock)) {
+      const diff=s.stock[k]-(before[k]||0);
+      if(diff)s.changes[k]=diff;
+      else if(!!s.broken[k]!==!!damaged[k])s.changes[k]=s.broken[k]?'broken':'fixed';
+    }
+    return true;
+  }
+  end(type,result={}) {
+    const s=this.s;
+    if(s.ending)return true;
+    const success=result.won??['army','twins','safe','agent','doctor','metagame','catlady'].includes(type);
+    const absence=type==='absence'?result.visual?.split('_').at(-1):null;
+    const title=type==='safe'?'survived_scavenge':success?'survived_survival':type==='absence'?'perished_absence':'perished';
+    if(type==='late'||type==='safe')s.day=0;
+    s.phase='end';s.stats.days=Math.max(s.day,s.stats.days);
+    const sound={army:'JingleArmy',twins:'JinglePeople',safe:'Fanfare2',raiders:'JingleRaiders',absence:'JingleAbsence',
+      agent:'JingleAgents',doctor:'JingleDoc',catlady:'JingleCat',catdom:'JingleCat'};
+    const jingle=sound[type]||'JingleDeath';
+    const track=type==='metagame'?(result.jingle?.endsWith('MetaGameIceTruck')?
+      'Survival/MetaGameJingleIceTruck2':'Survival/MetaGameTankJingle'):'Conclusion/'+jingle;
+    const outro={late:'late_scavenge',safe:'scavenge'}[type];
+    s.ending={type,success,title:result.title||'UI/Conclusions/srv_conclusion_'+title,
+      term:result.terms?.at(-1)||(outro?'Events-Status/IntroOutro/srv_outro_'+outro+'1':null),absence,
+      path:result.path,calls:result.calls,visual:result.visual,jingle,track};
+    this.finishReport();
+    return true;
+  }
+}
+
+// ─── src/house.mjs ───
+// Coordinates, rotations, collider dimensions and game clock use Unity units.
+const limitAxis=(n,a,b)=>Math.max(a,Math.min(b,n));
+const bodyQ=p=>({x:p[3],y:p[4],z:p[5],w:p[6]});
+const bodyPos=p=>({x:p[0],y:p[1],z:p[2]});
+const yawOf=p=>Math.atan2(2*(p[3]*p[5]+p[6]*p[4]),1-2*(p[3]**2+p[4]**2));
+const unityLayers=[0,1,2,4,5,8,9,10,11,12,13,14,15,17,18,20];
+function shapeGroups(layer,layers) {
+  const i=unityLayers.indexOf(layer);
+  if(i<0)return 0;
+  let filter=0;
+  for(let j=0;j<unityLayers.length;j++)if(layers[layer] & (1<<unityLayers[j]))filter|=1<<j;
+  return ((1<<(16+i))|filter)>>>0;
+}
+function addShape(world,body,s,layers,mass) {
+  const C=globalThis.RAPIER.ColliderDesc;
+  const desc=s.shape==='mesh'?C.trimesh(new Float32Array(s.v),new Uint32Array(s.i)):
+    s.shape==='box'?C.cuboid(...s.size):s.shape==='ball'?C.ball(s.size[0]):C.capsule(...s.size);
+  if(s.pose)desc.setTranslation(...s.pose.slice(0,3)).setRotation(bodyQ(s.pose));
+  desc.setCollisionGroups(shapeGroups(s.layer,layers)).setFriction(s.friction??.6).setRestitution(s.bounce||0);
+  if(mass)desc.setMass(mass);
+  const collider=world.createCollider(desc,body);
+  collider.unityLayer=s.layer;
+  return collider;
+}
+function storeBody(rb) {
+  const p=rb.translation(),q=rb.rotation(),v=rb.linvel(),w=rb.angvel();
+  return [p.x,p.y,p.z,q.x,q.y,q.z,q.w,v.x,v.y,v.z,w.x,w.y,w.z,rb.isSleeping()];
+}
+let physicsReady;
+const scriptRequests=new Map();
+export function loadLocalScript(src) {
+  if(!scriptRequests.has(src))scriptRequests.set(src,new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');
+    tag.onload=()=>resolve();
+    tag.onerror=()=>{scriptRequests.delete(src);reject(new Error('Cannot read '+src));};
+    tag.src=src;document.head.append(tag);
+  }));
+  return scriptRequests.get(src);
+}
+export class Scavenge {
+  constructor(game,sound,update) {
+    this.game=game;this.sound=sound;this.update=update;
+    this.keys=new Set();this.resetInput();this.acc=0;this.ready=false;
+    this.catalog=globalThis.residenceData;
+    this.ctrl=this.catalog.controller[game.s.player];
+    const s=game.s, timing=game.data.difficulty[s.level];
+    this.h=s.house??={index:game.integer(1,this.catalog.count),remaining:timing.scavenge,preview:timing.explore,
+      delivered:[],held:[],age:0,movable:{},items:null,cooldown:0,lock:0};
+    this.events=globalThis.ACTOR_DATA.actors[s.player].events;
+    this.bodies=new Map();this.itemBodies=new Map();this.target=null;this.refreshAt=0;this.lastBump=0;
+  }
+  async initialize() {
+    const h=this.h, R=globalThis.RAPIER;
+    await Promise.all([physicsReady??=R.init(),globalThis.residences[h.index]||loadLocalScript('assets/world/house'+h.index+'.js')]);
+    if(this.disposed)return;
+    this.level=globalThis.residences[h.index];
+    if(!h.items)this.populate();
+    const cfg=this.catalog.controller;
+    this.world=new R.World(bodyPos(cfg.gravity));this.world.timestep=cfg.step;
+    for(const s of this.level.colliders)addShape(this.world,null,s,cfg.layers);
+    for(const [id,b] of Object.entries(this.level.bodies)) {
+      if(b.anchor)continue;
+      const pose=h.movable[id]||b.pose, f=b.constraints;
+      const desc=R.RigidBodyDesc.dynamic().setTranslation(...pose.slice(0,3)).setRotation(bodyQ(pose))
+        .setLinearDamping(b.drag).setAngularDamping(b.angularDrag).setGravityScale(+b.gravity)
+        .enabledTranslations(!(f&2),!(f&4),!(f&8)).enabledRotations(!(f&16),!(f&32),!(f&64));
+      if(pose.length>7)desc.setLinvel(...pose.slice(7,10)).setAngvel(bodyPos(pose.slice(10))).setSleeping(!!pose[13]);
+      const rb=this.world.createRigidBody(desc);
+      this.bodies.set(id,rb);
+      for(const s of b.shapes)addShape(this.world,rb,s,cfg.layers,b.mass/b.shapes.length);
+    }
+    for(const t of h.items) {
+      const desc=R.RigidBodyDesc.fixed().setTranslation(...t.pose.slice(0,3)).setRotation(bodyQ(t.pose));
+      const rb=this.world.createRigidBody(desc);
+      this.itemBodies.set(t.go,rb);
+      for(const s of this.catalog.items[t.key].shapes)addShape(this.world,rb,s,cfg.layers);
+    }
+    const desc=R.RigidBodyDesc.dynamic().setTranslation(h.x,h.y,h.z).enabledTranslations(true,false,true)
+      .lockRotations().setLinearDamping(this.ctrl.drag).setCcdEnabled(true).setCanSleep(false);
+    this.player=this.world.createRigidBody(desc);
+    this.player.setRotation(this.rotation(),true);
+    this.playerShape=addShape(this.world,this.player,this.ctrl.collider,cfg.layers,this.ctrl.mass);
+    if(h.velocity)this.player.setLinvel(h.velocity,true);
+    this.world.step();
+    this.refresh();this.initialized=true;
+  }
+  populate() {
+    const g=this.game,h=this.h,points=this.level.spawns;
+    const p=points.Player[0].slice(1);
+    h.x=p[0];h.y=p[1];h.z=p[2];h.yaw=yawOf(p);h.items=[];
+    const pool={};
+    for(const [key,options] of Object.entries(points))pool[key]=options.slice().reverse();
+    for(const key of g.data.spawns) {
+      if(key===g.s.player||!pool[key]?.length)continue;
+      const [[go,...pose]]=pool[key].splice(g.integer(0,pool[key].length-1),1);
+      if(pose.length>7) {
+        const T=globalThis.THREE,rot=new T.Euler();
+        rot.setFromQuaternion(new T.Quaternion().fromArray(pose,3),'ZXY');
+        for(const [i,k] of ['x','y','z'].entries())if(pose[7+i])rot[k]+=(2*g.random()-1)*pose[7+i]*Math.PI/180;
+        new T.Quaternion().setFromEuler(rot).toArray(pose,3);pose.length=7;
+      }
+      h.items.push({key,go,pose});
+    }
+  }
+  snapshot(){
+    if(!this.initialized||this.disposed)return;
+    for(const [id,rb] of this.bodies)this.h.movable[id]=storeBody(rb);
+    const v=this.player.linvel();this.h.velocity={x:v.x,y:v.y,z:v.z};
+  }
+  resetInput(){this.keys.clear();this.strafe=0;this.forward=0;this.turn=0;this.pressed=false;this.holdTime=0;this.touchId=null;}
+  rotation(){return {x:0,y:Math.sin(this.h.yaw/2),z:0,w:Math.cos(this.h.yaw/2)};}
+  load(){return this.h.held.reduce((n,t)=>n+this.game.data.items[t.key].weight,0);}
+  fits(t){return this.load()+this.game.data.items[t.key].weight<=this.game.data.hands.capacity;}
+  nearGate() {
+    const {pose,size}=this.level.gate.zone,h=this.h;
+    const a=yawOf(pose),dx=h.x-pose[0]-.06*Math.sin(h.yaw),dz=h.z-pose[2]-.06*Math.cos(h.yaw);
+    const x=Math.max(0,Math.abs(dx*Math.cos(a)-dz*Math.sin(a))-size[0]);
+    const z=Math.max(0,Math.abs(dz*Math.cos(a)+dx*Math.sin(a))-size[2]);
+    return Math.hypot(x,z)<=this.ctrl.collider.size[1];
+  }
+  facing(p) {
+    const h=this.h,dx=p[0]-h.x,dz=p[2]-h.z;
+    return dx*Math.sin(h.yaw)+dz*Math.cos(h.yaw)>=Math.hypot(dx,dz)*Math.cos(this.ctrl.angle*Math.PI/180);
+  }
+  visible(t) {
+    const T=globalThis.THREE,R=globalThis.RAPIER,h=this.h;
+    const point=new T.Vector3().fromArray(this.catalog.items[t.key].target||[0,0,0])
+      .applyQuaternion(new T.Quaternion().fromArray(t.pose,3)).add(new T.Vector3().fromArray(t.pose));
+    const origin={x:h.x,y:h.y+1,z:h.z},dir=point.sub(origin);
+    const mask=this.ctrl.rayMask??0x4400;
+    const hit=this.world.castRay(new R.Ray(origin,dir),1,true,undefined,undefined,undefined,this.player,
+      c=>(mask&(1<<c.unityLayer))!==0);
+    return !hit||hit.collider.parent()===this.itemBodies.get(t.go);
+  }
+  refresh() {
+    const h=this.h;
+    this.target=null;this.atGate=this.nearGate();
+    this.unload=this.atGate&&h.held.length>0&&this.facing(this.level.gate.exit);
+    let best=Infinity;
+    for(const t of h.items) {
+      const d=Math.hypot(t.pose[0]-h.x,t.pose[2]-h.z);
+      if(d>=best||d>this.catalog.items[t.key].reach||!this.facing(t.pose)||!this.visible(t))continue;
+      best=d;this.target=t;
+    }
+    this.refreshAt=h.age+this.ctrl.refresh;
+  }
+  stop() {this.player.setLinvel({x:0,y:0,z:0},true);this.running=false;this.speed=0;}
+  act(clip,duration){
+    this.stop();this.h.lock=duration;this.h.cooldown=this.ctrl.delay;
+    this.h.ease=this.ctrl.lock;this.play?.(clip);
+  }
+  interact() {
+    const h=this.h;
+    if(!this.ready||h.preview>0||h.ending||h.cooldown>0||h.lock>0)return;
+    this.refresh();
+    if(this.atGate&&h.held.length) {
+      if(!this.unload)return;
+      this.act('drop',this.events.OnDropFinished);
+      h.delivered.push(...h.held.map(t=>t.key));h.held=[];h.dropping=true;
+    } else if(this.target) {
+      const t=this.target;
+      if(!this.fits(t)) {
+        if((this.hintUntil||0)<=h.age){
+          this.hintUntil=h.age+this.ctrl.hintDelay;
+          this.sound(this.game.s.player==='Dad'?'Scavenge/NopeMale':'Scavenge/NopeFem1');
+        }
+        return;
+      }
+      this.act('grab',this.events.OnGrabFinished);
+      h.held.push(t);h.items.splice(h.items.indexOf(t),1);this.target=null;
+      this.world.removeRigidBody(this.itemBodies.get(t.go));this.itemBodies.delete(t.go);
+      this.grabbing=t;this.hideAt=h.age+this.events.OnGrabTouchdown;
+    } else return;
+    this.refresh();this.update();
+  }
+  move(dt) {
+    const c=this.ctrl,h=this.h,has=(...keys)=>+keys.some(k=>this.keys.has(k));
+    const turn=has('e','arrowright')-has('q','arrowleft');
+    h.yaw+=this.turn+turn*c.turn*.42*dt;this.turn=0;
+    this.player.setRotation(this.rotation(),true);
+    const f=limitAxis(has('w','arrowup')-has('s','arrowdown')+this.forward,-1,1);
+    const r=limitAxis(has('d')-has('a')+this.strafe,-1,1);
+    const v=this.player.linvel(),cs=Math.cos(h.yaw),sn=Math.sin(h.yaw);
+    let z=v.z*cs+v.x*sn,x=v.x*cs-v.z*sn;
+    const slow=h.preview>0,side=slow?c.walkSide:c.strafe;
+    const ease=1-(h.ease||0)/c.lock;
+    h.ease=Math.max(0,(h.ease||0)-dt);
+    if(z*f<0)z*=c.change;
+    if(x*r<0)x*=c.change;
+    z=f?limitAxis(z+f*c.vForce*ease,-(slow?c.walkBack:c.back),slow?c.walk:c.forward):0;
+    x=r?limitAxis(x+r*c.hForce*ease,-side,side):0;
+    if(h.lock>0)x=z=0;
+    this.player.setLinvel({x:x*cs+z*sn,y:0,z:z*cs-x*sn},true);
+    this.world.step();
+    const pos=this.player.translation();
+    h.x=pos.x;h.z=pos.z;this.speed=z;this.running=!!(x||z);
+    if(this.running&&h.age>this.lastBump+c.collisionInterval) {
+      this.world.contactPairsWith(this.playerShape,col=>{
+        const rb=col.parent();if(!rb?.isDynamic()||this.lastBump===h.age)return;
+        const p=rb.translation(),dx=p.x-h.x,dz=p.z-h.z,len=Math.hypot(dx,dz)||1;
+        rb.applyImpulse({x:dx*c.push/len,y:0,z:dz*c.push/len},true);
+        if(Math.random()*100<c.collisionChance){this.lastBump=h.age;this.sound('Scavenge/Collision'+(1+Math.floor(Math.random()*3)));}
+      });
+    }
+  }
+  tick(dt) {
+    if(!this.ready||this.disposed)return;
+    const h=this.h,step=this.catalog.controller.step;
+    this.acc+=dt;
+    while(this.acc+1e-8>=step){
+      this.acc-=step;h.age+=step;
+      if(h.ending) {
+        h.ending.elapsed+=step;
+        if(h.ending.elapsed>=h.ending.duration){
+          this.ready=false;
+          this.game.enter(h.delivered);this.update();return;
+        }
+        continue;
+      }
+      h.lock=Math.max(0,h.lock-step);h.cooldown=Math.max(0,h.cooldown-step);
+      if(this.grabbing&&h.age>=this.hideAt){this.grabbing=null;this.sound('Scavenge/Grab1');}
+      if(h.dropping&&!h.lock){h.dropping=false;this.sound('Scavenge/Drop2');}
+      this.move(step);
+      if(h.age>=this.refreshAt)this.refresh();
+      if(this.pressed||this.keys.has(' ')) {
+        this.holdTime-=step;
+        if(this.holdTime<=0){this.interact();this.holdTime=.15;}
+      }
+      const old=Math.ceil(h.remaining+h.preview-1e-6);
+      if(h.preview>0) {
+        h.preview=Math.max(0,h.preview-step);
+        if(h.preview<1e-6){h.preview=0;this.sound('Scavenge/Siren');this.update();}
+      } else {
+        h.remaining=Math.max(0,h.remaining-step);
+        if(h.remaining<1e-6){this.sound('Scavenge/WatchRing');this.finish();continue;}
+      }
+      if(old!==Math.ceil(h.remaining+h.preview-1e-6))this.sound('Scavenge/Tick1');
+    }
+  }
+  finish() {
+    const h=this.h;
+    if(h.ending)return;
+    this.resetInput();this.stop();h.remaining=0;
+    const safe=this.nearGate(),jump=this.level.gate.jump;
+    if(safe){
+      h.delivered.push(...h.held.map(t=>t.key),this.game.s.player);h.held=[];
+      if(jump){h.x=jump[0];h.y=jump[1];h.z=jump[2];h.yaw=yawOf(jump);}
+    }
+    h.ending={safe,elapsed:0,duration:(safe?this.events.OnShelterJumpComplete:this.events.OnDuckAndCoverComplete)+.65};
+    this.play?.(safe?'shelter_jump':'duck_and_cover');this.sound('Scavenge/Bomb');this.update();
+  }
+  dispose(){this.ready=false;this.disposed=true;this.world?.free();this.world=null;}
+}
+
+// ─── src/menu.mjs ───
+
+const endingNames={army:'军方营救',twins:'重建营地',dead:'家长均已不在',absence:'被赶走',raiders:'掠夺者来袭',late:'为时已晚',safe:'暂时安全'};
+const gameTypes={full:'Apocalypse',survival:'Survival',scavenge:'Scavenge'};
+const themePic=(key,cls='')=>image('MenuSprites/MainMenu_'+key+'.png',cls);
+const tvPic=(key,cls='')=>image('MenuUI/NewGame_'+key+'.png',cls);
+const scene=Object.fromEntries(DATA.layout.menu.map(r=>[r.name.replace('MainMenu_',''),r]));
+export function mainMenu(save,settings) {
+  const w=43.2,h=24.3;
+  const layer=(key,cls='')=>sprite(scene[key],w,h,0,-.35,cls);
+  const boards=[['new','NewGame',menuText('start'),4.65],['continue','Continue',menuText('continue'),2.5],
+    ['settings','Settings',menuText('options'),.87],['help','Credits',optionText('controls'),-.64],['records','Records',menuText('score'),-2.18],
+    ['achievements','Achievements',menuText('achievements'),-3.43],['about','Exit','关于',-4.94]];
+  const labels=boards.map(([action,key,label,y])=>{
+    const pic=scene['Board_'+key],desc=action==='continue'?(save?(save.phase==='shelter'?dayLabel(save.day):menuText('game_scavenge')):''):'';
+    const pos={...pic,pos:[pic.pos[0],y,0,pic.pos[3],pic.pos[4],0]};
+    return btn(action,image(pic.file)+`<span>${label}</span>`,'sign sign-'+key,
+      `style="${place(pos,w,h,0,-.35)}" ${desc?tip(desc):''} ${disabled(action==='continue'&&!save)}`);
+  }).join('');
+  return `<section class="main-menu scene-in" aria-label="主菜单">
+    <div class="street-art" aria-hidden="true">
+      ${layer('Background')+layer('Cloud1','cloud')+layer('Cloud2','cloud slow')+layer('Decor_Plane','plane')}
+      ${layer('Houses_Center')+layer('Achievements')+layer('Houses_Left')+layer('NewGame','house-face')}
+      ${layer('Decor_Trashcan')+layer('Decor_Newspaper')}
+      ${themePic('Continue','crate')+layer('Settings','car')+layer('Tree')+layer('Records_Animation_01','mailbox')}
+      ${layer('PowerLineFullBack')+layer('PowerLineFullFront')+layer('Pole')+layer('Exit')+layer('Board_Poles')}
+    </div>
+    ${image('MenuSprites/Icon_512x512.png','logo')}
+    <nav class="signs" aria-label="选择操作">${labels}</nav>
+    <div class="corner-buttons">${btn('mute',settings.muted?'开启声音':'静音','sound-toggle',tip('M · 切换声音'))}
+    ${btn('fullscreen',document.fullscreenElement?'退出全屏':optionText('fullscreen'),'screen-toggle',tip('F · 切换全屏'))}</div>
+  </section>`;
+}
+function tvTile(action,key,label,selected=false,cls='') {
+  return btn(action,tvPic(key+'_Neutral','neutral')+tvPic(key+'_Pushed','pushed')+`<span>${label}</span>`,
+    'tv-tile '+cls,pressed(selected));
+}
+export function setupMenu(config,step) {
+  const {mode,player,level}=config, rules=DATA.difficulty[level];
+  const row=(label,v)=>`<div><span>${label}</span><b>${v}</b></div>`;
+  const range=key=>txt('Menu/Main/Difficulty/'+rules.name+'/'+key);
+  const diff=key=>txt('Menu/Difficulty/menu_game_diff_'+key);
+  const details=mode==='survival'?row(diff('family'),range('FamilyMembers'))+row(diff('food'),range('FoodSupply'))+row(diff('water'),range('WaterSupply')):
+    row(diff('exploretime'),range('ExplorationTime'))+row(diff('scavengetime'),txt('Menu/Main/Difficulty/ScavengeTime'));
+  const types=Object.entries(gameTypes).map(([k,imageName])=>tvTile('mode:'+k,'MainMenu_'+imageName,menuText('game_'+k),mode===k,'mode-'+k)).join('');
+  const characters=['Dad','Mom'].map(k=>tvTile('player:'+k,'CharacterSelect_'+nameOf(k),nameOf(k),player===k,'actor-tile')).join('');
+  const levels=DATA.difficulty.map(d=>tvTile('level:'+d.index,'DifficultySelect_'+d.name,txt(d.term),level===d.index,'level-tile')).join('');
+  const next=btn(step===1?'configure':'start',tvPic('StartButton_Pushed')+`<span>${step===1?menuText('continue'):optionText('start')}</span>`,'tv-start');
+  return `<section class="tv scene-in" aria-label="新游戏">
+    ${tvPic('Background','tv-bg')}
+    <div class="tv-screen">
+    ${step===1?`<h1>${menuText('game_select')}</h1><div class="mode-grid">${types}</div>
+        <p class="mode-desc">${menuText('game_'+mode+'_descr')}</p>`:
+      `<h1>${menuText('game_'+mode)}</h1>
+        <div class="config-grid ${mode==='survival'?'only-level':''}">
+          ${mode!=='survival'?`<div class="setup-pick"><h3>${txt('Menu/Main/Select/Character').replace('：','')}</h3><div>${characters}</div></div>`:''}
+          <div class="setup-pick"><h3>${txt('Menu/Main/Select/Difficulty').replace('：','')}</h3><div>${levels}</div></div>
+        </div>
+        <div class="setup-info"><b>${txt(rules.description)}</b>${details}</div>`}
+      ${next}
+    </div>
+    <div class="tv-controls">
+      ${btn('home',tvPic('ExitButton_Neutral'),'tv-exit','aria-label="主菜单"')}
+      ${tvPic('SwitchBase','tv-base')+tvPic('SwitchKnob','tv-knob step-'+step)}
+      ${btn('back',tvPic('MenuArrow_Neutral')+optionText('back'),'tv-back')}
+    </div>
+  </section>`;
+}
+
+export function settingsForm(st) {
+  const slider=(key,label)=>`<label for="${key}-volume"><span>${optionText(label)}</span><input type="range" id="${key}-volume" data-setting="${key}" min="0" max="100" step="5" value="${st[key]}"><output>${st[key]}</output></label>`;
+  return `<div class="audio-settings">${slider('music','musicvol')+slider('fx','sfxvol')}
+    <div class="settings-row">${btn('mute',st.muted?'开启声音':'静音','inline-btn',pressed(st.muted))}
+    ${btn('fullscreen',document.fullscreenElement?'退出全屏':optionText('fullscreen'),'inline-btn')}</div>
+    ${btn('motion','减少动态效果','inline-btn',pressed(st.calm))}</div>`;
+}
+const helpPage=`<div class="howto">
+  ${[['forward','W / ↑'],['backward','S / ↓'],['left','A'],['right','D'],['rotation_left','Q / ←'],['rotation_right','E / →'],['action_full','Space / Enter'],['pause','Esc']].map(([k,v])=>`<div>${optionText('controls_'+k)}　<b>${v}</b></div>`).join('')}
+  <p>${[1,2,3].map(i=>txt('Tutorial/Mobile/tut_mobile_'+i)).join('<br>')}</p></div>`;
+export function overlay(kind,settings,history,inGame) {
+  let body='',title='',actions='';
+  if(kind==='pause') {
+    title=pauseText('title');
+    body=`<p>${pauseText('save_info')}</p><div class="pause-picker">${[['resume','Continue',pauseText('game')],['restart','Restart',txt('Menu/ErrorPause/Restart')],['home','Exit',pauseText('exit')]].map(([id,img,text])=>btn(id,image('Common/PauseMenu_'+img+'Button.png')+`<span>${text}</span>`,'pause-choice')).join('')}</div>`;
+    actions=btn('help',optionText('controls'),'inline-btn')+btn('settings',menuText('options'),'inline-btn');
+  } else if(kind==='settings') {
+    title=menuText('options');body=settingsForm(settings);
+  } else if(kind==='help') {
+    title=optionText('controls');body=helpPage;
+  } else if(kind==='about') {
+    title='60 Seconds! Reatomized';body=`<p>${menuText('game_full_descr')}</p>`;
+  } else if(kind==='confirm' || kind==='confirmRestart') {
+    title=kind==='confirm'?menuText('start'):txt('Menu/ErrorPause/Restart');body=`<p>${menuText('game_overwrite')}</p>`;
+    actions=btn('close',txt('UI/Tooltip/Event/No'),'inline-btn')+btn(kind==='confirm'?'launch':'relaunch',txt('UI/Tooltip/Event/Yes'),'primary');
+  } else if(kind==='records') {
+    title=menuText('score');body=history.length?`<div class="records">${history.map(r=>`<div><b>${escape(endingNames[r.type])}</b><span>${menuText('game_'+r.mode)}</span><span>${r.days?dayLabel(r.days):'60 秒'}</span></div>`).join('')}</div>`:'<p>还没有完成的冒险。</p>';
+  } else if(kind==='achievements') {
+    title='结局记录';body=`<div class="achievements">${Object.entries(endingNames).map(([id,label],i)=>{
+      const earned=history.some(r=>r.type===id);
+      return `<div>${bookPic('Checkbox'+(i%5+1))}${earned?bookPic('Checkbox_Positive1','earned'):''}${label}</div>`;
+    }).join('')}</div>`;
+  }
+  return `<div class="overlay"><section role="dialog" aria-modal="true" aria-labelledby="dialog-title" class="dialog ${kind}">
+    <div class="modal-content"><h2 id="dialog-title">${title}</h2><div class="modal-body">${body}</div>
+    <footer>${actions||btn('close',inGame?optionText('back'):'返回主菜单','primary')}</footer></div>
+    ${btn('close',image('Common/PauseMenu_CloseButton.png'),'close-modal','aria-label="关闭"')}
+  </section></div>`;
+}
+export {endingNames};
+
+// ─── src/shelter.mjs ───
+
+const roomArt=Object.fromEntries(DATA.layout.bunker.map(r=>[r.name,r]));
+const journalTabs=['Report','Rationing','Event','Expedition','Goals','Metagame'];
+const tabTitle=(i,suffix='')=>txt('UI/Tooltip/Tab/'+journalTabs[i]+suffix);
+const bookControl=key=>txt('Menu/Platform/Console/Controls/'+key);
+const survivalText=key=>txt('UI/Survival/srv_'+key);
+const bunkerSprite=(key,cls='')=>sprite(roomArt[key],38.4,21.6,0,0,cls);
+const itemName=(g,key)=>g.s.broken[key]?txt('UI/Item/srv_info_dmg_'+key.toLowerCase()):nameOf(key);
+const stateText=(g,key)=>g.has(key,'OnExpedition')?txt('UI/Tooltip/Rationing/Expedition'):
+  g.conditions(key).map(st=>txt(g.rules.status[st].term)).filter(Boolean).join(' · ');
+const checkMark=(on,i=0)=>`<i class="check">${bookPic('Checkbox'+(i%5+1))}${on?bookPic('Checkbox_Positive'+(i%5+1),'mark'):''}</i>`;
+const personInfo=(g,k)=>[nameOf(k),stateText(g,k)].filter(Boolean).join(' · ');
+const iconLabel=t=>`aria-label="${escape(t)}" ${tip(t)}`;
+const journalDrawing=(key,cls='doodle')=>DATA.layout.doodles[key]?image('SurvivalUI/'+DATA.layout.doodles[key]+'.png',cls):'';
+function bookLines(lines,day) {
+  return lines.map(line=>{
+    const text=storyText(line.term,day,line.character,line);
+    if(!text)return '';
+    if(line.iconType!=null){
+      const mark=['','+','−'][line.iconType]||'';
+      return `<span class="report-icon ${line.iconType===2?'loss':'gain'}">${text}${mark}${line.amount?number(line.amount):''}</span>`;
+    }
+    return `<p>${text}</p>`;
+  }).join('');
+}
+function actor(g,k) {
+  const {s}=g,c=s.people[k];
+  if(!c||g.statusRules(k).some(st=>!st.draw))return '';
+  const tired=g.has(k,'Tired'),crazy=c.crazy;
+  const pose=g.has(k,'DeadRobot')?'DeadRobot':c.dead?'Dead':c.special?'Mutant':crazy&&tired?'CrazyTired':crazy?'Crazy':tired?'Tired':'Normal';
+  const parts=DATA.layout.actors[k]['Body'+pose];if(!parts?.body)return '';
+  const [x,y]=DATA.layout.slots[k].pos;
+  const mood=c.sick?'Sick':g.has(k,'Fatigued')?'Fatigue':'';
+  const progress=[3,2,1].find(n=>g.has(k,'Progress'+n))||0;
+  function layer(what,level=0) {
+    for(let i=level;i>=0;i--){
+      const suffix=i?'_Progress'+i:'';
+      const part=parts[mood+'_'+what+suffix]||parts[what+suffix]||(i===1&&parts[what+'_Progress']);
+      if(part)return part;
+    }
+  }
+  const eyes=layer('Eyelids');
+  const beard=k==='Dad'&&progress&&(parts[mood+'_Face_Progress'+progress]||parts['Face_Progress'+progress]);
+  const layers=[parts.body,parts[mood],layer('Hair',progress),layer('Face'),eyes,beard,c.hurt&&parts.Hurt]
+    .filter(Boolean).sort((a,b)=>a.order-b.order);
+  const art=layers.map(p=>sprite(p,38.4,21.6,x,y,p===eyes?'blink blink-'+k:'')).join('');
+  const bounds=place(parts.body,38.4,21.6,x,y);
+  return art+(c.dead?'':btn('person:'+k,'','inspect-person',`style="${bounds}" ${iconLabel(personInfo(g,k))}`));
+}
+function storyLayers(g,prefix) {
+  return Object.values(g.s.visuals).filter(key=>key?.startsWith(prefix)).flatMap(key=>g.rules.visuals[key]||[])
+    .sort((a,b)=>a.order-b.order);
+}
+export function shelterArt(g,interactive=true) {
+  const {s}=g, water=Math.ceil(s.stock.Water), food=Math.ceil(s.stock.Food);
+  const object=k=>{
+    if(!g.owned(k))return '';
+    const base={Checkers:'Checker',GasMask:'Gasmask'}[k]||k;
+    return bunkerSprite(base+(s.broken[k]?'_Damaged':''));
+  };
+  const furniture=(...names)=>names.map(k=>bunkerSprite('Bunker_'+k)).join('');
+  const group=(prefix,first,last)=>Array.from({length:Math.max(0,last-first+1)},(_,i)=>bunkerSprite(prefix+(first+i))).join('');
+  const layers=storyLayers(g,'Bunker_').filter(r=>!r.name.startsWith('Ending_'));
+  const sceneAt=filter=>layers.filter(filter).map(r=>sprite(r,38.4,21.6)).join('');
+  const background=r=>r.layer===2125627441&&r.order<1;
+  const foreground=r=>r.layer===-773379939||r.name.startsWith('Bunker_Crates_');
+  return `<div class="bunker" ${interactive?'':'inert'}>
+    ${furniture('Background')+sceneAt(background)+furniture('Ventilator')}
+    ${bunkerSprite('Bunker_Ventilator_Fan','fan')+furniture('Ventilator_Cover','Background_Light','Cabinet','Shelf','Nails','Hanger_Rifle','Hanger_Padlock')}
+    ${group('Water',1,Math.min(water,6))+group('Can',2,Math.min(food,6))}
+    ${water>6?bunkerSprite('WaterBig'):''}${food>6?bunkerSprite('CanBox'):''}
+    ${['Map','Torch','HandBook','Rifle','Ammo','Padlock','FirstAid','GasMask','Spray'].map(object).join('')}
+    ${furniture('Table','Stools')+['Suitcase','Radio','Axe'].map(object).join('')}
+    ${sceneAt(r=>!background(r)&&!foreground(r))}
+    ${['Daughter','Mom','Dad','Son'].map(k=>actor(g,k)).join('')}
+    ${furniture('Crates')+['Checkers','Harmonica','Cards'].map(object).join('')}
+    ${food?bunkerSprite('Can1'):''}${sceneAt(foreground)}
+  </div>`;
+}
+function supplies(g,available=false) {
+  return ['Food','Water'].map(k=>`<span class="amount" ${tip(nameOf(k))}>${icon(k)}<b>${number(available?g.available(k):g.s.stock[k])}</b></span>`).join('');
+}
+function dailyReport(g) {
+  const {s}=g,v=s.visuals;
+  const top=journalDrawing(v.Doodles_OnReport_Top+'_Top'),big=journalDrawing(v.Doodles_OnReport_Big+'_Big','report-drawing');
+  return `<div class="journal-copy report-copy">${top}${bookLines(s.lines,s.day)}${big}</div>`;
+}
+function rationPage(g) {
+  const {s}=g,d=s.draft;
+  const people=g.rules.controllers.rationing.filter(k=>g.crew().includes(k));
+  const row=key=>{
+    const chosen=d[key],each=g.spec(key).serving||1;
+    const header=key==='FirstAid'?`<span class="ration-aid" ${tip(itemName(g,key))}>${icon(key)}</span>`:
+      btn('all:'+key,icon(key),'allot-all',`${pressed(chosen.length)} ${iconLabel(nameOf(key))} ${disabled(!chosen.length&&!g.rationAllEligible(key).length)}`);
+    return `<div class="ration-row">${header}${people.map((k,i)=>{
+      const selected=chosen.includes(k),usable=g.canRation(key,k);
+      const message=[nameOf(k),nameOf(key)+' '+number(each),!usable&&txt('UI/Tooltip/Event/Unavailable')].filter(Boolean).join(' · ');
+      return btn('ration:'+key+':'+k,checkMark(selected,i),'ration-box',`${iconLabel(message)} ${pressed(selected)} ${disabled(!usable)}`);
+    }).join('')}</div>`;
+  };
+  return `<div class="ration" style="--crew:${Math.max(1,people.length)}">
+    <div class="roster ration-row"><span></span>${people.map(k=>{
+      const face=icon(k)+'<b>'+nameOf(k)+'</b><span>'+stateText(g,k)+'</span>';
+      return btn('both:'+k,face,'crew-face'+(g.has(k,'OnExpedition')?' away':''),
+        iconLabel(personInfo(g,k))+' '+disabled(!g.canRation('Food',k)&&!g.canRation('Water',k)));
+    }).join('')}</div>
+    ${row('Food')+row('Water')+row('FirstAid')}
+    <div class="remaining">${survivalText('journal_rations2')}${supplies(g,true)}</div>
+  </div>`;
+}
+function eventPage(g) {
+  const {s}=g,e=s.event;
+  if(!e)return '';
+  const choices=e.kind?[...new Set([...e.choices,'no'])].map(k=>{
+    const ok=g.canChoose(k),selected=s.draft.answer===k,binary=k==='yes'||k==='no';
+    const amount=e.amounts?.[k]||1;
+    const label=binary?txt('UI/Tooltip/Event/'+(k==='yes'?'Yes':'No')):nameOf(k)+(amount>1?' × '+number(amount):'');
+    const message=label+(ok?'':' · '+txt('UI/Tooltip/Event/Unavailable'));
+    const art=binary?bookPic(k==='yes'?'Yes':'No'):amount>1&&['Water','Food'].includes(k)?image('SurvivalUI/'+k.toLowerCase()+amount+'.png'):DATA.items[k]?icon(k):'';
+    return btn('answer:'+k,art+checkMark(selected),'decision',`${pressed(selected)} ${disabled(!ok)} ${iconLabel(message)}`);
+  }).join(''):'';
+  return `<div class="journal-copy event-story" data-event="${escape(e.name)}">
+    ${journalDrawing(e.visual)}${bookLines(e.lines,s.day)}
+    </div>${choices?'<div class="choice-area"><div class="choices">'+choices+'</div></div>':''}`;
+}
+function expeditionPage(g) {
+  const {s}=g,d=s.draft;
+  const note=bookLines(s.assessment.map(term=>({term})),s.day);
+  if(!s.ready)return `<div class="journal-copy expedition-note">${note}
+    ${btn('prepare',checkMark(d.plan,2)+txt('UI/Tooltip/Expedition/Schedule'),'plan',pressed(d.plan))}
+    ${bookPic('Icon_Expedition_Whole','pack-drawing')}</div>`;
+  const person=d.person;
+  const roster=g.crew(true).map(k=>btn('explorer:'+k,icon(k)+'<b>'+nameOf(k)+'</b>'+checkMark(person===k),
+    'explorer',`${tip(personInfo(g,k))} ${disabled(!g.canSend(k))} ${pressed(person===k)}`)).join('');
+  const slot=(index,direction)=>btn('slot:'+index+':'+direction,bookPic(direction>0?'Next':'Previous'),'slot-arrow',
+    iconLabel(bookControl(direction>0?'NextItem':'PreviousItem')));
+  const kit=Array.from({length:g.slots()},(_,i)=>{
+    const key=d.gear[i];
+    return `<div class="gear-slot">${slot(i,-1)}${key?btn('pack:'+key,icon(key),'pack-item',iconLabel(itemName(g,key))):'<i></i>'}${slot(i,1)}</div>`;
+  }).join('');
+  return `<div class="pack-page">${note}<h3>${survivalText('journal_expedition')}</h3>
+    <div class="choices">${roster}</div>
+    ${kit?'<h3>'+survivalText('journal_inventory')+'</h3><div class="gear-slots">'+kit+'</div>':''}
+  </div>`;
+}
+function goalsPage(g) {
+  const terms=g.data['event-config'].goals;
+  return `<div class="journal-copy goals">${g.s.goals.map((k,i)=>`<p>${checkMark(false,i)}<span>${storyText(terms[k]||k)}</span></p>`).join('')}</div>`;
+}
+function vehiclePage(g) {
+  return '<div class="vehicle-plan">'+image('SurvivalUI/Vehicle_Journal_Smudges.png')+
+    storyLayers(g,'Vehicle_Journal_').map(row=>image(row.file)).join('')+'</div>';
+}
+export function journal(g,page) {
+  const {s}=g,available=g.pages();
+  if(!available.includes(page))page=0;
+  const tabs=journalTabs.map((key,i)=>{
+    const off=!available.includes(i);
+    if(off&&i>=4)return '';
+    const pending=!off&&(g.variable('JournalTab'+key+'Attention')||(i===2&&s.event?.kind&&!s.draft.answer)||(i===3&&s.ready&&!s.draft.person));
+    const title=tabTitle(i,off?(i===3&&s.trip?'InProgress':'Off'):'')||tabTitle(i);
+    return btn('page:'+i,bookPic('Tab'+(i+1),'tab-sheet')+bookPic('Tab_'+key+'Icon'+(off?'_Inactive':''),'tab-art')+
+      (pending?bookPic('Tab_ExclamationMark','alert-mark'):''),'book-tab',`${pressed(page===i)} ${disabled(off)} ${iconLabel(title)}`);
+  }).join('');
+  const content=[dailyReport,rationPage,eventPage,expeditionPage,goalsPage,vehiclePage][page](g);
+  // Ending the day belongs to the rightmost (last) journal tab only.
+  const endDay=page===available.at(-1)?btn('endDay',bookPic('Endday'),'end-day',iconLabel(txt('UI/Conclusions/srv_end')+' · '+dayLabel(s.day))):'';
+  return `<aside class="journal" aria-label="${bookControl('OpenJournal')}">
+    <nav class="tabs">${tabs}</nav>
+    ${bookPic('Background','paper')}
+    ${btn('journal',bookPic('Hide'),'book-hide',iconLabel(bookControl('OpenJournal')))}
+    <div class="paper-area">
+      <header><h2>${dayLabel(s.day)}</h2><h3>${tabTitle(page)}</h3></header>
+      <div class="page-content page-${page}" tabindex="0">${content}</div>
+      <footer class="journal-actions">
+        ${btn('prev',bookPic('Previous'),'prev-page',iconLabel(bookControl('PreviousPage'))+' '+disabled(page===0))}
+        ${btn('next',bookPic('Next'),'next-page',iconLabel(bookControl('NextPage'))+' '+disabled(page===available.at(-1)))}
+        ${endDay}
+      </footer>
+    </div>
+  </aside>`;
+}
+export function shelterView(g,page) {
+  const {s}=g;
+  return `<section class="shelter ${page>=0?'reading':''}" aria-label="${menuText('game_survival')}">
+    ${shelterArt(g)}
+    <div class="shelter-tools">${pauseButton()}${btn('page:0',dayLabel(s.day),'shelter-day',tip(tabTitle(0)))}
+      ${btn('page:1',supplies(g,true),'shelter-supply',tip(tabTitle(1)))}</div>
+    <div class="book-holder">${page>=0?journal(g,page):''}</div>
+    <div class="closed-tools">
+      ${s.event?.kind?btn('page:2',bookPic('Tab_ExclamationMark'),'closed-alert',iconLabel(tabTitle(2))+(s.draft.answer?' hidden':'')):''}
+      ${btn('journal',bookPic('Icon'),'open-journal',iconLabel(bookControl('OpenJournal')))}
+    </div>
+  </section>`;
+}
+function endScene(g,details) {
+  const {s}=g,{type,absence}=s.ending,v=s.visuals;
+  if(type==='absence')return `<div class="bunker">${bunkerSprite('Ending_Absence_Background')+(absence==='Unknown'?'':bunkerSprite('Ending_Absence_'+absence))}</div>`;
+  if(s.day&&type!=='metagame'&&(!details||!v.EndgameBackgrounds)){
+    const visitors=storyLayers(g,'Bunker_Ending').map(r=>sprite(r,38.4,21.6,0,0,'final-visitors')).join('');
+    return shelterArt(g,false)+visitors;
+  }
+  const illustration=(k,cls)=>image('SurvivalUI/Ending_Default_'+k+'.png','end-layer '+cls);
+  const vehicle=v.EndgameVehicle_DefaultEnding?.split('_').at(-1);
+  return illustration('Background','end-bg')+illustration('Sun','end-sun')+illustration('Street','end-street')+
+    (v.EndgameRocket?illustration('Rocket','end-rocket'):'')+(vehicle?illustration('Metagame'+vehicle,'end-vehicle'):'')+
+    (v.EndgameTed?illustration('Ted','end-ted'):'')+(v.EndgameDolores?illustration('Dolores','end-dolores'):'')+
+    (v.EndgameDog?illustration('Dog','end-dog'):'');
+}
+export function endView(g,details=false) {
+  const {s}=g,e=s.ending;
+  const list=Object.entries(s.stock).filter(([k,v])=>v>0&&DATA.items[k]).map(([k,v])=>`<span ${tip(itemName(g,k))}>${icon(k)}${v>1||v<1?number(v):''}</span>`).join('');
+  const summary=s.day?`<p class="end-days">${storyText('Events-Status/IntroOutro/srv_outro_survival1',s.day)}</p>`:'';
+  const history=s.history.slice().reverse().map(([d,k,c])=>`<p><b>${dayLabel(d)}</b>　${storyText(k,d,c)}</p>`).join('');
+  const term=s.lines.findLast(line=>line.term===e.term)||{term:e.term};
+  return `<section class="ending scene-in" data-ending="${escape(e.type)}" aria-label="${txt(e.title)}">
+    <div class="end-scene">${endScene(g,details)}</div>
+    <div class="end-journal">${bookPic('Background','paper')}
+      <div class="end-page">
+        <h1>${txt(e.title)}</h1>
+        <div class="end-copy" tabindex="0">
+        ${details?bookLines(s.lines.filter(line=>line.term!==e.term),s.day)+history:
+        `${summary}${bookLines([term],s.day)}
+          <div class="end-family">${FAMILY.filter(k=>s.people[k]&&!g.has(k,'FailedScavenge')).map(k=>`<span class="${s.people[k].dead?'lost':''}" ${tip(personInfo(g,k))}>${icon(k)}</span>`).join('')}</div>
+          <div class="end-kit">${list}</div>`}
+        </div>
+        <div class="end-actions">${s.day&&(history||s.lines.some(line=>line.term!==e.term))?btn('details',details?txt('Menu/Options/menu_options_back'):menuText('score'),'inline-btn'):''}
+        ${btn('again',txt('Menu/ErrorPause/Restart'),'primary')+btn('home',txt('Menu/ErrorPause/menu_pause_exit'),'inline-btn')}</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// ─── src/actors.mjs ───
+/** Runtime for the exported skinned prefabs. All transforms, including animation
+ * tracks, are in the same Unity XYZ coordinates as the residence and colliders. */
+function actorBuffer(encoded, Type=Float32Array) {
+  const raw=atob(encoded), bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  return new Type(bytes.buffer);
+}
+
+function actorMesh(T, desc, nodes, material) {
+  const geometry=new T.BufferGeometry();
+  function attribute(name, data, count, Type) {
+    geometry.setAttribute(name,new T.BufferAttribute(actorBuffer(data, Type),count));
+  }
+  attribute('position',desc.position,3);
+  attribute('normal',desc.normals,3);
+  attribute('uv',desc.uv,2);
+  geometry.setIndex(new T.BufferAttribute(actorBuffer(desc.index,Uint16Array),1));
+  let mesh;
+  if(desc.bones) {
+    attribute('skinIndex',desc.indices,4,Uint8Array);
+    attribute('skinWeight',desc.weights,4);
+    const bind=actorBuffer(desc.bind);
+    const skeleton=new T.Skeleton(desc.bones.map(i=>nodes[i]),
+      desc.bones.map((_,i)=>new T.Matrix4().fromArray(bind,16*i)));
+    // Bind poses already include the imported mesh's pivot and FBX axis conversion.
+    // The shader applies the live bone world transforms, never the pivot twice.
+    mesh=new T.SkinnedMesh(geometry,material);
+    mesh.bind(skeleton,new T.Matrix4());
+    mesh.frustumCulled=false;
+    nodes[0].add(mesh);
+  } else {
+    mesh=new T.Mesh(geometry,material);
+    nodes[desc.node].add(mesh);
+  }
+  mesh.name=desc.name;
+  mesh.castShadow=desc.cast;
+  mesh.receiveShadow=desc.receive;
+  return mesh;
+}
+
+// A Transform clip stores cubic streamed curves, a dense block and constant
+// channels in binding order. The two Humanoid clips have been retargeted at
+// their native sample rate in actors_humanoid.py.
+function actorClip(T, clip, nodes) {
+  const field=(node,attr)=>[null,nodes[node].position,nodes[node].quaternion,nodes[node].scale][attr];
+  const targets=clip.fields.map(([node,attr])=>field(node,attr));
+  for(const [node,attr,value] of clip.baseline||[])field(node,attr).fromArray(value);
+  const stream=actorBuffer(clip.stream||''), fixed=actorBuffer(clip.fixed||'');
+  const dense=actorBuffer(clip.samples||clip.dense||'');
+  const counts=clip.counts||[], start=new Int32Array(counts.length+1);
+  for(let i=0;i<counts.length;i++)start[i+1]=start[i]+counts[i]*5;
+  const cursor=start.slice();
+  const stride=clip.cols??dense.length/clip.stats.samples;
+  const last=stride?dense.length/stride-1:0;
+  const values=new Float32Array(counts.length+stride+fixed.length);
+  values.set(fixed,counts.length+stride);
+  const v=new T.Vector3(), q=new T.Quaternion();
+  return function sample(elapsed, weight) {
+    const local=elapsed*clip.speed;
+    const t=clip.loop?local%clip.duration:Math.min(clip.duration,local);
+    for(let i=0;i<counts.length;i++) {
+      let j=cursor[i];
+      if(t<stream[j])j=start[i];
+      while(j+5<start[i+1]&&t>=stream[j+5])j+=5;
+      cursor[i]=j;
+      const dt=stream[j]<-1e10?0:Math.max(0,t-stream[j]);
+      values[i]=((stream[j+1]*dt+stream[j+2])*dt+stream[j+3])*dt+stream[j+4];
+    }
+    if(stride) {
+      const frame=Math.min(last,Math.max(0,(t-(clip.begin||0))*clip.hz));
+      const a=Math.floor(frame), b=Math.min(last,a+1), f=frame-a;
+      for(let i=0;i<stride;i++) {
+        const x=dense[a*stride+i], y=dense[b*stride+i];
+        values[i+counts.length]=x+(y-x)*f;
+      }
+    }
+    let j=0;
+    for(const target of targets) {
+      if(target.isQuaternion) {
+        q.fromArray(values,j).normalize();
+        if(weight===1)target.copy(q);
+        else target.slerp(q,weight);
+        j+=4;
+      } else {
+        if(weight===1)target.fromArray(values,j);
+        else target.lerp(v.fromArray(values,j),weight);
+        j+=3;
+      }
+    }
+  };
+}
+
+function actorController(T, ctl, nodes, notify) {
+  const clips=ctl.clips;
+  const samples={};
+  const state=(key,time=0)=>{
+    const clip=clips[key];
+    const sample=samples[key]??=actorClip(T,clip,nodes);
+    return {key,clip,sample,time,duration:clip.duration/clip.speed,events:Object.entries(clip.events)};
+  };
+  let current=state(ctl.start), previous=null, fade=0, blend=0;
+  function change(key,transition) {
+    if(!clips[key])return false;
+    transition??=current.clip.transitions.find(t=>t.to===key)||ctl.any.find(t=>t.to===key);
+    previous=current;
+    current=state(key);
+    current.time=(transition?.offset||0)*current.duration;
+    fade=(transition?.duration||0)*(transition?.fixed?1:previous.duration);
+    blend=0;
+    if(!fade)previous=null;
+    return true;
+  }
+  function advance(s,dt) {
+    const from=s.time;
+    s.time+=dt;
+    for(const [event,when] of s.events) {
+      if(from<when&&s.time>=when)notify(event);
+    }
+  }
+  function update(dt,running) {
+    if(clips.run) {
+      if(current.key==='idle'&&running)change('start');
+      else if(current.key==='run'&&!running)change('stop');
+      else if(current.key==='start'&&!running)change('idle');
+      else if(current.key==='stop'&&running)change('start',clips.idle.transitions.find(t=>t.to==='start'));
+    }
+    advance(current,dt);
+    if(previous) {
+      advance(previous,dt);
+      blend+=dt;
+      if(blend>=fade)previous=null;
+    }
+    const {key,clip,time,duration}=current;
+    if(key==='grab'||key==='drop') {
+      const finished=key==='grab'?clip.events.OnGrabFinished:clip.events.OnDropFinished;
+      if(time>=(finished??duration))change(running?'start':'idle');
+    } else {
+      const exit=clip.transitions.find(t=>t.exit!==null&&time>=duration*t.exit&&
+        t.conditions.every(([name,mode])=>name==='running'&&running===(mode===1)));
+      if(exit)change(exit.to,exit);
+    }
+    if(previous)previous.sample(previous.time,1);
+    current.sample(current.time,previous?blend/fade:1);
+  }
+  return {change,update,get state(){return current.key;}};
+}
+
+// The run trail uses the two prefab emitters in world space, so particles stay
+// at their original footfalls while the player changes direction.
+function actorTrail(T, root, descriptors, nodes, map) {
+  const settings=descriptors[0], live=[], velocity=new T.Vector3(), pos=new T.Vector3();
+  const emitters=descriptors.map(d=>({d,node:nodes[d.node],phase:0,spawn:0}));
+  const capacity=descriptors.reduce((sum,d)=>sum+d.capacity,0);
+  const geometry=new T.BufferGeometry();
+  function dynamic(name,n) {
+    const attr=new T.BufferAttribute(new Float32Array(capacity*n),n).setUsage(T.DynamicDrawUsage);
+    geometry.setAttribute(name,attr);
+    return attr;
+  }
+  const position=dynamic('position',3), tint=dynamic('particleTint',4), params=dynamic('sheet',2);
+  const material=new T.ShaderMaterial({
+    transparent:true,depthWrite:false,
+    uniforms:{atlas:{value:map},columns:{value:settings.frames},maxSize:{value:settings.maxSize},height:{value:1}},
+    vertexShader:`
+      uniform float maxSize,height;
+      attribute vec4 particleTint;
+      attribute vec2 sheet;
+      varying vec4 tint;
+      varying float frameIndex;
+      void main(){
+        tint=particleTint;
+        frameIndex=sheet.y;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+        gl_PointSize=height*min(maxSize,sheet.x*projectionMatrix[1][1]*0.5/gl_Position.w);
+      }`,
+    fragmentShader:`
+      uniform sampler2D atlas;
+      uniform float columns;
+      varying vec4 tint;
+      varying float frameIndex;
+      void main(){
+        gl_FragColor=texture2D(atlas,vec2((gl_PointCoord.x+frameIndex)/columns,1.-gl_PointCoord.y))*tint;
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  });
+  const cloud=new T.Points(geometry,material), size=new T.Vector2(), inverse=new T.Matrix4();
+  cloud.name='PC_RunTrail';cloud.frustumCulled=false;cloud.visible=false;
+  cloud.onBeforeRender=renderer=>{material.uniforms.height.value=renderer.getDrawingBufferSize(size).y;};
+  root.add(cloud);
+  function cubic(keys,t) {
+    if(t<=keys[0][0])return keys[0][1];
+    for(let i=1;i<keys.length;i++)if(t<keys[i][0]) {
+      const a=keys[i-1],b=keys[i],dt=b[0]-a[0],u=(t-a[0])/dt;
+      return a[1]+u*u*(3-2*u)*(b[1]-a[1])+dt*u*(1-u)*((1-u)*a[3]-u*b[2]);
+    }
+    return keys[keys.length-1][1];
+  }
+  function sample(curve,t,u=0) {
+    if(curve.mode===0)return curve.high;
+    if(curve.mode===3)return curve.low+(curve.high-curve.low)*u;
+    let value=cubic(curve.keys,t);
+    if(curve.mode===2)value=value*u+cubic(curve.minimum,t)*(1-u);
+    return curve.high*value;
+  }
+  function gradient(keys,t,component) {
+    let j=1;
+    while(j<keys.length-1&&t>keys[j][0])j++;
+    const a=keys[j-1],b=keys[j];
+    return a[component]+(b[component]-a[component])*(t-a[0])/(b[0]-a[0]);
+  }
+  function emit(e) {
+    const {node,d}=e,u=e.phase/d.duration;
+    const rotation=root.quaternion.clone().multiply(node.quaternion);
+    const direction=new T.Vector3().randomDirection().applyQuaternion(rotation);
+    const origin=node.position.clone().applyMatrix4(root.matrix);
+    const point=origin.clone().addScaledVector(direction,d.radius*Math.cbrt(Math.random()));
+    live.push({d,point,rotation,velocity:direction.multiplyScalar(sample(d.velocity,u)),
+      age:0,life:sample(d.lifetime,u),start:sample(d.size,u),random:Math.random(),
+      frame:Math.floor(d.frames*sample(d.sheet,u,Math.random()))});
+  }
+  function update(dt,active) {
+    if(!active&&!live.length)return;
+    root.updateMatrix();inverse.copy(root.matrix).invert();
+    for(const e of emitters) {
+      if(!active){e.phase=e.spawn=0;continue;}
+      const d=e.d;
+      e.phase=(e.phase+dt*d.scale)%d.duration;
+      e.spawn+=dt*d.scale*sample(d.rate,e.phase/d.duration);
+      while(e.spawn>=1) {
+        e.spawn--;
+        if(live.length<capacity)emit(e);
+      }
+    }
+    for(let i=0;i<live.length;) {
+      const p=live[i],d=p.d,step=dt*d.scale, t=(p.age+=step)/p.life;
+      if(t>=1){live.splice(i,1);continue;}
+      const [x,y,z]=d.motion, {rgb,alpha}=d.color;
+      velocity.set(sample(x,t,p.random),sample(y,t,p.random),sample(z,t,p.random));
+      velocity.applyQuaternion(p.rotation).add(p.velocity);
+      p.point.addScaledVector(velocity,step);
+      // The scene floors are horizontal. A puff is lost when it hits the floor.
+      if(p.point.y<root.position.y){live.splice(i,1);continue;}
+      pos.copy(p.point).applyMatrix4(inverse);
+      position.setXYZ(i,pos.x,pos.y,pos.z);
+      params.setXY(i,p.start*sample(d.overLife,t),p.frame);
+      tint.setXYZW(i,gradient(rgb,t,1),gradient(rgb,t,2),gradient(rgb,t,3),gradient(alpha,t,1));
+      i++;
+    }
+    cloud.visible=live.length>0;geometry.setDrawRange(0,live.length);
+    position.needsUpdate=tint.needsUpdate=params.needsUpdate=true;
+  }
+  return {update,dispose(){geometry.dispose();material.dispose();}};
+}
+
+/** The returned object's root accepts the same pose as the prefab spawn point.
+ * Await ready before starting the clock. Event times are in real seconds. */
+export function createActor(key) {
+  const T=globalThis.THREE, data=globalThis.ACTOR_DATA;
+  const prefab=data.actors[key];
+  if(!prefab)throw new Error('Unknown actor '+key);
+  const nodes=[], root=new T.Group();
+  for(const tr of prefab.nodes) {
+    const node=tr.parent<0?root:new T.Bone();
+    node.name=tr.name;
+    node.scale.fromArray(tr.s);
+    if(tr.parent>=0) {
+      node.position.fromArray(tr.t);
+      node.quaternion.fromArray(tr.q).normalize();
+      nodes[tr.parent].add(node);
+    }
+    nodes.push(node);
+  }
+  const loader=new T.TextureLoader(), pending=[], textures=new Map(), materials=new Map();
+  function texture(id,normal=false) {
+    if(!textures.has(id)) {
+      let map;
+      pending.push(new Promise((resolve,reject)=>{
+        map=loader.load(data.textures[id].png,resolve,undefined,reject);
+      }));
+      map.name=data.textures[id].name;
+      if(!normal)map.colorSpace=T.SRGBColorSpace;
+      map.wrapS=map.wrapT=T.RepeatWrapping;
+      textures.set(id,map);
+    }
+    return textures.get(id);
+  }
+  function material(id) {
+    if(materials.has(id))return materials.get(id);
+    const desc=data.materials[id], map=texture(desc.texture);
+    // Mobile/Diffuse doesn't expose a tint parameter. Several saved materials
+    // retain a _Color from a previous shader that is ignored on the device.
+    const m=new T.MeshLambertMaterial({map,name:desc.name});
+    if(desc.shader!=='Mobile/Diffuse')m.color.fromArray(desc.tint);
+    if(desc.normal)m.normalMap=texture(desc.normal,true);
+    if(desc.shader.includes('Self-Illumin')) {
+      m.emissiveMap=map;
+      m.emissive.copy(m.color);
+    }
+    if(desc.shader==='Sprites/Default') {
+      m.side=T.DoubleSide;m.transparent=true;m.depthWrite=false;
+    }
+    materials.set(id,m);
+    return m;
+  }
+  const meshes=prefab.meshes.map(desc=>actorMesh(T,desc,nodes,material(desc.material)));
+  const controllers=prefab.controllers.map(c=>actorController(T,c,nodes,name=>actor.onEvent?.(name)));
+  const dust=prefab.particles.length?actorTrail(T,root,prefab.particles,nodes,
+    texture(data.materials[prefab.particles[0].material].texture)):null;
+  const actor={
+    root,meshes,events:prefab.events,ready:Promise.all(pending),onEvent:null,
+    get state(){return controllers[0].state;},
+    play(key){return controllers[0].change(key);},
+    update(dt,running=false,trail=running) {
+      for(const c of controllers)c.update(dt,running);
+      dust?.update(dt,trail);
+    },
+    dispose() {
+      root.removeFromParent();
+      dust?.dispose();
+      for(const mesh of meshes){mesh.skeleton?.dispose();mesh.geometry.dispose();}
+      for(const m of materials.values())m.dispose();
+      for(const map of textures.values())map.dispose();
+    }
+  };
+  actor.update(0);
+  return actor;
+}
+
+// ─── src/scavenge-view.mjs ───
+
+const housePic=(key,cls='')=>image('ScavengeUI/'+key+'.png',cls);
+export function houseView() {
+  return `<section class="scavenging" aria-label="${txt('Menu/Main/menu_game_scavenge')}">
+    <canvas class="world"></canvas>
+    <div class="house-hud">
+      ${housePic('RedEdges','red-edges')}
+      <div class="watch">${housePic('Clock','clock')}<div class="dial"><div class="red-wedge"></div>${housePic('Clock_Pointer','pointer')}</div>${housePic('Clock_Highlight','clock-glint')}</div>
+      <div class="hand-slots"></div>
+      <div class="stick">${image('Textures/joystick_pad.png','pad')+image('Textures/joystick_stick.png','thumb')}</div>
+      <p class="scavenge-message"></p>
+      ${btn('pause',image('Textures/menu_button.png'),'scv-menu','aria-label="'+optionText('controls_pause')+'"')}
+      ${btn('restart',image('Textures/fast_restart_button.png'),'scv-restart','aria-label="'+txt('Menu/ErrorPause/Restart')+'"')}
+    </div>
+    <div class="flash"></div>
+    <div class="loading">${image('Common/LoadingScreen_Soup.png')}</div>
+  </section>`;
+}
+async function unpackBatch(T,pack) {
+  const bytes=Uint8Array.from(atob(pack.bytes),c=>c.charCodeAt(0));
+  const buf=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+  if(buf.byteLength!==pack.size)throw new Error('Invalid mesh buffer');
+  let at=0;
+  return pack.groups.map(([body,mat,n,m])=>{
+    const g=new T.BufferGeometry();
+    const v=new T.InterleavedBuffer(new Float32Array(buf,at,n*8),8);
+    at+=n*32;
+    g.setAttribute('position',new T.InterleavedBufferAttribute(v,3,0));
+    g.setAttribute('normal',new T.InterleavedBufferAttribute(v,3,3));
+    g.setAttribute('uv',new T.InterleavedBufferAttribute(v,2,6));
+    g.setIndex(new T.BufferAttribute(new Uint32Array(buf,at,m),1));at+=m*4;
+    g.computeBoundingSphere();
+    return {body,mat,g};
+  });
+}
+function poseMesh(obj,p) {
+  obj.position.fromArray(p);obj.quaternion.fromArray(p,3).normalize();
+}
+function characterShadow(T){
+  const geometry=new T.PlaneGeometry(1.45,1.1);
+  const material=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,
+    vertexShader:'varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec2 v; void main(){gl_FragColor=vec4(.08,.04,.02,.46*(1.-smoothstep(.02,.5,distance(v,vec2(.5)))));}'}); 
+  const shade=new T.Mesh(geometry,material);shade.rotation.x=-Math.PI/2;shade.position.y=.023;return shade;
+}
+// The highlighted silhouettes are generated from the currently posed 3D meshes.
+class PickupOutline {
+  constructor(T) {
+    this.buffer=new T.WebGLRenderTarget(1,1,{minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+    this.depth=new T.MeshBasicMaterial({colorWrite:false});
+    this.colors=[0xffffff,0x0a9209,0xff0000].map(color=>new T.MeshBasicMaterial({color,side:T.DoubleSide}));
+    this.post=new T.Scene();this.lens=new T.OrthographicCamera(-1,1,1,-1,0,1);
+    this.uniforms={mask:{value:this.buffer.texture},pixel:{value:new T.Vector2()}};
+    this.quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+      transparent:true,depthTest:false,depthWrite:false,uniforms:this.uniforms,
+      vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+      fragmentShader:`varying vec2 v;uniform sampler2D mask;uniform vec2 pixel;
+        void main(){
+          vec4 center=texture2D(mask,v);
+          vec4 c=vec4(0.);
+          for(int i=0;i<12;i++){
+            float a=float(i)*.52359878;
+            vec4 n=texture2D(mask,v+pixel*vec2(cos(a),sin(a)));
+            if(n.a>c.a)c=n;
+          }
+          float alpha=max(0.,c.a-center.a);
+          if(alpha<.01)discard;
+          gl_FragColor=vec4(pow(max(c.rgb,vec3(.0)),vec3(.4545)),alpha*.93);
+        }`
+    }));this.post.add(this.quad);
+  }
+  size(w,h) {
+    this.buffer.setSize(w,h);this.uniforms.pixel.value.set(Math.max(1.55,h*.0034)/w,Math.max(1.55,h*.0034)/h);
+  }
+  draw(renderer,scene,camera) {
+    renderer.setRenderTarget(this.buffer);renderer.setClearColor(0,0);renderer.clear();
+    renderer.autoClear=false;
+    // All pickup prefabs have seeThrough off. Keep opaque scenery and the
+    // player's current pose in the depth buffer before writing silhouette IDs.
+    camera.layers.set(4);scene.overrideMaterial=this.depth;
+    renderer.render(scene,camera);
+    for(let i=0;i<3;i++){
+      camera.layers.set(i+1);scene.overrideMaterial=this.colors[i];
+      renderer.render(scene,camera);
+    }
+    camera.layers.set(0);scene.overrideMaterial=null;
+    renderer.setRenderTarget(null);renderer.autoClear=true;renderer.setClearColor(0x241d1b,1);
+    renderer.render(scene,camera);renderer.autoClear=false;renderer.render(this.post,this.lens);renderer.autoClear=true;
+  }
+  dispose(){this.buffer.dispose();this.depth.dispose();this.quad.geometry.dispose();this.quad.material.dispose();for(const c of this.colors)c.dispose();}
+}
+export class HouseDisplay {
+  constructor(el,controller) {
+    this.el=el;this.sc=controller;
+    this.canvas=el.querySelector('canvas');this.slots=el.querySelector('.hand-slots');
+    this.hand=el.querySelector('.pointer');this.wedge=el.querySelector('.red-wedge');
+    this.message=el.querySelector('.scavenge-message');this.thumb=el.querySelector('.thumb');
+    this.flash=el.querySelector('.flash');this.cache=new Map();this.pending=[];this.mats=new Map();
+    this.groups=new Map();this.pickups=new Map();this.actors=[];this.owned=new Set();
+    this.lastAge=controller.h.age;this.controls();
+  }
+  controls(){
+    const sc=this.sc,el=this.el,canvas=this.canvas;
+    const drag=e=>{
+      const b=el.getBoundingClientRect();
+      if(sc.touchId===e.pointerId) {
+        const radius=b.width*.057;
+        const dx=(e.clientX-this.startX)/radius,dy=(e.clientY-this.startY)/radius;
+        const d=Math.max(1,Math.hypot(dx,dy));
+        sc.strafe=dx/d;sc.forward=-dy/d;
+        this.thumb.style.transform='translate('+sc.strafe*65+'%,'+(-sc.forward*65)+'%)';
+      }else if(this.look?.id===e.pointerId) {
+        const delta=e.clientX-this.look.x;
+        this.look.dx+=Math.abs(delta);this.look.x=e.clientX;
+        sc.turn+=delta/b.width*sc.ctrl.turn;
+      }
+    };
+    canvas.addEventListener('pointerdown',e=>{
+      if(!sc.ready||sc.h.ending)return;
+      canvas.setPointerCapture(e.pointerId);
+      const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+      if((e.pointerType==='touch'&&x<.5)||(x<.248&&y>.58)) {
+        const pad=el.querySelector('.stick').getBoundingClientRect();
+        const near=Math.hypot(e.clientX-pad.left-pad.width/2,e.clientY-pad.top-pad.height/2)<pad.width*.65;
+        this.startX=near?pad.left+pad.width/2:e.clientX;this.startY=near?pad.top+pad.height/2:e.clientY;
+        sc.touchId=e.pointerId;drag(e);
+      } else this.look={id:e.pointerId,x:e.clientX,dx:0};
+    });
+    canvas.addEventListener('pointermove',drag);
+    const release=e=>{
+      if(e.pointerId===sc.touchId){sc.forward=sc.strafe=0;sc.touchId=null;this.thumb.style.transform='';}
+      if(e.pointerId===this.look?.id){
+        if(this.look.dx<8&&e.type==='pointerup')sc.interact();
+        this.look=null;
+      }
+    };
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,release);
+    canvas.addEventListener('contextmenu',e=>e.preventDefault());
+  }
+  texture(path,uv=[1,1,0,0],normal=false) {
+    if(!path)return null;
+    const k=path+'/'+uv.join();
+    if(!this.cache.has(k)){
+      const T=globalThis.THREE;
+      let texture;
+      this.pending.push(new Promise((resolve,reject)=>{
+        texture=this.loader.load(globalThis.residenceTextures[path],resolve,undefined,()=>reject(new Error(path)));
+      }));
+      if(!normal)texture.colorSpace=T.SRGBColorSpace;
+      texture.wrapS=texture.wrapT=T.RepeatWrapping;
+      texture.repeat.set(uv[0],uv[1]);texture.offset.set(uv[2],uv[3]);
+      texture.anisotropy=4;this.cache.set(k,texture);
+    }
+    return this.cache.get(k);
+  }
+  material(id) {
+    if(this.mats.has(id))return this.mats.get(id);
+    const T=globalThis.THREE,m=this.sc.catalog.materials[id];
+    const flat=/Unlit|Sprites/.test(m.shader),cut=m.shader.includes('Cutout'),glass=m.shader.includes('Transmissive')&&!cut;
+    const map=this.texture(m.map,m.uv);
+    const mat=flat?new T.MeshBasicMaterial({map}):new T.MeshLambertMaterial({map});
+    mat.name=m.name;
+    if(!m.shader.startsWith('Mobile/'))mat.color.fromArray(m.tint);
+    if(m.shader.includes('Self-Illumin')&&map){mat.emissiveMap=map;mat.emissive.copy(mat.color).multiplyScalar(.64);}
+    // Mobile shaders retain stale Standard _Mode fields after a material change.
+    const standard=m.shader==='Standard'||m.shader==='Autodesk Interactive';
+    if(cut||m.shader==='Sprites/Default'||(standard&&m.mode===1)){mat.side=T.DoubleSide;mat.alphaTest=m.cutoff??.3;}
+    if(glass||(standard&&m.mode>=2)){mat.transparent=true;mat.depthWrite=false;mat.opacity=glass?.48:m.tint[3];mat.side=T.DoubleSide;}
+    if(m.name==='blockerMaterial')mat.visible=false;
+    this.mats.set(id,mat);return mat;
+  }
+  actor(key){
+    const a=createActor(key);this.actors.push(a);this.pending.push(a.ready);
+    const shade=characterShadow(globalThis.THREE);a.root.add(shade);
+    this.owned.add(shade.geometry);this.owned.add(shade.material);
+    this.space.add(a.root);return a;
+  }
+  async initialize(){
+    const sc=this.sc,T=globalThis.THREE;
+    const gl=this.canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+    if(!gl)throw new Error('WebGL 2');
+    const info=gl.getExtension('WEBGL_debug_renderer_info');
+    const rendererName=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'';
+    this.software=/swiftshader|llvmpipe|software rasterizer/i.test(rendererName);
+    this.compact=this.software||navigator.deviceMemory<=4||matchMedia('(pointer: coarse)').matches;
+    const textures=this.compact?'assets/world/compact.js':'assets/world/textures.js';
+    await Promise.all([sc.initialize(),loadLocalScript(textures)]);
+    if(this.disposed)return;
+    const [building,items]=await Promise.all([unpackBatch(T,sc.level.mesh),unpackBatch(T,sc.catalog.mesh)]);
+    if(this.disposed)return;
+    this.renderer=new T.WebGLRenderer({canvas:this.canvas,context:gl,antialias:true,alpha:false,powerPreference:'high-performance'});
+    this.loader=new T.TextureLoader();
+    const scene=this.scene=new T.Scene(),space=this.space=new T.Group();
+    space.scale.z=-1;scene.add(space);
+    const lens=sc.catalog.controller.camera;
+    this.camera=new T.PerspectiveCamera(lens.fov,16/9,lens.near,lens.far);
+    this.outline=new PickupOutline(T);
+    scene.add(new T.HemisphereLight(0xfff9f1,0xe2c8b6,2.28));
+    const sun=new T.DirectionalLight(0xfff6e8,1.22);sun.position.set(-1.5,6,1.5);scene.add(sun);
+    this.groups.set('0',space);
+    for(const [id,b] of Object.entries(sc.level.bodies)){
+      const obj=new T.Group();obj.name=b.name;poseMesh(obj,b.pose);
+      this.groups.set(id,obj);space.add(obj);
+      if(b.name==='pointer')this.arrow=obj;
+      if(b.name==='hatch')this.hatch=obj;
+    }
+    for(const {body,mat,g} of building) {
+      const m=new T.Mesh(g,this.material(mat));
+      if(m.material.visible&&m.material.depthWrite&&!m.material.alphaTest)m.layers.enable(4);
+      this.groups.get(String(body)).add(m);this.owned.add(g);
+    }
+    for(const part of items)this.owned.add(part.g);
+    const zone=sc.level.gate.zone;
+    const geom=new T.PlaneGeometry(zone.size[0]*2,zone.size[2]*2);
+    const zoneMap=this.texture('Textures/safe_zone_frame_stripes.png');
+    const material=new T.MeshBasicMaterial({map:zoneMap,transparent:true,depthWrite:false,side:T.DoubleSide,opacity:.72});
+    const area=this.area=new T.Mesh(geom,material);
+    area.position.fromArray(zone.pose);area.position.y=.026;
+    area.quaternion.fromArray(zone.pose,3);area.rotateX(-Math.PI/2);area.rotateZ(-Math.PI/2);space.add(area);
+    this.owned.add(geom);this.owned.add(material);
+    this.player=this.actor(sc.game.s.player);sc.play=key=>this.player.play(key);
+    for(const m of this.player.meshes)m.layers.enable(4);
+    for(const t of sc.h.items){
+      let obj,meshes,actor;
+      if(DATA.items[t.key].character) {
+        actor=this.actor('i_'+t.key);obj=actor.root;meshes=actor.meshes;
+        if(t.key==='Daughter')actor.onEvent=event=>{if(event==='PlayWithAudioManager'&&obj.visible)sc.sound('Scavenge/Tuba');};
+      } else {
+        obj=new T.Group();meshes=[];
+        for(const p of items)if(p.body===t.key){const m=new T.Mesh(p.g,this.material(p.mat));meshes.push(m);obj.add(m);}
+        space.add(obj);
+      }
+      poseMesh(obj,t.pose);
+      this.pickups.set(t.go,{obj,meshes,actor,t});
+    }
+    await Promise.all(this.pending);
+    if(this.disposed)return;
+    this.resize();this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(this.el);
+    if(sc.h.ending)this.player.play(sc.h.ending.safe?'shelter_jump':'duck_and_cover');
+    this.sync();this.paint();
+    // Wait for texture uploads and shader compilation before starting the clock.
+    const fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+    if(fence){
+      gl.flush();
+      while(!this.disposed&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+      if(this.disposed)return;
+      gl.deleteSync(fence);
+    }
+    this.el.querySelector('.loading').remove();sc.ready=true;
+  }
+  resize() {
+    if(this.disposed||!this.el.clientWidth)return;
+    const maxWidth=this.software?960:this.compact?1280:1920;
+    const pixelRatio=Math.min(2,window.devicePixelRatio||1,maxWidth/this.el.clientWidth);
+    const w=Math.round(this.el.clientWidth*pixelRatio),h=Math.round(this.el.clientHeight*pixelRatio);
+    this.renderer.setSize(w,h,false);this.outline.size(w,h);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();
+  }
+  sync(){
+    const {h}=this.sc;
+    const tiles=[];
+    for(const t of h.held){
+      tiles.push(icon(t.key));
+      for(let i=1;i<DATA.items[t.key].weight;i++)tiles.push(image('Common/X_PickableObject.png','item-icon'));
+    }
+    while(tiles.length<DATA.hands.capacity)tiles.push(image('Common/Hand_PickableObject.png','item-icon'));
+    this.slots.innerHTML=tiles.join('');
+    this.el.classList.toggle('preview',!!h.preview);
+    this.el.classList.toggle('finishing',!!h.ending);
+    this.clearAt=this.sc.load()===DATA.hands.capacity?h.age+1.1:0;
+  }
+  paint(){
+    const sc=this.sc,h=sc.h,T=globalThis.THREE;
+    if(this.disposed||!this.player)return;
+    const dt=h.age-this.lastAge;this.lastAge=h.age;
+    const root=this.player.root;
+    root.position.set(h.x,h.y,h.z);root.rotation.y=h.yaw;
+    this.player.update(dt,sc.running,sc.speed>sc.ctrl.trail);
+    for(const [id,rb] of sc.bodies) {
+      const obj=this.groups.get(id);obj.position.copy(rb.translation());obj.quaternion.copy(rb.rotation());
+    }
+    for(const {obj,meshes,actor,t} of this.pickups.values()){
+      obj.visible=h.items.includes(t)||sc.grabbing===t;
+      if(!obj.visible)continue;
+      actor?.update(dt);
+      const highlight=sc.target===t&&!h.preview&&!sc.unload&&!h.ending;
+      const layer=highlight?(sc.fits(t)?2:3):1;
+      for(const m of meshes)m.layers.mask=1|(1<<layer);
+    }
+    const {pitch,distance,screenY,fov}=sc.catalog.controller.camera;
+    const cs=Math.cos(h.yaw),sn=Math.sin(h.yaw),[x,y,z]=sc.ctrl.look;
+    const target=new T.Vector3(h.x+x*cs+z*sn,h.y+y,-h.z+x*sn-z*cs);
+    const upOffset=(.5-screenY)*2*distance*Math.tan(fov*Math.PI/360);
+    const camera=this.camera;
+    camera.rotation.set(-pitch,-h.yaw,0,'YXZ');
+    camera.position.set(0,upOffset,distance).applyQuaternion(camera.quaternion).add(target);
+    this.area.material.opacity=.62+.24*Math.sin(h.age*5);
+    if(this.arrow)this.arrow.quaternion.setFromEuler(new T.Euler(0,h.yaw,0));
+    this.outline.draw(this.renderer,this.scene,camera);
+    if(sc.touchId===null)this.thumb.style.transform='';
+    const seconds=Math.ceil(h.remaining+h.preview-1e-6);
+    if(this.seconds!==seconds) {
+      this.seconds=seconds;
+      const total=sc.game.data.difficulty[sc.game.s.level].scavenge;
+      const angle=(1-seconds/total)*360;
+      this.hand.style.transform='translate(-50%,-78.3%) rotate('+angle+'deg)';
+      this.wedge.style.setProperty('--elapsed',Math.max(0,angle)+'deg');
+      this.el.classList.toggle('pulsing',!h.preview&&seconds<=sc.catalog.controller.pulse);
+      this.el.classList.toggle('urgent',!h.preview&&seconds<=sc.catalog.controller.alarm);
+    }
+    const key=h.age<sc.hintUntil?'scv_noroom':h.age<this.clearAt?'scv_full':'';
+    if(key!==this.msg){this.msg=key;this.message.textContent=key?txt('UI/Scavenge/'+key):'';}
+    if(h.ending)this.flash.style.opacity=Math.max(0,1-(h.ending.duration-h.ending.elapsed)/.65);
+  }
+  dispose(){
+    this.disposed=true;this.observer?.disconnect();
+    for(const a of this.actors)a.dispose();
+    for(const resource of [...this.owned,...this.mats.values(),...this.cache.values()])resource.dispose();
+    this.outline?.dispose();this.renderer?.dispose();this.renderer?.forceContextLoss();
+  }
+}
+
+// ─── src/main.mjs ───
+
+const root=document.getElementById('game'), view=document.getElementById('view');
+const modal=document.getElementById('modal'), toast=document.getElementById('toast'), tooltip=document.getElementById('tooltip');
+const daySplash=document.getElementById('daySplash');
+const settings={music:45,fx:60,muted:false,calm:matchMedia('(prefers-reduced-motion: reduce)').matches,...saved('settings',{})};
+const audio=new Sound(settings);
+let config={player:'Dad',mode:'full',level:0},screen='home',stepNo=1,dialogs=[],page=0,storedPage=0,details=false;
+let game=null,scavenging=null,display=null,save=saved('game'),records=saved('history',[]);
+let toastTimer,focusReturn,keyboard=false,lastFrame=0,lastSave=0,saveWarning=false;
+let dayBreak=false,dayBreakTimer=0;
+const DAY_BREAK_MS=3000;
+if(!Array.isArray(records))records=[];
+if(!save || save.version!==2 || !['scavenge','shelter'].includes(save.phase) || !save.draft || !save.people)save=null;
+const currentDialog=()=>dialogs.at(-1);
+const active=()=>screen==='play'&&game?.s.phase!=='end'&&!dayBreak;
+const running=()=>!!scavenging?.ready&&!dialogs.length&&!document.hidden;
+const seedValue=new URLSearchParams(location.search).get('seed');
+const newSeed=()=>/^\d{1,10}$/.test(seedValue)?Number(seedValue)>>>0:Date.now()>>>0;
+const playSound=key=>audio.play(key);
+const byAction=(body,name)=>{
+  if(!name)return null;
+  const selector=`[data-act="${name}"]:not(:disabled)`;
+  // The book and the toolbar offer duplicate shortcuts. Prefer the visible tab.
+  return body.querySelector('.tabs '+selector)||[...body.querySelectorAll(selector)].find(el=>el.getClientRects().length);
+};
+function focusAction(body,name) {
+  if(keyboard)byAction(body,name)?.focus({preventScroll:true});
+}
+function notifyPlayer(message) {
+  clearTimeout(toastTimer);toast.textContent=message||'';
+  if(message)toastTimer=setTimeout(()=>toast.textContent='',2000);
+}
+function saveGame() {
+  if(!active() || (scavenging&&!scavenging.initialized))return;
+  scavenging?.snapshot();
+  persist('profile',game.profileState());
+  game.s.page=page;game.s.storedPage=storedPage;
+  save=game.s;
+  if(!persist('game',save)&&!saveWarning){notifyPlayer('无法写入本机存档，仅在此页面保留进度。');saveWarning=true;}
+}
+function syncPreferences() {
+  persist('settings',settings);audio.refresh();root.classList.toggle('calm',settings.calm);
+}
+function hideTip(){tooltip.hidden=true;}
+function showTip(target,x,y) {
+  const element=target.closest('[data-tip]');
+  if(!element||target.closest('[inert]'))return hideTip();
+  const b=root.getBoundingClientRect();
+  tooltip.textContent=element.dataset.tip;tooltip.hidden=false;
+  const bounds=tooltip.getBoundingClientRect();
+  tooltip.style.left=Math.max(4,Math.min(x-b.left+12,b.width-bounds.width-5))+'px';
+  tooltip.style.top=(y-b.top+bounds.height+25>b.height?Math.max(4,y-b.top-bounds.height-10):y-b.top+19)+'px';
+}
+function drawModal() {
+  hideTip();view.inert=!!dialogs.length;lastFrame=0;
+  display?.el.classList.toggle('paused',!!dialogs.length);
+  modal.innerHTML=dialogs.length?overlay(currentDialog(),settings,records,active()):'';
+  if(dialogs.length) {
+    const first=modal.querySelector('button:not(:disabled),input,a');
+    first?.focus({preventScroll:true});
+  } else if(keyboard)focusReturn?.focus?.({preventScroll:true});
+}
+function showModal(name) {
+  if(!dialogs.length)focusReturn=document.activeElement;
+  dialogs.push(name);scavenging?.resetInput();saveGame();drawModal();
+}
+function dismiss() {
+  dialogs.pop();drawModal();playSound('Menu/RoundButton');
+}
+function clearDialog() {
+  dialogs=[];modal.innerHTML='';view.inert=false;focusReturn=null;hideTip();
+}
+function mainScreen(focus) {
+  hideTip();
+  if(screen==='home')view.innerHTML=mainMenu(save,settings);
+  else if(screen==='setup')view.innerHTML=setupMenu(config,stepNo);
+  if(focus)focusAction(view,focus);
+}
+function cancelDayBreak() {
+  clearTimeout(dayBreakTimer);dayBreak=false;
+  daySplash.hidden=true;daySplash.innerHTML='';
+  view.inert=false;modal.inert=false;
+}
+// Black screen for three seconds between days, showing the new day number.
+function showDayBreak(day,reveal) {
+  clearTimeout(dayBreakTimer);
+  dayBreak=true;hideTip();
+  daySplash.innerHTML=`<p>${escape(dayLabel(day))}</p>`;
+  daySplash.hidden=false;view.inert=true;modal.inert=true;
+  playSound('Survival/Flipboard_day_heavy');
+  dayBreakTimer=setTimeout(()=>{
+    cancelDayBreak();reveal();
+  },DAY_BREAK_MS);
+}
+function disposeField() {
+  display?.dispose();scavenging?.dispose();scavenging=display=null;
+}
+function home() {
+  cancelDayBreak();saveGame();disposeField();game=null;
+  screen='home';clearDialog();notifyPlayer();mainScreen();audio.theme('Menu/IntroTheme');
+}
+function setup(step,focus) {
+  screen='setup';stepNo=step;clearDialog();mainScreen(focus);audio.theme('Menu/IntroTheme');
+}
+async function launch(resume=false) {
+  cancelDayBreak();disposeField();
+  clearDialog();screen='play';details=false;notifyPlayer();
+  if(resume && save) {
+    game=new Game(DATA,save,saved('profile',{}));config={mode:save.mode,level:save.level,player:save.player};
+    page=save.page??0;storedPage=save.storedPage??0;
+  } else {
+    game=new Game(DATA,null,saved('profile',{}));game.begin({...config,seed:newSeed()});storedPage=page=0;
+  }
+  if(game.s.phase==='scavenge') {
+    scavenging=new Scavenge(game,playSound,fieldUpdate);
+    view.innerHTML=houseView(scavenging);
+    display=new HouseDisplay(view.querySelector('.scavenging'),scavenging);
+    const sceneDisplay=display;
+    try {
+      await sceneDisplay.initialize();
+    } catch(error) {
+      if(display!==sceneDisplay)return;
+      console.error(error);disposeField();game=null;screen='home';mainScreen();
+      notifyPlayer(error.message||String(error));return;
+    }
+    if(display!==sceneDisplay)return;
+    lastFrame=0;lastSave=performance.now();audio.theme('Scavenge/ScavengeTheme');
+    if(!resume&&!scavenging.h.preview)playSound('Scavenge/Siren');
+  } else if(game.s.phase==='end')return endGame();
+  else enterShelter(!resume);
+  saveGame();
+}
+function fieldUpdate(message) {
+  if(game.s.phase!=='scavenge') {
+    disposeField();notifyPlayer();hideTip();
+    if(game.s.phase==='shelter')enterShelter(true);else endGame();
+    return;
+  }
+  if(message)notifyPlayer(message);
+  display?.sync();saveGame();
+}
+function enterShelter(intro=false) {
+  // A fresh arrival (after scavenging or a new survival run) opens on the day card.
+  if(intro) {
+    saveGame();
+    showDayBreak(game.s.day,()=>enterShelter(false));
+    return;
+  }
+  audio.theme('Survival/Music1');playSound('Survival/BunkerDoorClose');
+  view.innerHTML=shelterView(game,page);saveGame();
+}
+function redrawBook(next,focus,keepScroll=false) {
+  const {s}=game;
+  hideTip();
+  const scroll=keepScroll?view.querySelector('.page-content')?.scrollTop||0:0;
+  if(next>=0)storedPage=next;
+  page=next;
+  const shelter=view.querySelector('.shelter');
+  shelter.classList.toggle('reading',page>=0);
+  view.querySelector('.book-holder').innerHTML=page>=0?journal(game,page):'';
+  const amountButtons=view.querySelectorAll('.shelter-supply b');
+  ['Food','Water'].forEach((key,i)=>{amountButtons[i].textContent=number(game.available(key));});
+  const alert=view.querySelector('.closed-alert');if(alert)alert.hidden=!!s.draft.answer;
+  const pageBody=view.querySelector('.page-content');if(pageBody)pageBody.scrollTop=scroll;
+  if(focus)focusAction(view,focus);
+  saveGame();
+}
+function flip(next) {
+  if(!game.pages().includes(next))return;
+  if(next===2 && game.s.event && page!==2)audio.event(game.s.event.sound);
+  playSound(page<0?'Survival/ShowJournal':'Survival/DiaryPage'+(next%2+1));
+  redrawBook(next,'page:'+next);
+}
+function endDay() {
+  const {s}=game;
+  // The day can only be ended from the rightmost (last) journal tab.
+  if(page!==game.pages().at(-1))return false;
+  if(!game.next()) {
+    flip(2);playSound('Menu/AccessDenied');return true;
+  }
+  if(s.ending){endGame();return true;}
+  notifyPlayer();hideTip();
+  if(s.lastChoice?.sounds?.length)audio.event(s.lastChoice.sounds[0]);
+  if(s.lastTrip)playSound('Survival/BunkerDoorOpen');
+  page=storedPage=0;saveGame();
+  showDayBreak(s.day,()=>{
+    page=storedPage=0;view.innerHTML=shelterView(game,page);saveGame();
+    focusAction(view,'page:0');
+  });
+  return true;
+}
+function endGame() {
+  const {s}=game;clearDialog();notifyPlayer();save=null;persist('profile',game.profileState());persist('game',null);
+  records.unshift({type:s.ending.type,mode:s.mode,days:s.stats.days,seed:s.seed,level:s.level});
+  records=records.slice(0,100);persist('history',records);
+  audio.theme(null);playSound(s.ending.track);
+  view.innerHTML=endView(game);focusAction(view,'home');
+}
+function doShelter(action,key,arg,whole) {
+  let result=true,fx='Survival/DiaryWriting_01';
+  switch(action) {
+    case 'page':return flip(+key);
+    case 'next':return flip(game.pages().find(i=>i>page));
+    case 'prev':return flip(game.pages().filter(i=>i<page).at(-1));
+    case 'journal':
+      if(page<0)return flip(storedPage);
+      playSound('Survival/HideJournal');return redrawBook(-1,'journal');
+    case 'endDay':if(!endDay())playSound('Menu/AccessDenied');return;
+    case 'person':return flip(1);
+    case 'ration':result=game.ration(key,arg);break;
+    case 'both':result=game.rationBoth(key);break;
+    case 'slot':result=game.cycleSlot(+key,+arg);break;
+    case 'all':result=game.rationEveryone(key);break;
+    case 'answer':result=game.choose(key);fx='Survival/DiaryConfirm';break;
+    case 'prepare':result=game.prepare();fx='Survival/Suitcase3';break;
+    case 'explorer':result=game.selectExplorer(key);break;
+    case 'pack':result=game.pack(key);fx='Survival/DiaryWriting_02';break;
+    default:return;
+  }
+  if(!result){playSound('Menu/AccessDenied');return;}
+  notifyPlayer();playSound(fx);redrawBook(page,whole,true);
+}
+function preferences() {
+  const focus=document.activeElement?.dataset.act;
+  syncPreferences();
+  if(currentDialog()==='settings'){drawModal();focusAction(modal,focus);}
+  else if(screen==='home')mainScreen(focus);
+}
+async function fullscreen() {
+  try {
+    if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();
+  } catch {notifyPlayer('此窗口无法全屏，请使用浏览器全屏功能。');}
+}
+function act(whole) {
+  const [action,key,arg]=whole.split(':');
+  hideTip();
+  switch(action) {
+    case 'home':playSound('Menu/Exit');return home();
+    case 'new':playSound('Menu/NewGame');return setup(1);
+    case 'continue':if(save){playSound('Menu/Continue');launch(true);}return;
+    case 'back':playSound('Menu/TvSwitch2');return stepNo===2?setup(1):home();
+    case 'configure':playSound('Menu/TvSwitch1');return setup(2);
+    case 'start':return save?showModal('confirm'):launch();
+    case 'restart':return showModal('confirmRestart');
+    case 'again':case 'launch':case 'relaunch':return launch();
+    case 'details':details=!details;view.innerHTML=endView(game,details);return focusAction(view,'details');
+    case 'mode':case 'player':case 'level':
+      config[action]=action==='level'?+key:key;
+      playSound('Menu/ClickMenu2');return mainScreen(whole);
+    case 'pause':case 'settings':case 'help':case 'about':case 'records':case 'achievements':
+      playSound('Menu/RoundButton');return showModal(action);
+    case 'close':case 'resume':return dismiss();
+    case 'mute':settings.muted=!settings.muted;preferences();return;
+    case 'motion':settings.calm=!settings.calm;preferences();return;
+    case 'fullscreen':return fullscreen();
+  }
+  if(!active()||dialogs.length)return;
+  if(!scavenging)doShelter(action,key,arg,whole);
+}
+root.addEventListener('pointerdown',()=>{keyboard=false;audio.unlock();hideTip();});
+root.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')showTip(e.target,e.clientX,e.clientY);});
+root.addEventListener('pointerleave',hideTip);
+root.addEventListener('focusin',e=>{
+  if(keyboard){const b=e.target.getBoundingClientRect();showTip(e.target,b.left+b.width/2,b.bottom);}
+});
+root.addEventListener('focusout',hideTip);
+root.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-act]');
+  if(button){if(!button.disabled){if(!keyboard)button.blur();act(button.dataset.act);}return;}
+  if(dialogs.length){if(e.target.classList.contains('overlay'))dismiss();return;}
+});
+root.addEventListener('input',e=>{
+  const setting=e.target.dataset.setting;if(!setting)return;
+  settings[setting]=Number(e.target.value);e.target.nextElementSibling.textContent=e.target.value;syncPreferences();
+});
+root.addEventListener('change',e=>{if(e.target.dataset.setting==='fx')playSound('Menu/SliderPauseMenu');});
+document.addEventListener('fullscreenchange',()=>{if(screen==='home')mainScreen();if(currentDialog()==='settings')drawModal();});
+const movements=new Set(['w','a','s','d','e','q',' ','arrowup','arrowleft','arrowdown','arrowright']);
+document.addEventListener('keydown',event=>{
+  if(event.altKey||event.metaKey||event.ctrlKey||event.isComposing)return;
+  const key=event.key.toLowerCase(), focused=document.activeElement;
+  keyboard=true;audio.unlock();
+  if(key==='tab') {
+    if(dialogs.length){
+      const focusable=modal.querySelectorAll('button:enabled,input,a');
+      if(event.shiftKey&&focused===focusable[0]){focusable[focusable.length-1].focus();event.preventDefault();}
+      else if(!event.shiftKey&&focused===focusable[focusable.length-1]){focusable[0].focus();event.preventDefault();}
+    }
+    return;
+  }
+  if(key==='escape') {
+    event.preventDefault();if(event.repeat)return;
+    if(dialogs.length)return dismiss();
+    if(dayBreak)return;
+    if(active())return act('pause');
+    if(screen==='setup')return act('back');
+    if(screen==='play')return home();
+    return;
+  }
+  if((key==='enter'||key===' ')&&focused?.matches('button,a')){
+    if(event.repeat)event.preventDefault();return;
+  }
+  if((key==='m'||key==='f')&&!event.repeat){event.preventDefault();return act(key==='m'?'mute':'fullscreen');}
+  if(dialogs.length||dayBreak)return;
+  if(scavenging&&movements.has(key)) {
+    event.preventDefault();focused?.blur();
+    if(key===' '&&!event.repeat){scavenging.interact();scavenging.holdTime=.2;}
+    scavenging.keys.add(key);return;
+  }
+  if(event.repeat)return;
+  let command;
+  if(key==='?'||key==='h')command='help';
+  else if(screen==='home')command=({enter:'new',c:'continue'})[key];
+  else if(screen==='setup'){
+    if(key==='enter')command=stepNo===1?'configure':'start';
+    else if(/^[123]$/.test(key))command=stepNo===1?'mode:'+['full','survival','scavenge'][+key-1]:'level:'+(+key-1);
+    else if(stepNo===2&&config.mode!=='survival'&&['arrowleft','arrowright'].includes(key))command='player:'+(key==='arrowleft'?'Dad':'Mom');
+  } else if(scavenging){
+    if(key==='enter'){event.preventDefault();scavenging.interact();return;}
+  } else if(game.s.phase==='shelter'){
+    if(/^[1-6]$/.test(key))command='page:'+(+key-1);
+    else command=({j:'journal',n:'endDay',arrowright:'next',arrowleft:'prev'})[key];
+  } else if(key==='enter')command='home';
+  if(command){
+    event.preventDefault();act(command);
+    if(screen==='setup'&&/^(mode|level|player):/.test(command))focusAction(view,stepNo===1?'configure':'start');
+  }
+});
+document.addEventListener('keyup',e=>scavenging?.keys.delete(e.key.toLowerCase()));
+function suspend() {
+  hideTip();lastFrame=0;
+  if(scavenging&&!dialogs.length)showModal('pause');
+  else saveGame();
+}
+window.addEventListener('blur',suspend);
+window.addEventListener('pagehide',saveGame);
+document.addEventListener('visibilitychange',()=>{audio.refresh();if(document.hidden)suspend();});
+function loop(now) {
+  if(running()){
+    let dt=lastFrame?Math.max(0,(now-lastFrame)/1000):0;
+    while(dt>0&&running()){
+      const tick=Math.min(dt,.05);scavenging.tick(tick);dt-=tick;
+    }
+    display?.paint();
+    if(now-lastSave>1000){saveGame();lastSave=now;}
+    lastFrame=now;
+  } else lastFrame=0;
+  requestAnimationFrame(loop);
+}
+root.classList.toggle('calm',settings.calm);home();requestAnimationFrame(loop);
+
+  </script>
+</body>
+</html>

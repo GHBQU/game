@@ -1,0 +1,306 @@
+{
+  "metadata": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+  "metadataSha256": "871825c2e97aa6a3a24a4dcccd5e7000f50bac96aab9912bcc3733403c571ed0",
+  "metadataVersion": 31,
+  "library": "lib/arm64-v8a/libil2cpp.so",
+  "librarySha256": "adaae800dfb9058a75f121888f71ae5bd2eeb22397db79dbacfdb7d370408eb0",
+  "elf": "EM_AARCH64",
+  "registrationVA": "0x2a22978",
+  "typePointerTableVA": "0x2a47f18",
+  "fieldOffsetTableVA": "0x2b04348",
+  "typeReferenceCount": 31000,
+  "typeDefinitionCount": 11114,
+  "fieldCount": 52594,
+  "methodCount": 80193,
+  "gameTypeCount": 3262,
+  "gameFieldCount": 17066,
+  "gameEnumCount": 229,
+  "constantCount": 3807,
+  "images": [
+    {
+      "assembly": "mscorlib.dll",
+      "start": 0,
+      "count": 1640
+    },
+    {
+      "assembly": "Assembly-CSharp-firstpass.dll",
+      "start": 1640,
+      "count": 1951
+    },
+    {
+      "assembly": "Rewired_Core.dll",
+      "start": 3591,
+      "count": 1295
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "start": 4886,
+      "count": 1311
+    },
+    {
+      "assembly": "UnityEngine.UIElementsModule.dll",
+      "start": 6197,
+      "count": 785
+    },
+    {
+      "assembly": "System.Xml.dll",
+      "start": 6982,
+      "count": 622
+    },
+    {
+      "assembly": "System.dll",
+      "start": 7604,
+      "count": 715
+    },
+    {
+      "assembly": "UnityEngine.CoreModule.dll",
+      "start": 8319,
+      "count": 601
+    },
+    {
+      "assembly": "Unity.TextMeshPro.dll",
+      "start": 8920,
+      "count": 173
+    },
+    {
+      "assembly": "System.Core.dll",
+      "start": 9093,
+      "count": 608
+    },
+    {
+      "assembly": "UnityEngine.UI.dll",
+      "start": 9701,
+      "count": 202
+    },
+    {
+      "assembly": "FMODUnity.dll",
+      "start": 9903,
+      "count": 321
+    },
+    {
+      "assembly": "UnityEngine.TextCoreTextEngineModule.dll",
+      "start": 10224,
+      "count": 59
+    },
+    {
+      "assembly": "UnityEngine.IMGUIModule.dll",
+      "start": 10283,
+      "count": 47
+    },
+    {
+      "assembly": "Mono.Security.dll",
+      "start": 10330,
+      "count": 85
+    },
+    {
+      "assembly": "Unity.Timeline.dll",
+      "start": 10415,
+      "count": 121
+    },
+    {
+      "assembly": "UnityEngine.AndroidJNIModule.dll",
+      "start": 10536,
+      "count": 25
+    },
+    {
+      "assembly": "UnityEngine.dll",
+      "start": 10561,
+      "count": 1
+    },
+    {
+      "assembly": "dfScriptLite.dll",
+      "start": 10562,
+      "count": 81
+    },
+    {
+      "assembly": "UnityEngine.ParticleSystemModule.dll",
+      "start": 10643,
+      "count": 51
+    },
+    {
+      "assembly": "UnityEngine.AnimationModule.dll",
+      "start": 10694,
+      "count": 44
+    },
+    {
+      "assembly": "UnityEngine.UIElementsNativeModule.dll",
+      "start": 10738,
+      "count": 32
+    },
+    {
+      "assembly": "UnityEngine.UnityWebRequestModule.dll",
+      "start": 10770,
+      "count": 14
+    },
+    {
+      "assembly": "UnityEngine.TextCoreFontEngineModule.dll",
+      "start": 10784,
+      "count": 18
+    },
+    {
+      "assembly": "UnityEngine.PhysicsModule.dll",
+      "start": 10802,
+      "count": 20
+    },
+    {
+      "assembly": "System.Numerics.dll",
+      "start": 10822,
+      "count": 10
+    },
+    {
+      "assembly": "UnityEngine.GameCenterModule.dll",
+      "start": 10832,
+      "count": 21
+    },
+    {
+      "assembly": "UnityEngine.UIModule.dll",
+      "start": 10853,
+      "count": 11
+    },
+    {
+      "assembly": "UnityEngine.AudioModule.dll",
+      "start": 10864,
+      "count": 17
+    },
+    {
+      "assembly": "UnityEngine.TextRenderingModule.dll",
+      "start": 10881,
+      "count": 16
+    },
+    {
+      "assembly": "UnityEngine.Physics2DModule.dll",
+      "start": 10897,
+      "count": 16
+    },
+    {
+      "assembly": "UnityEngine.InputLegacyModule.dll",
+      "start": 10913,
+      "count": 9
+    },
+    {
+      "assembly": "UnityEngine.TerrainModule.dll",
+      "start": 10922,
+      "count": 16
+    },
+    {
+      "assembly": "Google.Play.Common.dll",
+      "start": 10938,
+      "count": 13
+    },
+    {
+      "assembly": "NativeGallery.Runtime.dll",
+      "start": 10951,
+      "count": 16
+    },
+    {
+      "assembly": "UnityEngine.SharedInternalsModule.dll",
+      "start": 10967,
+      "count": 29
+    },
+    {
+      "assembly": "Rewired_Android.dll",
+      "start": 10996,
+      "count": 8
+    },
+    {
+      "assembly": "UnityEngine.UnityWebRequestWWWModule.dll",
+      "start": 11004,
+      "count": 2
+    },
+    {
+      "assembly": "UnityEngine.AssetBundleModule.dll",
+      "start": 11006,
+      "count": 6
+    },
+    {
+      "assembly": "UnityEngine.VideoModule.dll",
+      "start": 11012,
+      "count": 15
+    },
+    {
+      "assembly": "UnityEngine.UnityAnalyticsModule.dll",
+      "start": 11027,
+      "count": 11
+    },
+    {
+      "assembly": "UnityEngine.DirectorModule.dll",
+      "start": 11038,
+      "count": 2
+    },
+    {
+      "assembly": "UnityEngine.JSONSerializeModule.dll",
+      "start": 11040,
+      "count": 2
+    },
+    {
+      "assembly": "UnityEngine.UnityWebRequestAssetBundleModule.dll",
+      "start": 11042,
+      "count": 3
+    },
+    {
+      "assembly": "UnityEngine.UnityWebRequestTextureModule.dll",
+      "start": 11045,
+      "count": 3
+    },
+    {
+      "assembly": "Google.Play.Core.dll",
+      "start": 11048,
+      "count": 18
+    },
+    {
+      "assembly": "UnityEngine.AIModule.dll",
+      "start": 11066,
+      "count": 4
+    },
+    {
+      "assembly": "UnityEngine.ImageConversionModule.dll",
+      "start": 11070,
+      "count": 2
+    },
+    {
+      "assembly": "UnityEngine.TilemapModule.dll",
+      "start": 11072,
+      "count": 3
+    },
+    {
+      "assembly": "UnityEngine.GridModule.dll",
+      "start": 11075,
+      "count": 2
+    },
+    {
+      "assembly": "UnityEngine.ScreenCaptureModule.dll",
+      "start": 11077,
+      "count": 3
+    },
+    {
+      "assembly": "UnityEngine.SpriteShapeModule.dll",
+      "start": 11080,
+      "count": 2
+    },
+    {
+      "assembly": "FMODUnityResonance.dll",
+      "start": 11082,
+      "count": 5
+    },
+    {
+      "assembly": "EZCameraShake.dll",
+      "start": 11087,
+      "count": 6
+    },
+    {
+      "assembly": "Google.Play.Review.dll",
+      "start": 11093,
+      "count": 8
+    },
+    {
+      "assembly": "System.Configuration.dll",
+      "start": 11101,
+      "count": 10
+    },
+    {
+      "assembly": "__Generated",
+      "start": 11111,
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,2746 @@
+[
+  {
+    "index": 1642,
+    "name": "RefreshInteractableMode",
+    "values": {
+      "UseParenteRefreshInteractable": 0,
+      "Always": 1
+    }
+  },
+  {
+    "index": 1723,
+    "name": "TwitterErrorCodes",
+    "values": {
+      "CouldNotAuthenticate": 32,
+      "UserNotFound": 50,
+      "UserSuspended": 63,
+      "UserSuspendedAndNotPermitted": 64,
+      "ClientNotPermittedThisAction": 87,
+      "InvalidOrExpiredToken": 89,
+      "UnableToVerifyCredentials": 99,
+      "BadAuthenticationData": 215,
+      "RateLimit": 88,
+      "TwitterIsOverCapacity": 130,
+      "PostingLimitationReached": 185,
+      "StatusIsDuplicate": 187
+    }
+  },
+  {
+    "index": 1745,
+    "name": "TweenType",
+    "values": {
+      "Linear": 0,
+      "Deceleration": 1,
+      "Harmonic": 2,
+      "Custom": 3
+    }
+  },
+  {
+    "index": 1755,
+    "name": "EaseType",
+    "values": {
+      "easeInQuad": 0,
+      "easeOutQuad": 1,
+      "easeInOutQuad": 2,
+      "easeInCubic": 3,
+      "easeOutCubic": 4,
+      "easeInOutCubic": 5,
+      "easeInQuart": 6,
+      "easeOutQuart": 7,
+      "easeInOutQuart": 8,
+      "easeInQuint": 9,
+      "easeOutQuint": 10,
+      "easeInOutQuint": 11,
+      "easeInSine": 12,
+      "easeOutSine": 13,
+      "easeInOutSine": 14,
+      "easeInExpo": 15,
+      "easeOutExpo": 16,
+      "easeInOutExpo": 17,
+      "easeInCirc": 18,
+      "easeOutCirc": 19,
+      "easeInOutCirc": 20,
+      "linear": 21,
+      "spring": 22,
+      "easeInBounce": 23,
+      "easeOutBounce": 24,
+      "easeInOutBounce": 25,
+      "easeInBack": 26,
+      "easeOutBack": 27,
+      "easeInOutBack": 28,
+      "easeInElastic": 29,
+      "easeOutElastic": 30,
+      "easeInOutElastic": 31,
+      "punch": 32
+    }
+  },
+  {
+    "index": 1756,
+    "name": "LoopType",
+    "values": {
+      "none": 0,
+      "loop": 1,
+      "pingPong": 2
+    }
+  },
+  {
+    "index": 1757,
+    "name": "NamedValueColor",
+    "values": {
+      "_Color": 0,
+      "_SpecColor": 1,
+      "_Emission": 2,
+      "_ReflectColor": 3
+    }
+  },
+  {
+    "index": 1775,
+    "name": "RichPresenceStatus",
+    "values": {
+      "Menu": 0,
+      "Game": 1
+    }
+  },
+  {
+    "index": 1782,
+    "name": "NodeEditorFramework.ConnectionDrawMethod",
+    "values": {
+      "Bezier": 0,
+      "StraightLine": 1
+    }
+  },
+  {
+    "index": 1789,
+    "name": "EMessageType",
+    "values": {
+      "INFO": 0,
+      "WARNING": 1,
+      "ERROR": 2
+    }
+  },
+  {
+    "index": 1809,
+    "name": "NodeEditorFramework.ContextType",
+    "values": {
+      "Node": 0,
+      "Canvas": 1,
+      "Toolbar": 2
+    }
+  },
+  {
+    "index": 1820,
+    "name": "NodeEditorFramework.NodeSide",
+    "values": {
+      "Left": 4,
+      "Top": 3,
+      "Right": 2,
+      "Bottom": 1
+    }
+  },
+  {
+    "index": 1850,
+    "name": "eFileType",
+    "values": {
+      "Raw": 0,
+      "Persistent": 1,
+      "Temporal": 2,
+      "Streaming": 3
+    }
+  },
+  {
+    "index": 1857,
+    "name": "I2.Loc.ePluralType",
+    "values": {
+      "Zero": 0,
+      "One": 1,
+      "Two": 2,
+      "Few": 3,
+      "Many": 4,
+      "Plural": 5
+    }
+  },
+  {
+    "index": 1866,
+    "name": "eJobState",
+    "values": {
+      "Running": 0,
+      "Succeeded": 1,
+      "Failed": 2
+    }
+  },
+  {
+    "index": 1874,
+    "name": "I2.Loc.eLanguageDataFlags",
+    "values": {
+      "DISABLED": 1,
+      "KEEP_LOADED": 2,
+      "NOT_LOADED": 4
+    }
+  },
+  {
+    "index": 1880,
+    "name": "MissingTranslationAction",
+    "values": {
+      "Empty": 0,
+      "Fallback": 1,
+      "ShowWarning": 2,
+      "ShowTerm": 3
+    }
+  },
+  {
+    "index": 1881,
+    "name": "eAllowUnloadLanguages",
+    "values": {
+      "Never": 0,
+      "OnlyInDevice": 1,
+      "EditorAndDevice": 2
+    }
+  },
+  {
+    "index": 1882,
+    "name": "eGoogleUpdateFrequency",
+    "values": {
+      "Always": 0,
+      "Never": 1,
+      "Daily": 2,
+      "Weekly": 3,
+      "Monthly": 4,
+      "OnlyOnce": 5,
+      "EveryOtherDay": 6
+    }
+  },
+  {
+    "index": 1883,
+    "name": "eGoogleUpdateSynchronization",
+    "values": {
+      "Manual": 0,
+      "OnSceneLoaded": 1,
+      "AsSoonAsDownloaded": 2
+    }
+  },
+  {
+    "index": 1887,
+    "name": "I2.Loc.eSpreadsheetUpdateMode",
+    "values": {
+      "None": 0,
+      "Replace": 1,
+      "Merge": 2,
+      "AddNewTerms": 3
+    }
+  },
+  {
+    "index": 1889,
+    "name": "TermModification",
+    "values": {
+      "DontModify": 0,
+      "ToUpper": 1,
+      "ToLower": 2,
+      "ToUpperFirst": 3,
+      "ToTitle": 4
+    }
+  },
+  {
+    "index": 1924,
+    "name": "I2.Loc.eTermType",
+    "values": {
+      "Text": 0,
+      "Font": 1,
+      "Texture": 2,
+      "AudioClip": 3,
+      "GameObject": 4,
+      "Sprite": 5,
+      "Material": 6,
+      "Child": 7,
+      "Mesh": 8,
+      "TextMeshPFont": 9,
+      "Object": 10,
+      "Video": 11
+    }
+  },
+  {
+    "index": 1925,
+    "name": "I2.Loc.TranslationFlag",
+    "values": {
+      "Normal": 1,
+      "AutoTranslated": 2
+    }
+  },
+  {
+    "index": 1945,
+    "name": "I2.Loc.IsolatedArabicLetters",
+    "values": {
+      "Hamza": 65152,
+      "Alef": 65165,
+      "AlefHamza": 65155,
+      "WawHamza": 65157,
+      "AlefMaksoor": 65159,
+      "AlefMaksora": 64508,
+      "HamzaNabera": 65161,
+      "Ba": 65167,
+      "Ta": 65173,
+      "Tha2": 65177,
+      "Jeem": 65181,
+      "H7aa": 65185,
+      "Khaa2": 65189,
+      "Dal": 65193,
+      "Thal": 65195,
+      "Ra2": 65197,
+      "Zeen": 65199,
+      "Seen": 65201,
+      "Sheen": 65205,
+      "S9a": 65209,
+      "Dha": 65213,
+      "T6a": 65217,
+      "T6ha": 65221,
+      "Ain": 65225,
+      "Gain": 65229,
+      "Fa": 65233,
+      "Gaf": 65237,
+      "Kaf": 65241,
+      "Lam": 65245,
+      "Meem": 65249,
+      "Noon": 65253,
+      "Ha": 65257,
+      "Waw": 65261,
+      "Ya": 65265,
+      "AlefMad": 65153,
+      "TaMarboota": 65171,
+      "PersianPe": 64342,
+      "PersianChe": 64378,
+      "PersianZe": 64394,
+      "PersianGaf": 64402,
+      "PersianGaf2": 64398
+    }
+  },
+  {
+    "index": 1946,
+    "name": "I2.Loc.GeneralArabicLetters",
+    "values": {
+      "Hamza": 1569,
+      "Alef": 1575,
+      "AlefHamza": 1571,
+      "WawHamza": 1572,
+      "AlefMaksoor": 1573,
+      "AlefMagsora": 1609,
+      "HamzaNabera": 1574,
+      "Ba": 1576,
+      "Ta": 1578,
+      "Tha2": 1579,
+      "Jeem": 1580,
+      "H7aa": 1581,
+      "Khaa2": 1582,
+      "Dal": 1583,
+      "Thal": 1584,
+      "Ra2": 1585,
+      "Zeen": 1586,
+      "Seen": 1587,
+      "Sheen": 1588,
+      "S9a": 1589,
+      "Dha": 1590,
+      "T6a": 1591,
+      "T6ha": 1592,
+      "Ain": 1593,
+      "Gain": 1594,
+      "Fa": 1601,
+      "Gaf": 1602,
+      "Kaf": 1603,
+      "Lam": 1604,
+      "Meem": 1605,
+      "Noon": 1606,
+      "Ha": 1607,
+      "Waw": 1608,
+      "Ya": 1610,
+      "AlefMad": 1570,
+      "TaMarboota": 1577,
+      "PersianPe": 1662,
+      "PersianChe": 1670,
+      "PersianZe": 1688,
+      "PersianGaf": 1711,
+      "PersianGaf2": 1705
+    }
+  },
+  {
+    "index": 1954,
+    "name": "I2.Loc.SimpleJSON.JSONBinaryTag",
+    "values": {
+      "Array": 1,
+      "Class": 2,
+      "Value": 3,
+      "IntValue": 4,
+      "DoubleValue": 5,
+      "BoolValue": 6,
+      "FloatValue": 7
+    }
+  },
+  {
+    "index": 1970,
+    "name": "UpdateMethod",
+    "values": {
+      "FixedUpdate": 0,
+      "LateUpdate": 1,
+      "SmartUpdate": 2
+    }
+  },
+  {
+    "index": 1981,
+    "name": "ResolutionStrategy",
+    "values": {
+      "PullCameraForward": 0,
+      "PreserveCameraHeight": 1,
+      "PreserveCameraDistance": 2
+    }
+  },
+  {
+    "index": 1984,
+    "name": "Mode",
+    "values": {
+      "Confine2D": 0,
+      "Confine3D": 1
+    }
+  },
+  {
+    "index": 1987,
+    "name": "UpdateMethod",
+    "values": {
+      "Update": 0,
+      "FixedUpdate": 1
+    }
+  },
+  {
+    "index": 2006,
+    "name": "PositionMode",
+    "values": {
+      "GroupCenter": 0,
+      "GroupAverage": 1
+    }
+  },
+  {
+    "index": 2007,
+    "name": "RotationMode",
+    "values": {
+      "Manual": 0,
+      "GroupAverage": 1
+    }
+  },
+  {
+    "index": 2008,
+    "name": "UpdateMethod",
+    "values": {
+      "Update": 0,
+      "FixedUpdate": 1,
+      "LateUpdate": 2
+    }
+  },
+  {
+    "index": 2016,
+    "name": "FramingMode",
+    "values": {
+      "Horizontal": 0,
+      "Vertical": 1,
+      "HorizontalAndVertical": 2,
+      "None": 3
+    }
+  },
+  {
+    "index": 2017,
+    "name": "AdjustmentMode",
+    "values": {
+      "ZoomOnly": 0,
+      "DollyOnly": 1,
+      "DollyThenZoom": 2
+    }
+  },
+  {
+    "index": 2019,
+    "name": "FramingMode",
+    "values": {
+      "Horizontal": 0,
+      "Vertical": 1,
+      "HorizontalAndVertical": 2
+    }
+  },
+  {
+    "index": 2020,
+    "name": "AdjustmentMode",
+    "values": {
+      "ZoomOnly": 0,
+      "DollyOnly": 1,
+      "DollyThenZoom": 2
+    }
+  },
+  {
+    "index": 2024,
+    "name": "HeadingDefinition",
+    "values": {
+      "PositionDelta": 0,
+      "Velocity": 1,
+      "TargetForward": 2,
+      "WorldForward": 3
+    }
+  },
+  {
+    "index": 2031,
+    "name": "CameraUpMode",
+    "values": {
+      "Default": 0,
+      "Path": 1,
+      "PathNoRoll": 2,
+      "FollowTarget": 3,
+      "FollowTargetNoRoll": 4
+    }
+  },
+  {
+    "index": 2034,
+    "name": "BindingMode",
+    "values": {
+      "LockToTargetOnAssign": 0,
+      "LockToTargetWithWorldUp": 1,
+      "LockToTargetNoRoll": 2,
+      "LockToTarget": 3,
+      "WorldSpace": 4,
+      "SimpleFollowWithWorldUp": 5
+    }
+  },
+  {
+    "index": 2040,
+    "name": "Style",
+    "values": {
+      "Cut": 0,
+      "EaseInOut": 1,
+      "EaseIn": 2,
+      "EaseOut": 3,
+      "HardIn": 4,
+      "HardOut": 5,
+      "Linear": 6
+    }
+  },
+  {
+    "index": 2045,
+    "name": "Stage",
+    "values": {
+      "Body": 0,
+      "Aim": 1,
+      "Noise": 2
+    }
+  },
+  {
+    "index": 2048,
+    "name": "UpdateFilter",
+    "values": {
+      "Fixed": 0,
+      "Late": 1,
+      "Any": 2
+    }
+  },
+  {
+    "index": 2052,
+    "name": "PositionUnits",
+    "values": {
+      "PathUnits": 0,
+      "Distance": 1
+    }
+  },
+  {
+    "index": 2059,
+    "name": "Level",
+    "values": {
+      "Undoc": 0,
+      "API": 1,
+      "UserRef": 2
+    }
+  },
+  {
+    "index": 2092,
+    "name": "LogMode",
+    "values": {
+      "All": 0,
+      "JustErrors": 1
+    }
+  },
+  {
+    "index": 2093,
+    "name": "LogType",
+    "values": {
+      "Info": 0,
+      "Warning": 1,
+      "Error": 2
+    }
+  },
+  {
+    "index": 2105,
+    "name": "AssetBundles.Manager.ServerSettingType",
+    "values": {
+      "Local": 0,
+      "Remote": 1,
+      "StreamingAssets": 2
+    }
+  },
+  {
+    "index": 2108,
+    "name": "AssetBundleManagerMode",
+    "values": {
+      "SimulationMode": 0,
+      "SimulationModeGraphTool": 1,
+      "Server": 2
+    }
+  },
+  {
+    "index": 2145,
+    "name": "Moments.RecorderState",
+    "values": {
+      "Recording": 0,
+      "Paused": 1,
+      "PreProcessing": 2
+    }
+  },
+  {
+    "index": 2182,
+    "name": "ESaveFileExists",
+    "values": {
+      "Exists": 0,
+      "NotExists": 1,
+      "Damaged": 2
+    }
+  },
+  {
+    "index": 2289,
+    "name": "RG.Parsecs.Scavenge.PickUpResult",
+    "values": {
+      "Success": 0,
+      "NoItemAvailable": 1,
+      "NoHandsAvailable": 2,
+      "Crew_norSpaceAvailable": 3
+    }
+  },
+  {
+    "index": 2294,
+    "name": "RG.Parsecs.Scavenge.ScavengeState",
+    "values": {
+      "Loading": 0,
+      "Intro": 1,
+      "Exploration": 2,
+      "Hunt": 3,
+      "Outro": 4,
+      "Summary": 5,
+      "Tutorial": 6
+    }
+  },
+  {
+    "index": 2303,
+    "name": "RG.Parsecs.Scavenge.ScavengeManagerEvents",
+    "values": {
+      "StartedLoading": 0,
+      "FinishedLoading": 1,
+      "StartedIntro": 2,
+      "StartedExploration": 3,
+      "StartedvHunt": 4,
+      "StartedOutro": 5,
+      "StartedOutroWon": 6,
+      "StartedOutroLost": 7,
+      "Won": 8,
+      "Lost": 9,
+      "Summary": 10,
+      "TutorialRestart": 11
+    }
+  },
+  {
+    "index": 2305,
+    "name": "ShadowFallowType",
+    "values": {
+      "Transform": 0
+    }
+  },
+  {
+    "index": 2316,
+    "name": "RG.Parsecs.Scavenge.CharacterState",
+    "values": {
+      "IDLE": 0,
+      "RUN": 1,
+      "CATCH": 2
+    }
+  },
+  {
+    "index": 2317,
+    "name": "RG.Parsecs.Scavenge.CharacterStateSide",
+    "values": {
+      "Front": 0,
+      "Side": 1,
+      "Back": 2
+    }
+  },
+  {
+    "index": 2320,
+    "name": "RG.Parsecs.Scavenge.ScavangeAction",
+    "values": {
+      "START": 0,
+      "PAUSE": 1,
+      "UNPAUSE": 2,
+      "SHOW_SUMMARY": 3
+    }
+  },
+  {
+    "index": 2324,
+    "name": "RG.Parsecs.Scavenge.ESpawnPointType",
+    "values": {
+      "Standard": 0,
+      "Wall": 10,
+      "Container_soup": 20,
+      "Container_gun": 30,
+      "Container_book": 40,
+      "Container_armor": 50
+    }
+  },
+  {
+    "index": 2373,
+    "name": "RG.Parsecs.Scavenge.RoomShape",
+    "values": {
+      "RectangleLeft": 0,
+      "CutSmallLeft": 1,
+      "CutLargeLeft": 2,
+      "RectangleRight": 3,
+      "CutSmallRight": 4,
+      "CutLargeRight": 5,
+      "VerticalCorridor": 6
+    }
+  },
+  {
+    "index": 2376,
+    "name": "RG.Parsecs.Scavenge.RoomType",
+    "values": {
+      "CommandCentre": 0,
+      "Cafeteria": 1,
+      "Bathroom": 2,
+      "ScienceRoom": 3,
+      "SleepingQuaters": 4,
+      "EngineeringRoom": 5,
+      "Corridor": 6
+    }
+  },
+  {
+    "index": 2391,
+    "name": "RG.Parsecs.Scavenge.DoorOperationalState",
+    "values": {
+      "Working": 0,
+      "Damaged": 1,
+      "NonWorking": 2
+    }
+  },
+  {
+    "index": 2427,
+    "name": "RG.Parsecs.Scavenge.ActorEvents",
+    "values": {
+      "None": 0,
+      "PickUpTry": 1,
+      "PickUpSuccess": 2,
+      "PickUpFail_NoItemAvailable": 3,
+      "PickUpFail_NotEnoughHands": 4,
+      "DropItemsToPod": 5,
+      "AboutToDropItemsToPod": 6,
+      "RescurePodEntrance_OnTriggerEnter": 7,
+      "RescurePodEntrance_OnTriggerExit": 8,
+      "StartedTheHunt": 9,
+      "HandFull": 10,
+      "FurnitureCollision": 11,
+      "Crew_NoSpaceLeft": 12
+    }
+  },
+  {
+    "index": 2434,
+    "name": "RG.Parsecs.Scavenge.GameObjectEvents",
+    "values": {
+      "None": 0,
+      "Started": 1,
+      "Enabled": 2,
+      "Disabled": 4,
+      "Destroyed": 8,
+      "Awaken": 16,
+      "StartedOrEnabled": 32
+    }
+  },
+  {
+    "index": 2436,
+    "name": "RG.Parsecs.Scavenge.ClockEvents",
+    "values": {
+      "Tick": 0,
+      "TickAExploration": 1,
+      "TickBExploration": 2
+    }
+  },
+  {
+    "index": 2483,
+    "name": "RG.Parsecs.Scavenge.EffectTarget",
+    "values": {
+      "Action": 0,
+      "Actor": 1,
+      "Target": 2
+    }
+  },
+  {
+    "index": 2499,
+    "name": "RG.Parsecs.Scavenge.DebugMessageType",
+    "values": {
+      "Log": 0,
+      "Warning": 1,
+      "Error": 2
+    }
+  },
+  {
+    "index": 2503,
+    "name": "RG.Parsecs.Scavenge.HandUIEvents",
+    "values": {
+      "None": 0,
+      "AboutToClearHands": 1,
+      "ClearHands": 2,
+      "AboutToSetHands": 3,
+      "SetHands": 4,
+      "Show": 5,
+      "PickUpFail_NotEnoughHands": 6,
+      "PickUpFail_NoItemAvailable": 7
+    }
+  },
+  {
+    "index": 2507,
+    "name": "RG.Parsecs.Scavenge.RescurePodEntranceEvents",
+    "values": {
+      "None": 0,
+      "AboutToClearHands": 1,
+      "ClearHands": 2,
+      "TheHuntStarted": 3,
+      "TimeOut": 4,
+      "Actor_OnTriggerEnter": 5,
+      "Actor_OnTriggerExit": 6
+    }
+  },
+  {
+    "index": 2509,
+    "name": "RG.Parsecs.Scavenge.ScavengeItemEvents",
+    "values": {
+      "None": 0,
+      "PickUpSuccess": 1,
+      "PickUpFail_NotEnoughHands": 2,
+      "AboutToPickUp": 3
+    }
+  },
+  {
+    "index": 2512,
+    "name": "RG.Parsecs.Scavenge.TutorialTaskEvents",
+    "values": {
+      "None": 0,
+      "Started": 1,
+      "Finished": 2
+    }
+  },
+  {
+    "index": 2514,
+    "name": "RG.Parsecs.Scavenge.FloatType",
+    "values": {
+      "Value": 0,
+      "Range": 1,
+      "Curve": 2
+    }
+  },
+  {
+    "index": 2606,
+    "name": "ECraftingAction",
+    "values": {
+      "CRAFT": 0,
+      "RECYCLE": 1,
+      "REPAIR": 2
+    }
+  },
+  {
+    "index": 2608,
+    "name": "RG.Parsecs.GoalEditor.EExpeditionCountFilterType",
+    "values": {
+      "ALL": 0,
+      "SUCCESSFUL": 1,
+      "FAILED": 2
+    }
+  },
+  {
+    "index": 2790,
+    "name": "RG.Parsecs.EventEditor.EExpeditionStatus",
+    "values": {
+      "NONE": 0,
+      "BEGIN": 1,
+      "END": 2
+    }
+  },
+  {
+    "index": 2793,
+    "name": "RG.Parsecs.EventEditor.EParsecsEventPhase",
+    "values": {
+      "NONE": 0,
+      "READY": 1,
+      "PREPARE": 2,
+      "ACTION": 3,
+      "REPORT": 4,
+      "FINISHED": 5
+    }
+  },
+  {
+    "index": 2797,
+    "name": "RG.Parsecs.EventEditor.EEventState",
+    "values": {
+      "NONE": 0,
+      "ACTIVE": 1,
+      "DISCARDED": 2,
+      "JUNKED": 3
+    }
+  },
+  {
+    "index": 2805,
+    "name": "EConnectionDefinitionMatchState",
+    "values": {
+      "MATCHING": 0,
+      "NOT_FOUND": 1,
+      "DIFFERENT_TYPE": 2
+    }
+  },
+  {
+    "index": 2885,
+    "name": "RG.Parsecs.EventEditor.EValueType",
+    "values": {
+      "INT": 0,
+      "FLOAT": 1,
+      "STRING": 2,
+      "BOOL": 3,
+      "CHARACTER": 4,
+      "ITEM": 5,
+      "STATUS": 6
+    }
+  },
+  {
+    "index": 2938,
+    "name": "EGameState",
+    "values": {
+      "Menu": 0,
+      "GamePlay": 1
+    }
+  },
+  {
+    "index": 2942,
+    "name": "RG.Parsecs.Menu.EGameModes",
+    "values": {
+      "Classic": 10,
+      "Survival": 20,
+      "Tutorial": 30
+    }
+  },
+  {
+    "index": 2971,
+    "name": "RG.Parsecs.Survival.DeckState",
+    "values": {
+      "NONE": 0,
+      "ACTIVATED": 1,
+      "DEACTIVATED": 2
+    }
+  },
+  {
+    "index": 3007,
+    "name": "ECharacterNeedStatus",
+    "values": {
+      "MIN": 0,
+      "LOW": 1,
+      "NORMAL": 2,
+      "HIGH": 3,
+      "MAX": 4
+    }
+  },
+  {
+    "index": 3015,
+    "name": "RG.Parsecs.Survival.ERomanticInterests",
+    "values": {
+      "NONE": 0,
+      "MALE": 1,
+      "FEMALE": 2,
+      "BOTH": 3
+    }
+  },
+  {
+    "index": 3019,
+    "name": "RG.Parsecs.Survival.AttitudeTowardsPersonalityProfile",
+    "values": {
+      "NEUTRAL": 0,
+      "NEGATIVE": 1,
+      "POSITIVE": 2
+    }
+  },
+  {
+    "index": 3020,
+    "name": "EndOfDayProcessingSlot",
+    "values": {
+      "Update": 0,
+      "SystemEvents": 1,
+      "Reset": 2,
+      "PrepareSystemLayer": 3,
+      "GoalLayer": 4
+    }
+  },
+  {
+    "index": 3075,
+    "name": "RG.Parsecs.Survival.SpaceshipItemState",
+    "values": {
+      "VISIBLE": 0,
+      "HIDDEN": 1
+    }
+  },
+  {
+    "index": 3079,
+    "name": "RG.Parsecs.Survival.SpaceshipRightShelfStates",
+    "values": {
+      "CLOSED": 0,
+      "OPENED": 1
+    }
+  },
+  {
+    "index": 3105,
+    "name": "RG.Parsecs.Survival.EndGameStatValueType",
+    "values": {
+      "SoupConsumed": 0,
+      "MedkitsUsed": 1,
+      "SockPuppetsUsed": 2,
+      "SuccessfulExpeditions": 3,
+      "LocationsDiscovered": 4,
+      "ItemsCollectedOnExpeditions": 5,
+      "ItemsCrafted": 6,
+      "ItemsUpgraded": 7,
+      "ItemsRecycled": 8,
+      "Variable": 9,
+      "WaterConsumed": 10,
+      "DaysSurvived": 11,
+      "YesDecisions": 12,
+      "NoDecisions": 13
+    }
+  },
+  {
+    "index": 3131,
+    "name": "ESchedulePhase",
+    "values": {
+      "INCREASE_DAY": 0,
+      "DECREASE_DAY": 1,
+      "OUT_OF_RANGE": 2
+    }
+  },
+  {
+    "index": 3147,
+    "name": "EScrollbarBehaviour",
+    "values": {
+      "PERMANANENT_VISIBILITY": 0,
+      "AUTO_HIDE": 1,
+      "AUTO_DISABLE": 2
+    }
+  },
+  {
+    "index": 3154,
+    "name": "RG.Parsecs.Survival.EPlannedCraftingAction",
+    "values": {
+      "NONE": 0,
+      "CRAFT": 1,
+      "RECYCLE": 2,
+      "REPAIR": 3,
+      "UPGRADE": 4
+    }
+  },
+  {
+    "index": 3189,
+    "name": "ESpriteAlign",
+    "values": {
+      "LEFT": 0,
+      "CENTER": 1,
+      "RIGHT": 2
+    }
+  },
+  {
+    "index": 3190,
+    "name": "EEventContentType",
+    "values": {
+      "TEXT": 0,
+      "TEXT_ICON": 1,
+      "SPRITE": 2,
+      "CHOICE": 3,
+      "TOP_TEXT": 4
+    }
+  },
+  {
+    "index": 3191,
+    "name": "ETextIconContentType",
+    "values": {
+      "NONE": 0,
+      "ADDITION": 1,
+      "SUBTRACTION": 2
+    }
+  },
+  {
+    "index": 3200,
+    "name": "RG.Parsecs.Survival.EPlayerChoice",
+    "values": {
+      "NONE": 0,
+      "NO_CHOICE": 1,
+      "YES": 2,
+      "NO": 3,
+      "ATTRIBUTE": 4,
+      "ITEM": 5,
+      "CHARACTER": 6,
+      "RESOURCE": 7,
+      "SPRITE": 8
+    }
+  },
+  {
+    "index": 3216,
+    "name": "ESummaryState",
+    "values": {
+      "HIDDEN": 0,
+      "DESTINATION": 1,
+      "CHARACTER": 2,
+      "EQUIPMENT": 3
+    }
+  },
+  {
+    "index": 3222,
+    "name": "EExpeditionPanels",
+    "values": {
+      "NONE": 0,
+      "DESTINATION": 1,
+      "CHARACTER": 2,
+      "EQUIPMENT": 3,
+      "LOCKED": 4
+    }
+  },
+  {
+    "index": 3232,
+    "name": "ELampState",
+    "values": {
+      "NONE": 0,
+      "RED": 1,
+      "YELLOW": 2,
+      "YELLOW_BLINKING": 3,
+      "GREEN": 4
+    }
+  },
+  {
+    "index": 3255,
+    "name": "EGoalStatus",
+    "values": {
+      "FINISHED": 0,
+      "IN_PROGRESS": 1,
+      "FAILED": 2
+    }
+  },
+  {
+    "index": 3259,
+    "name": "RG.Parsecs.Survival.EStarlogPanelType",
+    "values": {
+      "REPORT": 0,
+      "GOALS": 1,
+      "CREW": 2,
+      "STATS": 3
+    }
+  },
+  {
+    "index": 3300,
+    "name": "RG.Parsecs.Common.GameResult",
+    "values": {
+      "SURVIVED": 0,
+      "PERISHED": 1,
+      "NEUTRAL": 2
+    }
+  },
+  {
+    "index": 3370,
+    "name": "TooltipFlow",
+    "values": {
+      "ON_CLICK": 0,
+      "HOVER": 1,
+      "HOVER_KEEP_POSITION": 2
+    }
+  },
+  {
+    "index": 3401,
+    "name": "RG.Parsecs.Common.DefaultStates",
+    "values": {
+      "DEFAULT": 0
+    }
+  },
+  {
+    "index": 3421,
+    "name": "RG.Parsecs.Common.EGameMode",
+    "values": {
+      "Full": 0,
+      "Survival": 1
+    }
+  },
+  {
+    "index": 3422,
+    "name": "RG.Parsecs.Common.EGameState",
+    "values": {
+      "Menu": 0,
+      "Scavenge": 1,
+      "Survival": 2
+    }
+  },
+  {
+    "index": 3455,
+    "name": "Rewired.Integration.UnityUI.PointerEventType",
+    "values": {
+      "Mouse": 0,
+      "Touch": 1
+    }
+  },
+  {
+    "index": 3475,
+    "name": "OcclusionSource",
+    "values": {
+      "DepthTexture": 0,
+      "DepthNormalsTexture": 1,
+      "GBuffer": 2
+    }
+  },
+  {
+    "index": 3480,
+    "name": "Pass",
+    "values": {
+      "Depth": 0,
+      "Normals": 1,
+      "MovecOpacity": 2,
+      "MovecImaging": 3,
+      "MovecArrows": 4
+    }
+  },
+  {
+    "index": 3500,
+    "name": "Pass",
+    "values": {
+      "VelocitySetup": 0,
+      "TileMax1": 1,
+      "TileMax2": 2,
+      "TileMaxV": 3,
+      "NeighborMax": 4,
+      "Reconstruction": 5,
+      "FrameCompression": 6,
+      "FrameBlendingChroma": 7,
+      "FrameBlendingRaw": 8
+    }
+  },
+  {
+    "index": 3506,
+    "name": "PassIndex",
+    "values": {
+      "RayTraceStep": 0,
+      "CompositeFinal": 1,
+      "Blur": 2,
+      "CompositeSSR": 3,
+      "MinMipGeneration": 4,
+      "HitPointToReflections": 5,
+      "BilateralKeyPack": 6,
+      "BlitDepthAsCSZ": 7,
+      "PoissonBlur": 8
+    }
+  },
+  {
+    "index": 3514,
+    "name": "SampleCount",
+    "values": {
+      "Lowest": 3,
+      "Low": 6,
+      "Medium": 10,
+      "High": 16
+    }
+  },
+  {
+    "index": 3517,
+    "name": "Method",
+    "values": {
+      "Fxaa": 0,
+      "Taa": 1
+    }
+  },
+  {
+    "index": 3518,
+    "name": "FxaaPreset",
+    "values": {
+      "ExtremePerformance": 0,
+      "Performance": 1,
+      "Default": 2,
+      "Quality": 3,
+      "ExtremeQuality": 4
+    }
+  },
+  {
+    "index": 3531,
+    "name": "Mode",
+    "values": {
+      "None": 0,
+      "Depth": 1,
+      "Normals": 2,
+      "MotionVectors": 3,
+      "AmbientOcclusion": 4,
+      "EyeAdaptation": 5,
+      "FocusPlane": 6,
+      "PreGradingLog": 7,
+      "LogLut": 8,
+      "UserLut": 9
+    }
+  },
+  {
+    "index": 3536,
+    "name": "Tonemapper",
+    "values": {
+      "None": 0,
+      "ACES": 1,
+      "Neutral": 2
+    }
+  },
+  {
+    "index": 3542,
+    "name": "ColorWheelMode",
+    "values": {
+      "Linear": 0,
+      "Log": 1
+    }
+  },
+  {
+    "index": 3547,
+    "name": "KernelSize",
+    "values": {
+      "Small": 0,
+      "Medium": 1,
+      "Large": 2,
+      "VeryLarge": 3
+    }
+  },
+  {
+    "index": 3552,
+    "name": "EyeAdaptationType",
+    "values": {
+      "Progressive": 0,
+      "Fixed": 1
+    }
+  },
+  {
+    "index": 3561,
+    "name": "SSRResolution",
+    "values": {
+      "High": 0,
+      "Low": 2
+    }
+  },
+  {
+    "index": 3562,
+    "name": "SSRReflectionBlendType",
+    "values": {
+      "PhysicallyBased": 0,
+      "Additive": 1
+    }
+  },
+  {
+    "index": 3570,
+    "name": "Mode",
+    "values": {
+      "Classic": 0,
+      "Masked": 1
+    }
+  },
+  {
+    "index": 4890,
+    "name": "HandleStyle",
+    "values": {
+      "Connected": 0,
+      "Broken": 1,
+      "None": 2
+    }
+  },
+  {
+    "index": 4912,
+    "name": "ButtonState",
+    "values": {
+      "Default": 0,
+      "Focus": 1,
+      "Hover": 2,
+      "Pressed": 3,
+      "Disabled": 4
+    }
+  },
+  {
+    "index": 4923,
+    "name": "PopupListPosition",
+    "values": {
+      "Below": 0,
+      "Above": 1,
+      "Automatic": 2
+    }
+  },
+  {
+    "index": 4934,
+    "name": "ResizeEdge",
+    "values": {
+      "None": 0,
+      "Left": 1,
+      "Right": 2,
+      "Top": 4,
+      "Bottom": 8
+    }
+  },
+  {
+    "index": 4937,
+    "name": "LayoutDirection",
+    "values": {
+      "Horizontal": 0,
+      "Vertical": 1
+    }
+  },
+  {
+    "index": 4957,
+    "name": "TextureAtlasGenerator",
+    "values": {
+      "Internal": 0,
+      "TexturePacker": 1
+    }
+  },
+  {
+    "index": 4971,
+    "name": "dfClippingMethod",
+    "values": {
+      "Software": 0,
+      "Shader": 1
+    }
+  },
+  {
+    "index": 4972,
+    "name": "dfPlayDirection",
+    "values": {
+      "Forward": 0,
+      "Reverse": 1
+    }
+  },
+  {
+    "index": 4973,
+    "name": "dfTextScaleMode",
+    "values": {
+      "None": 0,
+      "ControlSize": 1,
+      "ScreenResolution": 2
+    }
+  },
+  {
+    "index": 4974,
+    "name": "dfVerticalAlignment",
+    "values": {
+      "Top": 0,
+      "Middle": 1,
+      "Bottom": 2
+    }
+  },
+  {
+    "index": 4975,
+    "name": "dfIntersectionType",
+    "values": {
+      "None": 0,
+      "Inside": 1,
+      "Intersecting": 2
+    }
+  },
+  {
+    "index": 4976,
+    "name": "dfMobileKeyboardTrigger",
+    "values": {
+      "Manual": 0,
+      "ShowOnFocus": 1,
+      "ShowOnClick": 2
+    }
+  },
+  {
+    "index": 4977,
+    "name": "dfMouseButtons",
+    "values": {
+      "None": 0,
+      "Left": 1,
+      "Right": 2,
+      "Middle": 4
+    }
+  },
+  {
+    "index": 4979,
+    "name": "dfProgressFillMode",
+    "values": {
+      "Stretch": 0,
+      "Fill": 1
+    }
+  },
+  {
+    "index": 4980,
+    "name": "dfControlOrientation",
+    "values": {
+      "Horizontal": 0,
+      "Vertical": 1
+    }
+  },
+  {
+    "index": 4981,
+    "name": "dfDragDropState",
+    "values": {
+      "None": 0,
+      "Dragging": 1,
+      "Dropped": 2,
+      "Denied": 3,
+      "Cancelled": 4,
+      "CancelledNoTarget": 5
+    }
+  },
+  {
+    "index": 4982,
+    "name": "dfFillDirection",
+    "values": {
+      "Horizontal": 0,
+      "Vertical": 1
+    }
+  },
+  {
+    "index": 4983,
+    "name": "dfAnchorStyle",
+    "values": {
+      "Top": 1,
+      "Bottom": 2,
+      "Left": 4,
+      "Right": 8,
+      "All": 15,
+      "CenterHorizontal": 64,
+      "CenterVertical": 128,
+      "Proportional": 256,
+      "None": 0
+    }
+  },
+  {
+    "index": 4986,
+    "name": "dfSpriteFlip",
+    "values": {
+      "None": 0,
+      "FlipHorizontal": 1,
+      "FlipVertical": 2
+    }
+  },
+  {
+    "index": 4988,
+    "name": "dfPivotPoint",
+    "values": {
+      "TopLeft": 0,
+      "TopCenter": 1,
+      "TopRight": 2,
+      "MiddleLeft": 3,
+      "MiddleCenter": 4,
+      "MiddleRight": 5,
+      "BottomLeft": 6,
+      "BottomCenter": 7,
+      "BottomRight": 8
+    }
+  },
+  {
+    "index": 5023,
+    "name": "dfLanguageCode",
+    "values": {
+      "None": 0,
+      "AB": 1,
+      "AA": 2,
+      "AF": 3,
+      "SQ": 4,
+      "AM": 5,
+      "AR": 6,
+      "AN": 7,
+      "HY": 8,
+      "AS": 9,
+      "AE": 10,
+      "AY": 11,
+      "AZ": 12,
+      "BA": 13,
+      "EU": 14,
+      "BE": 15,
+      "BN": 16,
+      "BH": 17,
+      "BI": 18,
+      "BS": 19,
+      "BR": 20,
+      "BG": 21,
+      "MY": 22,
+      "CA": 23,
+      "CH": 24,
+      "CE": 25,
+      "ZH": 26,
+      "CU": 27,
+      "CV": 28,
+      "KW": 29,
+      "CO": 30,
+      "HR": 31,
+      "CS": 32,
+      "DA": 33,
+      "DV": 34,
+      "NL": 35,
+      "DZ": 36,
+      "EN": 37,
+      "EO": 38,
+      "ET": 39,
+      "FO": 40,
+      "FJ": 41,
+      "FI": 42,
+      "FR": 43,
+      "GD": 44,
+      "GL": 45,
+      "KA": 46,
+      "DE": 47,
+      "EL": 48,
+      "GN": 49,
+      "GU": 50,
+      "HT": 51,
+      "HA": 52,
+      "HE": 53,
+      "HZ": 54,
+      "HI": 55,
+      "HO": 56,
+      "HU": 57,
+      "IS": 58,
+      "IO": 59,
+      "ID": 60,
+      "IA": 61,
+      "IE": 62,
+      "IU": 63,
+      "IK": 64,
+      "GA": 65,
+      "IT": 66,
+      "JA": 67,
+      "JV": 68,
+      "KL": 69,
+      "KN": 70,
+      "KS": 71,
+      "KK": 72,
+      "KM": 73,
+      "KI": 74,
+      "RW": 75,
+      "KY": 76,
+      "KV": 77,
+      "KO": 78,
+      "KJ": 79,
+      "KU": 80,
+      "LO": 81,
+      "LA": 82,
+      "LV": 83,
+      "LI": 84,
+      "LN": 85,
+      "LT": 86,
+      "LB": 87,
+      "MK": 88,
+      "MG": 89,
+      "MS": 90,
+      "ML": 91,
+      "MT": 92,
+      "GV": 93,
+      "MI": 94,
+      "MR": 95,
+      "MH": 96,
+      "MO": 97,
+      "MN": 98,
+      "NA": 99,
+      "NV": 100,
+      "ND": 101,
+      "NR": 102,
+      "NG": 103,
+      "NE": 104,
+      "SE": 105,
+      "NO": 106,
+      "NB": 107,
+      "NN": 108,
+      "NY": 109,
+      "OC": 110,
+      "OR": 111,
+      "OM": 112,
+      "OS": 113,
+      "PI": 114,
+      "PA": 115,
+      "FA": 116,
+      "PL": 117,
+      "PT": 118,
+      "PS": 119,
+      "QU": 120,
+      "RM": 121,
+      "RO": 122,
+      "RN": 123,
+      "RU": 124,
+      "SM": 125,
+      "SG": 126,
+      "SA": 127,
+      "SC": 128,
+      "SH": 129,
+      "SR": 130,
+      "SN": 131,
+      "II": 132,
+      "SD": 133,
+      "SI": 134,
+      "SK": 135,
+      "SL": 136,
+      "SO": 137,
+      "ST": 138,
+      "ES": 139,
+      "SU": 140,
+      "SW": 141,
+      "SS": 142,
+      "SV": 143,
+      "TL": 144,
+      "TY": 145,
+      "TG": 146,
+      "TA": 147,
+      "TT": 148,
+      "TE": 149,
+      "TH": 150,
+      "BO": 151,
+      "TI": 152,
+      "TO": 153,
+      "TS": 154,
+      "TN": 155,
+      "TR": 156,
+      "TK": 157,
+      "TW": 158,
+      "UG": 159,
+      "UK": 160,
+      "UR": 161,
+      "UZ": 162,
+      "VI": 163,
+      "VO": 164,
+      "WA": 165,
+      "CY": 166,
+      "FY": 167,
+      "WO": 168,
+      "XH": 169,
+      "YI": 170,
+      "YO": 171,
+      "ZA": 172,
+      "ZU": 173
+    }
+  },
+  {
+    "index": 5028,
+    "name": "dfMarkupTokenType",
+    "values": {
+      "Invalid": 0,
+      "Text": 1,
+      "Whitespace": 2,
+      "Newline": 3,
+      "StartTag": 4,
+      "EndTag": 5
+    }
+  },
+  {
+    "index": 5072,
+    "name": "dfGestureState",
+    "values": {
+      "None": 0,
+      "Possible": 1,
+      "Began": 2,
+      "Changed": 3,
+      "Ended": 4,
+      "Cancelled": 5,
+      "Failed": 6
+    }
+  },
+  {
+    "index": 5083,
+    "name": "dfMarkupDisplayType",
+    "values": {
+      "inline": 0,
+      "block": 1,
+      "listItem": 2,
+      "inlineBlock": 3,
+      "table": 4,
+      "inlineTable": 5,
+      "tableRowGroup": 6,
+      "tableHeaderGroup": 7,
+      "tableFooterGroup": 8,
+      "tableRow": 9,
+      "tableColumnGroup": 10,
+      "tableColumn": 11,
+      "tableCell": 12,
+      "tableCaption": 13,
+      "none": 14,
+      "inherit": 15
+    }
+  },
+  {
+    "index": 5096,
+    "name": "dfMarkupTextDecoration",
+    "values": {
+      "None": 0,
+      "Underline": 1,
+      "Overline": 2,
+      "LineThrough": 3
+    }
+  },
+  {
+    "index": 5097,
+    "name": "dfMarkupTextAlign",
+    "values": {
+      "Left": 0,
+      "Right": 1,
+      "Center": 2,
+      "Justify": 3
+    }
+  },
+  {
+    "index": 5098,
+    "name": "dfMarkupVerticalAlign",
+    "values": {
+      "Baseline": 0,
+      "Top": 1,
+      "Middle": 2,
+      "Bottom": 3,
+      "None": 4
+    }
+  },
+  {
+    "index": 5149,
+    "name": "dfEasingType",
+    "values": {
+      "Linear": 0,
+      "Bounce": 1,
+      "BackEaseIn": 2,
+      "BackEaseOut": 3,
+      "BackEaseInOut": 4,
+      "CircEaseIn": 5,
+      "CircEaseOut": 6,
+      "CircEaseInOut": 7,
+      "CubicEaseIn": 8,
+      "CubicEaseOut": 9,
+      "CubicEaseInOut": 10,
+      "ExpoEaseIn": 11,
+      "ExpoEaseOut": 12,
+      "ExpoEaseInOut": 13,
+      "QuadEaseIn": 14,
+      "QuadEaseOut": 15,
+      "QuadEaseInOut": 16,
+      "QuartEaseIn": 17,
+      "QuartEaseOut": 18,
+      "QuartEaseInOut": 19,
+      "QuintEaseIn": 20,
+      "QuintEaseOut": 21,
+      "QuintEaseInOut": 22,
+      "SineEaseIn": 23,
+      "SineEaseOut": 24,
+      "SineEaseInOut": 25,
+      "Spring": 26
+    }
+  },
+  {
+    "index": 5155,
+    "name": "dfTweenLoopType",
+    "values": {
+      "Once": 0,
+      "Loop": 1,
+      "PingPong": 2
+    }
+  },
+  {
+    "index": 5159,
+    "name": "TweenGroupMode",
+    "values": {
+      "Concurrent": 0,
+      "Sequence": 1
+    }
+  },
+  {
+    "index": 5165,
+    "name": "dfTweenState",
+    "values": {
+      "Stopped": 0,
+      "Paused": 1,
+      "Playing": 2,
+      "Started": 3
+    }
+  },
+  {
+    "index": 5194,
+    "name": "MeshBatcherGridType",
+    "values": {
+      "Grid2D": 0,
+      "Grid3D": 1
+    }
+  },
+  {
+    "index": 5209,
+    "name": "EasingType",
+    "values": {
+      "Step": 0,
+      "Linear": 1,
+      "Sine": 2,
+      "Quadratic": 3,
+      "Cubic": 4,
+      "Quartic": 5,
+      "Quintic": 6
+    }
+  },
+  {
+    "index": 5212,
+    "name": "EPlaybackStyle",
+    "values": {
+      "NONE": 0,
+      "SEQUENCE": 1,
+      "LOOPED_SEQUENCE": 2,
+      "RANDOM": 3,
+      "LOOPED_RANDOM": 4
+    }
+  },
+  {
+    "index": 5224,
+    "name": "EGameType",
+    "values": {
+      "NONE": 0,
+      "TUTORIAL": 1,
+      "FULL": 2,
+      "SCAVENGE": 3,
+      "SURVIVAL": 4,
+      "CHALLENGE_SCAVENGE": 5,
+      "CHALLENGE_SURVIVAL": 6,
+      "SCENARIO": 7
+    }
+  },
+  {
+    "index": 5246,
+    "name": "ECharacter",
+    "values": {
+      "NONE": 0,
+      "DAD": 1,
+      "MOM": 2,
+      "SON": 3,
+      "DAUGHTER": 4,
+      "DOG": 5,
+      "DOC": 6
+    }
+  },
+  {
+    "index": 5247,
+    "name": "EGameDifficulty",
+    "values": {
+      "NONE": 0,
+      "EASY": 1,
+      "NORMAL": 2,
+      "HARD": 3
+    }
+  },
+  {
+    "index": 5248,
+    "name": "EGameResolution",
+    "values": {
+      "NONE": 0,
+      "RAIDERS": 1,
+      "ARMY_RESCUE": 2,
+      "RECONSTRUCTION": 3,
+      "ROCKET": 4,
+      "VIPBUNKER": 5,
+      "CATS": 6,
+      "ABSENCE_UNKNOWN": 6,
+      "ABSENCE_RAIDERS": 7,
+      "ABSENCE_OTHERS": 8,
+      "ABSENCE_ARMY": 9,
+      "ABSENCE_CULT": 10,
+      "ABSENCE_CATS": 11
+    }
+  },
+  {
+    "index": 5249,
+    "name": "ECurrentGameStage",
+    "values": {
+      "NONE": 0,
+      "SCAVENGE": 1,
+      "SURVIVAL": 2,
+      "CONCLUSION": 3
+    }
+  },
+  {
+    "index": 5259,
+    "name": "EGameUnlockType",
+    "values": {
+      "NONE": 0,
+      "HAT": 1,
+      "PERK": 2,
+      "DECOR": 3,
+      "CHARACTER": 4
+    }
+  },
+  {
+    "index": 5262,
+    "name": "EAchievementParams",
+    "values": {
+      "NAME": 0,
+      "DESCR": 1,
+      "ICON": 2,
+      "PROGRESS_MAX": 3,
+      "NONE": 4
+    }
+  },
+  {
+    "index": 5281,
+    "name": "EMarkerAnimation",
+    "values": {
+      "NONE": 0,
+      "ROTATION": 1,
+      "PULSE": 2
+    }
+  },
+  {
+    "index": 5289,
+    "name": "ETutorialStage",
+    "values": {
+      "NONE": 0,
+      "TOUCHBOARD": 1,
+      "INTRO": 2,
+      "MOVE1": 3,
+      "MOVE2": 4,
+      "EXPLORE": 5,
+      "GRAB_SON": 6,
+      "GRAB_FOOD": 7,
+      "GRAB_WATER": 8,
+      "CAPACITY": 9,
+      "SHELTER": 10,
+      "DROP": 11,
+      "SPECIALS": 12,
+      "ANNOUNCEMENTS": 13,
+      "DROP_ANNOUNCED": 14,
+      "TIMED_SCAVENGE": 15,
+      "OUTRO": 16
+    }
+  },
+  {
+    "index": 5320,
+    "name": "EControl",
+    "values": {
+      "NONE": 0,
+      "GLOBAL_MENU": 1,
+      "SCAVENGE_FORWARD": 2,
+      "SCAVENGE_BACKWARD": 3,
+      "SCAVENGE_ROTATE_LEFT": 4,
+      "SCAVENGE_ROTATE_RIGHT": 5,
+      "SCAVENGE_STRAFE_LEFT": 6,
+      "SCAVENGE_STRAFE_RIGHT": 7,
+      "SCAVENGE_INTERACTION": 8,
+      "GLOBAL_ACTION1": 9,
+      "GLOBAL_ACTION2": 10,
+      "GLOBAL_ALTCHOICEX": 11,
+      "GLOBAL_ALTCHOICEY": 12,
+      "GLOBAL_CHOICE1": 13,
+      "GLOBAL_CHOICE2": 14,
+      "GLOBAL_CHOICE3": 15,
+      "GLOBAL_CHOICE4": 16,
+      "GLOBAL_NEXT": 17,
+      "GLOBAL_PREV": 18
+    }
+  },
+  {
+    "index": 5339,
+    "name": "EWrapAlgorithm",
+    "values": {
+      "Greedy": 0,
+      "Dynamic": 1
+    }
+  },
+  {
+    "index": 5362,
+    "name": "TwitterErrorCodes",
+    "values": {
+      "CouldNotAuthenticate": 32,
+      "UserNotFound": 50,
+      "UserSuspended": 63,
+      "UserSuspendedAndNotPermitted": 64,
+      "ClientNotPermittedThisAction": 87,
+      "InvalidOrExpiredToken": 89,
+      "UnableToVerifyCredentials": 99,
+      "BadAuthenticationData": 215,
+      "RateLimit": 88,
+      "TwitterIsOverCapacity": 130,
+      "PostingLimitationReached": 185,
+      "StatusIsDuplicate": 187
+    }
+  },
+  {
+    "index": 5386,
+    "name": "EScreenshotResolution",
+    "values": {
+      "RES2688x1242": 0,
+      "RES2208x1242": 1,
+      "RES2732x2048": 2,
+      "RES1920x1080": 3,
+      "ANYRES": 4
+    }
+  },
+  {
+    "index": 5400,
+    "name": "UnityStandardAssets.ImageEffects.AAMode",
+    "values": {
+      "FXAA2": 0,
+      "FXAA3Console": 1,
+      "FXAA1PresetA": 2,
+      "FXAA1PresetB": 3,
+      "NFAA": 4,
+      "SSAA": 5,
+      "DLAA": 6
+    }
+  },
+  {
+    "index": 5402,
+    "name": "ColorCorrectionMode",
+    "values": {
+      "Simple": 0,
+      "Advanced": 1
+    }
+  },
+  {
+    "index": 5416,
+    "name": "OverlayBlendMode",
+    "values": {
+      "Additive": 0,
+      "ScreenBlend": 1,
+      "Multiply": 2,
+      "Overlay": 3,
+      "AlphaBlend": 4
+    }
+  },
+  {
+    "index": 5419,
+    "name": "SSAOSamples",
+    "values": {
+      "Low": 0,
+      "Medium": 1,
+      "High": 2
+    }
+  },
+  {
+    "index": 5422,
+    "name": "TonemapperType",
+    "values": {
+      "SimpleReinhard": 0,
+      "UserCurve": 1,
+      "Hable": 2,
+      "Photographic": 3,
+      "OptimizedHejiDawson": 4,
+      "AdaptiveReinhard": 5,
+      "AdaptiveReinhardAutoWhite": 6
+    }
+  },
+  {
+    "index": 5423,
+    "name": "AdaptiveTexSize",
+    "values": {
+      "Square16": 16,
+      "Square32": 32,
+      "Square64": 64,
+      "Square128": 128,
+      "Square256": 256,
+      "Square512": 512,
+      "Square1024": 1024
+    }
+  },
+  {
+    "index": 5432,
+    "name": "Mode",
+    "values": {
+      "None": 0,
+      "Highlighter": 1,
+      "Occluder": 2,
+      "HighlighterSeeThrough": 3,
+      "OccluderSeeThrough": 4
+    }
+  },
+  {
+    "index": 5459,
+    "name": "RG_GameCamera.Modes.Type",
+    "values": {
+      "ThirdPerson": 0,
+      "RTS": 1,
+      "RPG": 2,
+      "LookAt": 3,
+      "Orbit": 4,
+      "Dead": 5,
+      "FPS": 6,
+      "None": 7
+    }
+  },
+  {
+    "index": 5471,
+    "name": "RG_GameCamera.Input.InputPreset",
+    "values": {
+      "None": 0,
+      "ThirdPerson": 1,
+      "RTS": 2,
+      "RPG": 3,
+      "Orbit": 4,
+      "FPS": 5
+    }
+  },
+  {
+    "index": 5472,
+    "name": "RG_GameCamera.Input.MousePanRotDirection",
+    "values": {
+      "Horizontal_R": 1,
+      "Horizontal_L": -1,
+      "Vertical_U": 2,
+      "Vertical_D": -2
+    }
+  },
+  {
+    "index": 5476,
+    "name": "RG_GameCamera.Input.InputType",
+    "values": {
+      "Pan": 0,
+      "Zoom": 1,
+      "Rotate": 2,
+      "Move": 3,
+      "Reset": 4,
+      "Aim": 5,
+      "Fire": 6,
+      "Crouch": 7,
+      "Walk": 8,
+      "Sprint": 9,
+      "Jump": 10,
+      "Die": 11,
+      "WaypointPos": 12,
+      "InputLast": 13
+    }
+  },
+  {
+    "index": 5485,
+    "name": "RG_GameCamera.Input.Mobile.ControlType",
+    "values": {
+      "None": 0,
+      "Stick": 1,
+      "CameraPanel": 2,
+      "Button": 3,
+      "Zoom": 4
+    }
+  },
+  {
+    "index": 5486,
+    "name": "RG_GameCamera.Input.Mobile.ControlSide",
+    "values": {
+      "Left": 0,
+      "Right": 1,
+      "Arbitrary": 2
+    }
+  },
+  {
+    "index": 5488,
+    "name": "ButtonState",
+    "values": {
+      "Pressed": 0,
+      "Begin": 1,
+      "End": 2,
+      "None": 3
+    }
+  },
+  {
+    "index": 5493,
+    "name": "RG_GameCamera.Input.Mobile.TouchStatus",
+    "values": {
+      "Invalid": 0,
+      "Start": 1,
+      "Stationary": 2,
+      "Moving": 3,
+      "End": 4
+    }
+  },
+  {
+    "index": 5494,
+    "name": "MouseStatus",
+    "values": {
+      "StartDown": 0,
+      "Down": 1,
+      "Up": 2,
+      "None": 3
+    }
+  },
+  {
+    "index": 5500,
+    "name": "RG_GameCamera.Events.EventType",
+    "values": {
+      "Effect": 0,
+      "ConfigParam": 1,
+      "ConfigMode": 2,
+      "LookAt": 3,
+      "CustomMessage": 4
+    }
+  },
+  {
+    "index": 5508,
+    "name": "RG_GameCamera.Effects.Type",
+    "values": {
+      "Explosion": 0,
+      "Stomp": 1,
+      "Earthquake": 2,
+      "Yes": 3,
+      "No": 4,
+      "FireKick": 5,
+      "SprintShake": 6
+    }
+  },
+  {
+    "index": 5509,
+    "name": "FadeState",
+    "values": {
+      "FadeIn": 0,
+      "Full": 1,
+      "FadeOut": 2
+    }
+  },
+  {
+    "index": 5526,
+    "name": "ConfigValue",
+    "values": {
+      "Bool": 0,
+      "Range": 1,
+      "Vector3": 2,
+      "Vector2": 3,
+      "String": 4,
+      "Selection": 5
+    }
+  },
+  {
+    "index": 5554,
+    "name": "CollisionClass",
+    "values": {
+      "Collision": 0,
+      "Trigger": 1,
+      "Ignore": 2,
+      "IgnoreTransparent": 3
+    }
+  },
+  {
+    "index": 5558,
+    "name": "TOKEN",
+    "values": {
+      "NONE": 0,
+      "CURLY_OPEN": 1,
+      "CURLY_CLOSE": 2,
+      "SQUARED_OPEN": 3,
+      "SQUARED_CLOSE": 4,
+      "COLON": 5,
+      "COMMA": 6,
+      "STRING": 7,
+      "NUMBER": 8,
+      "TRUE": 9,
+      "FALSE": 10,
+      "NULL": 11
+    }
+  },
+  {
+    "index": 5562,
+    "name": "DunGen.DoorwaySocketType",
+    "values": {
+      "Default": 0,
+      "Large": 1,
+      "A": 2,
+      "B": 3,
+      "C": 4,
+      "D": 5,
+      "E": 6,
+      "F": 7,
+      "G": 8,
+      "H": 9,
+      "I": 10,
+      "J": 11
+    }
+  },
+  {
+    "index": 5585,
+    "name": "DunGen.GenerationStatus",
+    "values": {
+      "NotStarted": 0,
+      "PreProcessing": 1,
+      "MainPath": 2,
+      "Branching": 3,
+      "PostProcessing": 4,
+      "Complete": 5,
+      "Failed": 6
+    }
+  },
+  {
+    "index": 5601,
+    "name": "DunGen.NodeLockPlacement",
+    "values": {
+      "Entrance": 1,
+      "Exit": 2
+    }
+  },
+  {
+    "index": 5622,
+    "name": "DunGen.Graph.NodeType",
+    "values": {
+      "Normal": 0,
+      "Start": 1,
+      "Goal": 2
+    }
+  },
+  {
+    "index": 5638,
+    "name": "LogMode",
+    "values": {
+      "All": 0,
+      "JustErrors": 1
+    }
+  },
+  {
+    "index": 5639,
+    "name": "LogType",
+    "values": {
+      "Info": 0,
+      "Warning": 1,
+      "Error": 2
+    }
+  },
+  {
+    "index": 5672,
+    "name": "AuthState",
+    "values": {
+      "Unauthenticated": 0,
+      "Authenticated": 1
+    }
+  },
+  {
+    "index": 5775,
+    "name": "GooglePlayGames.BasicApi.CommonStatusCodes",
+    "values": {
+      "SuccessCached": -1,
+      "Success": 0,
+      "ServiceMissing": 1,
+      "ServiceVersionUpdateRequired": 2,
+      "ServiceDisabled": 3,
+      "SignInRequired": 4,
+      "InvalidAccount": 5,
+      "ResolutionRequired": 6,
+      "NetworkError": 7,
+      "InternalError": 8,
+      "ServiceInvalid": 9,
+      "DeveloperError": 10,
+      "LicenseCheckFailed": 11,
+      "Error": 13,
+      "Interrupted": 14,
+      "Timeout": 15,
+      "Canceled": 16,
+      "ApiNotConnected": 17,
+      "AuthApiInvalidCredentials": 3000,
+      "AuthApiAccessForbidden": 3001,
+      "AuthApiClientError": 3002,
+      "AuthApiServerError": 3003,
+      "AuthTokenError": 3004,
+      "AuthUrlResolution": 3005
+    }
+  },
+  {
+    "index": 5776,
+    "name": "GooglePlayGames.BasicApi.DataSource",
+    "values": {
+      "ReadCacheOrNetwork": 0,
+      "ReadNetworkOnly": 1
+    }
+  },
+  {
+    "index": 5777,
+    "name": "GooglePlayGames.BasicApi.ResponseStatus",
+    "values": {
+      "Success": 1,
+      "SuccessWithStale": 2,
+      "LicenseCheckFailed": -1,
+      "InternalError": -2,
+      "NotAuthorized": -3,
+      "VersionUpdateRequired": -4,
+      "Timeout": -5,
+      "ResolutionRequired": -6
+    }
+  },
+  {
+    "index": 5778,
+    "name": "GooglePlayGames.BasicApi.UIStatus",
+    "values": {
+      "Valid": 1,
+      "InternalError": -2,
+      "NotAuthorized": -3,
+      "VersionUpdateRequired": -4,
+      "Timeout": -5,
+      "UserClosedUI": -6,
+      "UiBusy": -12,
+      "NetworkError": -20
+    }
+  },
+  {
+    "index": 5779,
+    "name": "GooglePlayGames.BasicApi.LeaderboardStart",
+    "values": {
+      "TopScores": 1,
+      "PlayerCentered": 2
+    }
+  },
+  {
+    "index": 5780,
+    "name": "GooglePlayGames.BasicApi.LeaderboardTimeSpan",
+    "values": {
+      "Daily": 1,
+      "Weekly": 2,
+      "AllTime": 3
+    }
+  },
+  {
+    "index": 5781,
+    "name": "GooglePlayGames.BasicApi.LeaderboardCollection",
+    "values": {
+      "Public": 1,
+      "Social": 2
+    }
+  },
+  {
+    "index": 5782,
+    "name": "GooglePlayGames.BasicApi.FriendsListVisibilityStatus",
+    "values": {
+      "Unknown": 0,
+      "Visible": 1,
+      "ResolutionRequired": 2,
+      "Unavailable": 3,
+      "NetworkError": -4,
+      "NotAuthorized": -5
+    }
+  },
+  {
+    "index": 5783,
+    "name": "GooglePlayGames.BasicApi.LoadFriendsStatus",
+    "values": {
+      "Unknown": 0,
+      "Completed": 1,
+      "LoadMore": 2,
+      "ResolutionRequired": -3,
+      "InternalError": -4,
+      "NotAuthorized": -5,
+      "NetworkError": -6
+    }
+  },
+  {
+    "index": 5784,
+    "name": "GooglePlayGames.BasicApi.VideoCaptureMode",
+    "values": {
+      "Unknown": -1,
+      "File": 0,
+      "Stream": 1
+    }
+  },
+  {
+    "index": 5785,
+    "name": "GooglePlayGames.BasicApi.VideoQualityLevel",
+    "values": {
+      "Unknown": -1,
+      "SD": 0,
+      "HD": 1,
+      "XHD": 2,
+      "FullHD": 3
+    }
+  },
+  {
+    "index": 5786,
+    "name": "GooglePlayGames.BasicApi.VideoCaptureOverlayState",
+    "values": {
+      "Unknown": -1,
+      "Shown": 1,
+      "Started": 2,
+      "Stopped": 3,
+      "Dismissed": 4
+    }
+  },
+  {
+    "index": 5787,
+    "name": "GooglePlayGames.BasicApi.Gravity",
+    "values": {
+      "TOP": 48,
+      "BOTTOM": 80,
+      "LEFT": 3,
+      "RIGHT": 5,
+      "CENTER_HORIZONTAL": 1
+    }
+  },
+  {
+    "index": 5797,
+    "name": "GooglePlayGames.BasicApi.ScorePageDirection",
+    "values": {
+      "Forward": 1,
+      "Backward": 2
+    }
+  },
+  {
+    "index": 5800,
+    "name": "GooglePlayGames.BasicApi.SignInInteractivity",
+    "values": {
+      "NoPrompt": 0,
+      "CanPromptAlways": 1,
+      "CanPromptOnce": 2
+    }
+  },
+  {
+    "index": 5801,
+    "name": "GooglePlayGames.BasicApi.SignInStatus",
+    "values": {
+      "Success": 0,
+      "UiSignInRequired": 1,
+      "DeveloperError": 2,
+      "NetworkError": 3,
+      "InternalError": 4,
+      "Canceled": 5,
+      "AlreadyInProgress": 6,
+      "Failed": 7,
+      "NotAuthenticated": 8
+    }
+  },
+  {
+    "index": 5807,
+    "name": "GooglePlayGames.BasicApi.SavedGame.ConflictResolutionStrategy",
+    "values": {
+      "UseLongestPlaytime": 0,
+      "UseOriginal": 1,
+      "UseUnmerged": 2,
+      "UseManual": 3,
+      "UseLastKnownGood": 4,
+      "UseMostRecentlySaved": 5
+    }
+  },
+  {
+    "index": 5808,
+    "name": "GooglePlayGames.BasicApi.SavedGame.SavedGameRequestStatus",
+    "values": {
+      "Success": 1,
+      "TimeoutError": -1,
+      "InternalError": -2,
+      "AuthenticationError": -3,
+      "BadInputError": -4
+    }
+  },
+  {
+    "index": 5809,
+    "name": "GooglePlayGames.BasicApi.SavedGame.SelectUIStatus",
+    "values": {
+      "SavedGameSelected": 1,
+      "UserClosedUI": 2,
+      "InternalError": -1,
+      "TimeoutError": -2,
+      "AuthenticationError": -3,
+      "BadInputError": -4,
+      "UiBusy": -5
+    }
+  },
+  {
+    "index": 5818,
+    "name": "Status",
+    "values": {
+      "Accepted": 0,
+      "Rejected": 1,
+      "ErrorInternal": 2,
+      "ErrorNetworkNotConnected": 3,
+      "ErrorEndpointNotConnected": 4,
+      "ErrorAlreadyConnected": 5
+    }
+  },
+  {
+    "index": 5825,
+    "name": "GooglePlayGames.BasicApi.Nearby.InitializationStatus",
+    "values": {
+      "Success": 0,
+      "VersionUpdateRequired": 1,
+      "InternalError": 2
+    }
+  },
+  {
+    "index": 5828,
+    "name": "GooglePlayGames.BasicApi.Events.EventVisibility",
+    "values": {
+      "Hidden": 1,
+      "Revealed": 2
+    }
+  },
+  {
+    "index": 5886,
+    "name": "EChallengeType",
+    "values": {
+      "NONE": 0,
+      "SURVIVAL": 1,
+      "SCAVENGE": 2
+    }
+  },
+  {
+    "index": 5895,
+    "name": "RG.SecondsRemaster.EPlayerInput",
+    "values": {
+      "NONE": 0,
+      "KEYBOARD": 1,
+      "KEYBOARD_MOUSE": 2,
+      "GAMEPAD": 3,
+      "TOUCH_ANALOGUE": 4,
+      "TOUCH_DIGITAL": 5,
+      "MOUSE_ONLY": 6
+    }
+  },
+  {
+    "index": 5973,
+    "name": "RG.SecondsRemaster.Menu.EEyesType",
+    "values": {
+      "NONE": 0,
+      "TED": 1,
+      "DOLORES": 2
+    }
+  },
+  {
+    "index": 5998,
+    "name": "RG.SecondsRemaster.Menu.EMapCategory",
+    "values": {
+      "DEFAULT": 0,
+      "MOUSE": 6,
+      "KEYBOARD": 7,
+      "GAMEPAD": 8,
+      "MOUSEKEYBOARD": 9
+    }
+  },
+  {
+    "index": 5999,
+    "name": "RG.SecondsRemaster.Menu.EKeyboardLayout",
+    "values": {
+      "DEFAULT": 0,
+      "AZERTY": 1
+    }
+  },
+  {
+    "index": 6025,
+    "name": "EGameType",
+    "values": {
+      "NONE": 0,
+      "SCAVENGE": 1,
+      "SURVIVAL": 2
+    }
+  },
+  {
+    "index": 6080,
+    "name": "RG.SecondsRemaster.Survival.EJournalContentType",
+    "values": {
+      "TEXT": 0,
+      "TEXT_ICON": 1,
+      "SPRITE": 2,
+      "YESNO_CHOICE": 3,
+      "ITEM_CHOICE": 4,
+      "CHARACTER_CHOICE": 5,
+      "CUSTOM_CHOICE": 6,
+      "GOAL": 7
+    }
+  },
+  {
+    "index": 6114,
+    "name": "JournalState",
+    "values": {
+      "HIDDEN": 0,
+      "PARTIALLY_HIDDEN": 1,
+      "VISIBLE": 2,
+      "HIDE": 3
+    }
+  },
+  {
+    "index": 6172,
+    "name": "EFlightDirection",
+    "values": {
+      "LEFT": 0,
+      "RIGHT": 1
+    }
+  }
+]
