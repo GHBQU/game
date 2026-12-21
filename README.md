@@ -15,9 +15,9 @@
 | 冒险闯关 | 纸片勇者、迷渊回响 | 手绘横版闯关、3D 迷宫与机关 |
 | 竞速对战 | 超级卡丁车 8 | 浏览器 3D 竞速，20 赛道 / 最多 8 人联机 |
 | 休闲生活 | 星野物语、星野农庄 | 像素沙盒、自由农庄生活 |
-| 下载专区 | 60 秒！重制版 | 原 Android APK 的 UOS ARM64 兼容运行包；需要 Android 环境，尚未在 UOS 实机验证 |
+| 下载专区 | 60 秒！重制版 | 原 Android APK 的 UOS ARM64 兼容运行包；需要 Android 环境，尚未在 UOS 实机验证。另有[网页版](https://xn--29s3l.xn--0iv.gay/games/60-seconds-reatomized/web/)可直接在浏览器里玩 |
 
-运行包发布页：[GitHub Releases](https://github.com/GHBQU/game/releases/tag/60-seconds-uos-arm64-v1)。
+运行包发布页：[GitHub Releases](https://github.com/GHBQU/game/releases/tag/60-seconds-uos-arm64-v1)。网页版入口位于 `games/60-seconds-reatomized/web/`，也已同步到 `dist/` 与 `docs/`；60 秒详情页有「在线试玩网页版」按钮。它是独立发布的静态页面，不接入统一账号与云存档。
 
 ### 联机在哪跑
 
@@ -115,6 +115,7 @@
     ├── paper-hero/               # 纸片勇者
     ├── super-kart-8/             # 超级卡丁车 8，资源按相对路径加载
     └── 60-seconds-reatomized/    # Android APK 的 UOS ARM64 兼容运行包详情
+        └── web/                  # 60 秒网页版（浏览器直接游玩，独立入口）
 ```
 
 ## 两种跑法
