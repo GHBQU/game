@@ -2283,8 +2283,10 @@ export class HouseDisplay {
     const rendererName=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'';
     this.software=/swiftshader|llvmpipe|software rasterizer/i.test(rendererName);
     this.compact=this.software||navigator.deviceMemory<=4||matchMedia('(pointer: coarse)').matches;
-    const textures=this.compact?'assets/world/compact.js':'assets/world/textures.js';
-    await Promise.all([sc.initialize(),loadLocalScript(textures)]);
+    // Texture bundles are split into small chunks so each file stays easy to host.
+    const chunkFiles=(count,name)=>Array.from({length:count},(_,i)=>`assets/world/${name}-${i+1}.js`);
+    const textures=this.compact?chunkFiles(5,'compact'):chunkFiles(13,'textures');
+    await Promise.all([sc.initialize(),...textures.map(loadLocalScript)]);
     if(this.disposed)return;
     const [building,items]=await Promise.all([unpackBatch(T,sc.level.mesh),unpackBatch(T,sc.catalog.mesh)]);
     if(this.disposed)return;
