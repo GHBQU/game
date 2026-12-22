@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#201d1b">
+  <script>
+  // On the hosted site, serve all static files from a CDN for faster loading in China.
+  // Local file:// and localhost keep using the relative paths next to this HTML.
+  (function(){
+    if(location.protocol==='file:'||!/^(xn--29s3l\.xn--0iv\.gay|ghbqu\.github\.io)$/.test(location.hostname))return;
+    try{if(sessionStorage.getItem('sixty.cdn-fallback'))return;}catch(e){}
+    var base=document.createElement('base');
+    base.href='https://cdn.jsdelivr.net/gh/GHBQU/game@main/docs/games/60-seconds-reatomized/web/';
+    document.head.appendChild(base);
+    window.addEventListener('error',function(e){
+      var t=e.target;
+      if(t&&t.tagName==='SCRIPT'&&t.src&&t.src.indexOf('cdn.jsdelivr.net')>=0){
+        try{sessionStorage.setItem('sixty.cdn-fallback','1');}catch(err){}
+        location.reload();
+      }
+    },true);
+  })();
+  </script>
   <title>60 Seconds! Reatomized</title>
   <link rel="icon" type="image/png" href="assets/MenuSprites/Icon_512x512.png">
   <link rel="stylesheet" href="css/main.css">
@@ -20,10 +38,7 @@
     <div id="tooltip" role="tooltip" hidden></div>
     <noscript>请启用 JavaScript 运行本地游戏。</noscript>
   </main>
-  <script src="vendor/three.min.js"></script>
-  <script src="vendor/rapier.min.js"></script>
-  <script src="assets/world/world.js"></script>
-  <script src="assets/actors/actors.js"></script>
+  <!-- The 3D scavenging libraries are loaded on demand when a scavenging run starts. -->
   <script src="src/tables.js"></script>
   <!-- This inline module is a local copy of the source modules for file:// use. -->
   <script type="module">

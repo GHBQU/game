@@ -1,6 +1,6 @@
 import {DATA,txt,nameOf,number,saved,persist,Sound,dayLabel,escape} from './ui.mjs';
 import {Game} from './game.mjs';
-import {Scavenge} from './house.mjs';
+import {Scavenge,loadLocalScript} from './house.mjs';
 import {mainMenu,setupMenu,overlay} from './menu.mjs';
 import {shelterView,journal,endView} from './shelter.mjs';
 import {houseView,HouseDisplay} from './scavenge-view.mjs';
@@ -13,7 +13,7 @@ const audio=new Sound(settings);
 let config={player:'Dad',mode:'full',level:0},screen='home',stepNo=1,dialogs=[],page=0,storedPage=0,details=false;
 let game=null,scavenging=null,display=null,save=saved('game'),records=saved('history',[]);
 let toastTimer,focusReturn,keyboard=false,lastFrame=0,lastSave=0,saveWarning=false;
-let dayBreak=false,dayBreakTimer=0;
+let dayBreak=false,dayBreakTimer=0,launchToken=0;
 const DAY_BREAK_MS=3000;
 if(!Array.isArray(records))records=[];
 if(!save || save.version!==2 || !['scavenge','shelter'].includes(save.phase) || !save.draft || !save.people)save=null;
@@ -109,6 +109,7 @@ function setup(step,focus) {
   screen='setup';stepNo=step;clearDialog();mainScreen(focus);audio.theme('Menu/IntroTheme');
 }
 async function launch(resume=false) {
+  const token=++launchToken;
   cancelDayBreak();disposeField();
   clearDialog();screen='play';details=false;notifyPlayer();
   if(resume && save) {
@@ -118,18 +119,25 @@ async function launch(resume=false) {
     game=new Game(DATA,null,saved('profile',{}));game.begin({...config,seed:newSeed()});storedPage=page=0;
   }
   if(game.s.phase==='scavenge') {
-    scavenging=new Scavenge(game,playSound,fieldUpdate);
-    view.innerHTML=houseView(scavenging);
-    display=new HouseDisplay(view.querySelector('.scavenging'),scavenging);
-    const sceneDisplay=display;
+    // The 3D house libraries are only fetched when a scavenging run actually starts.
+    view.innerHTML=houseView();
+    let sceneDisplay=null;
     try {
+      // Keep the original load order: actors.js and world.js reference THREE at evaluation time.
+      await loadLocalScript('vendor/three.min.js');
+      await loadLocalScript('vendor/rapier.min.js');
+      await loadLocalScript('assets/world/world.js');
+      await loadLocalScript('assets/actors/actors.js');
+      scavenging=new Scavenge(game,playSound,fieldUpdate);
+      display=new HouseDisplay(view.querySelector('.scavenging'),scavenging);
+      sceneDisplay=display;
       await sceneDisplay.initialize();
     } catch(error) {
-      if(display!==sceneDisplay)return;
+      if(token!==launchToken||display!==sceneDisplay)return;
       console.error(error);disposeField();game=null;screen='home';mainScreen();
       notifyPlayer(error.message||String(error));return;
     }
-    if(display!==sceneDisplay)return;
+    if(token!==launchToken||display!==sceneDisplay)return;
     lastFrame=0;lastSave=performance.now();audio.theme('Scavenge/ScavengeTheme');
     if(!resume&&!scavenging.h.preview)playSound('Scavenge/Siren');
   } else if(game.s.phase==='end')return endGame();
