@@ -1,5 +1,8 @@
 # 游戏厅 · 小宇.GAY
 
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 十三款作品的游戏厅主页做成了一套 Steam 客户端式的界面：商店、库、详情、社区、个人页与下载队列，
 可以安装、启动、计时、解锁成就。无需构建步骤或运行时打包依赖。网页游戏账号、进度与联机服务仍沿用
 `server/` 中的 Cloudflare Worker，也可以把静态站点部署到 ESP32-S3；旧版目录页保留在 `classic.html`。
@@ -333,3 +336,8 @@ npx wrangler deploy        # 部署到 arcade.ghbqu.dpdns.org
 ```
 
 改完 `server/src/index.js` 记得重新 `deploy`，否则前端调的还是旧版本。
+
+## 许可证
+
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) 许可协议（SPDX: `LicenseRef-MITNC-1.0`）。
+
