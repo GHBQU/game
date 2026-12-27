@@ -1,7 +1,7 @@
 {
   "name": "game",
   "version": "1.0.0",
-  "description": "小宇游戏厅，收录十二款网页游戏，支持分类浏览、搜索、收藏、游戏库、游玩记录和成就。",
+  "description": "小宇游戏厅，收录十三款网页游戏，支持分类浏览、搜索、收藏、游戏库、游玩记录和成就。",
   "main": "arcade-progress.js",
   "directories": {
     "doc": "docs"

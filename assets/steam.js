@@ -64,6 +64,26 @@
       engine: 'WebGL', badge: '多人联机', badgeKind: ''
     },
     {
+      id: 'yuanwang', title: '远望号', en: 'YUANWANG · 07',
+      cat: 'life', platform: 'web',
+      cover: 'assets/covers/yuanwang.webp', url: 'games/yuanwang/',
+      accent: '#ffcb79', line: '太空 · 生活模拟', players: '单人',
+      tags: ['世代飞船', '生活模拟', '舱室经营', '2D 剖面'],
+      short: '从一棵祖传的梨树开始，陪伴几代居民飞往 150 年后的星港 b。',
+      para: [
+        '2186 年元旦，林澜在生态农场发现了一个花芽。父亲带着一张旧画走进来，想请她帮忙画完祖母果园里的那条小路。',
+        '你可以陪他们坐一会儿，也可以换到另一位居民身边。去舰桥听脉冲信号，去工坊修理机械臂，或在观景厅翻一本写满批注的旧书。',
+        '远望号还要飞行 150 年。照料农场和生命保障系统，培养接班人，把今天写下的信留到抵达时再打开。'
+      ],
+      features: [
+        { t: '九个舱室', d: '放大三层甲板，跟随居民工作、聚餐和休息，探索 18 件互动对象。' },
+        { t: '家庭与世代', d: '从 24 位居民开始，结交朋友、培养学徒、养育孩子，翻阅家谱和时光信箱。' },
+        { t: '远航值班', d: '调整水耕轮作与配给，决定如何应对 18 个航程节点和 28 类舱内事件。' }
+      ],
+      released: '2026-12-27', developer: '小宇游戏厅',
+      engine: 'HTML5 · Canvas 2D', badge: '新上架', badgeKind: 'gold'
+    },
+    {
       id: 'starfield-farm', title: '星野农庄', en: 'STARFIELD FARM',
       cat: 'life', platform: 'web',
       cover: 'assets/covers/starfield-farm.svg', url: 'games/starfield-farm/',
@@ -393,6 +413,7 @@
   var ACH_ICON = { survival: 'i-flame', adventure: 'i-compass', racing: 'i-flag', story: 'i-book', life: 'i-leaf' };
 
   var ACH_BY_ID = {
+    'yuanwang': ['登上远望号', '家在星海', '一小时航程'],
     'emberwatch': ['提灯入林', '守住黎明', '一小时远征'],
     'super-kart-8': ['第一个弯道', '冲过终点线', '一小时车手'],
     'starfield-farm': ['第一把种子', '丰收的黄昏', '一小时农庄'],
@@ -856,6 +877,7 @@
      12. 发现
      ------------------------------------------------------------------ */
   var FEATURES = [
+    { id: 'yuanwang', intro: '照料一棵来自地球的梨树，陪几代居民抵达星港 b。' },
     { id: 'void-survivors', intro: '穿越星云与弹幕，在无尽深空中突出重围。' },
     { id: 'emberwatch', intro: '提灯走进暮影森林，守到黎明的第一束光。' },
     { id: 'super-kart-8', intro: '飞驰在二十条赛道上，用最后一个弯道反超。' },
@@ -865,7 +887,7 @@
   var storeCategory = 'all';
 
   function storeGames() {
-    var first = ['super-kart-8', 'emberwatch', 'starfield-farm', 'maze-echo', '60-seconds-web', 'paper-hero', 'void-survivors', 'night-survivors'];
+    var first = ['yuanwang', 'super-kart-8', 'emberwatch', 'starfield-farm', 'maze-echo', '60-seconds-web', 'paper-hero', 'void-survivors', 'night-survivors'];
     var list = first.map(function (id) { return BY_ID[id]; })
       .concat(GAMES.filter(function (g) { return first.indexOf(g.id) < 0; }));
     return list.filter(function (g) { return storeCategory === 'all' || g.cat === storeCategory; })

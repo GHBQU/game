@@ -116,7 +116,7 @@ test('every playable source page gates all gameplay scripts', () => {
   const games = fs.readdirSync(path.join(root, 'games')).filter(name => name !== '60-seconds-reatomized');
   const pages = games.map(name => path.join(root, 'games', name, 'index.html'));
   pages.push(path.join(root, 'games/starfield-farm/classic.html'));
-  assert.equal(pages.length, 12);
+  assert.equal(pages.length, 13);
   for (const page of pages) {
     const html = fs.readFileSync(page, 'utf8');
     const tags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];

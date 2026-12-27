@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#08131e">
+<meta name="description" content="在远望号世代飞船上，跟随居民的日常生活，经营九个舱室，陪伴几代人抵达星港 b。">
+<title>远望号 · 世代飞船</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect rx='6' width='36' height='36' fill='%23091420'/%3E%3Ccircle cx='18' cy='18' r='12' fill='none' stroke='%23ffce78' stroke-width='1.5'/%3E%3Cpath d='M5 27L28 6 19 28 16 20Z' fill='%23ffce78'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="../../site-lock.js"></script>
+<script src="../../arcade-progress.js" data-game="yuanwang" data-prefix="ywsim.v5." data-exclude="ywsim.v5.test"></script>
+</head>
+<body>
+<main id="app" aria-label="远望号世代飞船">
+ <div id="stage">
+  <canvas id="world" aria-label="三层飞船剖面，点击居民或舱室，拖动画面移动视角，滚轮缩放"></canvas>
+  <div id="labels"></div><div id="crew-tip" hidden></div>
+ </div>
+ <header id="top">
+  <button id="brand" data-a="overview" aria-label="返回全船视角" data-tip="全船视角 · H">
+   <svg viewBox="0 0 58 58" class="insignia" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.9"><path d="M8.9 34.7A21 21 0 0 1 37.8 9.8M48.2 20.5A21 21 0 0 1 17.6 46.6"/><path d="M11 42.6c-18 5.5 0-8.7 4.3-11.8M46.6 15.9c17.5-6-2.6 11.7-8.2 14.6" stroke-width="1.45"/></g><path d="M5 45 46 9 29 47 24.3 33.6Z" fill="currentColor"/><path d="M24.3 33.6 46 9 27.4 31.4 29 47Z" fill="#87552d"/><path d="M44.7 34.3l1.2 4.5 4.2 1.2-4.2 1.1-1.2 4.6-1.2-4.6-4.6-1.1 4.6-1.2Z" fill="currentColor"/><circle cx="14.2" cy="13.9" r="2.3" fill="currentColor"/></svg>
+   <span class="wordmark"><strong>远望号</strong><small>YUANWANG · 07</small></span>
+  </button>
+  <div id="resources"></div>
+  <div class="tools">
+   <button data-a="sound" id="sound" data-tip="环境音 · M" aria-label="开启环境音"></button>
+   <button data-a="saves" data-tip="保存与读取" aria-label="保存与读取" data-icon="save"></button>
+   <button data-a="settings" data-tip="设置与玩法" aria-label="设置与玩法" data-icon="settings"></button>
+  </div>
+ </header>
+ <section id="missionbar">
+  <button id="wish" data-a="wish"><span class="mission-icon" data-icon="diamond"></span><span class="mission-copy"><span class="eyebrow" id="wishCaption">个人心愿</span><strong id="wishTitle"></strong><span class="line-progress"><i id="wishLine"></i></span></span><span class="turn" data-icon="right"></span></button>
+  <button id="route" data-a="voyage" aria-label="航行路线"><div class="orbitIcon" data-icon="orbit"></div><div><small id="flightText"></small><strong id="destText"></strong></div></button>
+ </section>
+ <div id="announcements"></div>
+ <nav id="maptools" aria-label="视角控制">
+  <button data-a="zoomIn" data-tip="放大 · +" aria-label="放大" data-icon="plus"></button>
+  <button data-a="overview" data-tip="全船视角 · H" aria-label="全船视角" data-icon="frame"></button>
+  <button data-a="zoomOut" data-tip="缩小 · −" aria-label="缩小" data-icon="minus"></button>
+  <button data-a="labels" id="labelBtn" data-tip="舱室名称 · L" aria-label="舱室名称" data-icon="tag"></button>
+ </nav>
+ <footer id="hud">
+  <button class="glass" id="personCard" data-a="person" aria-label="当前居民的生活与行动">
+   <div class="avatar"><canvas width="224" height="224" id="hudFace"></canvas><i></i></div>
+   <div class="bio"><div class="who"><strong id="hdName"></strong><span id="hdRole"></span></div><div class="what"><i></i><span id="hdTask"></span></div><div id="vitals"></div></div>
+   <span class="turn" data-icon="right"></span>
+  </button>
+  <div id="dock" class="glass" role="navigation" aria-label="游戏菜单"></div>
+  <div id="clock" class="glass">
+   <button id="date" data-a="time" data-tip="推进时间 · T"><span id="dayIcon"></span><strong id="nowTime"></strong><span class="datecopy"><span id="nowDate"></span><small id="dayNum"></small></span></button>
+   <div id="playback" aria-label="时间流速"></div>
+  </div>
+ </footer>
+ <div id="toast" role="status" aria-live="polite" hidden></div>
+ <div id="scrim" hidden></div>
+ <aside id="drawer" hidden aria-label="详细信息"><div id="drawerTop"></div><div id="drawerContent"></div></aside>
+ <div id="overlay" hidden><section role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"></section></div>
+ <div id="toolTip" hidden></div>
+ <div id="loader"><div class="bootMark"></div><b>远望号</b><span>正在接入居住段</span><progress id="loaded" value="0" max="4"></progress></div>
+ <input type="file" accept=".json,application/json" id="importFile" hidden>
+</main>
+<script type="text/arcade-game" data-src="icons.js"></script>
+<script type="text/arcade-game" data-src="pastimes.js"></script>
+<script type="text/arcade-game" data-src="people.js"></script>
+<script type="text/arcade-game" data-src="humans.js"></script>
+<script type="text/arcade-game" data-src="encounters.js"></script>
+<script type="text/arcade-game" data-src="voyage.js"></script>
+<script type="text/arcade-game" data-src="ambience.js"></script>
+<script type="text/arcade-game" data-src="scene.js"></script>
+<script type="text/arcade-game" data-src="interface.js"></script>
+<script type="text/arcade-game" data-src="life.js"></script>
+<script type="text/arcade-game" data-src="main.js"></script>
+<script src="../../arcade-game.js" defer></script>
+</body></html>
