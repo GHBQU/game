@@ -249,7 +249,7 @@
       cover: 'assets/covers/60-seconds.svg', url: 'games/60-seconds-reatomized/web/',
       accent: '#eaa552', line: '生存 · 网页即玩', players: '单人',
       tags: ['末日生存', '避难所', '浏览器即玩', '策略'],
-      short: '六十秒搜集物资，一家人躲进避难所。网页版打开即玩，不用安装。',
+      short: '六十秒搜集物资，一家人躲进避难所。可以直接玩，也可以先缓存到本机。',
       para: [
         '警报响起的六十秒里，你只能带走有限的物资：罐头、水、收音机，或者孩子的玩具。门关上的那一刻，日子才真正开始。',
         '避难所里的每一天都要分配食物、应对访客与疾病。换日子时会黑屏报出第几天，和原版一样。',
@@ -260,7 +260,7 @@
         { t: '避难所日常', d: '分配口粮、应对事件与外出探险。' },
         { t: '打开即玩', d: '在浏览器里继续上次的避难所生活。' }
       ],
-      released: '2026-12-21', developer: 'wyc', size: '浏览器即玩',
+      released: '2026-12-21', developer: 'wyc',
       engine: 'HTML5 · WebGL', badge: '网页版', badgeKind: 'green'
     }
   ];
@@ -275,7 +275,6 @@
   var CAT_NAME = {};
   CATS.forEach(function (c) { CAT_NAME[c.id] = c.name; });
 
-  var installableCount = GAMES.filter(function (g) { return !g.instant; }).length;
   var BY_ID = {};
   GAMES.forEach(function (g, i) { g.order = i; BY_ID[g.id] = g; });
 
@@ -423,8 +422,8 @@
       test: function () { return installedCount() >= 1; } },
     { id: 'collector.three', title: '三件套', desc: '库中同时有 3 款已安装作品', icon: 'i-grid',
       test: function () { return installedCount() >= 3; } },
-    { id: 'collector.all', title: '整店入库', desc: '安装全部 ' + installableCount + ' 款可缓存的游戏', icon: 'i-trophy',
-      test: function () { return installedCount() >= installableCount; } },
+    { id: 'collector.all', title: '整店入库', desc: '安装全部 ' + GAMES.length + ' 款可缓存的游戏', icon: 'i-trophy',
+      test: function () { return installedCount() >= GAMES.length; } },
     { id: 'explorer', title: '环球旅行', desc: '体验过 6 款不同作品', icon: 'i-compass',
       test: function () { return Object.keys(state.play).filter(function (id) { return BY_ID[id] && state.play[id] > 0; }).length >= 6; } },
     { id: 'fav.five', title: '五星收藏家', desc: '收藏 5 款作品', icon: 'i-heart',
@@ -539,6 +538,9 @@
         if (!info) return;
         if (installed(app.id) !== info.installed ||
             (app.bytes !== info.size && (currentRoute.view === 'app' || currentRoute.view === 'downloads'))) changed = true;
+        var partial = !info.installed && info.bytes || 0;
+        if ((app.partial || 0) !== partial) changed = true;
+        app.partial = partial;
         if (info.installed) state.installed[app.id] = true;
         else delete state.installed[app.id];
         app.bytes = info.size;
@@ -553,34 +555,47 @@
   }
 
   async function startInstall(app) {
-    if (!app || app.instant || installed(app.id) || queued(app.id)) return;
-    var q = { id: app.id, pct: 0, bytes: 0 };
+    if (!app || webOnly || installed(app.id) || queued(app.id)) return;
+    var q = { id: app.id, pct: app.partial ? Math.floor(app.partial * 100 / app.bytes) : 0, bytes: app.partial || 0 };
     queue.push(q);
-    if (currentRoute.view === 'app') render();
+    if (currentRoute.view === 'app' || currentRoute.view === 'downloads') render();
     else { paintStatus(); paintBadge(); paintButtons(); }
     try {
       var worker = await getWorker();
-      if (q.cancelled) throw new Error('cancelled');
       q.worker = worker;
-      await cacheCommand(worker, 'install', app.id, function (data) {
+      function progress(data) {
         q.bytes = data.bytes;
         app.bytes = data.total;
         app.size = formatBytes(data.total);
         q.pct = Math.min(99, Math.floor(data.bytes / data.total * 100));
-        paintStatus(); paintQueueDom(); paintButtons();
-      });
+        paintStatus(); paintQueueDom();
+        if (!app.instant) paintButtons();
+      }
+      // 每批都重新向 worker 申请未完成的文件。即使关闭页面，已写入的文件仍可复用。
+      var batch;
+      do {
+        if (q.cancelled) {
+          if (q.cancelled === 'pause') throw new Error('paused');
+          if (app.instant) await cacheCommand(worker, 'remove', app.id);
+          throw new Error('cancelled');
+        }
+        batch = await cacheCommand(worker, 'install', app.id, progress);
+      } while (batch && batch.more);
+      app.partial = 0;
       ++statusVersion;
       state.installed[app.id] = true;
       pushFeed('install', app.id);
-      toast('ach', '安装完成', app.title, '游戏资源已保存在本机浏览器。', 'i-check');
+      toast('ach', app.instant ? '缓存完成' : '安装完成', app.title, '游戏资源已保存在本机浏览器。', 'i-check');
       checkGlobal();
     } catch (error) {
-      if (error.message === 'cancelled') toast('info', '已取消安装', app.title, '', 'i-close');
+      if (error.message === 'paused') toast('info', '已暂停缓存', app.title, '可以在下载管理中继续。', 'i-download');
+      else if (error.message === 'cancelled') toast('info', '已取消安装', app.title, '', 'i-close');
       else {
         var reason = error.message === 'quota' ? '浏览器空间不足，释放空间后重试。' :
           error.message === 'busy' ? '另一个页面正在安装这款游戏。' :
           '请检查网络和浏览器存储权限，或在游戏详情页直接在线打开。';
-        toast('info', '安装未完成', app.title, reason, 'i-download');
+        if (app.instant && error.message !== 'quota' && error.message !== 'busy') reason = '请检查网络和存储权限。已经缓存的文件会保留，可稍后继续。';
+        toast('info', app.instant ? '缓存未完成' : '安装未完成', app.title, reason, 'i-download');
       }
     } finally {
       queue.splice(queue.indexOf(q), 1);
@@ -589,19 +604,20 @@
     }
   }
 
-  function cancelInstall(id) {
+  function cancelInstall(id, action) {
     var q = queued(id);
     if (!q || q.cancelled) return;
-    q.cancelled = true;
-    if (q.worker) cacheCommand(q.worker, 'cancel', id).catch(syncCache);
+    q.cancelled = action || 'cancel';
+    if (q.worker) cacheCommand(q.worker, q.cancelled, id).catch(syncCache);
   }
 
   async function uninstall(id) {
-    if (!installed(id) || queued(id)) return;
+    if (!BY_ID[id] || (!installed(id) && !BY_ID[id].partial) || queued(id)) return;
     try {
       await cacheCommand(await getWorker(), 'remove', id);
       ++statusVersion;
       delete state.installed[id];
+      BY_ID[id].partial = 0;
       render();
       toast('info', '已清除本机缓存', BY_ID[id].title, '存档与游玩时长已保留。', 'i-trash');
     } catch (_) {
@@ -629,7 +645,7 @@
     var app = BY_ID[id];
     if (!app) return;
     if (run && run.id === id) { stopRun(); return; }
-    if (queued(id)) { location.hash = '#/downloads'; return; }
+    if (queued(id) && !app.instant) { location.hash = '#/downloads'; return; }
     if (!installed(id) && !app.instant && !webOnly) { startInstall(app); return; }
     if (!gateOk()) { needGate(); return; }
     if (run) stopRun(true);
@@ -682,7 +698,7 @@
   function primaryLabel(app) {
     if (run && run.id === app.id) return ['btn-quiet', 'i-stop', '停止'];
     var q = queued(app.id);
-    if (q) return ['btn-blue', 'i-download', '安装中 ' + Math.floor(q.pct) + '%'];
+    if (q && !app.instant) return ['btn-blue', 'i-download', '安装中 ' + Math.floor(q.pct) + '%'];
     if (installed(app.id) || app.instant) return ['btn-play', 'i-play', '开始游戏'];
     if (webOnly) return ['btn-play', 'i-play', '在线游玩'];
     return ['btn-blue', 'i-download', '安装游戏'];
@@ -749,6 +765,11 @@
   }
 
   function paintQueueDom() {
+    var meter = document.querySelector('[data-cache-progress]');
+    if (meter) {
+      var current = queued(meter.getAttribute('data-cache-progress'));
+      if (current) meter.textContent = '缓存中 ' + current.pct + '%';
+    }
     var rows = document.querySelectorAll('[data-dl-pct]');
     for (var i = 0; i < rows.length; i++) {
       var id = rows[i].getAttribute('data-dl-pct');
@@ -1099,6 +1120,17 @@
     { pos: '50% 18%', filter: 'saturate(.85) brightness(1.08)', label: '场景 · 三', cap: '插画局部' }
   ];
 
+  function cacheButton(g) {
+    if (!g.instant || webOnly) return '';
+    var task = queued(g.id);
+    if (task) return '<a class="btn" href="#/downloads">' + ico('i-download') +
+      '<span data-cache-progress="' + g.id + '">缓存中 ' + task.pct + '%</span></a>';
+    if (installed(g.id)) return '<a class="btn" href="#/downloads">' + ico('i-check') + '已缓存</a>';
+    return '<button class="btn" type="button" data-cache="' + g.id + '"' +
+      (!g.bytes && !cacheUnavailable ? ' disabled' : '') + '>' + ico('i-download') +
+      (g.partial ? '继续缓存' : '缓存到本机') + '</button>';
+  }
+
   function appView(id) {
     var g = BY_ID[id];
     if (!g) {
@@ -1123,7 +1155,7 @@
         (at ? '<span class="got-at">' + fmtAgo(at) + '解锁</span>' : '') + '</span></div>';
     }).join('');
 
-    var reqRows = [['系统', '任意现代浏览器'], ['引擎', g.engine], ['存储', g.instant || webOnly ? '网页即玩' : '安装到当前浏览器'], ['联机', g.players === '单人' ? '单人作品' : '局域网优先，云端兜底']];
+    var reqRows = [['系统', '任意现代浏览器'], ['引擎', g.engine], ['存储', webOnly ? '网页即玩' : g.instant ? '可选本机缓存' : '安装到当前浏览器'], ['联机', g.players === '单人' ? '单人作品' : '局域网优先，云端兜底']];
 
     var sameRows = same.map(function (x) {
       return '<a class="mini" href="#/app/' + x.id + '"><img src="' + x.cover + '" alt="" loading="lazy">' +
@@ -1158,9 +1190,12 @@
       '<div class="app-hero-side">' +
       '<div class="price-line"><span>' + esc(g.players) + '</span><span class="price-free">免费开玩</span></div>' +
       '<button type="button" class="btn ' + p[0] + ' btn-lg" data-play="' + g.id + '">' + ico(p[1]) + '<span>' + p[2] + '</span></button>' +
+      cacheButton(g) +
       '<button type="button" class="btn btn-ghost" data-fav="' + g.id + '" aria-pressed="' + (isFav(g.id) ? 'true' : 'false') + '">' + ico('i-heart') + '<span>' + (isFav(g.id) ? '已收藏' : '加入收藏') + '</span></button>' +
       lockNote +
-      (g.instant || webOnly ? '' : '<div class="price-line"><span>本机缓存</span><span' + (installed(g.id) ? ' class="available">已安装 · ' : '>') + esc(g.size || (cacheUnavailable ? '暂不可用' : '正在检查…')) + '</span></div>') +
+      (webOnly ? '' : '<div class="price-line"><span>本机缓存</span><span' + (installed(g.id) ? ' class="available">已安装 · ' : '>') +
+        (g.partial && !queued(g.id) ? formatBytes(g.partial) + ' / ' : '') + esc(g.size || (cacheUnavailable ? '暂不可用' : '正在检查…')) +
+        (g.instant ? ' · 音频需联网' : '') + '</span></div>') +
       '<a class="btn btn-quiet" href="' + g.url + '" target="_blank" rel="noopener">' + ico('i-external') + '在浏览器中打开</a>' +
       '</div></div></section>' +
 
@@ -1192,7 +1227,7 @@
       '<div class="stat-row"><dt>总时长</dt><dd data-hours="' + g.id + '" data-app-hours="1">' + (installed(g.id) ? fmtPlay(playSec(g.id)) : '—') + '</dd></div>' +
       '<div class="stat-row"><dt>最近游玩</dt><dd>' + (state.last[g.id] ? fmtAgo(state.last[g.id]) : '从未') + '</dd></div>' +
       '<div class="stat-row"><dt>成就</dt><dd>' + got + ' / ' + achs.length + '</dd></div>' +
-      '<div class="stat-row"><dt>状态</dt><dd>' + (queued(g.id) ? '安装中' : installed(g.id) ? '已安装' : g.instant ? '网页即玩' : '未安装') + '</dd></div>' +
+      '<div class="stat-row"><dt>状态</dt><dd>' + (queued(g.id) ? '安装中' : installed(g.id) ? '已安装' : g.partial ? '缓存已暂停' : g.instant ? '网页即玩' : '未安装') + '</dd></div>' +
       '</dl></div>' +
 
       '<div class="panel">' +
@@ -1368,9 +1403,15 @@
         '<span data-dl-bytes="' + g.id + '">' + downloadSize(q) + '</span>' +
         '<div class="progress"><i data-dl-fill="' + g.id + '" style="width:' + q.pct.toFixed(1) + '%"></i></div></div>' +
         '<div class="dl-right"><b data-dl-pct="' + g.id + '">' + Math.floor(q.pct) + '%</b>' +
+        (g.instant ? '<button type="button" class="btn" data-pause="' + g.id + '">暂停</button>' : '') +
         '<button type="button" class="btn btn-quiet" data-cancel="' + g.id + '">取消</button></div></div>';
     }).join('');
 
+    var paused = GAMES.filter(function (g) { return g.partial && !queued(g.id) && !installed(g.id); }).map(function (g) {
+      return '<div class="dl-row"><img class="dl-art" src="' + g.cover + '" alt="">' +
+        '<div class="dl-copy"><strong>' + esc(g.title) + '</strong><span>' + formatBytes(g.partial) + ' / ' + esc(g.size) + '</span></div>' +
+        '<div class="dl-right">' + cacheButton(g) + '<button type="button" class="btn btn-quiet" data-uninstall="' + g.id + '">清除</button></div></div>';
+    }).join('');
     var installedList = GAMES.filter(function (g) { return installed(g.id); });
     var totalBytes = installedList.reduce(function (total, g) { return total + (g.bytes || 0); }, 0);
     var doneRows = installedList.map(function (g) {
@@ -1386,6 +1427,7 @@
       '<div class="section-head"><h2>下载与安装</h2>' +
       '<span class="count">' + queue.length + ' 个进行中 · ' + installedList.length + ' 个已安装' + (totalBytes ? ' · ' + formatBytes(totalBytes) : '') + '</span></div>' +
       (active ? '<div class="panel"><h3>正在下载</h3>' + active + '</div>' : '') +
+      (paused ? '<div class="panel"><h3>未完成</h3>' + paused + '</div>' : '') +
       '<div class="panel"><h3>已安装</h3>' +
       (doneRows || ('<div class="empty" style="padding:26px 12px">' + ico('i-download') +
         '<h3>还没有安装游戏</h3><p>从游戏库挑选一款喜欢的游戏。</p>' +
@@ -1705,6 +1747,10 @@
   document.addEventListener('click', function (e) {
     var t = e.target;
 
+    var cacheBtn = closest(t, '[data-cache]');
+    if (cacheBtn) { e.preventDefault(); startInstall(BY_ID[cacheBtn.getAttribute('data-cache')]); return; }
+    var pauseBtn = closest(t, '[data-pause]');
+    if (pauseBtn) { cancelInstall(pauseBtn.getAttribute('data-pause'), 'pause'); return; }
     var playBtn = closest(t, '[data-play]');
     if (playBtn) { e.preventDefault(); handlePlay(playBtn.getAttribute('data-play')); return; }
 
