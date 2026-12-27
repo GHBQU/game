@@ -40,7 +40,7 @@
         { t: '三档远征', d: '12 / 20 / 30 分钟，随时起身。' },
         { t: '怪物图鉴', d: '打过的怪会记进图鉴，越打越全。' }
       ],
-      released: '2026-10-18', developer: '小宇游戏厅', size: '24.6 MB',
+      released: '2026-10-18', developer: '小宇游戏厅',
       engine: 'HTML5 · Canvas', badge: '编辑精选', badgeKind: 'gold'
     },
     {
@@ -53,14 +53,14 @@
       para: [
         '二十条赛道，从海边公路到云端浮岛。漂移攒加速，斜坡起飞，最后一个弯道永远留给敢晚刹车的人。',
         '一个人跑计时，也可以开房间叫上最多八个人。联机优先走局域网里的那块板子，板子不在线才绕到云端。',
-        '浏览器里直接跑 3D，不用下载，也不用等更新。'
+        '浏览器里直接跑 3D，安装后从本机加载赛道和赛车。'
       ],
       features: [
         { t: '20 条赛道', d: '公路、雪原、浮岛，每条都有自己的捷径。' },
         { t: '最多 8 人联机', d: '局域网优先，云端兜底。' },
         { t: '漂移与滑翔', d: '加速槽、空中姿态，手感偏街机。' }
       ],
-      released: '2026-08-09', developer: '小宇游戏厅', size: '18.2 MB',
+      released: '2026-08-09', developer: '小宇游戏厅',
       engine: 'WebGL', badge: '多人联机', badgeKind: ''
     },
     {
@@ -80,7 +80,7 @@
         { t: '季节与天气', d: '雨、晴、霜，都会影响收成。' },
         { t: '没有进度条', d: '想玩多久就玩多久，不设目标。' }
       ],
-      released: '2026-06-21', developer: '小宇游戏厅', size: '12.8 MB',
+      released: '2026-06-21', developer: '小宇游戏厅',
       engine: 'HTML5 · Canvas', badge: '', badgeKind: ''
     },
     {
@@ -100,7 +100,7 @@
         { t: '永久强化', d: '陨落带回的资源会留下来。' },
         { t: '密集弹幕', d: '在缝隙里穿行，擦弹也算本事。' }
       ],
-      released: '2026-09-27', developer: '小宇游戏厅', size: '21.4 MB',
+      released: '2026-09-27', developer: '小宇游戏厅',
       engine: 'HTML5 · Canvas', badge: '今日精选', badgeKind: 'gold'
     },
     {
@@ -120,7 +120,7 @@
         { t: '1–4 人联机', d: '同一个房间协议，局域网与云端都能进。' },
         { t: '横版闯关', d: '悬崖、机关、首领，节奏轻快。' }
       ],
-      released: '2026-05-30', developer: '小宇游戏厅 × 小朋友', size: '16.9 MB',
+      released: '2026-05-30', developer: '小宇游戏厅 × 小朋友',
       engine: 'HTML5 · Canvas', badge: '', badgeKind: ''
     },
     {
@@ -140,7 +140,7 @@
         { t: '怪潮推进', d: '越往后越密，压力一直加。' },
         { t: '独立进度', d: '与初代分开存档，互不影响。' }
       ],
-      released: '2026-07-12', developer: 'wyc & DeepSeek', size: '14.2 MB',
+      released: '2026-07-12', developer: 'wyc & DeepSeek',
       engine: 'HTML5 · Canvas', badge: '', badgeKind: ''
     },
     {
@@ -160,7 +160,7 @@
         { t: '符文机关', d: '按顺序点亮，才有下一步。' },
         { t: '3D 探索', d: '第一人称，适合戴耳机。' }
       ],
-      released: '2026-04-16', developer: '小宇游戏厅', size: '19.7 MB',
+      released: '2026-04-16', developer: '小宇游戏厅',
       engine: 'WebGL', badge: '', badgeKind: ''
     },
     {
@@ -180,7 +180,7 @@
         { t: '多结局', d: '你的每一次盖章都在往某个方向走。' },
         { t: '双语', d: '中文 / English 随时切换。' }
       ],
-      released: '2026-02-08', developer: '原团队 / 镜像', size: '8.4 MB',
+      released: '2026-02-08', developer: '原团队 / 镜像',
       engine: 'HTML5 · Canvas', badge: '经典', badgeKind: ''
     },
     {
@@ -200,7 +200,7 @@
         { t: '规则叠加', d: '旧规新规一起压过来。' },
         { t: '双语', d: '中文 / English 随时切换。' }
       ],
-      released: '2026-03-22', developer: '原团队 / 镜像', size: '9.1 MB',
+      released: '2026-03-22', developer: '原团队 / 镜像',
       engine: 'HTML5 · Canvas', badge: '', badgeKind: ''
     },
     {
@@ -220,7 +220,7 @@
         { t: '种田与战斗', d: '两种节奏，随时切换。' },
         { t: '像素世界', d: '地图边上有东西，自己去看。' }
       ],
-      released: '2026-01-14', developer: '小宇游戏厅', size: '23.5 MB',
+      released: '2026-01-14', developer: '小宇游戏厅',
       engine: 'HTML5 · Canvas', badge: '', badgeKind: ''
     },
     {
@@ -240,7 +240,7 @@
         { t: '独立存档', d: '与新版分开，互不覆盖。' },
         { t: '轻量', d: '老设备也能跑。' }
       ],
-      released: '2025-12-02', developer: 'wyc & DeepSeek', size: '6.8 MB',
+      released: '2025-12-02', developer: 'wyc & DeepSeek',
       engine: 'HTML5 · Canvas', badge: '经典存档', badgeKind: ''
     },
     {
@@ -275,6 +275,7 @@
   var CAT_NAME = {};
   CATS.forEach(function (c) { CAT_NAME[c.id] = c.name; });
 
+  var installableCount = GAMES.filter(function (g) { return !g.instant; }).length;
   var BY_ID = {};
   GAMES.forEach(function (g, i) { g.order = i; BY_ID[g.id] = g; });
 
@@ -282,7 +283,6 @@
      2. 本地状态
      ------------------------------------------------------------------ */
   var K = {
-    installed: 'xy.client.installed.v1',
     play: 'xy.client.playtime.v1',
     last: 'xy.client.last.v1',
     ach: 'xy.client.ach.v1',
@@ -305,7 +305,7 @@
   }
 
   var state = {
-    installed: read(K.installed, {}),
+    installed: {}, // 仅以浏览器中完整的游戏资源包为准，忽略旧版安装时间戳。
     play: read(K.play, {}),
     last: read(K.last, {}),
     ach: read(K.ach, {}),
@@ -319,7 +319,6 @@
   if (!Array.isArray(state.feed)) state.feed = [];
 
   function save() {
-    write(K.installed, state.installed);
     write(K.play, state.play);
     write(K.last, state.last);
     write(K.ach, state.ach);
@@ -424,8 +423,8 @@
       test: function () { return installedCount() >= 1; } },
     { id: 'collector.three', title: '三件套', desc: '库中同时有 3 款已安装作品', icon: 'i-grid',
       test: function () { return installedCount() >= 3; } },
-    { id: 'collector.all', title: '整店入库', desc: '把 ' + GAMES.length + ' 款作品全部装进库', icon: 'i-trophy',
-      test: function () { return installedCount() >= GAMES.length; } },
+    { id: 'collector.all', title: '整店入库', desc: '安装全部 ' + installableCount + ' 款可缓存的游戏', icon: 'i-trophy',
+      test: function () { return installedCount() >= installableCount; } },
     { id: 'explorer', title: '环球旅行', desc: '体验过 6 款不同作品', icon: 'i-compass',
       test: function () { return Object.keys(state.play).filter(function (id) { return BY_ID[id] && state.play[id] > 0; }).length >= 6; } },
     { id: 'fav.five', title: '五星收藏家', desc: '收藏 5 款作品', icon: 'i-heart',
@@ -469,55 +468,146 @@
      6. 安装队列
      ------------------------------------------------------------------ */
   var queue = [];
-  var queueTimer = null;
+  var workerURL = new URL('sw.js', location.href).href;
+  var webOnly = true;
+  try { webOnly = !window.isSecureContext || !navigator.serviceWorker || !window.caches; } catch (_) {}
+  var cacheUnavailable = false;
+  var connecting = null;
+  var statusVersion = 0;
 
-  function startInstall(app, silent) {
-    if (!app || installed(app.id) || queued(app.id)) return;
-    queue.push({ id: app.id, pct: 0 });
-    if (!silent) toast('info', '开始安装', app.title, '下载完成后即可开始游戏。', 'i-download');
-    paintStatus(); paintBadge(); paintButtons();
-    if (!queueTimer) queueTimer = setInterval(tickQueue, 220);
+  function formatBytes(bytes) {
+    return bytes < 1000000 ? Math.ceil(bytes / 1000) + ' KB' : (bytes / 1000000).toFixed(2) + ' MB';
   }
 
-  function tickQueue() {
-    if (!queue.length) { clearInterval(queueTimer); queueTimer = null; return; }
-    var done = [];
-    queue.forEach(function (q) {
-      var app = BY_ID[q.id];
-      var step = 6.5 * (0.6 + Math.random() * 0.85);
-      q.pct = Math.min(100, q.pct + step);
-      if (q.pct >= 100) done.push(q);
+  async function connectWorker() {
+    var service = navigator.serviceWorker;
+    // 已受控的页面断网重开时不需要重新下载脚本。
+    if (service.controller && service.controller.scriptURL === workerURL) return service.controller;
+    var reg = await service.register(workerURL, { updateViaCache: 'none' });
+    if (reg.active && reg.active.state === 'activated') return reg.active;
+    var worker = reg.installing || reg.waiting || reg.active;
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () {
+        worker.removeEventListener('statechange', finish);
+        reject(new Error('timeout'));
+      }, 45000);
+      function finish() {
+        if (worker.state === 'activated') resolve(worker);
+        else if (worker.state === 'redundant') reject(new Error('unavailable'));
+        else return;
+        clearTimeout(timer);
+        worker.removeEventListener('statechange', finish);
+      }
+      worker.addEventListener('statechange', finish);
+      finish();
     });
-    if (done.length) {
-      done.forEach(function (q) {
-        state.installed[q.id] = Date.now();
-        queue.splice(queue.indexOf(q), 1);
-        var app = BY_ID[q.id];
-        pushFeed('install', q.id);
-        toast('ach', '安装完成', app.title, '已加入库，随时可以开始游戏。', 'i-check');
+  }
+
+  function getWorker() {
+    if (!connecting) connecting = connectWorker().finally(function () { connecting = null; });
+    return connecting;
+  }
+
+  function cacheCommand(worker, type, id, progress) {
+    return new Promise(function (resolve, reject) {
+      var channel = new MessageChannel();
+      var timer = setTimeout(function () {
+        channel.port1.close(); reject(new Error('timeout'));
+      }, type === 'install' ? 130000 : 15000);
+      channel.port1.onmessage = function (event) {
+        var data = event.data;
+        if (!data.done) { if (progress) progress(data); return; }
+        clearTimeout(timer);
+        channel.port1.close();
+        if (data.error) reject(new Error(data.error));
+        else resolve(data.result);
+      };
+      worker.postMessage({ type: type, id: id }, [channel.port2]);
+    });
+  }
+
+  async function syncCache() {
+    if (webOnly) return;
+    var version = ++statusVersion;
+    try {
+      var catalog = await cacheCommand(await getWorker(), 'status');
+      if (version !== statusVersion) return;
+      var changed = cacheUnavailable;
+      cacheUnavailable = false;
+      GAMES.forEach(function (app) {
+        var info = catalog[app.id];
+        if (!info) return;
+        if (installed(app.id) !== info.installed ||
+            (app.bytes !== info.size && (currentRoute.view === 'app' || currentRoute.view === 'downloads'))) changed = true;
+        if (info.installed) state.installed[app.id] = true;
+        else delete state.installed[app.id];
+        app.bytes = info.size;
+        app.size = formatBytes(info.size);
       });
-      save();
-      checkGlobal();
-      render();
-      return;
+      if (changed) render();
+    } catch (_) {
+      if (version !== statusVersion) return;
+      cacheUnavailable = true;
+      if (currentRoute.view === 'app') render();
     }
-    paintStatus(); paintQueueDom(); paintButtons();
+  }
+
+  async function startInstall(app) {
+    if (!app || app.instant || installed(app.id) || queued(app.id)) return;
+    var q = { id: app.id, pct: 0, bytes: 0 };
+    queue.push(q);
+    if (currentRoute.view === 'app') render();
+    else { paintStatus(); paintBadge(); paintButtons(); }
+    try {
+      var worker = await getWorker();
+      if (q.cancelled) throw new Error('cancelled');
+      q.worker = worker;
+      await cacheCommand(worker, 'install', app.id, function (data) {
+        q.bytes = data.bytes;
+        app.bytes = data.total;
+        app.size = formatBytes(data.total);
+        q.pct = Math.min(99, Math.floor(data.bytes / data.total * 100));
+        paintStatus(); paintQueueDom(); paintButtons();
+      });
+      ++statusVersion;
+      state.installed[app.id] = true;
+      pushFeed('install', app.id);
+      toast('ach', '安装完成', app.title, '游戏资源已保存在本机浏览器。', 'i-check');
+      checkGlobal();
+    } catch (error) {
+      if (error.message === 'cancelled') toast('info', '已取消安装', app.title, '', 'i-close');
+      else {
+        var reason = error.message === 'quota' ? '浏览器空间不足，释放空间后重试。' :
+          error.message === 'busy' ? '另一个页面正在安装这款游戏。' :
+          '请检查网络和浏览器存储权限，或在游戏详情页直接在线打开。';
+        toast('info', '安装未完成', app.title, reason, 'i-download');
+      }
+    } finally {
+      queue.splice(queue.indexOf(q), 1);
+      render();
+      syncCache();
+    }
   }
 
   function cancelInstall(id) {
-    for (var i = 0; i < queue.length; i++) {
-      if (queue[i].id === id) {
-        queue.splice(i, 1);
-        toast('info', '已取消安装', BY_ID[id] ? BY_ID[id].title : id, '', 'i-close');
-        paintStatus(); paintBadge(); paintButtons(); paintQueueDom();
-        return;
-      }
-    }
+    var q = queued(id);
+    if (!q || q.cancelled) return;
+    q.cancelled = true;
+    if (q.worker) cacheCommand(q.worker, 'cancel', id).catch(syncCache);
   }
-  function uninstall(id) {
-    delete state.installed[id];
-    save(); render();
-    toast('info', '已从库中移除', BY_ID[id] ? BY_ID[id].title : id, '存档与游玩时长会保留。', 'i-trash');
+
+  async function uninstall(id) {
+    if (!installed(id) || queued(id)) return;
+    try {
+      await cacheCommand(await getWorker(), 'remove', id);
+      ++statusVersion;
+      delete state.installed[id];
+      render();
+      toast('info', '已清除本机缓存', BY_ID[id].title, '存档与游玩时长已保留。', 'i-trash');
+    } catch (_) {
+      toast('info', '卸载未完成', BY_ID[id].title, '请刷新后重试。', 'i-trash');
+      syncCache();
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -539,13 +629,12 @@
     var app = BY_ID[id];
     if (!app) return;
     if (run && run.id === id) { stopRun(); return; }
-    if (!installed(id) && !app.instant) { startInstall(app); return; }
+    if (queued(id)) { location.hash = '#/downloads'; return; }
+    if (!installed(id) && !app.instant && !webOnly) { startInstall(app); return; }
     if (!gateOk()) { needGate(); return; }
     if (run) stopRun(true);
 
     openPlayer(app);
-    // 即玩作品首次启动时纳入游戏库，无需进入下载队列。
-    if (app.instant && !installed(id)) state.installed[id] = Date.now();
     state.last[id] = Date.now();
     addRecent(id);
     pushFeed('play', id);
@@ -595,6 +684,7 @@
     var q = queued(app.id);
     if (q) return ['btn-blue', 'i-download', '安装中 ' + Math.floor(q.pct) + '%'];
     if (installed(app.id) || app.instant) return ['btn-play', 'i-play', '开始游戏'];
+    if (webOnly) return ['btn-play', 'i-play', '在线游玩'];
     return ['btn-blue', 'i-download', '安装游戏'];
   }
   function primaryBtn(app, extraCls) {
@@ -608,7 +698,8 @@
       var app = BY_ID[nodes[i].getAttribute('data-play')];
       if (!app) continue;
       var p = primaryLabel(app);
-      nodes[i].className = 'btn ' + p[0] + (nodes[i].getAttribute('data-slim') === '1' ? ' slim' : '');
+      nodes[i].classList.remove('btn-quiet', 'btn-blue', 'btn-play');
+      nodes[i].classList.add(p[0]);
       nodes[i].innerHTML = ico(p[1]) + '<span>' + p[2] + '</span>';
     }
     paintHoursAll();
@@ -617,7 +708,7 @@
     var nodes = document.querySelectorAll('[data-hours]');
     for (var i = 0; i < nodes.length; i++) {
       var id = nodes[i].getAttribute('data-hours');
-      nodes[i].textContent = installed(id) ? fmtPlay(playSec(id)) : (nodes[i].hasAttribute('data-app-hours') ? '—' : '');
+      nodes[i].textContent = (installed(id) || state.last[id]) ? fmtPlay(playSec(id)) : (nodes[i].hasAttribute('data-app-hours') ? '—' : '');
     }
   }
   function paintHours(id) {
@@ -640,7 +731,7 @@
       bar.hidden = false;
       var q = queue[0];
       txt.textContent = '正在下载 · ' + BY_ID[q.id].title + ' · ' + Math.floor(q.pct) + '%';
-      timer.textContent = queue.length > 1 ? '还有 ' + (queue.length - 1) + ' 个排队' : '';
+      timer.textContent = queue.length > 1 ? '还有 ' + (queue.length - 1) + ' 个下载中' : '';
       stop.hidden = true;
     } else {
       bar.hidden = true;
@@ -664,6 +755,8 @@
       var q = queued(id);
       if (!q) continue;
       rows[i].textContent = Math.floor(q.pct) + '%';
+      var bytes = document.querySelector('[data-dl-bytes="' + id + '"]');
+      if (bytes) bytes.textContent = downloadSize(q);
       var fill = document.querySelector('[data-dl-fill="' + id + '"]');
       if (fill) fill.style.width = q.pct.toFixed(1) + '%';
     }
@@ -1030,7 +1123,7 @@
         (at ? '<span class="got-at">' + fmtAgo(at) + '解锁</span>' : '') + '</span></div>';
     }).join('');
 
-    var reqRows = [['系统', '任意现代浏览器'], ['引擎', g.engine], ['磁盘', '无需安装，首次运行会缓存'], ['联机', g.players === '单人' ? '单人作品' : '局域网优先，云端兜底']];
+    var reqRows = [['系统', '任意现代浏览器'], ['引擎', g.engine], ['存储', g.instant || webOnly ? '网页即玩' : '安装到当前浏览器'], ['联机', g.players === '单人' ? '单人作品' : '局域网优先，云端兜底']];
 
     var sameRows = same.map(function (x) {
       return '<a class="mini" href="#/app/' + x.id + '"><img src="' + x.cover + '" alt="" loading="lazy">' +
@@ -1056,7 +1149,7 @@
       '<div class="app-hero-inner">' +
 
       '<div class="app-hero-copy">' +
-      '<span class="eyebrow">' + esc(CAT_NAME[g.cat]) + ' · 网页即玩</span>' +
+      '<span class="eyebrow">' + esc(CAT_NAME[g.cat]) + (g.instant || webOnly ? ' · 网页即玩' : ' · 网页游戏') + '</span>' +
       '<h1>' + esc(g.title) + '</h1>' +
       '<div class="sub">' + esc(g.en) + '</div>' +
       '<p class="game-intro">' + esc(g.short) + '</p>' +
@@ -1067,7 +1160,7 @@
       '<button type="button" class="btn ' + p[0] + ' btn-lg" data-play="' + g.id + '">' + ico(p[1]) + '<span>' + p[2] + '</span></button>' +
       '<button type="button" class="btn btn-ghost" data-fav="' + g.id + '" aria-pressed="' + (isFav(g.id) ? 'true' : 'false') + '">' + ico('i-heart') + '<span>' + (isFav(g.id) ? '已收藏' : '加入收藏') + '</span></button>' +
       lockNote +
-      (installed(g.id) ? '<div class="price-line"><span>库状态</span><span class="available">已安装</span></div>' : '') +
+      (g.instant || webOnly ? '' : '<div class="price-line"><span>本机缓存</span><span' + (installed(g.id) ? ' class="available">已安装 · ' : '>') + esc(g.size || (cacheUnavailable ? '暂不可用' : '正在检查…')) + '</span></div>') +
       '<a class="btn btn-quiet" href="' + g.url + '" target="_blank" rel="noopener">' + ico('i-external') + '在浏览器中打开</a>' +
       '</div></div></section>' +
 
@@ -1087,7 +1180,7 @@
       '<div><dt>开发商</dt><dd>' + esc(g.developer) + '</dd></div>' +
       '<div><dt>发行</dt><dd>小宇游戏厅</dd></div>' +
       '<div><dt>入库</dt><dd>' + fmtDate(g.released) + '</dd></div>' +
-      '<div><dt>体积</dt><dd>' + esc(g.size) + '</dd></div>' +
+      '<div><dt>体积</dt><dd>' + esc(g.size || '—') + '</dd></div>' +
       '<div><dt>引擎</dt><dd>' + esc(g.engine) + '</dd></div>' +
       '</div></div>' +
       '</div>' +
@@ -1132,7 +1225,7 @@
       if (!g) return '';
       var icon = f.type === 'install' ? 'i-download' : f.type === 'play' ? 'i-play' : f.type === 'fav' ? 'i-heart' : 'i-trophy';
       var title, text;
-      if (f.type === 'install') { title = '安装了《' + g.title + '》'; text = '已加入库，' + ico('i-check') + ' 可以随时启动。'; }
+      if (f.type === 'install') { title = '安装了《' + g.title + '》'; text = '游戏资源已缓存到本机。'; }
       else if (f.type === 'play') { title = '启动了《' + g.title + '》'; text = '游玩时长会一直累计，停止后自动记下这一次。'; }
       else if (f.type === 'fav') { title = '收藏了《' + g.title + '》'; text = '收藏保存在这个浏览器里，和经典列表共用。'; }
       else { title = f.extra || '解锁了一个成就'; text = '《' + g.title + '》 · ' + (achMeta(f.extra) ? achMeta(f.extra).desc : ''); }
@@ -1237,7 +1330,7 @@
       '<div class="panel"><h3>你的游戏库<span>' + GAMES.length + ' 款</span></h3>' +
       '<div class="mini-list">' + sortedGames(GAMES.slice(0, 4)).map(function (g) {
         return '<a class="mini" href="#/app/' + g.id + '"><img src="' + g.cover + '" alt="" loading="lazy">' +
-          '<div><strong>' + esc(g.title) + '</strong><span>' + (installed(g.id) ? '已安装 · ' + fmtPlay(playSec(g.id)) : '未安装') + '</span></div></a>';
+          '<div><strong>' + esc(g.title) + '</strong><span>' + (installed(g.id) ? '已安装 · ' + fmtPlay(playSec(g.id)) : g.instant ? '网页即玩' : '未安装') + '</span></div></a>';
       }).join('') + '</div>' +
       '<a class="btn btn-quiet btn-block" style="margin-top:10px" href="#/library">打开游戏库</a></div>' +
       '</div>' +
@@ -1262,38 +1355,43 @@
   /* ------------------------------------------------------------------
      17. 下载
      ------------------------------------------------------------------ */
+  function downloadSize(q) {
+    var size = BY_ID[q.id].size;
+    return size ? formatBytes(q.bytes) + ' / ' + size : '正在准备…';
+  }
   function downloadsView() {
     var active = queue.map(function (q) {
       var g = BY_ID[q.id];
       return '<div class="dl-row">' +
         '<img class="dl-art" src="' + g.cover + '" alt="">' +
         '<div class="dl-copy"><strong>' + esc(g.title) + '</strong>' +
-        '<span>' + esc(g.size) + ' · 网页游戏</span>' +
+        '<span data-dl-bytes="' + g.id + '">' + downloadSize(q) + '</span>' +
         '<div class="progress"><i data-dl-fill="' + g.id + '" style="width:' + q.pct.toFixed(1) + '%"></i></div></div>' +
         '<div class="dl-right"><b data-dl-pct="' + g.id + '">' + Math.floor(q.pct) + '%</b>' +
         '<button type="button" class="btn btn-quiet" data-cancel="' + g.id + '">取消</button></div></div>';
     }).join('');
 
     var installedList = GAMES.filter(function (g) { return installed(g.id); });
+    var totalBytes = installedList.reduce(function (total, g) { return total + (g.bytes || 0); }, 0);
     var doneRows = installedList.map(function (g) {
       return '<div class="dl-row">' +
         '<img class="dl-art" src="' + g.cover + '" alt="">' +
         '<div class="dl-copy"><strong>' + esc(g.title) + '</strong>' +
-        '<span>' + esc(g.size) + ' · ' + fmtPlay(playSec(g.id)) + ' · ' + (state.last[g.id] ? fmtAgo(state.last[g.id]) + '启动' : '还没启动过') + '</span></div>' +
+        '<span>' + esc(g.size || '—') + ' · ' + (state.last[g.id] ? fmtPlay(playSec(g.id)) + ' · ' + fmtAgo(state.last[g.id]) + '启动' : '尚未游玩') + '</span></div>' +
         '<div class="dl-right">' + primaryBtn(g) +
         '<button type="button" class="btn btn-quiet btn-icon" data-uninstall="' + g.id + '" aria-label="卸载">' + ico('i-trash') + '</button></div></div>';
     }).join('');
 
     return '<section class="section">' +
       '<div class="section-head"><h2>下载与安装</h2>' +
-      '<span class="count">' + queue.length + ' 个进行中 · ' + installedList.length + ' 个已安装</span></div>' +
+      '<span class="count">' + queue.length + ' 个进行中 · ' + installedList.length + ' 个已安装' + (totalBytes ? ' · ' + formatBytes(totalBytes) : '') + '</span></div>' +
       (active ? '<div class="panel"><h3>正在下载</h3>' + active + '</div>' : '') +
       '<div class="panel"><h3>已安装</h3>' +
       (doneRows || ('<div class="empty" style="padding:26px 12px">' + ico('i-download') +
-        '<h3>库里还没有已安装的作品</h3><p>从游戏库挑选一款喜欢的游戏。</p>' +
-        '<a class="btn btn-play" href="#/library">去库里安装</a></div>')) +
+        '<h3>还没有安装游戏</h3><p>从游戏库挑选一款喜欢的游戏。</p>' +
+        '<a class="btn btn-play" href="#/library">浏览游戏库</a></div>')) +
       '</div>' +
-      '<p class="note">安装后可从游戏库启动。卸载只移除安装记录，存档与游玩时长会保留。</p>' +
+      '<p class="note">' + (webOnly ? '当前浏览器不支持本地安装，可直接在线游玩。' : '游戏资源保存在当前浏览器。卸载会清除对应缓存，保留存档和游玩时长。登录验证、云同步和联机仍需联网。') + '</p>' +
       '<div class="section-head" style="margin-top:26px"><h2>更多游戏</h2>' +
       '<a class="more" href="#/library">打开游戏库' + ico('i-arrow') + '</a></div>' +
       '<div class="shelf">' + GAMES.filter(function (g) { return !installed(g.id); }).slice(0, 6).map(function (g) { return capsule(g); }).join('') + '</div>' +
@@ -1867,4 +1965,12 @@
 
   /* ---------------- 启动 ---------------- */
   render();
+  if (!webOnly) {
+    navigator.serviceWorker.addEventListener('message', function (event) {
+      if (event.data && event.data.type === 'xy-cache-changed') syncCache();
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', syncCache);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) syncCache(); });
+    syncCache();
+  }
 })();

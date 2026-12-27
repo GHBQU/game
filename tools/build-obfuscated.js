@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 
+const { generate } = require('./cache-manifest');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'dist');
 const ENTRIES = [
@@ -25,7 +26,7 @@ const ENTRIES = [
    既减小体积，也避免把服务端/板子代码暴露到公开站点。 */
 const PUB_DIRS = new Set(['assets', 'games']);
 const PUB_ROOT_FILES = new Set([
-  'CNAME', '.nojekyll', 'LICENSE', 'index.html', 'classic.html',
+  'CNAME', '.nojekyll', 'LICENSE', 'index.html', 'classic.html', 'sw.js',
   'site-lock.js', 'arcade.js', 'arcade-progress.js', 'arcade-game.js', 'holidays.js',
 ]);
 
@@ -102,11 +103,13 @@ async function build() {
   console.log('1/3 复制站点 -> dist/');
   /* 不用 rmSync 整目录删除（会触发批量删除保护，且误删风险高）。
      直接覆盖写入；构建产物是 gitignore 的，留点旧文件无害。 */
+  generate(ROOT);
   copySite();
   console.log('2/3 混淆核心脚本');
   for (const rel of ENTRIES) {
     await obfuscateFile(rel);
   }
+  generate(OUT);
   copyTree(OUT, path.join(ROOT, 'docs'));
   console.log('3/3 完成 -> dist/ + docs/');
   console.log('GitHub Pages 使用 main 分支的 /docs；dist/ 同时保留为独立部署产物。');
