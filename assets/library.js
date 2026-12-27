@@ -19,7 +19,6 @@
   var activeView=document.getElementById('active-view');
   var viewLabel=document.getElementById('view-label');
   var currentCategory='all';
-  var currentPlatform='all';
   var view='all';
   var categories={all:'全部游戏',survival:'生存挑战',adventure:'冒险闯关',racing:'竞速对战',story:'剧情模拟',life:'休闲生活'};
   var storage={favorites:'xiaoyu-arcade-favorites-v1',recent:'xiaoyu-arcade-recent-v1'};
@@ -39,7 +38,6 @@
     var search=normalizeSearch(card.dataset.search);
     if(needle&&search.indexOf(needle)<0)return false;
     if(currentCategory!=='all'&&card.dataset.category!==currentCategory)return false;
-    if(currentPlatform!=='all'&&card.dataset.platform!==currentPlatform)return false;
     if(view==='favorites'&&favorites.indexOf(card.dataset.id)<0)return false;
     if(view==='recent'&&recent.indexOf(card.dataset.id)<0)return false;
     return true;
@@ -56,21 +54,19 @@
     if(view==='favorites'&&favorites.length===0){emptyTitle.textContent='先收藏几款游戏';emptyText.textContent='点击游戏封面上的心形按钮，喜爱的作品会保存在此浏览器。';}
     else if(view==='recent'&&recent.length===0){emptyTitle.textContent='最近还没有浏览记录';emptyText.textContent='打开一款游戏后，它会出现在这里。';}
     else{emptyTitle.textContent=query.value?'没有找到匹配的游戏':'这个筛选下暂时没有游戏';emptyText.textContent='试试其他关键词，或换一个分类看看。';}
-    status.textContent='显示 '+shown.length+' 款游戏'+(currentCategory!=='all'?' · '+categories[currentCategory]:'')+(currentPlatform==='download'?' · UOS ARM64 下载':currentPlatform==='web'?' · 网页即玩':'');
-    var special=view!=='all'||currentCategory!=='all'||currentPlatform!=='all'||!!query.value.trim();
+    status.textContent='显示 '+shown.length+' 款游戏'+(currentCategory!=='all'?' · '+categories[currentCategory]:'');
+    var special=view!=='all'||currentCategory!=='all'||!!query.value.trim();
     activeView.hidden=!special;
-    if(special){var label=view==='favorites'?'我的收藏':view==='recent'?'最近浏览':'全部游戏';if(currentCategory!=='all')label+=' / '+categories[currentCategory];if(currentPlatform==='download')label+=' / UOS 下载';if(currentPlatform==='web')label+=' / 网页即玩';if(query.value.trim())label+=' / “'+query.value.trim()+'”';viewLabel.textContent=label;}
+    if(special){var label=view==='favorites'?'我的收藏':view==='recent'?'最近浏览':'全部游戏';if(currentCategory!=='all')label+=' / '+categories[currentCategory];if(query.value.trim())label+=' / “'+query.value.trim()+'”';viewLabel.textContent=label;}
   }
   function applyCategory(category,updateUrl){if(!Object.prototype.hasOwnProperty.call(categories,category))category='all';currentCategory=category;setPressed('.category-chip[data-category]','category',category);setPressed('.side-category[data-category]','category',category);render();if(updateUrl!==false)writeUrl();}
-  function applyPlatform(platform,updateUrl){if(['all','web','download'].indexOf(platform)<0)platform='all';currentPlatform=platform;setPressed('.platform-filters [data-platform]','platform',platform);render();if(updateUrl!==false)writeUrl();}
   function applyView(next,updateUrl){view=['all','favorites','recent'].indexOf(next)>=0?next:'all';document.querySelectorAll('.side-link[data-view]').forEach(function(button){var on=button.dataset.view===view;button.classList.toggle('active',on);button.setAttribute('aria-pressed',on?'true':'false');});document.querySelectorAll('.header-nav [data-view]').forEach(function(button){button.classList.toggle('active',button.dataset.view===view);});document.querySelector('[data-nav="discover"]').classList.toggle('active',view==='all');render();if(updateUrl!==false)writeUrl();}
-  function writeUrl(){try{var url=new URL(location.href);['category','platform','view','q'].forEach(function(key){url.searchParams.delete(key);});if(currentCategory!=='all')url.searchParams.set('category',currentCategory);if(currentPlatform!=='all')url.searchParams.set('platform',currentPlatform);if(view!=='all')url.searchParams.set('view',view);if(query.value.trim())url.searchParams.set('q',query.value.trim());history.replaceState({arcadeFilters:true},'',url);}catch(e){}}
-  function clearFilters(){query.value='';sort.value='featured';applyView('all',false);applyCategory('all',false);applyPlatform('all',false);render();writeUrl();}
+  function writeUrl(){try{var url=new URL(location.href);['category','platform','view','q'].forEach(function(key){url.searchParams.delete(key);});if(currentCategory!=='all')url.searchParams.set('category',currentCategory);if(view!=='all')url.searchParams.set('view',view);if(query.value.trim())url.searchParams.set('q',query.value.trim());history.replaceState({arcadeFilters:true},'',url);}catch(e){}}
+  function clearFilters(){query.value='';sort.value='featured';applyView('all',false);applyCategory('all',false);render();writeUrl();}
   query.addEventListener('input',function(){render();writeUrl();});
   clear.addEventListener('click',function(){query.value='';query.focus();render();writeUrl();});
   sort.addEventListener('change',render);
   document.querySelectorAll('.category-chip[data-category],.side-category[data-category]').forEach(function(button){button.addEventListener('click',function(){applyView('all',false);applyCategory(button.dataset.category);document.getElementById('library').scrollIntoView({block:'start',behavior:'smooth'});});});
-  document.querySelectorAll('.platform-filters [data-platform],.header-nav [data-platform]').forEach(function(button){button.addEventListener('click',function(){if(button.closest('.header-nav')){query.value='';applyView('all',false);applyCategory('all',false);}applyPlatform(button.dataset.platform);if(button.closest('.header-nav'))document.getElementById('library').scrollIntoView({block:'start',behavior:'smooth'});});});
   document.querySelector('[data-nav="discover"]').addEventListener('click',clearFilters);
   document.querySelectorAll('.side-link[data-view],.header-nav [data-view]').forEach(function(button){button.addEventListener('click',function(){applyView(button.dataset.view);document.getElementById('library').scrollIntoView({block:'start',behavior:'smooth'});});});
   document.querySelectorAll('[data-favorite]').forEach(function(button){button.addEventListener('click',function(){var id=button.dataset.favorite,index=favorites.indexOf(id);if(index<0){favorites.push(id);notify('已加入我的收藏');}else{favorites.splice(index,1);notify('已从收藏中移除');}save(storage.favorites,favorites);syncFavorites();render();});});
@@ -82,8 +78,8 @@
   document.getElementById('focus-search').addEventListener('click',function(){document.getElementById('library').scrollIntoView({block:'start',behavior:'smooth'});query.focus({preventScroll:true});});
   document.getElementById('show-credits').addEventListener('click',function(){var credits=document.getElementById('credits');credits.open=!credits.open;if(credits.open)credits.scrollIntoView({block:'nearest',behavior:'smooth'});});
   document.addEventListener('keydown',function(event){if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.altKey)return;var target=event.target;if(target&&(/INPUT|TEXTAREA|SELECT/.test(target.tagName)||target.isContentEditable))return;if(event.key==='/'&&document.getElementById('gate').hidden){event.preventDefault();document.getElementById('library').scrollIntoView({block:'start',behavior:'smooth'});query.focus({preventScroll:true});}});
-  window.addEventListener('popstate',function(){var params=new URLSearchParams(location.search);query.value=(params.get('q')||'').slice(0,100);sort.value='featured';applyView(params.get('view')||'all',false);applyCategory(params.get('category')||'all',false);applyPlatform(params.get('platform')||'all',false);render();});
+  window.addEventListener('popstate',function(){var params=new URLSearchParams(location.search);query.value=(params.get('q')||'').slice(0,100);sort.value='featured';applyView(params.get('view')||'all',false);applyCategory(params.get('category')||'all',false);render();});
   document.querySelectorAll('[data-count]').forEach(function(node){node.textContent=String(cards.filter(function(card){return card.dataset.category===node.dataset.count;}).length);});
   syncFavorites();
-  var params=new URLSearchParams(location.search);query.value=(params.get('q')||'').slice(0,100);applyView(params.get('view')||'all',false);applyCategory(params.get('category')||'all',false);applyPlatform(params.get('platform')||'all',false);render();
+  var params=new URLSearchParams(location.search);query.value=(params.get('q')||'').slice(0,100);applyView(params.get('view')||'all',false);applyCategory(params.get('category')||'all',false);render();
 }());

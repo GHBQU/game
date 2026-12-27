@@ -5,9 +5,9 @@
  * 门禁与账号判定以服务端为准；改动前端代码不会改变服务端裁决。
  * -------------------------------------------------------------------------- */
 /* ==========================================================================
-   小宇游戏厅 · 客户端逻辑
+   小宇游戏厅逻辑
    --------------------------------------------------------------------------
-   一个 Steam 式的前端外壳：商店 / 库 / 社区 / 我，安装队列、运行计时、
+   发现 / 游戏库 / 排行榜 / 社区 / 我的，安装队列、运行计时、
    成就与游玩数据全部落在浏览器本地。账号、邀请码与开放时段仍由 arcade.js
    判定，任何「开始游戏」都会先过那道门禁。
    ========================================================================== */
@@ -23,26 +23,6 @@
      1. 作品目录
      ------------------------------------------------------------------ */
   var GAMES = [
-    {
-      id: '60-seconds', title: '60 秒！重制版', en: '60 SECONDS! REATOMIZED',
-      cat: 'survival', platform: 'download', access: 'public',
-      cover: 'assets/covers/60-seconds.svg', url: 'games/60-seconds-reatomized/',
-      accent: '#eaa552', line: '末日生存 · 资源管理', players: '单人',
-      tags: ['末日生存', '避难所', 'UOS ARM64', '策略'],
-      short: '六十秒搜集物资，一家人躲进避难所。每一个决定，都关乎下一天。',
-      para: [
-        '警报响起的六十秒里，你只能带走有限的物资：罐头、水、收音机，或者孩子的玩具。门关上的那一刻，日子才真正开始。',
-        '避难所里的每一天都要分配食物、修补门板、应付访客与疾病。你以为撑过今天就好，但明天总会提出新的问题。',
-        '这是面向 UOS ARM64 的 Android 兼容运行包，需要系统里有 Android 应用环境；它不是原生 Linux 版本，也还没有在 UOS 实机上验证。'
-      ],
-      features: [
-        { t: '六十秒的取舍', d: '物资有限，带什么、丢什么，每次都不同。' },
-        { t: '避难所日常', d: '分配口粮、修门、应对访客与事件。' },
-        { t: '兼容运行包', d: '原 Android APK 打包为 UOS ARM64 运行环境。' }
-      ],
-      released: '2026-11-02', developer: '原权利团队 / 小宇游戏厅打包', size: '1.4 GB',
-      engine: 'Android 兼容运行环境', badge: '新收录', badgeKind: 'green'
-    },
     {
       id: 'emberwatch', title: '余烬守望', en: 'EMBERWATCH',
       cat: 'survival', platform: 'web',
@@ -106,7 +86,7 @@
     {
       id: 'void-survivors', title: '深空幸存者', en: 'VOID SURVIVORS',
       cat: 'survival', platform: 'web',
-      cover: 'assets/covers/void-survivors.svg', url: 'games/void-survivors/',
+      cover: 'assets/covers/orbit.webp', url: 'games/void-survivors/',
       accent: '#8b95df', line: '生存 · Roguelite', players: '单人',
       tags: ['太空割草', '永久强化', '11 种武器', 'Roguelite'],
       short: '穿越星云与密集弹幕，解锁十一种武器，让每次陨落都成为新的起点。',
@@ -264,7 +244,7 @@
       engine: 'HTML5 · Canvas', badge: '经典存档', badgeKind: ''
     },
     {
-      id: '60-seconds-web', title: '60 秒！重制版 · 网页版', en: '60 SECONDS! REATOMIZED · WEB',
+      id: '60-seconds-web', title: '60 秒！重制版', instant: true, en: '60 SECONDS! REATOMIZED · WEB',
       cat: 'survival', platform: 'web',
       cover: 'assets/covers/60-seconds.svg', url: 'games/60-seconds-reatomized/web/',
       accent: '#eaa552', line: '生存 · 网页即玩', players: '单人',
@@ -273,12 +253,12 @@
       para: [
         '警报响起的六十秒里，你只能带走有限的物资：罐头、水、收音机，或者孩子的玩具。门关上的那一刻，日子才真正开始。',
         '避难所里的每一天都要分配食物、应对访客与疾病。换日子时会黑屏报出第几天，和原版一样。',
-        '这是从原游戏资源移植的网页版，浏览器直接运行；UOS ARM64 兼容运行包仍保留在下载专区。'
+        '在浏览器中直接游玩，进度独立保存在当前设备。'
       ],
       features: [
         { t: '六十秒的取舍', d: '物资有限，带什么、丢什么，每次都不同。' },
         { t: '避难所日常', d: '分配口粮、应对事件与外出探险。' },
-        { t: '打开即玩', d: '无需安装，存档跟着账号走。' }
+        { t: '打开即玩', d: '在浏览器里继续上次的避难所生活。' }
       ],
       released: '2026-12-21', developer: 'wyc', size: '浏览器即玩',
       engine: 'HTML5 · WebGL', badge: '网页版', badgeKind: 'green'
@@ -388,17 +368,8 @@
     return (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
   }
   function isFav(id) { return state.fav.indexOf(id) >= 0; }
-  function reasonOf(g, i) {
-    if (run && run.id === g.id) return '运行中';
-    if (installed(g.id)) return '库中 · ' + fmtPlay(playSec(g.id));
-    if (isFav(g.id)) return '已收藏，随时开玩';
-    var days = (Date.now() - Date.parse(g.released)) / 86400000;
-    if (days < 90) return '新上架，正在变热';
-    if (i < 4) return '很多人玩';
-    return '编辑推荐';
-  }
   function heatOf(g) {
-    return playSec(g.id) * 2 + (installed(g.id) ? 900 : 0) + (isFav(g.id) ? 400 : 0) + (12 - g.order) * 12;
+    return playSec(g.id) * 2 + (installed(g.id) ? 900 : 0) + (isFav(g.id) ? 400 : 0) + (GAMES.length - g.order) * 12;
   }
   function playSec(id) { return state.play[id] || 0; }
   function installed(id) { return !!state.installed[id]; }
@@ -424,7 +395,6 @@
   var ACH_ICON = { survival: 'i-flame', adventure: 'i-compass', racing: 'i-flag', story: 'i-book', life: 'i-leaf' };
 
   var ACH_BY_ID = {
-    '60-seconds': ['六十秒的取舍', '避难所第一天', '一小时守望'],
     'emberwatch': ['提灯入林', '守住黎明', '一小时远征'],
     'super-kart-8': ['第一个弯道', '冲过终点线', '一小时车手'],
     'starfield-farm': ['第一把种子', '丰收的黄昏', '一小时农庄'],
@@ -454,7 +424,7 @@
       test: function () { return installedCount() >= 1; } },
     { id: 'collector.three', title: '三件套', desc: '库中同时有 3 款已安装作品', icon: 'i-grid',
       test: function () { return installedCount() >= 3; } },
-    { id: 'collector.all', title: '整店入库', desc: '把 13 款作品全部装进库', icon: 'i-trophy',
+    { id: 'collector.all', title: '整店入库', desc: '把 ' + GAMES.length + ' 款作品全部装进库', icon: 'i-trophy',
       test: function () { return installedCount() >= GAMES.length; } },
     { id: 'explorer', title: '环球旅行', desc: '体验过 6 款不同作品', icon: 'i-compass',
       test: function () { return Object.keys(state.play).filter(function (id) { return BY_ID[id] && state.play[id] > 0; }).length >= 6; } },
@@ -514,7 +484,7 @@
     var done = [];
     queue.forEach(function (q) {
       var app = BY_ID[q.id];
-      var step = (app.platform === 'download' ? 1.5 : 6.5) * (0.6 + Math.random() * 0.85);
+      var step = 6.5 * (0.6 + Math.random() * 0.85);
       q.pct = Math.min(100, q.pct + step);
       if (q.pct >= 100) done.push(q);
     });
@@ -564,19 +534,18 @@
     var btn = document.getElementById('ab-main');
     if (btn) btn.click();
   }
-  function canEnter(app) {
-    return app.access === 'public' || gateOk();
-  }
 
   function handlePlay(id) {
     var app = BY_ID[id];
     if (!app) return;
     if (run && run.id === id) { stopRun(); return; }
-    if (!installed(id)) { startInstall(app); return; }
-    if (!canEnter(app)) { needGate(); return; }
+    if (!installed(id) && !app.instant) { startInstall(app); return; }
+    if (!gateOk()) { needGate(); return; }
     if (run) stopRun(true);
 
     openPlayer(app);
+    // 即玩作品首次启动时纳入游戏库，无需进入下载队列。
+    if (app.instant && !installed(id)) state.installed[id] = Date.now();
     state.last[id] = Date.now();
     addRecent(id);
     pushFeed('play', id);
@@ -625,8 +594,8 @@
     if (run && run.id === app.id) return ['btn-quiet', 'i-stop', '停止'];
     var q = queued(app.id);
     if (q) return ['btn-blue', 'i-download', '安装中 ' + Math.floor(q.pct) + '%'];
-    if (installed(app.id)) return ['btn-play', 'i-play', '开始游戏'];
-    return ['btn-blue', 'i-download', '安装'];
+    if (installed(app.id) || app.instant) return ['btn-play', 'i-play', '开始游戏'];
+    return ['btn-blue', 'i-download', '安装游戏'];
   }
   function primaryBtn(app, extraCls) {
     var p = primaryLabel(app);
@@ -648,7 +617,7 @@
     var nodes = document.querySelectorAll('[data-hours]');
     for (var i = 0; i < nodes.length; i++) {
       var id = nodes[i].getAttribute('data-hours');
-      nodes[i].textContent = installed(id) ? fmtPlay(playSec(id)) : (nodes[i].hasAttribute('data-app-hours') ? '未安装' : '');
+      nodes[i].textContent = installed(id) ? fmtPlay(playSec(id)) : (nodes[i].hasAttribute('data-app-hours') ? '—' : '');
     }
   }
   function paintHours(id) {
@@ -726,11 +695,12 @@
   }
   function paintNav() {
     var r = currentRoute;
-    var view = r.view === 'app' ? 'library' : (['search', 'queue', 'rank', 'ach'].indexOf(r.view) >= 0 ? 'store' : r.view);
-    var links = document.querySelectorAll('.cbar-nav a[data-route]');
-    for (var i = 0; i < links.length; i++) {
-      links[i].classList.toggle('active', links[i].getAttribute('data-route') === view);
-    }
+    var view = { app: 'library', search: 'store', queue: 'store', ach: 'profile' }[r.view] || r.view;
+
+    document.querySelectorAll('.cbar-nav a[data-route]').forEach(function (link) {
+      if (link.dataset.route === view) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -743,14 +713,11 @@
     if (!raw) raw = 'store';
     var parts = raw.split('?');
     var seg = parts[0].split('/').filter(Boolean);
+    // 旧的下载版详情书签仍可进入网页版。
+    if (seg[0] === 'app' && seg[1] === '60-seconds') seg[1] = '60-seconds-web';
     var params;
     try { params = new URLSearchParams(parts[1] || ''); } catch (e) { params = new URLSearchParams(); }
     return { view: seg[0] || 'store', id: seg[1] || '', params: params };
-  }
-
-  function go(hash) {
-    if (location.hash === hash) render();
-    else location.hash = hash;
   }
 
   /* ------------------------------------------------------------------
@@ -759,133 +726,107 @@
   function tagList(tags) {
     return tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
   }
-  function capsule(app, kind, reason) {
-    var badge = app.badge
-      ? '<span class="badge ' + (app.badgeKind || '') + '">' + esc(app.badge) + '</span>'
-      : (installed(app.id) ? '<span class="badge green">已安装</span>' : '<span class="badge">' + esc(CAT_NAME[app.cat]) + '</span>');
-    var inner = '<div class="caps' + (kind ? ' ' + kind : '') + '" role="link" tabindex="0" data-open="' + app.id + '" aria-label="' + esc(app.title) + '">' +
-      '<img src="' + app.cover + '" alt="" loading="lazy" width="640" height="360">' +
-      '<div class="cap-top">' + badge + '</div>' +
-      '<button type="button" class="fav" data-fav="' + app.id + '" aria-pressed="' + (isFav(app.id) ? 'true' : 'false') + '" aria-label="收藏' + esc(app.title) + '">' + ico('i-heart') + '</button>' +
-      (kind === 'tall'
-        ? '<div class="cap-actions"><button type="button" class="btn btn-play slim" data-slim="1" data-play="' + app.id + '">' + ico('i-play') + '<span>开始游戏</span></button></div>'
-        : '') +
-      '<div class="cap-body"><div class="cap-title">' + esc(app.title) + '</div>' +
-      '<div class="cap-sub">' + esc(app.line) + '<span class="meta-sep">·</span>' + esc(app.players) + '</div></div>' +
-      '</div>';
-    if (kind !== 'wide') return inner;
-    var note = installed(app.id) ? fmtPlay(playSec(app.id)) : (app.platform === 'download' ? '免费下载' : '免费开玩');
-    return '<div class="cap-wrap">' + inner +
-      '<div class="cap-name"><strong>' + esc(app.title) + '</strong><em>' + esc(note) + '</em></div>' +
-      (reason ? '<div class="cap-reason">' + esc(reason) + '</div>' : '') + '</div>';
+  function capsule(g, withPlay) {
+    var meta = g.line + ' · ' + g.players;
+    return '<article class="cap-wrap">' +
+      '<a class="caps" href="#/app/' + g.id + '">' +
+        '<span class="cap-image"><img src="' + g.cover + '" alt="" loading="lazy" width="640" height="360"></span>' +
+        '<strong>' + esc(g.title) + '</strong><span class="cap-sub">' + esc(meta) + '</span>' +
+      '</a>' +
+      '<button type="button" class="fav" data-fav="' + g.id + '" aria-pressed="' + isFav(g.id) + '" aria-label="收藏' + esc(g.title) + '">' + ico('i-heart') + '</button>' +
+      (withPlay ? '<div class="lib-line">' + primaryBtn(g) + '<span data-hours="' + g.id + '">' + (installed(g.id) ? fmtPlay(playSec(g.id)) : '') + '</span></div>' : '') +
+      '</article>';
   }
 
   /* ------------------------------------------------------------------
-     12. 商店
+     12. 发现
      ------------------------------------------------------------------ */
-  var HERO_IDS = ['60-seconds', 'void-survivors', 'super-kart-8'];
+  var FEATURES = [
+    { id: 'void-survivors', intro: '穿越星云与弹幕，在无尽深空中突出重围。' },
+    { id: 'emberwatch', intro: '提灯走进暮影森林，守到黎明的第一束光。' },
+    { id: 'super-kart-8', intro: '飞驰在二十条赛道上，用最后一个弯道反超。' },
+    { id: 'starfield-farm', intro: '种下第一颗种子，慢慢建起自己的农庄。' }
+  ];
   var heroIndex = 0;
-  var heroTimer = null;
+  var storeCategory = 'all';
+
+  function storeGames() {
+    var first = ['super-kart-8', 'emberwatch', 'starfield-farm', 'maze-echo', '60-seconds-web', 'paper-hero', 'void-survivors', 'night-survivors'];
+    var list = first.map(function (id) { return BY_ID[id]; })
+      .concat(GAMES.filter(function (g) { return first.indexOf(g.id) < 0; }));
+    return list.filter(function (g) { return storeCategory === 'all' || g.cat === storeCategory; })
+      .map(function (g) { return capsule(g); }).join('');
+  }
 
   function storeView() {
-    var heroes = HERO_IDS.map(function (id) { return BY_ID[id]; });
-    var picks = GAMES.filter(function (g) { return g.platform === 'web'; }).slice(0, 6);
-    var hot = [BY_ID['super-kart-8'], BY_ID['emberwatch'], BY_ID['void-survivors'], BY_ID['paper-hero'], BY_ID['night-survivors'], BY_ID['maze-echo']];
-    var fresh = GAMES.slice().sort(function (a, b) { return a.released < b.released ? 1 : -1; }).slice(0, 6);
-
-    var slides = heroes.map(function (g, i) {
-      return '<div class="hero-slide' + (i === 0 ? ' on' : '') + '" data-slide="' + i + '">' +
-        '<img src="' + g.cover + '" alt="" ' + (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + '>' +
-        '<div class="veil"></div>' +
+    var slides = FEATURES.map(function (feature, i) {
+      var g = BY_ID[feature.id];
+      return '<div class="hero-slide" data-feature="' + g.id + '"' + (i === heroIndex ? '' : ' inert') + '>' +
+        '<img src="' + g.cover + '" alt="" draggable="false" ' + (i === heroIndex ? 'fetchpriority="high"' : 'loading="lazy"') + '>' +
         '<div class="hero-copy">' +
-        '<span class="eyebrow">' + (i === 0 ? '本期推荐 · UOS 下载' : '本期推荐 · 网页即玩') + '</span>' +
-        '<h1>' + esc(g.title) + '<small>' + esc(g.en) + '</small></h1>' +
-        '<p>' + esc(g.short) + '</p>' +
-        '<div class="hero-tags">' + tagList(g.tags.slice(0, 3)) + '</div>' +
-        '<div class="hero-actions">' +
-        primaryBtn(g, 'btn-lg') +
-        '<button type="button" class="btn btn-ghost btn-lg" data-open="' + g.id + '">查看详情</button>' +
-        '<span class="price-free">' + (g.platform === 'download' ? '免费下载' : '免费开玩') + '</span>' +
-        '</div></div></div>';
+          '<div class="hero-label">' + ico('i-spark') + '今日精选</div>' +
+          '<h1>' + esc(g.title) + '</h1>' +
+          '<p>' + esc(feature.intro) + '</p>' +
+          '<div class="hero-actions">' + primaryBtn(g) +
+          '<a href="#/app/' + g.id + '">查看详情' + ico('i-chev') + '</a></div>' +
+        '</div></div>';
     }).join('');
-
-    var dots = heroes.map(function (g, i) {
-      return '<button type="button" data-goto="' + i + '" class="' + (i === 0 ? 'on' : '') + '" aria-label="切换到' + esc(g.title) + '"></button>';
+    var dots = FEATURES.map(function (item, i) {
+      return '<button type="button" data-goto="' + i + '" aria-pressed="' + (i === heroIndex) + '" aria-label="切换到' + esc(BY_ID[item.id].title) + '"></button>';
     }).join('');
-
-    var sidePicks = ['paper-hero', 'starfield-farm', 'ip-please'].map(function (id) {
-      var g = BY_ID[id];
-      return '<a class="mini" href="#/app/' + g.id + '"><img src="' + g.cover + '" alt="" loading="lazy">' +
-        '<div><strong>' + esc(g.title) + '</strong><span>' + esc(g.line) + ' · ' + fmtPlay(playSec(g.id)) + '</span></div></a>';
+    var filters = [{ id: 'all', name: '全部' }].concat(CATS).map(function (c) {
+      var label = esc(c.name.slice(0, 2)) + '<span>' + esc(c.name.slice(2)) + '</span>';
+      return '<button type="button" class="chip" data-category="' + c.id + '" aria-label="' + esc(c.name) + '" aria-pressed="' + (storeCategory === c.id) + '">' + label + '</button>';
     }).join('');
-
-    var catChips = CATS.map(function (c) {
-      return '<a class="chip" href="#/search?cat=' + c.id + '">' + ico(c.icon) + esc(c.name) + '</a>';
-    }).join('');
-
-    var pickShelf = picks.map(function (g, i) { return capsule(g, 'wide', reasonOf(g, i)); }).join('');
-    var hotShelf = hot.map(function (g, i) { return capsule(g, 'wide', reasonOf(g, i)); }).join('');
-    var freshShelf = fresh.map(function (g) { return capsule(g, 'tall'); }).join('');
-
-    return '<div class="store-page">' +
-      '<section class="store-hero">' +
-      '<div class="hero" id="hero">' + slides +
-      '<button type="button" class="hero-arrow prev" data-hero="prev" aria-label="上一张">' + ico('i-chev') + '</button>' +
-      '<button type="button" class="hero-arrow next" data-hero="next" aria-label="下一张">' + ico('i-chev') + '</button>' +
+    return '<section class="hero" id="hero" aria-label="今日精选" aria-roledescription="轮播图">' +
+      '<div class="hero-slides" aria-live="polite">' + slides + '</div>' +
       '<div class="hero-dots">' + dots + '</div>' +
-      '</div>' +
-      '<aside class="hero-side">' +
-      '<div class="side-title">今日推荐<span>' + GAMES.length + ' 款</span></div>' +
-      sidePicks +
-      '<div class="mini-promo"><strong>这是一个网页客户端</strong>' +
-      '<p>安装、运行、游玩时长与成就都在这个窗口里。账号与开放时段规则和以前一样。</p>' +
-      '<a href="#/community">看看最近的动态</a></div>' +
-      '</aside>' +
+      '<div class="hero-arrows"><button type="button" data-hero="prev" aria-label="上一款">' + ico('i-back') + '</button>' +
+      '<button type="button" data-hero="next" aria-label="下一款">' + ico('i-chev') + '</button></div>' +
       '</section>' +
-
-      '<section class="section">' +
-      '<div class="section-head"><h2>按类型浏览<em>GENRES</em></h2></div>' +
-      '<div class="cat-row">' + catChips + '</div>' +
-      '</section>' +
-
-      '<section class="section">' +
-      '<div class="section-head"><h2>为你推荐<em>RECOMMENDED</em></h2>' +
-      '<a class="more" href="#/library">全部作品' + ico('i-arrow') + '</a></div>' +
-      '<div class="grid-store">' + pickShelf + '</div>' +
-      '</section>' +
-
-      '<section class="section">' +
-      '<div class="section-head"><h2>正在被玩<em>POPULAR</em></h2>' +
-      '<a class="more" href="#/library?filter=installed">我的库' + ico('i-arrow') + '</a></div>' +
-      '<div class="grid-store">' + hotShelf + '</div>' +
-      '</section>' +
-
-      '<section class="section">' +
-      '<div class="section-head"><h2>新入库<em>NEW RELEASES</em></h2>' +
-      '<a class="more" href="#/store">更多' + ico('i-arrow') + '</a></div>' +
-      '<div class="shelf">' + freshShelf + '</div>' +
-      '</section>' +
-      '</div>';
+      '<section class="catalog" aria-labelledby="catalog-title">' +
+      '<div class="catalog-head"><h2 id="catalog-title">探索游戏</h2>' +
+      '<div class="genres" role="group" aria-label="游戏分类">' + filters + '</div></div>' +
+      '<div id="catalog-grid" class="grid-store" aria-live="polite">' + storeGames() + '</div></section>' +
+      '<nav class="browse-links" aria-label="更多游戏入口">' +
+      '<a href="#/queue">' + ico('i-shuffle') + '探索队列</a>' +
+      '<a href="#/search?sort=new">' + ico('i-clock') + '新上架</a>' +
+      '<a href="#/search?sort=hot">' + ico('i-flame') + '热门游戏</a>' +
+      '<a href="#/library?filter=fav">' + ico('i-heart') + '我的收藏</a>' +
+      '<a href="#/ach">' + ico('i-trophy') + '成就</a></nav>';
   }
 
   function setSlide(i) {
     var hero = document.getElementById('hero');
     if (!hero) return;
-    var slides = hero.querySelectorAll('.hero-slide');
-    var dots = hero.querySelectorAll('.hero-dots button');
-    if (!slides.length) return;
-    heroIndex = (i + slides.length) % slides.length;
-    for (var k = 0; k < slides.length; k++) {
-      slides[k].classList.toggle('on', k === heroIndex);
-      if (dots[k]) dots[k].classList.toggle('on', k === heroIndex);
-    }
+    heroIndex = (i + FEATURES.length) % FEATURES.length;
+    hero.querySelectorAll('.hero-slide').forEach(function (el, index) {
+      el.toggleAttribute('inert', index !== heroIndex);
+    });
+    hero.querySelectorAll('[data-goto]').forEach(function (el, index) {
+      el.setAttribute('aria-pressed', String(index === heroIndex));
+    });
   }
-  function startHero() {
-    stopHero();
-    if (!document.getElementById('hero')) return;
-    heroTimer = setInterval(function () { setSlide(heroIndex + 1); }, 6500);
+
+  function bindStore(hero) {
+    var startX, startY;
+    hero.addEventListener('touchstart', function (e) {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    hero.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) setSlide(heroIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    document.querySelector('.genres').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-category]');
+      if (!btn) return;
+      storeCategory = btn.dataset.category;
+      this.querySelectorAll('button').forEach(function (el) { el.setAttribute('aria-pressed', String(btn === el)); });
+      document.getElementById('catalog-grid').innerHTML = storeGames();
+    });
   }
-  function stopHero() { if (heroTimer) { clearInterval(heroTimer); heroTimer = null; } }
 
   /* ------------------------------------------------------------------
      13. 库
@@ -906,17 +847,21 @@
     return out;
   }
 
+  function searchKey(text) {
+    return String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+  }
+
+  function matchesGame(g, key) {
+    return searchKey([g.title, g.en, g.line, g.short, g.tags.join(' '), CAT_NAME[g.cat]].join(' ')).indexOf(key) >= 0;
+  }
+
   function libFiltered() {
-    var f = state.prefs.filter, q = (state.prefs.q || '').trim().toLowerCase();
+    var f = state.prefs.filter, q = searchKey(state.prefs.q);
     return GAMES.filter(function (g) {
       if (f === 'installed' && !installed(g.id)) return false;
       if (f === 'fav' && !isFav(g.id)) return false;
       if (f === 'web' && g.platform !== 'web') return false;
-      if (q) {
-        var hay = [g.title, g.en, g.line, g.short, g.tags.join(' '), CAT_NAME[g.cat]].join(' ').toLowerCase();
-        if (hay.indexOf(q) < 0) return false;
-      }
-      return true;
+      return matchesGame(g, q);
     });
   }
 
@@ -934,9 +879,8 @@
     var p = primaryLabel(app);
     return '<div class="lib-hero" id="lib-hero">' +
       '<img class="lh-art" id="lh-art" src="' + app.cover + '" alt="">' +
-      '<div class="lh-veil"></div>' +
       '<div class="lh-copy">' +
-      '<span class="eyebrow" id="lh-eyebrow">' + (installed(app.id) ? '库中作品' : '未安装') + ' · ' + esc(CAT_NAME[app.cat]) + '</span>' +
+      '<span class="eyebrow" id="lh-eyebrow">' + (installed(app.id) ? '库中作品' : app.instant ? '网页即玩' : '未安装') + ' · ' + esc(CAT_NAME[app.cat]) + '</span>' +
       '<h2 id="lh-title">' + esc(app.title) + '</h2>' +
       '<p id="lh-desc">' + esc(app.short) + '</p>' +
       '<div class="lh-actions">' +
@@ -944,7 +888,7 @@
       '<a class="btn btn-ghost btn-lg" href="#/app/' + app.id + '" id="lh-detail">游戏详情</a>' +
       '<button type="button" class="btn btn-quiet btn-lg btn-icon" data-fav="' + app.id + '" aria-pressed="' + (isFav(app.id) ? 'true' : 'false') + '" aria-label="收藏">' + ico('i-heart') + '</button>' +
       '</div>' +
-      '<div class="lh-stats"><span>游玩时长 <b data-hours="' + app.id + '">' + (installed(app.id) ? fmtPlay(playSec(app.id)) : '未安装') + '</b></span>' +
+      '<div class="lh-stats"><span>游玩时长 <b data-app-hours="1" data-hours="' + app.id + '">' + (installed(app.id) ? fmtPlay(playSec(app.id)) : '未安装') + '</b></span>' +
       '<span>最近游玩 <b>' + (state.last[app.id] ? fmtAgo(state.last[app.id]) : '从未') + '</b></span>' +
       '<span>成就 <b>' + achievementsOf(app).filter(function (a) { return achEarned(a.id); }).length + ' / 3</b></span></div>' +
       '</div></div>';
@@ -968,29 +912,15 @@
       return '<button type="button" class="rail-item' + (g.id === hero.id ? ' on' : '') + '" data-preview="' + g.id + '" data-open-app="' + g.id + '">' +
         '<img src="' + g.cover + '" alt="" loading="lazy">' +
         '<span class="ri-copy"><strong>' + esc(g.title) + '</strong>' +
-        '<span>' + (on ? fmtPlay(playSec(g.id)) : '未安装') + '</span></span>' +
+        '<span>' + (on ? fmtPlay(playSec(g.id)) : g.instant ? '网页即玩' : '未安装') + '</span></span>' +
         '<span class="ri-dot' + (on ? ' on' : '') + '"></span></button>';
     }).join('');
 
-    var cards = list.map(function (g) {
-      return '<article class="lib-card">' +
-        '<div class="caps" role="link" tabindex="0" data-open="' + g.id + '" aria-label="' + esc(g.title) + '">' +
-        '<img src="' + g.cover + '" alt="" loading="lazy">' +
-        '<div class="cap-top">' + (installed(g.id) ? '<span class="badge green">已安装</span>' : '<span class="badge">未安装</span>') + '</div>' +
-        '<button type="button" class="fav" data-fav="' + g.id + '" aria-pressed="' + (isFav(g.id) ? 'true' : 'false') + '" aria-label="收藏' + esc(g.title) + '">' + ico('i-heart') + '</button>' +
-        '<div class="cap-actions"><button type="button" class="btn btn-play slim" data-slim="1" data-play="' + g.id + '">' + ico('i-play') + '<span>开始游戏</span></button></div>' +
-        '<div class="cap-body"><div class="cap-title">' + esc(g.title) + '</div>' +
-        '<div class="cap-sub">' + esc(CAT_NAME[g.cat]) + '<span class="meta-sep">·</span>' + esc(g.players) + '</div></div>' +
-        '</div>' +
-        '<div class="lib-line"><span class="dot' + (installed(g.id) ? '' : ' idle') + '"></span>' +
-        '<span>' + (installed(g.id) ? '已安装' : queued(g.id) ? '安装中' : '未安装') + '</span>' +
-        '<span class="sp" data-hours="' + g.id + '">' + (installed(g.id) ? fmtPlay(playSec(g.id)) : '') + '</span></div>' +
-        '</article>';
-    }).join('');
+    var cards = list.map(function (g) { return capsule(g, true); }).join('');
 
     var empty = '<div class="empty">' + ico('i-search') +
       '<h3>' + (state.prefs.q ? '没有找到匹配的作品' : '这个筛选下还没有作品') + '</h3>' +
-      '<p>' + (state.prefs.filter === 'installed' ? '先安装一款作品，它会出现在这里。' : state.prefs.filter === 'fav' ? '点封面上的心形按钮，收藏会留在这个浏览器里。' : '换个关键词，或者清除筛选再看看。') + '</p>' +
+      '<p>' + (state.prefs.filter === 'installed' ? '安装后，游戏就会出现在这里。' : state.prefs.filter === 'fav' ? '点击游戏旁的心形按钮，收藏会保存在当前浏览器。' : '换个关键词，或者清除筛选再看看。') + '</p>' +
       '<button type="button" class="btn btn-ghost" data-reset-filters>清除筛选</button></div>';
 
     var counts = {
@@ -1035,7 +965,7 @@
     var art = document.getElementById('lh-art');
     if (art) art.src = g.cover;
     var eye = document.getElementById('lh-eyebrow');
-    if (eye) eye.textContent = (installed(g.id) ? '库中作品' : '未安装') + ' · ' + CAT_NAME[g.cat];
+    if (eye) eye.textContent = (installed(g.id) ? '库中作品' : g.instant ? '网页即玩' : '未安装') + ' · ' + CAT_NAME[g.cat];
     var title = document.getElementById('lh-title');
     if (title) title.textContent = g.title;
     var desc = document.getElementById('lh-desc');
@@ -1056,7 +986,7 @@
     }
     var stats = hero.querySelector('.lh-stats');
     if (stats) {
-      stats.innerHTML = '<span>游玩时长 <b data-hours="' + g.id + '">' + (installed(g.id) ? fmtPlay(playSec(g.id)) : '未安装') + '</b></span>' +
+      stats.innerHTML = '<span>游玩时长 <b data-app-hours="1" data-hours="' + g.id + '">' + (installed(g.id) ? fmtPlay(playSec(g.id)) : '未安装') + '</b></span>' +
         '<span>最近游玩 <b>' + (state.last[g.id] ? fmtAgo(state.last[g.id]) : '从未') + '</b></span>' +
         '<span>成就 <b>' + achievementsOf(g).filter(function (a) { return achEarned(a.id); }).length + ' / 3</b></span>';
     }
@@ -1070,16 +1000,16 @@
      14. 详情页
      ------------------------------------------------------------------ */
   var MEDIA = [
-    { pos: '50% 50%', filter: 'none', label: '主视觉', cap: '原创主题插画（不是游戏截图）' },
-    { pos: '22% 32%', filter: 'saturate(1.2) contrast(1.04)', label: '场景 · 一', cap: '同一张插画的局部取景' },
-    { pos: '78% 62%', filter: 'hue-rotate(-8deg) brightness(.95)', label: '场景 · 二', cap: '同一张插画的局部取景' },
-    { pos: '50% 18%', filter: 'saturate(.85) brightness(1.08)', label: '场景 · 三', cap: '同一张插画的局部取景' }
+    { pos: '50% 50%', filter: 'none', label: '主视觉', cap: '主题插画' },
+    { pos: '22% 32%', filter: 'saturate(1.2) contrast(1.04)', label: '场景 · 一', cap: '插画局部' },
+    { pos: '78% 62%', filter: 'hue-rotate(-8deg) brightness(.95)', label: '场景 · 二', cap: '插画局部' },
+    { pos: '50% 18%', filter: 'saturate(.85) brightness(1.08)', label: '场景 · 三', cap: '插画局部' }
   ];
 
   function appView(id) {
     var g = BY_ID[id];
     if (!g) {
-      return '<div class="empty">' + ico('i-search') + '<h3>找不到这款作品</h3><p>它可能已经下架，或者链接有误。</p><a class="btn btn-ghost" href="#/library">回到库</a></div>';
+      return '<div class="empty">' + ico('i-search') + '<h3>找不到这款作品</h3><p>它可能已经下架，或者链接有误。</p><a class="btn btn-ghost" href="#/library">返回游戏库</a></div>';
     }
     var p = primaryLabel(g);
     var achs = achievementsOf(g);
@@ -1100,9 +1030,7 @@
         (at ? '<span class="got-at">' + fmtAgo(at) + '解锁</span>' : '') + '</span></div>';
     }).join('');
 
-    var reqRows = g.platform === 'download'
-      ? [['系统', 'UOS ARM64'], ['运行环境', '需要 Android 应用环境'], ['磁盘', g.size], ['验证', '尚未在 UOS 实机验证']]
-      : [['系统', '任意现代浏览器'], ['引擎', g.engine], ['磁盘', '无需安装，首次运行会缓存'], ['联机', g.players === '单人' ? '单人作品' : '局域网优先，云端兜底']];
+    var reqRows = [['系统', '任意现代浏览器'], ['引擎', g.engine], ['磁盘', '无需安装，首次运行会缓存'], ['联机', g.players === '单人' ? '单人作品' : '局域网优先，云端兜底']];
 
     var sameRows = same.map(function (x) {
       return '<a class="mini" href="#/app/' + x.id + '"><img src="' + x.cover + '" alt="" loading="lazy">' +
@@ -1113,41 +1041,38 @@
       return '<div class="feature"><strong>' + esc(f.t) + '</strong><span>' + esc(f.d) + '</span></div>';
     }).join('');
 
-    var lockNote = g.access === 'public'
-      ? '<div class="price-line"><span>游玩权限</span><span style="color:#9fd45c">公开可读</span></div>'
-      : '<div class="price-line"><span>游玩权限</span><span data-lock-note>需要登录 + 邀请码</span></div>';
+    var lockNote = '<div class="price-line"><span>游玩权限</span><span data-lock-note>登录并填写邀请码</span></div>';
 
     return '<div class="app">' +
-      '<nav class="crumbs"><a href="#/store">商店</a>' + ico('i-chev') + '<a href="#/library">库</a>' + ico('i-chev') + '<span>' + esc(g.title) + '</span></nav>' +
+      '<nav class="crumbs"><a href="#/store">发现</a>' + ico('i-chev') + '<a href="#/library">游戏库</a>' + ico('i-chev') + '<span>' + esc(g.title) + '</span></nav>' +
 
       '<section class="app-hero">' +
-      '<div class="app-hero-art" style="background-image:url(\'' + g.cover + '\')" aria-hidden="true"></div>' +
-      '<div class="app-hero-veil"></div>' +
+      '<div class="panel media">' +
+      '<div class="media-main"><img id="media-img" src="' + g.cover + '" alt="' + esc(g.title) + ' 主题插画" style="object-position:' + MEDIA[0].pos + '">' +
+      '<div class="media-cap" id="media-cap">' + esc(MEDIA[0].cap) + '</div></div>' +
+      '<div class="media-strip">' + thumbs + '</div>' +
+      '</div>' +
+
       '<div class="app-hero-inner">' +
 
       '<div class="app-hero-copy">' +
-      '<span class="eyebrow">' + esc(CAT_NAME[g.cat]) + ' · ' + esc(g.platform === 'download' ? 'UOS ARM64 下载' : '网页即玩') + '</span>' +
+      '<span class="eyebrow">' + esc(CAT_NAME[g.cat]) + ' · 网页即玩</span>' +
       '<h1>' + esc(g.title) + '</h1>' +
       '<div class="sub">' + esc(g.en) + '</div>' +
+      '<p class="game-intro">' + esc(g.short) + '</p>' +
       '<div class="hero-tags">' + tagList(g.tags) + '</div>' +
       '</div>' +
       '<div class="app-hero-side">' +
-      '<div class="price-line"><span>' + esc(g.players) + '</span><span class="price-free">' + (g.platform === 'download' ? '免费下载' : '免费开玩') + '</span></div>' +
+      '<div class="price-line"><span>' + esc(g.players) + '</span><span class="price-free">免费开玩</span></div>' +
       '<button type="button" class="btn ' + p[0] + ' btn-lg" data-play="' + g.id + '">' + ico(p[1]) + '<span>' + p[2] + '</span></button>' +
       '<button type="button" class="btn btn-ghost" data-fav="' + g.id + '" aria-pressed="' + (isFav(g.id) ? 'true' : 'false') + '">' + ico('i-heart') + '<span>' + (isFav(g.id) ? '已收藏' : '加入收藏') + '</span></button>' +
       lockNote +
-      (installed(g.id) ? '<div class="price-line"><span>库状态</span><span style="color:#9fd45c">已安装</span></div>' : '') +
+      (installed(g.id) ? '<div class="price-line"><span>库状态</span><span class="available">已安装</span></div>' : '') +
       '<a class="btn btn-quiet" href="' + g.url + '" target="_blank" rel="noopener">' + ico('i-external') + '在浏览器中打开</a>' +
       '</div></div></section>' +
 
       '<div class="app-grid">' +
       '<div>' +
-      '<div class="panel media">' +
-      '<div class="media-main"><img id="media-img" src="' + g.cover + '" alt="' + esc(g.title) + ' 主题插画" style="object-position:' + MEDIA[0].pos + '">' +
-      '<div class="media-cap" id="media-cap">' + esc(MEDIA[0].cap) + '</div></div>' +
-      '<div class="media-strip">' + thumbs + '<span class="media-note">四张都是同一张原创插画的取景，不是游戏截图。</span></div>' +
-      '</div>' +
-
       '<div class="panel about">' +
       '<h2>关于这款作品</h2>' +
       '<div class="about-sub">' + esc(g.en) + ' · ' + fmtDate(g.released) + ' 入库</div>' +
@@ -1174,7 +1099,7 @@
       '<div class="stat-row"><dt>总时长</dt><dd data-hours="' + g.id + '" data-app-hours="1">' + (installed(g.id) ? fmtPlay(playSec(g.id)) : '—') + '</dd></div>' +
       '<div class="stat-row"><dt>最近游玩</dt><dd>' + (state.last[g.id] ? fmtAgo(state.last[g.id]) : '从未') + '</dd></div>' +
       '<div class="stat-row"><dt>成就</dt><dd>' + got + ' / ' + achs.length + '</dd></div>' +
-      '<div class="stat-row"><dt>状态</dt><dd>' + (queued(g.id) ? '安装中' : installed(g.id) ? '已安装' : '未安装') + '</dd></div>' +
+      '<div class="stat-row"><dt>状态</dt><dd>' + (queued(g.id) ? '安装中' : installed(g.id) ? '已安装' : g.instant ? '网页即玩' : '未安装') + '</dd></div>' +
       '</dl></div>' +
 
       '<div class="panel">' +
@@ -1196,11 +1121,11 @@
      15. 社区
      ------------------------------------------------------------------ */
   function feedView() {
-    var items = state.feed.slice(0, 12);
+    var items = state.feed.filter(function (f) { return BY_ID[f.app]; }).slice(0, 12);
     if (!items.length) {
       return '<div class="empty">' + ico('i-chat') +
         '<h3>还没有动态</h3><p>安装或启动一款作品后，这里会记下最近发生的事。</p>' +
-        '<a class="btn btn-ghost" href="#/store">去商店看看</a></div>';
+        '<a class="btn btn-ghost" href="#/store">去发现游戏</a></div>';
     }
     return '<div class="feed">' + items.map(function (f) {
       var g = BY_ID[f.app];
@@ -1219,39 +1144,36 @@
 
   function communityView() {
     var news = [
-      { t: '客户端改版：商店、库与运行队列', d: '这一个版本把游戏厅做成了客户端的样子：左侧库列表、胶囊封面、安装队列、运行时长与成就。原来的列表页仍然保留在「经典列表」。' },
-      { t: '账号、邀请码与开放时段没有变', d: '门禁仍然由 arcade.js 判定，云存档也还是原来的接口。换了个外壳，规则一条没少。' },
-      { t: '封面仍是原创主题插画', d: '库里的所有封面与横幅都是插画，不是游戏截图。详情页的「场景」是同一张插画的局部取景。' }
+      { t: '《60 秒！重制版》网页版', d: '用六十秒收集物资，带家人进入避难所。游戏进度单独保存在当前浏览器。' },
+      { t: '游戏进度与收藏', d: '登录后，支持云存档的游戏会同步进度。收藏、游玩时长和成就保存在当前浏览器中。' }
     ];
     return '<div class="comm">' +
       '<div>' +
       '<section class="section">' +
-      '<div class="section-head"><h2>最近动态<em>ACTIVITY</em></h2>' +
-      '<a class="more" href="#/library">回到库' + ico('i-arrow') + '</a></div>' +
+      '<div class="section-head"><h2>最近动态</h2>' +
+      '<a class="more" href="#/library">返回游戏库' + ico('i-arrow') + '</a></div>' +
       feedView() +
       '</section>' +
       '<section class="section">' +
-      '<div class="section-head"><h2>更新日志<em>UPDATES</em></h2></div>' +
+      '<div class="section-head"><h2>游戏厅公告</h2></div>' +
       news.map(function (n) { return '<div class="news"><h3>' + esc(n.t) + '</h3><p>' + esc(n.d) + '</p></div>'; }).join('') +
       '</section>' +
       '<section class="section">' +
-      '<div class="section-head"><h2>库里在发生什么<em>IN LIBRARY</em></h2>' +
-      '<a class="more" href="#/library">打开库' + ico('i-arrow') + '</a></div>' +
-      '<div class="shelf">' + sortedGames(GAMES.slice(0, 6)).map(function (g) { return capsule(g, 'wide'); }).join('') + '</div>' +
+      '<div class="section-head"><h2>游戏推荐</h2>' +
+      '<a class="more" href="#/library">打开游戏库' + ico('i-arrow') + '</a></div>' +
+      '<div class="shelf">' + sortedGames(GAMES.slice(0, 6)).map(function (g) { return capsule(g); }).join('') + '</div>' +
       '</section>' +
       '</div>' +
       '<aside>' +
       '<div class="panel">' +
-      '<h3>这个客户端</h3>' +
+      '<h3>游戏概览</h3>' +
       '<dl>' +
       '<div class="stat-row"><dt>作品</dt><dd>' + GAMES.length + ' 款</dd></div>' +
-      '<div class="stat-row"><dt>网页即玩</dt><dd>' + GAMES.filter(function (g) { return g.platform === 'web'; }).length + ' 款</dd></div>' +
-      '<div class="stat-row"><dt>下载专区</dt><dd>' + GAMES.filter(function (g) { return g.platform === 'download'; }).length + ' 款</dd></div>' +
-      '<div class="stat-row"><dt>账号</dt><dd>' + (userName() || '未登录') + '</dd></div>' +
+      '<div class="stat-row"><dt>账号</dt><dd>' + esc(userName() || '未登录') + '</dd></div>' +
       '</dl></div>' +
       '<div class="panel">' +
       '<h3>作品署名</h3>' +
-      '<p style="font-size:11.5px;color:#8fa8ba;line-height:1.7;margin-bottom:10px">IP, PLEASE / IPO, PLEASE 为原团队镜像；暗夜幸存者由 wyc &amp; DeepSeek 开发；纸片勇者为儿童手绘，代码由 WorkBuddy 完成。</p>' +
+      '<p class="note">IP, PLEASE / IPO, PLEASE 为原团队镜像；暗夜幸存者由 wyc &amp; DeepSeek 开发；纸片勇者为儿童手绘，代码由 WorkBuddy 完成。</p>' +
       '<button type="button" class="btn btn-quiet btn-block" data-credits>查看完整说明</button>' +
       '</div>' +
       '</aside></div>';
@@ -1262,7 +1184,7 @@
      ------------------------------------------------------------------ */
   function profileView() {
     var name = userName() || '访客';
-    var achCount = Object.keys(state.ach).length;
+    var achCount = allAchievements().filter(function (a) { return achEarned(a.id); }).length;
     var hours = totalPlay() / 3600;
     var level = 1 + Math.floor(hours / 5) + Math.floor(achCount / 3);
     var st = null;
@@ -1297,7 +1219,7 @@
     return '<div class="profile-head">' +
       '<div class="profile-avatar">' + esc(name.slice(0, 1).toUpperCase()) + '</div>' +
       '<div><h1>' + esc(name) + '</h1>' +
-      '<div class="p-meta">小宇游戏厅 · 客户端档案 · ' + installedCount() + ' 款已安装 / ' + GAMES.length + ' 款在库</div>' +
+      '<div class="p-meta">' + installedCount() + ' 款已安装 / ' + GAMES.length + ' 款在库</div>' +
       '<div class="p-level">' + ico('i-trophy') + '等级 ' + level + '</div></div>' +
       '</div>' +
 
@@ -1311,13 +1233,13 @@
       '<div class="app-grid">' +
       '<div>' +
       '<div class="panel"><h3>最近游玩<span>' + recent.length + ' 款</span></h3><div class="mini-list">' + recentRows + '</div></div>' +
-      '<div class="panel"><h3>已解锁成就<span>' + achCount + ' 个</span></h3><div class="ach-list">' + achGrid + '</div></div>' +
-      '<div class="panel"><h3>你的库<span>' + GAMES.length + ' 款</span></h3>' +
+      '<div class="panel"><h3>已解锁成就<a href="#/ach" class="more">查看全部</a></h3><div class="ach-list">' + achGrid + '</div></div>' +
+      '<div class="panel"><h3>你的游戏库<span>' + GAMES.length + ' 款</span></h3>' +
       '<div class="mini-list">' + sortedGames(GAMES.slice(0, 4)).map(function (g) {
         return '<a class="mini" href="#/app/' + g.id + '"><img src="' + g.cover + '" alt="" loading="lazy">' +
           '<div><strong>' + esc(g.title) + '</strong><span>' + (installed(g.id) ? '已安装 · ' + fmtPlay(playSec(g.id)) : '未安装') + '</span></div></a>';
       }).join('') + '</div>' +
-      '<a class="btn btn-quiet btn-block" style="margin-top:10px" href="#/library">打开库</a></div>' +
+      '<a class="btn btn-quiet btn-block" style="margin-top:10px" href="#/library">打开游戏库</a></div>' +
       '</div>' +
       '<aside class="side-sticky">' +
       '<div class="panel"><h3>账号与门禁</h3><dl>' + authRows.map(function (r) {
@@ -1332,7 +1254,7 @@
           var g = BY_ID[id];
           return '<a class="mini" href="#/app/' + g.id + '"><img src="' + g.cover + '" alt="" loading="lazy"><div><strong>' + esc(g.title) + '</strong><span>' + esc(CAT_NAME[g.cat]) + '</span></div></a>';
         }).join('')
-        : '<p style="font-size:11.5px;color:#8fa8ba">还没有收藏。在任意封面上点心形按钮就能加进来。</p>') +
+        : '<p class="note">还没有收藏。点击游戏旁的心形按钮即可收藏。</p>') +
       '</div>' +
       '</aside></div>';
   }
@@ -1346,7 +1268,7 @@
       return '<div class="dl-row">' +
         '<img class="dl-art" src="' + g.cover + '" alt="">' +
         '<div class="dl-copy"><strong>' + esc(g.title) + '</strong>' +
-        '<span>' + esc(g.size) + ' · ' + (g.platform === 'download' ? '兼容运行包' : '网页作品缓存') + '</span>' +
+        '<span>' + esc(g.size) + ' · 网页游戏</span>' +
         '<div class="progress"><i data-dl-fill="' + g.id + '" style="width:' + q.pct.toFixed(1) + '%"></i></div></div>' +
         '<div class="dl-right"><b data-dl-pct="' + g.id + '">' + Math.floor(q.pct) + '%</b>' +
         '<button type="button" class="btn btn-quiet" data-cancel="' + g.id + '">取消</button></div></div>';
@@ -1363,58 +1285,19 @@
     }).join('');
 
     return '<section class="section">' +
-      '<div class="section-head"><h2>下载与安装<em>DOWNLOADS</em></h2>' +
-      '<span class="count" style="font-size:11.5px;color:#7f97a9">' + queue.length + ' 个进行中 · ' + installedList.length + ' 个已安装</span></div>' +
-      (active ? '<div class="panel" style="padding:8px 12px"><h3 style="margin-bottom:6px">正在下载</h3>' + active + '</div>' : '') +
-      '<div class="panel" style="padding:8px 12px;margin-top:12px"><h3 style="margin-bottom:6px">已安装</h3>' +
+      '<div class="section-head"><h2>下载与安装</h2>' +
+      '<span class="count">' + queue.length + ' 个进行中 · ' + installedList.length + ' 个已安装</span></div>' +
+      (active ? '<div class="panel"><h3>正在下载</h3>' + active + '</div>' : '') +
+      '<div class="panel"><h3>已安装</h3>' +
       (doneRows || ('<div class="empty" style="padding:26px 12px">' + ico('i-download') +
-        '<h3>库里还没有已安装的作品</h3><p>网页作品几秒就能装好，下载专区会久一点。</p>' +
+        '<h3>库里还没有已安装的作品</h3><p>从游戏库挑选一款喜欢的游戏。</p>' +
         '<a class="btn btn-play" href="#/library">去库里安装</a></div>')) +
       '</div>' +
-      '<p style="font-size:11.5px;color:#7d94a6;margin-top:12px;line-height:1.7">网页作品的「安装」是把资源预取到浏览器缓存，几十秒就完成；《60 秒！重制版》是 UOS ARM64 兼容运行包，体积大得多。卸载只删库记录，存档与游玩时长会保留。</p>' +
-      '<div class="section-head" style="margin-top:26px"><h2>还没装的作品<em>AVAILABLE</em></h2>' +
-      '<a class="more" href="#/library">打开库' + ico('i-arrow') + '</a></div>' +
-      '<div class="shelf">' + GAMES.filter(function (g) { return !installed(g.id); }).slice(0, 6).map(function (g) { return capsule(g, 'wide'); }).join('') + '</div>' +
+      '<p class="note">安装后可从游戏库启动。卸载只移除安装记录，存档与游玩时长会保留。</p>' +
+      '<div class="section-head" style="margin-top:26px"><h2>更多游戏</h2>' +
+      '<a class="more" href="#/library">打开游戏库' + ico('i-arrow') + '</a></div>' +
+      '<div class="shelf">' + GAMES.filter(function (g) { return !installed(g.id); }).slice(0, 6).map(function (g) { return capsule(g); }).join('') + '</div>' +
       '</section>';
-  }
-
-
-  /* ------------------------------------------------------------------
-     17.5 商店子导航
-     ------------------------------------------------------------------ */
-  var SUBNAV_ROUTES = ['store', 'search', 'queue', 'rank', 'ach'];
-
-  function subnavView(r) {
-    var v = r.view;
-    var sort = r.params.get('sort') || 'new';
-    var activeStore = (v === 'store');
-    var html = '<div class="sn-inner">' +
-      '<a class="sn-tab' + (activeStore ? ' active' : '') + '" href="#/store">您的商店</a>' +
-      '<div class="sn-tab sn-drop' + (v === 'search' && r.params.get('sort') ? ' active' : '') + '" tabindex="0">新鲜推荐<span class="caret"></span>' +
-      '<div class="sn-menu">' +
-      '<a href="#/search?sort=new">新品<small>按上架日期</small></a>' +
-      '<a href="#/search?sort=hot">热门<small>按库里的热度</small></a>' +
-      '<a href="#/search?sort=all">全部作品<small>目录顺序</small></a>' +
-      '</div></div>' +
-      '<div class="sn-tab sn-drop' + (v === 'search' && r.params.get('cat') ? ' active' : '') + '" tabindex="0">类别<span class="caret"></span>' +
-      '<div class="sn-menu sn-menu-wide">' + CATS.map(function (c) {
-        return '<a href="#/search?cat=' + c.id + '">' + esc(c.name) + '<small>' + GAMES.filter(function (g) { return g.cat === c.id; }).length + ' 款</small></a>';
-      }).join('') + '</div></div>' +
-      '<a class="sn-tab" href="#/library?filter=fav">收藏夹<span class="n">' + state.fav.length + '</span></a>' +
-      '<a class="sn-tab' + (v === 'queue' ? ' active' : '') + '" href="#/queue">探索队列</a>' +
-      '<a class="sn-tab' + (v === 'rank' ? ' active' : '') + '" href="#/rank">排行榜</a>' +
-      '<a class="sn-tab' + (v === 'ach' ? ' active' : '') + '" href="#/ach">成就</a>' +
-      '<div class="sn-right"><span class="sn-note">' + GAMES.length + ' 款作品 · ' + installedCount() + ' 款已安装</span></div>' +
-      '</div>';
-    return html;
-  }
-
-  function renderSubnav(r) {
-    var node = document.getElementById('subnav');
-    if (!node) return;
-    var show = SUBNAV_ROUTES.indexOf(r.view) >= 0;
-    node.hidden = !show;
-    if (show) node.innerHTML = subnavView(r);
   }
 
   /* ------------------------------------------------------------------
@@ -1422,15 +1305,12 @@
      ------------------------------------------------------------------ */
   function searchList(r) {
     var cat = r.params.get('cat') || 'all';
+    if (!CATS.some(function (c) { return c.id === cat; })) cat = 'all';
     var q = (r.params.get('q') || '').trim();
     var sort = r.params.get('sort') || 'new';
     var list = GAMES.filter(function (g) {
       if (cat !== 'all' && g.cat !== cat) return false;
-      if (q) {
-        var hay = [g.title, g.en, g.line, g.short, g.tags.join(' '), CAT_NAME[g.cat]].join(' ').toLowerCase();
-        if (hay.indexOf(q.toLowerCase()) < 0) return false;
-      }
-      return true;
+      return matchesGame(g, searchKey(q));
     });
     list.sort(function (a, b) {
       if (sort === 'hot') return heatOf(b) - heatOf(a);
@@ -1451,9 +1331,9 @@
           (d.cat !== 'all' ? '&cat=' + d.cat : '') + (d.q ? '&q=' + encodeURIComponent(d.q) : '') + '">' + x[1] + '</a>';
       }).join('') + '</div></div>' +
       (d.list.length
-        ? '<div class="grid-store">' + d.list.map(function (g, i) { return capsule(g, 'wide', reasonOf(g, i)); }).join('') + '</div>'
-        : '<div class="empty">' + ico('i-search') + '<h3>没有找到匹配的作品</h3><p>换个关键词，或者去您的商店看看。</p>' +
-          '<a class="btn btn-ghost" href="#/store">回到商店</a></div>') +
+        ? '<div class="grid-store">' + d.list.map(function (g, i) { return capsule(g); }).join('') + '</div>'
+        : '<div class="empty">' + ico('i-search') + '<h3>没有找到匹配的作品</h3><p>换个关键词，或按类型浏览游戏。</p>' +
+          '<a class="btn btn-ghost" href="#/store">返回首页</a></div>') +
       '</div>';
   }
 
@@ -1476,10 +1356,10 @@
   function queueView() {
     var list = queueGames();
     if (qIndex >= list.length) {
-      return '<div class="queue"><div class="queue-head"><div><h1>队列走完了</h1><p>十二款都看过了。想再看一遍，或者从商店里挑一款。</p></div></div>' +
-        '<div class="empty">' + ico('i-check') + '<h3>已看完 ' + list.length + ' 款作品</h3><p>队列会重新洗牌，也可以直接去商店。</p>' +
+      return '<div class="queue"><div class="queue-head"><div><h1>队列走完了</h1><p>所有游戏都看过了，可以再来一轮。</p></div></div>' +
+        '<div class="empty">' + ico('i-check') + '<h3>已看完 ' + list.length + ' 款作品</h3><p>队列会重新洗牌，也可以直接返回首页。</p>' +
         '<div style="display:flex;gap:8px;justify-content:center"><button type="button" class="btn btn-ghost" data-queue-restart>再来一轮</button>' +
-        '<a class="btn btn-play" href="#/store">去商店</a></div></div></div>';
+        '<a class="btn btn-play" href="#/store">发现游戏</a></div></div></div>';
     }
     var g = list[qIndex];
     var next = list.slice(qIndex + 1, qIndex + 5);
@@ -1631,7 +1511,6 @@
   function render() {
     if (!viewRoot) return;
     currentRoute = parseHash();
-    stopHero();
 
     var r = currentRoute, html;
     if (r.view === 'app') html = appView(r.id);
@@ -1654,36 +1533,38 @@
     else html = storeView();
 
     viewRoot.innerHTML = html;
-    viewRoot.classList.toggle('is-app', r.view === 'app');
-    renderSubnav(r);
+
     if (r.view === 'search') {
       var gs2 = document.getElementById('global-search');
       if (gs2 && document.activeElement !== gs2) gs2.value = r.params.get('q') || '';
+    }
+    if (r.view !== 'search' && r.view !== 'library' && search) {
+      search.value = '';
+      if (document.activeElement === search) search.blur();
     }
     paintChrome();
     paintButtons();
     paintQueueDom();
 
-    if (r.view === 'store' || !r.view) startHero();
     bindView(r);
     document.title = pageTitle(r);
   }
 
   function pageTitle(r) {
     if (r.view === 'app' && BY_ID[r.id]) return BY_ID[r.id].title + ' · 小宇游戏厅';
-    if (r.view === 'library') return '库 · 小宇游戏厅';
+    if (r.view === 'library') return '游戏库 · 小宇游戏厅';
     if (r.view === 'community') return '社区 · 小宇游戏厅';
-    if (r.view === 'profile') return '我 · 小宇游戏厅';
+    if (r.view === 'profile') return '我的 · 小宇游戏厅';
     if (r.view === 'downloads') return '下载 · 小宇游戏厅';
     if (r.view === 'search') return '搜索 · 小宇游戏厅';
     if (r.view === 'queue') return '探索队列 · 小宇游戏厅';
     if (r.view === 'rank') return '排行榜 · 小宇游戏厅';
     if (r.view === 'ach') return '成就 · 小宇游戏厅';
-    return '小宇游戏厅 · 客户端';
+    return '小宇游戏厅';
   }
 
   function bindView(r) {
-    // 库左栏悬停预览（Steam 式）
+    // 库左栏悬停预览
     var railItems = document.querySelectorAll('.rail-item[data-preview]');
     for (var i = 0; i < railItems.length; i++) {
       railItems[i].addEventListener('mouseenter', function () { previewRail(this.getAttribute('data-preview')); });
@@ -1693,21 +1574,16 @@
     var railSearch = document.getElementById('rail-search');
     if (railSearch) {
       railSearch.addEventListener('input', function () {
-        var q = this.value.trim().toLowerCase();
+        var q = searchKey(this.value);
         var items = document.querySelectorAll('.rail-item');
         for (var k = 0; k < items.length; k++) {
           var g = BY_ID[items[k].getAttribute('data-preview')];
-          var hay = (g.title + ' ' + g.en + ' ' + g.line).toLowerCase();
-          items[k].hidden = !!q && hay.indexOf(q) < 0;
+          items[k].hidden = !matchesGame(g, q);
         }
       });
     }
-    // 轮播鼠标悬停暂停
     var hero = document.getElementById('hero');
-    if (hero) {
-      hero.addEventListener('mouseenter', stopHero);
-      hero.addEventListener('mouseleave', startHero);
-    }
+    if (hero) bindStore(hero);
     // 排序
     var sort = document.getElementById('lib-sort');
     if (sort) {
@@ -1779,10 +1655,10 @@
     if (closest(t, '[data-queue-restart]')) { qOrder = null; qIndex = 0; render(); return; }
 
     var sug = closest(t, '[data-suggest]');
-    if (sug) { hideSuggest(); location.hash = '#/app/' + sug.getAttribute('data-suggest'); return; }
+    if (sug) { clearTimeout(searchTimer); hideSuggest(); location.hash = '#/app/' + sug.getAttribute('data-suggest'); return; }
 
     var cancelBtn = closest(t, '[data-cancel]');
-    if (cancelBtn) { cancelInstall(cancelBtn.getAttribute('data-cancel')); return; }
+    if (cancelBtn) { cancelInstall(cancelBtn.getAttribute('data-cancel')); render(); return; }
 
     var unBtn = closest(t, '[data-uninstall]');
     if (unBtn) { uninstall(unBtn.getAttribute('data-uninstall')); return; }
@@ -1795,26 +1671,11 @@
 
     if (closest(t, '[data-credits]')) { openCredits(); return; }
 
-    // 卡片 / 左栏 → 详情
-    var openBtn = closest(t, '[data-open]');
-    if (openBtn && !closest(t, 'button')) {
-      location.hash = '#/app/' + openBtn.getAttribute('data-open');
-      return;
-    }
+    // 左栏 → 详情
     var openApp = closest(t, '[data-open-app]');
     if (openApp) {
       location.hash = '#/app/' + openApp.getAttribute('data-open-app');
       return;
-    }
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') {
-      var card = document.activeElement;
-      if (card && card.getAttribute && card.getAttribute('data-open')) {
-        e.preventDefault();
-        location.hash = '#/app/' + card.getAttribute('data-open');
-      }
     }
   });
 
@@ -1837,7 +1698,7 @@
     var nodes = document.querySelectorAll('[data-fav="' + id + '"]');
     for (var k = 0; k < nodes.length; k++) {
       nodes[k].setAttribute('aria-pressed', isFav(id) ? 'true' : 'false');
-      if (nodes[k].classList.contains('btn')) {
+      if (nodes[k].classList.contains('btn') && !nodes[k].classList.contains('btn-icon')) {
         nodes[k].innerHTML = ico('i-heart') + '<span>' + (isFav(id) ? '已收藏' : '加入收藏') + '</span>';
       }
     }
@@ -1850,6 +1711,8 @@
     if (!img || !MEDIA[i]) return;
     img.style.objectPosition = MEDIA[i].pos;
     img.style.filter = MEDIA[i].filter;
+    img.style.transformOrigin = MEDIA[i].pos;
+    img.style.transform = i ? 'scale(1.55)' : 'none';
     if (cap) cap.textContent = MEDIA[i].cap;
     var btns = document.querySelectorAll('[data-media]');
     for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('on', k === i);
@@ -1868,11 +1731,10 @@
 
   function showSuggest(q) {
     if (!suggestEl) return;
-    q = String(q || '').trim().toLowerCase();
+    q = searchKey(q);
     if (!q) { hideSuggest(); return; }
     var hits = GAMES.filter(function (g) {
-      var hay = [g.title, g.en, g.line, g.tags.join(' '), CAT_NAME[g.cat]].join(' ').toLowerCase();
-      return hay.indexOf(q) >= 0;
+      return matchesGame(g, q);
     }).slice(0, 6);
     suggestEl.innerHTML = hits.length
       ? hits.map(function (g) {
@@ -1892,10 +1754,7 @@
     if (!items.length) return false;
     suggestIndex = (suggestIndex + step + items.length) % items.length;
     for (var i = 0; i < items.length; i++) items[i].classList.toggle('on', i === suggestIndex);
-    var cur = items[suggestIndex];
-    if (cur && cur.getAttribute('data-suggest')) {
-      // 只做高亮，回车再生效
-    }
+    items[suggestIndex].scrollIntoView({ block: 'nearest' });
     return true;
   }
 
@@ -1917,21 +1776,26 @@
       if (e.key === 'ArrowUp') { if (moveSuggest(-1)) { e.preventDefault(); } return; }
       if (e.key === 'Enter') {
         var items = suggestEl ? suggestEl.querySelectorAll('.suggest-item') : [];
-        var pick = suggestIndex >= 0 ? items[suggestIndex] : items[0];
+        var pick = this.value.trim() && (suggestIndex >= 0 ? items[suggestIndex] : items[0]);
         if (pick) {
           e.preventDefault();
+          clearTimeout(searchTimer);
           hideSuggest();
           location.hash = '#/app/' + pick.getAttribute('data-suggest');
         }
         return;
       }
       if (e.key === 'Escape') {
+        clearTimeout(searchTimer);
         hideSuggest();
         this.value = ''; state.prefs.q = ''; savePrefs();
         if (currentRoute.view === 'library') { syncLibUrl(); render(); }
+        else if (currentRoute.view === 'search') location.hash = '#/store';
       }
     });
-    search.addEventListener('blur', function () { setTimeout(hideSuggest, 160); });
+    search.addEventListener('blur', function () {
+      setTimeout(function () { if (document.activeElement !== search) hideSuggest(); }, 160);
+    });
   }
 
   document.addEventListener('keydown', function (e) {
@@ -1978,38 +1842,8 @@
   if (stopBtn) stopBtn.addEventListener('click', function () { stopRun(); });
 
   /* ---------------- 路由与历史 ---------------- */
-  var histBack = document.getElementById('nav-back');
-  var histFwd = document.getElementById('nav-fwd');
-  var navStack = [(location.hash || '#/store')];
-  var navIdx = 0;
-  var popping = false;
-
-  function paintHist() {
-    if (histBack) histBack.disabled = navIdx <= 0;
-    if (histFwd) histFwd.disabled = navIdx >= navStack.length - 1;
-  }
-  function recordNav() {
-    var h = location.hash || '#/store';
-    if (popping) {
-      var j = navStack.lastIndexOf(h);
-      if (j >= 0) navIdx = j;
-    } else {
-      navStack = navStack.slice(0, navIdx + 1);
-      navStack.push(h);
-      navIdx = navStack.length - 1;
-    }
-    paintHist();
-  }
-  window.addEventListener('popstate', function () {
-    popping = true;
-    setTimeout(function () { popping = false; }, 0);
-  });
-  if (histBack) histBack.addEventListener('click', function () { history.back(); });
-  if (histFwd) histFwd.addEventListener('click', function () { history.forward(); });
-  paintHist();
-
   window.addEventListener('hashchange', function () {
-    recordNav();
+    clearTimeout(searchTimer);
     hideSuggest();
     render();
     window.scrollTo(0, 0);
@@ -2023,8 +1857,8 @@
     if (av) av.textContent = name ? name.slice(0, 1).toUpperCase() : '?';
     var note = document.querySelector('[data-lock-note]');
     if (note && currentRoute.view === 'app') {
-      note.textContent = gateOk() ? '可以开始游戏' : '需要登录 + 邀请码';
-      note.style.color = gateOk() ? '#9fd45c' : '';
+      note.textContent = gateOk() ? '可以开始游戏' : '登录并填写邀请码';
+      note.style.color = gateOk() ? 'var(--success)' : '';
     }
   }, 3000);
 
@@ -2033,10 +1867,4 @@
 
   /* ---------------- 启动 ---------------- */
   render();
-  // 首次进入的提示
-  if (!installedCount() && !state.feed.length) {
-    setTimeout(function () {
-      toast('info', '欢迎来到客户端', '从库里安装第一款作品', '网页作品几秒就能装好，下载专区会久一点。', 'i-download');
-    }, 900);
-  }
 })();

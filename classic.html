@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#11131a">
 <meta name="arcade-api" content="https://arcade.ghbqu.dpdns.org">
 <title>小宇游戏厅 · 下一场冒险，从这里开始</title>
-<meta name="description" content="小宇游戏厅：发现生存、冒险、竞速、剧情与生活游戏。分类浏览、即时搜索、收藏喜爱的作品，另有 UOS ARM64 兼容运行包下载。">
+<meta name="description" content="小宇游戏厅：发现生存、冒险、竞速、剧情与生活游戏。分类浏览、即时搜索、收藏喜爱的作品。">
 <meta property="og:title" content="小宇游戏厅 · 下一场冒险，从这里开始">
-<meta property="og:description" content="13 款游戏，12 款网页作品与 UOS ARM64 下载。发现你的下一场冒险。">
+<meta property="og:description" content="12 款网页游戏。发现你的下一场冒险。">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/arcade.css">
 </head>
@@ -17,7 +17,7 @@
 <a class="skip-link" href="#library">跳到游戏列表</a>
 <header class="site-header"><div class="header-inner">
   <a class="brand" href="./" aria-label="小宇游戏厅首页"><span class="brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h13l3 8-2 4v12H7V16l3-4Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 7h10l2 6H9Zm-1 13h11M13 17v5m6-4v1M10 25h11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>小宇<span class="brand-soft">游戏厅</span><small>XIAOYU ARCADE</small></span></a>
-  <nav class="header-nav" aria-label="主导航"><a href="#library" class="active" data-nav="discover">发现游戏</a><button type="button" data-view="favorites">我的收藏</button><button type="button" data-platform="download">下载专区<span class="nav-new"></span></button></nav>
+  <nav class="header-nav" aria-label="主导航"><a href="#library" class="active" data-nav="discover">发现游戏</a><button type="button" data-view="favorites">我的收藏</button></nav>
   <div class="header-actions"><button class="header-search" type="button" id="focus-search" aria-label="搜索游戏"><svg class="icon " aria-hidden="true"><use href="#i-search"></use></svg><kbd>/</kbd></button><div class="accountbar" id="accountbar" data-state="login"><span class="ab-dot" aria-hidden="true"></span><span class="ab-name sr-only" id="ab-name">未登录</span><span class="ab-note sr-only" id="ab-note">登录后凭邀请码进入</span><button type="button" class="ab-btn" id="ab-main">登录 / 注册</button><button type="button" class="ab-btn ab-ghost" id="ab-logout" hidden>退出</button></div></div>
 </div></header>
 <div class="page-layout">
@@ -33,21 +33,16 @@
 <main id="main-content">
  <section class="intro"><div><span class="eyebrow"><span></span> GOOD TIME, GREAT GAMES</span><h1>下一场冒险，<span>从这里开始。</span></h1><p>挑一款喜欢的游戏，把这一刻留给自己。</p></div><div class="collection-stat"><strong>12<span>款</span></strong><span>小而有趣，持续收录</span></div></section>
  <section class="featured-row" aria-label="本期推荐">
-  <a class="feature-main entry" href="games/60-seconds-reatomized/" data-access="public" data-visit="60-seconds"><img src="assets/covers/60-seconds.svg" alt="避难所主题插画" width="640" height="360" fetchpriority="high"><div class="feature-shade"></div><div class="feature-content"><div class="feature-badges"><span class="new-badge">新游戏入库</span><span>UOS ARM64 · 下载</span></div><h2>末日来临，<br>你只有 <em>60 秒。</em></h2><p>搜集物资，带上家人。<br>避难所里的每一天，都由你决定。</p><span class="feature-button">查看下载与运行指南 <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></span></div><div class="feature-index" aria-hidden="true">01 <span>/ 02</span></div></a>
+  <a class="feature-main entry" href="games/60-seconds-reatomized/web/" data-visit="60-seconds-web"><img src="assets/covers/60-seconds.svg" alt="避难所主题插画" width="640" height="360" fetchpriority="high"><div class="feature-shade"></div><div class="feature-content"><div class="feature-badges"><span class="new-badge">新游戏入库</span><span>网页即玩</span></div><h2>末日来临，<br>你只有 <em>60 秒。</em></h2><p>搜集物资，带上家人。<br>避难所里的每一天，都由你决定。</p><span class="feature-button">开始游戏 <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></span></div><div class="feature-index" aria-hidden="true">01 <span>/ 02</span></div></a>
   <a class="feature-side entry" href="games/void-survivors/" data-visit="void-survivors"><img src="assets/covers/void-survivors.svg" alt="深空飞船主题插画" width="640" height="360"><span class="pick-badge"><svg class="icon " aria-hidden="true"><use href="#i-flame"></use></svg> 今日精选</span><div class="feature-side-content"><span>ROGUELITE / 太空生存</span><h2>向星海，<br>再出发一次。</h2><div><span>深空幸存者</span><span class="round-arrow"><svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div></a>
  </section>
  <section id="library" class="library" aria-labelledby="library-title">
   <div class="library-heading"><div><span class="section-kicker">THE COLLECTION</span><h2 id="library-title">发现好游戏 <span id="result-count">12</span></h2></div><div class="search-box"><svg class="icon " aria-hidden="true"><use href="#i-search"></use></svg><label class="sr-only" for="game-search">搜索名称、类型或关键词</label><input id="game-search" type="search" placeholder="搜索名称、类型、关键词…" autocomplete="off" maxlength="100"><button type="button" id="clear-search" aria-label="清除搜索" hidden><svg class="icon " aria-hidden="true"><use href="#i-close"></use></svg></button><kbd>/</kbd></div></div>
   <div class="category-chips" role="group" aria-label="游戏类型"><button type="button" class="category-chip active" data-category="all" aria-pressed="true">全部游戏</button><button type="button" class="category-chip" data-category="survival" aria-pressed="false">生存挑战</button><button type="button" class="category-chip" data-category="adventure" aria-pressed="false">冒险闯关</button><button type="button" class="category-chip" data-category="racing" aria-pressed="false">竞速对战</button><button type="button" class="category-chip" data-category="story" aria-pressed="false">剧情模拟</button><button type="button" class="category-chip" data-category="life" aria-pressed="false">休闲生活</button></div>
-  <div class="library-toolbar"><div class="platform-filters" role="group" aria-label="游戏平台"><button type="button" data-platform="all" class="active" aria-pressed="true">全部平台</button><button type="button" data-platform="web" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</button><button type="button" data-platform="download" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg>UOS 下载</button></div><label class="sort-control">排序<select id="game-sort" aria-label="游戏排序"><option value="featured">推荐顺序</option><option value="name">游戏名称</option><option value="recent">最近浏览</option></select></label></div>
+  <div class="library-toolbar"><span>网页游戏</span><label class="sort-control">排序<select id="game-sort" aria-label="游戏排序"><option value="featured">推荐顺序</option><option value="name">游戏名称</option><option value="recent">最近浏览</option></select></label></div>
   <div class="active-view" id="active-view" hidden><span id="view-label"></span><button type="button" id="reset-filters">重置筛选 <svg class="icon " aria-hidden="true"><use href="#i-close"></use></svg></button></div>
-  <p class="sr-only" aria-live="polite" aria-atomic="true" id="search-status">显示全部 13 款游戏</p>
-  <div class="game-grid" id="game-grid"><article class="game-card" data-id="60-seconds" data-category="survival" data-platform="download" data-title="60 秒！重制版" data-search="60 秒！重制版 60 SECONDS! REATOMIZED 六十秒搜集物资，一家人躲进避难所。每一个决定，都关乎下一天。 六十秒 重制版 60 seconds reatomized linux uos arm64 安卓 android 核战争 避难所 UOS ARM64 末日生存" data-order="0" style="--card-accent:#eaa552">
-  <a class="entry card-main" href="games/60-seconds-reatomized/" data-access="public" data-visit="60-seconds">
-    <div class="cover"><img src="assets/covers/60-seconds.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-badge">新收录</span><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg></span></div>
-    <div class="card-body"><div class="card-genre">生存 · 策略<span>单人</span></div><h3>60 秒！重制版</h3><p>六十秒搜集物资，一家人躲进避难所。每一个决定，都关乎下一天。</p><div class="card-tags"><span>UOS ARM64</span><span>末日生存</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg>UOS ARM64 下载</span><span class="card-action">查看运行指南<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
-  </a><button class="favorite-button" type="button" data-favorite="60-seconds" aria-pressed="false" aria-label="收藏60 秒！重制版"><svg class="icon " aria-hidden="true"><use href="#i-heart"></use></svg></button>
-</article><article class="game-card" data-id="60-seconds-web" data-category="survival" data-platform="web" data-title="60 秒！重制版 · 网页版" data-search="60 秒！重制版 网页版 60 SECONDS! REATOMIZED WEB 六十秒搜集物资，一家人躲进避难所，网页版打开即玩。 六十秒 重制版 网页 浏览器 核战争 避难所 末日生存" data-order="12" style="--card-accent:#eaa552">
+  <p class="sr-only" aria-live="polite" aria-atomic="true" id="search-status">显示全部 12 款游戏</p>
+  <div class="game-grid" id="game-grid"><article class="game-card" data-id="60-seconds-web" data-category="survival" data-platform="web" data-title="60 秒！重制版 · 网页版" data-search="60 秒！重制版 网页版 60 SECONDS! REATOMIZED WEB 六十秒搜集物资，一家人躲进避难所，网页版打开即玩。 六十秒 重制版 网页 浏览器 核战争 避难所 末日生存" data-order="12" style="--card-accent:#eaa552">
   <a class="entry card-main" href="games/60-seconds-reatomized/web/" data-visit="60-seconds-web">
     <div class="cover"><img src="assets/covers/60-seconds.svg" alt="" loading="lazy" width="640" height="360"><span class="cover-badge">网页版</span><span class="cover-open"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg></span></div>
     <div class="card-body"><div class="card-genre">生存 · 策略<span>单人</span></div><h3>60 秒！重制版 · 网页版</h3><p>六十秒搜集物资，一家人躲进避难所。网页版打开即玩。</p><div class="card-tags"><span>浏览器即玩</span><span>末日生存</span></div><div class="card-bottom"><span><svg class="icon " aria-hidden="true"><use href="#i-monitor"></use></svg>网页即玩</span><span class="card-action">进入游戏<svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></span></div></div>
@@ -111,10 +106,9 @@
   <div class="empty-state" id="empty-state" hidden><div><svg class="icon " aria-hidden="true"><use href="#i-search"></use></svg></div><h3 id="empty-title">还没有找到这款游戏</h3><p id="empty-text">试试其他关键词，或换一个分类看看。</p><button type="button" id="empty-reset">浏览全部游戏 <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
   <div class="collection-end"><span></span>好玩的世界，不止一种<span></span></div>
  </section>
- <section class="download-strip"><div class="download-strip-icon"><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg></div><div><span>给你的 Linux 桌面，一点新乐趣</span><p>《60 秒！重制版》UOS ARM64 兼容运行包，需要 Android 应用环境。</p></div><a href="games/60-seconds-reatomized/">查看运行指南 <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></a></section>
  <div class="status-note"><span class="status-dot"></span><span id="bar-hint">网页游戏沿用账号、邀请码与开放时段规则</span><span class="status-separator">·</span><span>收藏保存在当前浏览器</span></div>
  <footer class="site-footer"><div><a class="footer-brand" href="./">小宇游戏厅 <span>XIAOYU ARCADE</span></a><p>一些值得花时间的小世界。</p></div><div class="footer-right"><a href="https://github.com/GHBQU/game" target="_blank" rel="noopener">GitHub <svg class="icon " aria-hidden="true"><use href="#i-external"></use></svg></a><button type="button" id="show-credits">作品署名</button><span>© 2026 小宇.GAY · 保留所有权利 · <a href="LICENSE" style="text-decoration:underline">授权声明</a></span></div></footer>
- <details class="credits" id="credits"><summary>作品与素材说明</summary><p>IP, PLEASE 与 IPO, PLEASE 为原团队开发的静态镜像；IP, PLEASE 使用 MIT 许可。暗夜幸存者由 wyc &amp; DeepSeek 开发。纸片勇者角色为儿童手绘，代码与纸艺包装由 WorkBuddy 完成。其他作品说明见各游戏及仓库文档。首页封面为主题插画。《60 Seconds! Reatomized》提供原 Android APK 的兼容运行包，需要 Android 应用环境，尚未在 UOS 实机验证；游戏相关权利归原权利人。</p></details>
+ <details class="credits" id="credits"><summary>作品与素材说明</summary><p>IP, PLEASE 与 IPO, PLEASE 为原团队开发的静态镜像；IP, PLEASE 使用 MIT 许可。暗夜幸存者由 wyc &amp; DeepSeek 开发。纸片勇者角色为儿童手绘，代码与纸艺包装由 WorkBuddy 完成。其他作品说明见各游戏及仓库文档。首页封面为主题插画。《60 Seconds! Reatomized》相关权利归原权利人。</p></details>
 </main>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -177,6 +171,6 @@
 <script src="holidays.js"></script>
 <script src="arcade.js"></script>
 <script src="assets/account-ui.js"></script>
-<script src="assets/library.js"></script>
+<script src="assets/library.js?v=20261226"></script>
 </body>
 </html>

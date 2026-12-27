@@ -11,8 +11,6 @@ const FILES = [
   'arcade.js', 'arcade-progress.js', 'holidays.js',
   'assets/steam.js', 'assets/account-ui.js', 'assets/library.js',
   'server/src/index.js', 'server/src/calendar.js',
-  'games/60-seconds-reatomized/detail.js',
-  'games/60-seconds-reatomized/download.config.js',
 ];
 
 const MARK = 'COPYRIGHT-NOTICE-XIAOYU-ARCADE';

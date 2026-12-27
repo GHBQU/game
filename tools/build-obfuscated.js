@@ -20,8 +20,6 @@ const OUT = path.join(ROOT, 'dist');
 const ENTRIES = [
   'arcade.js', 'arcade-progress.js', 'arcade-game.js', 'holidays.js',
   'site-lock.js', 'assets/steam.js', 'assets/account-ui.js', 'assets/library.js',
-  'games/60-seconds-reatomized/detail.js',
-  'games/60-seconds-reatomized/download.config.js',
 ];
 /* 只发布浏览器需要的东西：后端源码、工具、文档不进 Pages，
    既减小体积，也避免把服务端/板子代码暴露到公开站点。 */
