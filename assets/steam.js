@@ -64,9 +64,29 @@
       engine: 'WebGL', badge: '多人联机', badgeKind: ''
     },
     {
+      id: 'cloudline', title: '云端航空 · 飞行模拟器', en: 'CLOUDLINE AVIATION · FLIGHT SIMULATOR',
+      cat: 'story', platform: 'web',
+      cover: 'assets/covers/cloudline.svg', url: 'games/cloudline/',
+      accent: '#4fd1ff', line: '飞行 · 模拟', players: '单人',
+      tags: ['3D 飞行', '自由探索', '模拟驾驶', '航司经营'],
+      short: '从云港起飞，驾驶 8 种飞机往返 16 座机场，挑战侧风着陆和夜间进近。',
+      para: [
+        '第一架飞机是塞斯纳 172。沿跑道加速，轻轻抬起机头，云港的航站楼就落在了身后。',
+        '在地图上选好出发地和目的地，调一调风力和时间。去蓝湾练一次侧风着陆，或等到天黑，跟着仪表和跑道灯飞回云港。',
+        '执飞职业航班可以赚取工资、积累经验。用第一笔积蓄添一架支线客机，设计机身涂装，再挑一座机场开办自己的航空公司。'
+      ],
+      features: [
+        { t: '16 座机场', d: '在 120 × 120 公里的地图上规划航线，飞越海湾、沙漠和雪山。' },
+        { t: '8 种机型', d: '从单发教练机到超音速客机，练习掌握不同的起飞和着陆速度。' },
+        { t: '5 项挑战', d: '练习夜航、短跑道降落和紧急迫降，落地后查看着陆评分。' }
+      ],
+      released: '2026-12-28', developer: '小宇游戏厅',
+      engine: 'Three.js · WebGL', badge: '新上架', badgeKind: 'gold'
+    },
+    {
       id: 'yuanwang', title: '远望号', en: 'YUANWANG · 07',
       cat: 'life', platform: 'web',
-      cover: 'assets/covers/yuanwang.webp', url: 'games/yuanwang/',
+      cover: 'assets/covers/yuanwang.svg', url: 'games/yuanwang/',
       accent: '#ffcb79', line: '太空 · 生活模拟', players: '单人',
       tags: ['世代飞船', '生活模拟', '舱室经营', '2D 剖面'],
       short: '从一棵祖传的梨树开始，陪伴几代居民飞往 150 年后的星港 b。',
@@ -413,6 +433,7 @@
   var ACH_ICON = { survival: 'i-flame', adventure: 'i-compass', racing: 'i-flag', story: 'i-book', life: 'i-leaf' };
 
   var ACH_BY_ID = {
+    'cloudline': ['首航', '常驻机库', '一小时机长'],
     'yuanwang': ['登上远望号', '家在星海', '一小时航程'],
     'emberwatch': ['提灯入林', '守住黎明', '一小时远征'],
     'super-kart-8': ['第一个弯道', '冲过终点线', '一小时车手'],
@@ -877,6 +898,7 @@
      12. 发现
      ------------------------------------------------------------------ */
   var FEATURES = [
+    { id: 'cloudline', title: '云端航空', intro: '从云港起飞，穿过云海，在雪岭高原降落。' },
     { id: 'yuanwang', intro: '照料一棵来自地球的梨树，陪几代居民抵达星港 b。' },
     { id: 'void-survivors', intro: '穿越星云与弹幕，在无尽深空中突出重围。' },
     { id: 'emberwatch', intro: '提灯走进暮影森林，守到黎明的第一束光。' },
@@ -887,7 +909,7 @@
   var storeCategory = 'all';
 
   function storeGames() {
-    var first = ['yuanwang', 'super-kart-8', 'emberwatch', 'starfield-farm', 'maze-echo', '60-seconds-web', 'paper-hero', 'void-survivors', 'night-survivors'];
+    var first = ['cloudline', 'yuanwang', 'super-kart-8', 'emberwatch', 'starfield-farm', 'maze-echo', '60-seconds-web', 'paper-hero', 'void-survivors', 'night-survivors'];
     var list = first.map(function (id) { return BY_ID[id]; })
       .concat(GAMES.filter(function (g) { return first.indexOf(g.id) < 0; }));
     return list.filter(function (g) { return storeCategory === 'all' || g.cat === storeCategory; })
@@ -901,7 +923,7 @@
         '<img src="' + g.cover + '" alt="" draggable="false" ' + (i === heroIndex ? 'fetchpriority="high"' : 'loading="lazy"') + '>' +
         '<div class="hero-copy">' +
           '<div class="hero-label">' + ico('i-spark') + '今日精选</div>' +
-          '<h1>' + esc(g.title) + '</h1>' +
+          '<h1>' + esc(feature.title || g.title) + '</h1>' +
           '<p>' + esc(feature.intro) + '</p>' +
           '<div class="hero-actions">' + primaryBtn(g) +
           '<a href="#/app/' + g.id + '">查看详情' + ico('i-chev') + '</a></div>' +

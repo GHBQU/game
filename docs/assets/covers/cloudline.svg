@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">云端航空 · 飞行模拟器</title>
+<desc id="desc">蓝白双发客机掠过晨光里的云海，机翼下是碧蓝的海湾与群岛。</desc>
+<defs>
+  <linearGradient id="sky" x1=".55" y1="0" x2=".44" y2=".76">
+    <stop stop-color="#0569d1"/><stop offset=".35" stop-color="#14b3fa"/><stop offset=".72" stop-color="#7decfe"/><stop offset="1" stop-color="#fff1c8"/>
+  </linearGradient>
+  <radialGradient id="sun"><stop stop-color="#fffedf"/><stop offset=".24" stop-color="#fff3ac" stop-opacity=".85"/><stop offset=".58" stop-color="#fff5bb" stop-opacity=".33"/><stop offset="1" stop-color="#ffffcb" stop-opacity="0"/></radialGradient>
+  <linearGradient id="cloud" x2=".15" y2="1"><stop stop-color="#fffef6"/><stop offset=".4" stop-color="#fffef2"/><stop offset=".72" stop-color="#cdf4ff"/><stop offset="1" stop-color="#74c1f8"/></linearGradient>
+  <linearGradient id="shadow" x2=".4" y2="1"><stop stop-color="#a5deff"/><stop offset="1" stop-color="#4297e1"/></linearGradient>
+  <linearGradient id="sea" x1=".25" x2=".65" y2="1"><stop stop-color="#41d5ed"/><stop offset=".38" stop-color="#079ce2"/><stop offset=".79" stop-color="#0766c4"/><stop offset="1" stop-color="#0d51a6"/></linearGradient>
+  <linearGradient id="reef" x2="0" y2="1"><stop stop-color="#88fff1"/><stop offset=".25" stop-color="#18e6da"/><stop offset="1" stop-color="#0588c9"/></linearGradient>
+  <linearGradient id="hull" x1=".42" y1=".13" x2=".57" y2=".93">
+    <stop stop-color="#fff9d7"/><stop offset=".19" stop-color="#fff"/><stop offset=".39" stop-color="#eafaff"/><stop offset=".65" stop-color="#a4d5ec"/><stop offset=".8" stop-color="#5388bd"/><stop offset="1" stop-color="#213e74"/>
+  </linearGradient>
+  <radialGradient id="nose" cx=".22" cy=".34" r=".62"><stop stop-color="white"/><stop offset=".5" stop-color="#f8feff"/><stop offset="1" stop-color="#b5e7ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="blue" x1=".35" y1="0" x2=".6" y2="1"><stop stop-color="#35e8ff"/><stop offset=".26" stop-color="#02aff4"/><stop offset=".54" stop-color="#0073d6"/><stop offset=".78" stop-color="#134391"/><stop offset="1" stop-color="#0d255f"/></linearGradient>
+  <linearGradient id="fin" x1=".56" y1="0" x2=".38" y2=".91"><stop stop-color="#083487"/><stop offset=".44" stop-color="#0758bc"/><stop offset="1" stop-color="#07bded"/></linearGradient>
+  <linearGradient id="foil" x1=".43" y1=".4" x2=".37" y2=".8"><stop stop-color="#f8fdff"/><stop offset=".22" stop-color="#d6f7ff"/><stop offset=".66" stop-color="#8eb5da"/><stop offset="1" stop-color="#26457e"/></linearGradient>
+  <linearGradient id="metal" x1=".73" y1=".02" x2=".2" y2="1"><stop stop-color="white"/><stop offset=".25" stop-color="#7eb1d8"/><stop offset=".48" stop-color="#223569"/><stop offset=".72" stop-color="#7591b1"/><stop offset="1" stop-color="#e7fafd"/></linearGradient>
+  <linearGradient id="glass" x1=".37" x2=".51" y2="1"><stop stop-color="#081933"/><stop offset=".42" stop-color="#0e3970"/><stop offset=".6" stop-color="#187baf"/><stop offset=".64" stop-color="#0c3860"/><stop offset="1" stop-color="#041536"/></linearGradient>
+  <linearGradient id="cowl" x1=".4" y1=".02" x2=".55" y2="1"><stop stop-color="#f7feff"/><stop offset=".21" stop-color="#cadff3"/><stop offset=".42" stop-color="#799ec2"/><stop offset=".65" stop-color="#3d649c"/><stop offset=".92" stop-color="#072061"/><stop offset="1" stop-color="#54ace3"/></linearGradient>
+  <radialGradient id="fan"><stop stop-color="#41648c"/><stop offset=".36" stop-color="#243860"/><stop offset="1" stop-color="#050e2b"/></radialGradient>
+  <radialGradient id="flare"><stop stop-color="#fff"/><stop offset=".27" stop-color="#fff5bd" stop-opacity=".9"/><stop offset="1" stop-color="#fffddd" stop-opacity="0"/></radialGradient>
+  <g id="spark"><circle r="23" fill="url(#flare)"/><path fill="#fff" d="M-28 0-3-2 0-16 2-2 29 0 2 2 0 16-3 2Z"/></g>
+  <g id="puff">
+    <path fill="url(#cloud)" d="M0 100Q7 77 41 80Q40 51 68 52C76 12 104-1 138 1Q181 4 189 47Q219 39 233 70Q271 66 282 92Q232 107 131 107Z"/>
+    <path fill="#fff" d="M45 66Q50 51 72 56C82 12 126-1 147 12Q173 21 176 37Q189 15 148 3Q91-13 67 50Q50 49 45 66Z"/>
+    <path fill="#98d7fc" opacity=".72" d="M37 95Q63 74 94 86Q105 47 153 58Q167 60 173 73Q204 61 215 87Q243 77 273 94Q204 102 158 99Z"/>
+  </g>
+  <path id="blade" d="M-4-10Q-18-25-14-44Q-10-46-4-46Q-10-28 3-12Z" fill="#425c83"/>
+  <g id="quadrant"><use xlink:href="#blade"/><use xlink:href="#blade" transform="rotate(18)"/><use xlink:href="#blade" transform="rotate(36)"/><use xlink:href="#blade" transform="rotate(54)"/><use xlink:href="#blade" transform="rotate(72)"/></g>
+  <g id="turbine">
+    <path fill="#142c59" d="M35-49 89-51Q119-35 101 12L49 40Z"/>
+    <path fill="url(#metal)" d="M56-53 93-52Q117-29 99 20L55 42Z"/>
+    <path fill="url(#cowl)" d="M-9-61Q18-70 73-64C104-60 112-13 96 26Q90 38 70 43L18 59Z"/>
+    <path fill="url(#blue)" d="M4-61Q38-73 74-64C99-57 101-33 100-23Q58-27 41 13Q30 28 7 33Z"/>
+    <path fill="#00ceff" d="M35-34Q68-53 97-44L99-36Q71-43 41-25Z"/>
+    <path fill="#d9ffff" d="M4-61Q60-77 83-60L45-61 24-55Z"/>
+    <path fill="#163565" d="M43 41 96 16Q86 39 71 41L24 57Z"/>
+    <ellipse rx="56" ry="62" fill="url(#metal)" stroke="#132e65" stroke-width="1.4"/>
+    <path fill="#fffae1" d="M-52 18C-70-41-6-98 38-45C-5-83-56-37-52 18Z"/>
+    <ellipse rx="49" ry="54" fill="#081534"/>
+    <g transform="translate(3 -1) scale(.96 1.05)">
+      <circle r="47" fill="url(#fan)"/>
+      <use xlink:href="#quadrant"/><use xlink:href="#quadrant" transform="rotate(90)"/><use xlink:href="#quadrant" transform="rotate(180)"/><use xlink:href="#quadrant" transform="rotate(270)"/>
+      <circle r="15" fill="#041128"/><ellipse cx="-2" cy="-1" rx="11" ry="12" fill="url(#metal)"/>
+      <circle cx="-5" cy="-1" r="7" fill="#1a2b52"/><path d="M-4-4Q-10-3-6 3Q-1 6 2 0" fill="none" stroke="#cae6ef" stroke-width="2.3"/>
+    </g>
+    <path d="M-43 21Q-16 72 32 37Q-17 84-43 21" fill="#8fe0ff"/>
+  </g>
+  <path id="jet" d="M243 268Q256 240 277 227Q307 196 359 188C423 178 564 154 609 168Q649 177 621 197C582 222 495 285 403 328C351 353 280 348 250 322Q226 301 243 268Z"/>
+  <clipPath id="body"><use xlink:href="#jet"/></clipPath>
+  <g id="windows" fill="#103664"><rect width="6.5" height="11" rx="3"/><rect x="12" width="6.5" height="11" rx="3"/><rect x="24" width="6.5" height="11" rx="3"/><rect x="36" width="6.5" height="11" rx="3"/></g>
+</defs>
+<!-- 晨光、云层和岛礁 -->
+<rect width="960" height="540" fill="url(#sky)"/>
+<circle cx="162" cy="167" r="279" fill="url(#sun)"/>
+<circle cx="162" cy="167" r="54" fill="#fffede"/>
+<g fill="#fff" opacity=".7">
+  <path d="M208 100 426-5H454ZM311 81 506-2 490 8ZM748 126 970 42V51ZM-20 176 132 137 15 175Z"/>
+  <path d="M330 146Q577 113 970-16V5Q715 81 330 146" opacity=".56"/>
+</g>
+<g transform="rotate(-6 480 270)">
+  <use xlink:href="#puff" transform="translate(291 223) scale(.81 .85)"/>
+  <use xlink:href="#puff" transform="translate(500 168) scale(1.26 1.47)"/>
+  <use xlink:href="#puff" transform="translate(812 69) scale(1.34 1.77)"/>
+  <use xlink:href="#puff" transform="translate(687 152) scale(1.47 1.5)"/>
+  <use xlink:href="#puff" transform="translate(621 241) scale(1.17 .9)"/>
+  <use xlink:href="#puff" transform="translate(-114 110) scale(1.12 1.61)"/>
+  <use xlink:href="#puff" transform="translate(77 197) scale(1.21 .99)"/>
+  <path d="M-50 274 64 260 89 269 146 260 257 289 458 281 519 262 582 291 667 250 750 286 877 242 999 275V350H-50Z" fill="#5ebcdc"/>
+  <path d="M-50 296 84 270 137 284 196 279 311 311 546 307 592 287 643 296 742 256 797 281 883 263 1010 192V360H-50Z" fill="#3299c7"/>
+  <path d="M-50 291H1010V600H-50Z" fill="url(#sea)"/>
+  <path fill="#6cecee" d="M495 302 628 301 613 308 729 311 773 301 994 294V405L878 379 800 375 803 362 844 352 681 344 684 324 513 312Z"/>
+  <path fill="#07749e" d="M570 306 706 285 749 273 801 275 849 256 885 248 915 261 974 217 1030 227V351L874 343 785 326 721 324 692 314Z"/>
+  <path fill="#54cdb1" d="M607 302 712 284 751 274 706 295 754 296 850 255 885 248 847 275 817 282 786 302 960 270 1020 297 926 329 821 315 699 311Z"/>
+  <path fill="url(#reef)" d="M1030 359 900 354 807 368 826 380 756 382 680 410 718 422 540 452 571 479 699 486 686 503 567 527 586 559H1020Z"/>
+  <path fill="#fcfbc3" d="M1000 357 837 374 865 383 765 395 711 409 789 418 712 443 628 453 612 466 727 468 813 448 845 460 788 473 767 499 621 531 654 566H1020Z"/>
+  <path fill="#11616e" d="M1014 353 946 354 904 374 863 377 882 387 760 399 733 407 798 416 766 432 676 452 630 463 722 464 823 444 857 462 801 474 780 498 659 529 655 561H1010Z"/>
+  <path fill="#0e8d78" d="M1010 321 945 339 854 391 784 393 732 407 812 405 731 434 630 462 751 446 840 428 906 456 771 505 660 527 761 526 822 494 910 497 1001 461Z"/>
+  <path fill="#78d16c" d="M737 406 787 395 832 398 924 359 866 395 841 405 900 401 993 362 954 398 871 415 793 429 719 448 665 453 797 411Z"/>
+  <path fill="#083963" opacity=".7" d="M833 493 884 463 907 400 940 447 960 414 993 384 996 548 899 526 856 536 774 529Z"/>
+  <path fill="#1ba17e" d="M830 493 909 398 877 464 906 449 939 454 988 406 963 453 906 469 889 488 824 503 789 498Z"/>
+  <path fill="#9efbc1" d="M864 444 907 398 889 430 894 419 879 440ZM944 452 995 399 964 441Z"/>
+  <g fill="#b6ffff">
+    <path d="M405 400 497 397 525 401ZM337 421 382 422 351 424 287 423ZM421 445 490 440 482 445ZM492 359 557 354 527 358ZM560 382 593 381 593 383ZM211 375 363 370 268 375ZM792 358 861 356 852 358ZM423 509 511 500 483 509Z" opacity=".62"/>
+    <path d="M485 471q38-12 71-4l-38 1 21 2ZM352 388 385 386 382 388ZM524 431 565 426 550 430ZM565 516 642 503 613 511ZM311 454l-68 7 52-7Z"/>
+    <path d="M480 484l10 3-11 2-7-2ZM482 485Q453 489 408 535L455 496ZM473 489L398 513 464 489Z"/>
+  </g>
+</g>
+<path fill="url(#cloud)" d="M0 289Q67 249 121 317Q163 314 188 342Q269 315 299 392Q369 389 395 442Q466 436 478 510Q511 506 549 548H0Z"/>
+<path fill="url(#shadow)" d="M0 320Q52 291 85 345Q119 341 147 367Q191 338 243 361Q275 374 280 414Q357 396 383 481Q456 449 474 525L520 540H0Z"/>
+<path fill="url(#cloud)" d="M0 393Q44 368 78 387C130 335 215 356 217 431Q242 421 259 447Q322 427 354 495Q384 480 410 512Q462 493 499 540H0Z"/>
+<path fill="#84c2ee" d="M0 458Q39 406 72 430Q142 362 193 451Q231 451 263 496Q312 479 347 525L413 540H0Z"/>
+<path fill="url(#cloud)" d="M0 478Q79 404 147 490Q217 471 243 540H0ZM810 540Q819 479 866 487Q888 443 960 457V540Z"/>
+<!-- 远侧机翼和水平尾翼 -->
+<g stroke-linejoin="round">
+  <path fill="#154b90" d="M377 274 100 129Q85 116 68 72L82 76 115 110 465 215Z"/>
+  <path fill="url(#hull)" d="M355 255 97 123 117 111 458 213 413 265Z"/>
+  <path fill="#557eaf" d="M109 124 364 252 426 234 329 199 186 152Z"/>
+  <path fill="#fff9dd" d="M86 113 153 144 341 227 324 229 103 128Z"/>
+  <path fill="url(#fin)" d="M123 122Q88 111 68 72L80 74 112 108 162 125Z"/>
+  <path fill="#46eaff" d="M75 80Q94 110 133 118L102 105Z"/>
+  <path fill="#ff8e32" d="M68 72 84 77 94 89 74 82Z"/>
+  <path fill="#375684" d="M208 176 239 183 270 193 282 219 219 237Z"/>
+  <use xlink:href="#turbine" transform="translate(212 225) rotate(-5) scale(.81 .83)"/>
+  <path fill="#173c7a" d="M553 191 425 126 444 125 591 164Z"/>
+  <path fill="url(#hull)" d="M547 181 425 126 447 124 592 161Z"/>
+  <path fill="#fffbdc" d="M429 126 446 124 543 149Z"/>
+  <path fill="#143273" d="M517 172Q549 163 568 139L650 48 682 50 635 189 564 208Z"/>
+  <path fill="url(#fin)" d="M489 177Q546 155 557 141L643 50 680 48 622 181Z"/>
+  <path fill="#e2faff" d="M490 173Q539 155 554 139L641 49 681 48 650 55 566 147 529 166Z"/>
+  <path fill="#7ff4ff" d="M552 160Q593 157 650 130L641 154 579 185Z"/>
+  <path fill="#fff" d="M572 136Q592 91 644 88L627 100Q598 104 572 136ZM584 137Q599 111 627 108L614 118Q598 121 584 137Z"/>
+  <path fill="#ffac39" d="M625 73 644 50 680 48 675 60Z"/>
+  <path fill="#254780" d="M572 194 767 201 751 212 539 211Z"/>
+  <path fill="url(#hull)" d="M579 188 621 176 775 201 743 205 552 202Z"/>
+  <path fill="#c1f1fd" d="M649 181 754 197 778 202 748 202Z"/>
+  <path fill="#026dc3" d="M743 196 778 202 766 205 736 204Z"/>
+</g>
+<!-- 机身、驾驶舱和云翼涂装 -->
+<use xlink:href="#jet" fill="url(#hull)" stroke="#4a80a6" stroke-width="1.5"/>
+<g clip-path="url(#body)">
+  <ellipse cx="341" cy="267" rx="102" ry="88" fill="url(#nose)"/>
+  <path fill="#fffef0" d="M235 273Q309 195 380 193L503 169Q422 160 340 181L236 216Z"/>
+  <path fill="url(#blue)" d="M231 296C256 321 311 322 375 293C462 254 543 205 626 176L666 197 389 366 271 359 233 328Z"/>
+  <path fill="#06225c" d="M258 328Q313 355 385 316L575 216 589 253 349 378Z"/>
+  <path fill="#09cffa" d="M239 295C291 327 350 304 464 240Q532 202 615 181C525 222 483 250 408 286Q280 346 239 295Z"/>
+  <path fill="#ffb03b" d="M332 312Q377 299 459 253L536 217 404 297Z"/>
+  <path fill="#f4ffff" d="M238 281Q264 308 312 300L276 306 249 299Z"/>
+  <path fill="#83c5e1" d="M362 195Q464 173 556 167Q480 178 456 193L419 201Z" opacity=".45"/>
+  <path fill="#07265c" opacity=".5" d="M437 275 568 227 505 300 389 330Z"/>
+  <g transform="translate(408 235) rotate(-22) skewX(-17)">
+    <use xlink:href="#windows"/><use xlink:href="#windows" transform="translate(49 -.5) scale(.9 .93)"/>
+    <use xlink:href="#windows" transform="translate(94 0) scale(.76 .79)"/>
+    <use xlink:href="#windows" transform="translate(132 1) scale(.63 .68)"/>
+    <rect x="-25" y="-8" width="16" height="36" rx="5" fill="none" stroke="#588bbc" stroke-width="1.6"/>
+    <rect x="-21" y="-1" width="8" height="11" rx="3" fill="#0b3e68"/>
+  </g>
+  <path d="M250 245Q285 208 332 211L382 222 363 243 333 244 308 239 275 239Z" fill="#b7d7e6"/>
+  <path d="M252 244 266 228 275 225 267 239ZM271 238 280 222Q293 217 303 216L296 234ZM301 235 308 215Q326 214 346 219L333 240ZM339 240 352 220 372 225 359 239Z" fill="url(#glass)" stroke="#10325a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M284 223 301 218 298 222 279 229ZM311 217 336 220 325 221 306 228ZM354 222 367 225 350 226Z" fill="#6cdfff"/>
+  <path fill="#ffd18c" d="M261 238 270 229 268 235ZM278 232 291 224 283 232Z"/>
+  <path d="M248 272Q276 258 332 279Q344 301 317 326" stroke="#5180a5" stroke-width="1.4" fill="none" opacity=".35"/>
+  <path d="M254 270Q271 251 298 254L272 262 258 276Z" fill="#fff"/>
+</g>
+<path d="M361 188Q474 166 567 165L486 172 374 194Z" fill="#fffef5"/>
+<path d="M421 179 431 169 432 178Z" fill="#96c5db"/>
+<!-- 近侧机翼与发动机 -->
+<path fill="#0c2c66" d="M413 285 534 241 925 311 932 327Q888 348 785 344L548 323 458 306Z"/>
+<path fill="url(#foil)" d="M421 278Q435 264 456 261L553 238 854 299Q896 307 923 300L929 324Q873 342 798 337L533 310Q431 299 421 278Z"/>
+<path fill="#fff" d="M432 270Q491 240 556 237L882 304 848 304 549 249Z"/>
+<path fill="#7ba2cd" d="M517 258 606 260 860 312 650 285Z"/>
+<path fill="#d6f3ff" d="M551 252 579 247 824 296 801 298Z"/>
+<path fill="#2e508a" d="M424 279Q443 289 516 298L826 335 906 326 889 336 782 341 479 305Z"/>
+<path fill="#b8efff" d="M443 278 727 317 843 332 733 321 489 292Z"/>
+<path d="M574 251 540 281M646 264 615 295M725 279 693 306M814 296 786 317M875 305 855 322" fill="none" stroke="#386298" stroke-width="1.8" opacity=".45"/>
+<path fill="#0b519f" d="M816 331Q895 327 927 293L948 266 955 268 936 322Q882 342 814 338Z"/>
+<path fill="#00d6ff" d="M876 327 917 307 954 266 937 298 916 319Z"/>
+<path fill="#ffad38" d="M935 283 947 267 955 266 950 281Z"/>
+<path fill="#183b78" d="M606 286 657 286 696 326 645 354Z"/>
+<path fill="#7a9ec5" d="M574 289 628 297 678 323 633 327Z"/>
+<use xlink:href="#turbine" transform="translate(602 345) rotate(-7) scale(1.09 1.06)"/>
+<path fill="#fdfde8" d="M462 285 482 289 477 293 456 290ZM489 290 502 293 498 296 484 293Z"/>
+<use xlink:href="#spark" transform="translate(471 289) rotate(10) scale(.93)"/>
+<use xlink:href="#spark" transform="translate(93 115) rotate(15) scale(.75)"/>
+<use xlink:href="#spark" transform="translate(935 313) rotate(-10) scale(.81)"/>
+<use xlink:href="#spark" transform="translate(647 51) rotate(-6) scale(.6)"/>
+<use xlink:href="#spark" transform="translate(305 199) rotate(-18) scale(.91)"/>
+</svg>

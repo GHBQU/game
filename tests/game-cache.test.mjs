@@ -14,9 +14,9 @@ const webRoot = 'games/60-seconds-reatomized/web/';
 const scope = 'https://arcade.test/subdir/';
 const absolute = file => new URL(file, scope).href;
 
-test('all thirteen games and their public runtime files are bundled', () => {
+test('all fourteen games and their public runtime files are bundled', () => {
   assert.deepEqual(Object.keys(games).sort(), [
-    '60-seconds-web', 'emberwatch', 'ip-please', 'ipo-please', 'maze-echo', 'night-survivors',
+    '60-seconds-web', 'cloudline', 'emberwatch', 'ip-please', 'ipo-please', 'maze-echo', 'night-survivors',
     'night-survivors-classic', 'paper-hero', 'starfield-farm', 'starfield-story',
     'super-kart-8', 'void-survivors', 'yuanwang'
   ]);

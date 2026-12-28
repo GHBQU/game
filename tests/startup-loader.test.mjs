@@ -112,11 +112,42 @@ test('preserves the site lock without executing gameplay', async () => {
   assert.equal(h.ctx.started, undefined);
 });
 
+test('Cloudline restores the captain before boot even if the page has already loaded', async () => {
+  const html = fs.readFileSync(path.join(root, 'games/cloudline/index.html'), 'utf8');
+  const key = 'cloudline_save_v2';
+  assert.match(html, /data-game="cloudline" data-keys="cloudline_save_v2"/);
+  const templates = [...html.matchAll(/<script type="text\/arcade-game">([\s\S]*?)<\/script>/g)]
+    .map(([, text]) => ({ text }));
+  const cloud = deferred();
+  const h = harness({ readyState: 'complete', cloud: cloud.promise, templates });
+  const reads = [], timers = [];
+  h.ctx.console.warn = () => {};
+  h.ctx.addEventListener = (type, fn) => h.events.set(type, fn);
+  h.ctx.performance = { now: () => 0 };
+  h.ctx.setTimeout = fn => timers.push(fn);
+  h.document.getElementById = () => ({});
+  h.ctx.localStorage = { getItem(name) {
+    reads.push(name);
+    return JSON.stringify({ captain: '云港机长', voice: false, fleet: ['c172', 'atr72'] });
+  } };
+  await tick();
+  assert.deepEqual(reads, []);
+  assert.equal(timers.length, 0);
+  cloud.resolve();
+  await h.ctx.ArcadeGame.ready;
+  assert.equal(h.ctx.ArcadeGame.status, 'ready', h.messages[0].textContent);
+  assert.deepEqual(reads, [key]);
+  assert.equal(vm.runInContext('profile.captain', h.ctx), '云港机长');
+  assert.equal(vm.runInContext('PA.voice', h.ctx), false);
+  assert.equal(vm.runInContext('profile.fleet.length', h.ctx), 2);
+  assert.equal(timers.length, 1, 'boot scheduled without another window load event');
+});
+
 test('every playable source page gates all gameplay scripts', () => {
   const games = fs.readdirSync(path.join(root, 'games')).filter(name => name !== '60-seconds-reatomized');
   const pages = games.map(name => path.join(root, 'games', name, 'index.html'));
   pages.push(path.join(root, 'games/starfield-farm/classic.html'));
-  assert.equal(pages.length, 13);
+  assert.equal(pages.length, 14);
   for (const page of pages) {
     const html = fs.readFileSync(page, 'utf8');
     const tags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];

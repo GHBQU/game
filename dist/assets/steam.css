@@ -113,6 +113,8 @@ img { display: block; max-width: 100% }
 .hero-slide[data-feature="emberwatch"] { --shade: #221632; background: var(--shade) }
 .hero-slide[data-feature="super-kart-8"] { --shade: #103967; background: var(--shade) }
 .hero-slide[data-feature="starfield-farm"] { --shade: #124438; background: var(--shade) }
+.hero-slide[data-feature="cloudline"] { --shade: #103769; background: var(--shade) }
+.hero-slide[data-feature="yuanwang"] { --shade: #221947; background: var(--shade) }
 .hero-copy { margin: -10px 0 0 5.6%; max-width: 45% }
 .hero-label { display: flex; gap: 7px; align-items: center; font-weight: 500; font-size: 15px; letter-spacing: .075em; color: #f3f4ff }
 .hero-label .ico { width: 19px; height: 19px }
@@ -494,6 +496,10 @@ img[src$="orbit.webp"]:not(.hero-slide > img) { object-position: 90% center }
   .hero-slide > img,.hero-slide:not([data-feature="void-survivors"]) > img { width: 100%; height: 66%; object-position: 76% 50% }
   .hero-slide:not([data-feature="void-survivors"]) > img { object-position: center 44% }
   .hero-slide:after,.hero-slide:not([data-feature="void-survivors"]):after { background: linear-gradient(0deg, var(--shade) 34%, transparent 63%),linear-gradient(0deg,#080a3066,transparent 72%) }
+  .hero-slide:is([data-feature="cloudline"],[data-feature="yuanwang"]) > img {
+    max-height: 56vw;
+    mask-image: linear-gradient(#000 63%, transparent);
+  }
   .hero-copy { max-width: none; margin: 0 22px 49px; text-shadow: 0 1px 9px #0004 }
   .hero-label { font-size: 12px; gap: 4px }
   .hero-label .ico { width: 15px; height: 15px }
